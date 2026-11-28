@@ -4973,5 +4973,18 @@
       83,
       64
     ]
+  },
+  "exception_vectors": {
+    "base": 1078220192,
+    "handlers": [
+      "recovered_404455e4",
+      "recovered_404455f4",
+      "recovered_404455e4",
+      "recovered_40445664",
+      "recovered_4044562c",
+      "recovered_404455e4",
+      "recovered_4044566c",
+      "recovered_404455e4"
+    ]
   }
 }

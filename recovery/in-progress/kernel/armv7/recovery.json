@@ -451,5 +451,14 @@
     "contract": "Directory visitor receives context, location, entry and stop pointer, returning a canonical 32-bit status equal to stop == NULL.",
     "validator": "tests/kernel_pfs_preflight_callback_110.py",
     "cases": 48
+  },
+  "reviewed_arm32_exception_entries": {
+    "vector_base": "404455a0",
+    "contract": "Emit all eight LDR-PC vectors and compiled handlers; compare VBAR with the native vector address. Naked exception wrappers preserve banked state and return through SPSR; IRQ saves integer, VFP and TLS registers around the recovered C dispatcher.",
+    "entries": [
+      "404455f4",
+      "4044562c",
+      "4044566c"
+    ]
   }
 }

@@ -65181,24 +65181,8 @@ void recovered_404455e4(void)
  * Address: 0x404455f4
  */
 
-undefined8 recovered_404455f4(undefined4 param_1,undefined4 param_2)
-
-{
-  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
-
-  int iVar1;
-
-  iVar1 = DAT_40533014;
-  if (iVar1 == 1) {
-    DAT_40533018 = 1;
-    DataMemoryBarrier(0xf);
-    return CONCAT44(param_2,param_1);
-  }
-  disableFIQinterrupts();
-  disableIRQinterrupts();
-  do {
-    WaitForInterrupt();
-  } while( true );
+__attribute__((naked)) undefined8 recovered_404455f4(undefined4 param_1,undefined4 param_2){
+ __asm__ volatile("push {r0,r1,r2}\nmovw r0,#0x3014\nmovt r0,#0x4053\nldr r1,[r0]\ncmp r1,#1\nbne _recovered_404455e4\nmovw r0,#0x3018\nmovt r0,#0x4053\nmov r1,#1\nstr r1,[r0]\ndmb sy\npop {r0,r1,r2}\nmovs pc,lr");
 }
 
 #undef DAT_40533014
@@ -65212,28 +65196,8 @@ undefined8 recovered_404455f4(undefined4 param_1,undefined4 param_2)
  * Address: 0x4044562c
  */
 
-void recovered_4044562c(undefined4 param_1,undefined4 param_2,undefined4 param_3)
-
-{
-  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
-
-  int iVar1;
-  int unaff_lr;
-
-  iVar1 = DAT_40533014;
-  if (iVar1 == 2) {
-    DAT_40533018 = 1;
-    DataMemoryBarrier(0xf);
-                    /* WARNING: Could not recover jumptable at 0x4044565c. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-    (*(code *)(unaff_lr + -4))(param_1,param_2,param_3);
-    return;
-  }
-  disableFIQinterrupts();
-  disableIRQinterrupts();
-  do {
-    WaitForInterrupt();
-  } while( true );
+__attribute__((naked)) void recovered_4044562c(undefined4 param_1,undefined4 param_2,undefined4 param_3){
+ __asm__ volatile("push {r0,r1,r2}\nmovw r0,#0x3014\nmovt r0,#0x4053\nldr r1,[r0]\ncmp r1,#2\nbne _recovered_404455e4\nmovw r0,#0x3018\nmovt r0,#0x4053\nmov r1,#1\nstr r1,[r0]\ndmb sy\npop {r0,r1,r2}\nsubs pc,lr,#4");
 }
 
 #undef DAT_40533014
@@ -65260,33 +65224,8 @@ void recovered_40445664(void)
  * Address: 0x4044566c
  */
 
-undefined4 recovered_4044566c(undefined4 param_1)
-
-{
-  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
-
-  undefined4 uVar1;
-  undefined4 uVar2;
-  uint in_fpexc;
-
-  setSupervisorMode();
-  if ((in_fpexc & 0x80000000) == 0) {
-    InstructionSynchronizationBarrier(0xf);
-    uVar1 = coproc_movefrom_User_RW_Thread_and_Process_ID();
-    uVar2 = coproc_movefrom_User_R_Thread_and_Process_ID();
-    recovered_40445714(0);
-    if ((in_fpexc & 0x80000000) == 0) {
-      InstructionSynchronizationBarrier(0xf);
-      coproc_moveto_User_RW_Thread_and_Process_ID(uVar1);
-      coproc_moveto_User_R_Thread_and_Process_ID(uVar2);
-      return param_1;
-    }
-  }
-  disableFIQinterrupts();
-  disableIRQinterrupts();
-  do {
-    WaitForInterrupt();
-  } while( true );
+__attribute__((naked)) undefined4 recovered_4044566c(undefined4 param_1){
+ __asm__ volatile("sub lr,lr,#4\nsrsdb sp!,#0x13\ncps #0x13\npush {r0-r12,lr}\nsub sp,sp,#16\nvmrs r1,fpexc\nstr r1,[sp,#4]\ntst r1,#0x80000000\nbne _recovered_404455e4\norr r0,r1,#0x40000000\nvmsr fpexc,r0\nisb\nvmrs r0,fpscr\nstr r0,[sp]\nmrc p15,0,r0,c13,c0,2\nstr r0,[sp,#8]\nmrc p15,0,r0,c13,c0,3\nstr r0,[sp,#12]\nvpush {d16-d31}\nvpush {d0-d15}\nldr r0,[sp,#0x148]\nbl _recovered_40445714\nldr r1,[sp,#0x104]\ntst r1,#0x80000000\nbne _recovered_404455e4\norr r0,r1,#0x40000000\nvmsr fpexc,r0\nisb\nvpop {d0-d15}\nvpop {d16-d31}\nldr r0,[sp]\nldr r1,[sp,#4]\nvmsr fpscr,r0\nldr r0,[sp,#8]\nmcr p15,0,r0,c13,c0,2\nldr r0,[sp,#12]\nmcr p15,0,r0,c13,c0,3\nvmsr fpexc,r1\nadd sp,sp,#16\npop {r0-r12,lr}\nrfeia sp!");
 }
 
 
@@ -65837,7 +65776,7 @@ bool recovered_404463a8(void)
     InstructionSynchronizationBarrier(0xf);
     pcVar2 = (code *)pf_arm_mrc(0xf,0,0xc,0,0);
     uVar1 = coproc_movefrom_Control();
-    return pcVar2 == recovered_404455a0 && (uVar1 & 0x42002000) == 0;
+    return (uintptr_t)pcVar2 == 0x404455a0U && (uVar1 & 0x42002000) == 0;
   }
   return false;
 }
