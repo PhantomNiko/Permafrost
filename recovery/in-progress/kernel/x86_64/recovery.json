@@ -574,5 +574,15 @@
     ],
     "validator": "tests/kernel_firmware_stall_x64_110.py",
     "cases": 72
+  },
+  "reviewed_xhci_residual_lengths": {
+    "contract": "Read transfer residuals as 24 bits, excluding the adjacent completion code, in cached HID, control-transfer and wait paths.",
+    "entries": [
+      "2035ae0",
+      "203a590",
+      "20433d0"
+    ],
+    "validator": "tests/kernel_xhci_lengths_110.py",
+    "cases": 90
   }
 }

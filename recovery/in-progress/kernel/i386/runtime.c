@@ -51822,7 +51822,7 @@ undefined4 recovered_2030c90(int *in_ECX)
   uVar16 = uVar13 & 0xffffff1f;
   cVar14 = (char)uVar16;
   PF_PART2(local_28, 0) = CONCAT11(cVar14,cVar19);
-  local_20 = (uint)*(uint3 *)(in_ECX + 2);
+  local_20 = ((uint)in_ECX[2] & 0xffffffU);
   local_24 = (uint)*(byte *)((int)in_ECX + 0xb);
   cVar1 = DAT_02127208;
   cVar20 = (char)(uVar16 >> 8);
@@ -55826,7 +55826,7 @@ LAB_02034b9b:
 #define local_88 (*(uint *)(pf_stack_frame + 56))
 #define local_7c (*(uint *)(pf_stack_frame + 68))
 #define local_78 (*(uint *)(pf_stack_frame + 72))
-#define local_74 (*(uint3 *)(pf_stack_frame + 76))
+#define local_74 (*(uint *)(pf_stack_frame + 76) & 0xffffffU)
 /* Recovered working notes; Pooka's Free Software License.
  * Address: 0x2034d80
  */
@@ -63070,7 +63070,7 @@ LAB_0203c8c1:
 #define DAT_02124b5c (*(uint32_t volatile *)(0x2124b5cU))
 #define local_4c (*(uint *)(pf_stack_frame + 20))
 #define local_48 (*(int *)(pf_stack_frame + 24))
-#define local_44 (*(uint3 *)(pf_stack_frame + 28))
+#define local_44 (*(uint *)(pf_stack_frame + 28) & 0xffffffU)
 #define local_41 (*(byte *)(pf_stack_frame + 31))
 #define local_3f (*(byte *)(pf_stack_frame + 33))
 #define local_3e (*(ushort *)(pf_stack_frame + 34))

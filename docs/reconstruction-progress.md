@@ -1395,3 +1395,18 @@ not establish input, application or persistence parity. Firmware compilation
 passes on all four CPUs. A host C test verifies four/five-level table copying,
 existing mappings, device identity coverage, unaligned framebuffer aliases,
 original-table immutability, allocation bounds and pool-exhaustion handling.
+
+USB transfer residual fields in the 1.1 ARM32, BIOS and x64 kernels now retain
+exactly 24 bits. A four-byte recovery type had included the adjacent completion
+code, making successful ARM32 mouse packets appear empty. Native event-ring
+snapshots exposed this mismatch. Ninety direct/cached event and output-canary
+cases pass on each of the four CPUs; the unchanged ARM64 decoder serves as a
+regression check. The earlier ARM32 source fails with residual 0x01000000 for
+a successful zero-residual completion, while the corrected source returns zero.
+
+ARM32 input additions now interpret each register operand as signed before
+widening and saturating. All sixteen repaired operations across seven helpers
+match native QADD instructions. This prevents negative relative motion from
+becoming INT32_MAX. A total of 1,512 native/C report cases and 305 direct native
+QADD comparisons cover signed deltas, buttons, packet lengths, buffer guards
+and positive/negative overflow. Rebuilt VM menu and keyboard checks are pending.

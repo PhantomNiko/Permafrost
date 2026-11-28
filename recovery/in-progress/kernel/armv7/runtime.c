@@ -30415,7 +30415,7 @@ LAB_4041e3b0:
                 uVar6 = -uVar6;
               }
             }
-            uVar9 = SignedSaturate(param_1[4] + uVar6,0x20);
+            uVar9 = pf_arm_qadd32(param_1[4],uVar6);
             SignedDoesSaturate(uVar9,0x20);
             param_1[4] = uVar9;
             if (uVar20 != 0) {
@@ -30449,7 +30449,7 @@ LAB_4041e3b0:
                 uVar16 = -uVar16;
               }
             }
-            uVar9 = SignedSaturate(param_1[5] + uVar16,0x20);
+            uVar9 = pf_arm_qadd32(param_1[5],uVar16);
             SignedDoesSaturate(uVar9,0x20);
             param_1[5] = uVar9;
           }
@@ -30665,13 +30665,13 @@ LAB_4041e860:
                     uVar19 = 0xffffffe0;
                   }
                   *param_1 = uVar9 | 2;
-                  uVar23 = SignedSaturate(param_1[4] + uVar13,0x20);
+                  uVar23 = pf_arm_qadd32(param_1[4],uVar13);
                   SignedDoesSaturate(uVar23,0x20);
                   if (0x1f < (int)uVar19) {
                     uVar19 = 0x20;
                   }
                   param_1[4] = uVar23;
-                  uVar23 = SignedSaturate(param_1[5] + uVar19,0x20);
+                  uVar23 = pf_arm_qadd32(param_1[5],uVar19);
                   SignedDoesSaturate(uVar23,0x20);
                   param_1[5] = uVar23;
                   uVar23 = 1;
@@ -31249,7 +31249,7 @@ LAB_4041edd4:
             if (0x1f < (int)uVar15) {
               uVar15 = 0x20;
             }
-            local_74 = SignedSaturate(local_74 + uVar15,0x20);
+            local_74 = pf_arm_qadd32(local_74,uVar15);
             SignedDoesSaturate(local_74,0x20);
             DAT_405db794 = local_74;
           }
@@ -31260,7 +31260,7 @@ LAB_4041edd4:
             if (0x1f < (int)uVar15) {
               uVar15 = 0x20;
             }
-            local_70 = SignedSaturate(local_70 + uVar15,0x20);
+            local_70 = pf_arm_qadd32(local_70,uVar15);
             SignedDoesSaturate(local_70,0x20);
             DAT_405db790 = local_70;
           }
@@ -31713,10 +31713,10 @@ LAB_4041fc6c:
               if (0x1f < (int)uVar4) {
                 uVar4 = 0x20;
               }
-              uVar6 = SignedSaturate(param_1[4] + uVar6,0x20);
+              uVar6 = pf_arm_qadd32(param_1[4],uVar6);
               SignedDoesSaturate(uVar6,0x20);
               param_1[4] = uVar6;
-              uVar6 = SignedSaturate(param_1[5] + uVar4,0x20);
+              uVar6 = pf_arm_qadd32(param_1[5],uVar4);
               SignedDoesSaturate(uVar6,0x20);
               param_1[5] = uVar6;
               break;
@@ -33211,10 +33211,10 @@ LAB_4042127c:
                       iVar11 = PF_PART4(DAT_405db6ec, 0);
                       iVar4 = PF_PART4(DAT_405db6ec, 4);
                       PF_PART4(DAT_405db6dc, 4) = iVar10;
-                      uVar1 = SignedSaturate(iVar11 + local_38,0x20);
+                      uVar1 = pf_arm_qadd32(iVar11,local_38);
                       SignedDoesSaturate(uVar1,0x20);
                       PF_PART4(DAT_405db6ec, 0) = uVar1;
-                      uVar1 = SignedSaturate(iVar4 + iStack_34,0x20);
+                      uVar1 = pf_arm_qadd32(iVar4,iStack_34);
                       SignedDoesSaturate(uVar1,0x20);
                       PF_PART4(DAT_405db6ec, 4) = uVar1;
                     }
@@ -33445,10 +33445,10 @@ void recovered_40421404(void)
             }
             if (bVar14 && (bVar1 & 2) != 0) {
               *(undefined4 *)(&DAT_4053baf4 + iVar10) = uStack_3c;
-              uVar3 = SignedSaturate(local_30 + *(int *)(&DAT_4053bb00 + iVar10),0x20);
+              uVar3 = pf_arm_qadd32(local_30,*(int *)(&DAT_4053bb00 + iVar10));
               SignedDoesSaturate(uVar3,0x20);
               *(undefined4 *)(&DAT_4053bb00 + iVar10) = uVar3;
-              uVar9 = SignedSaturate(*(int *)(&DAT_4053bb04 + iVar10) + iStack_2c,0x20);
+              uVar9 = pf_arm_qadd32(*(int *)(&DAT_4053bb04 + iVar10),iStack_2c);
               SignedDoesSaturate(uVar9,0x20);
               *(uint *)(&DAT_4053bb04 + iVar10) = uVar9;
               pcVar11 = local_30;
@@ -42694,7 +42694,7 @@ char recovered_4042a47c(int *param_1)
   iStack_34 = param_1[1];
   bVar2 = *(byte *)((int)param_1 + 0xb);
   local_2c = (uint)bVar2;
-  local_28 = (uint)*(uint3 *)(param_1 + 2);
+  local_28 = (uint)param_1[2] & 0xffffffU;
   local_2f = bVar1 & 0x1f;
   if (((*(char *)(iVar6 + 0x3208) == '\x01') && (piVar11 = (int *)(iVar6 + 0x1000), *piVar11 != 0))
      && (*(char *)(iVar6 + 0x3210) == local_30)) {
@@ -46248,7 +46248,7 @@ LAB_4042f4cc:
 #define local_2b (*(undefined1 *)(pf_stack_frame + 117))
 #define local_2a (*(undefined1 *)(pf_stack_frame + 118))
 #define local_29 (*(undefined1 *)(pf_stack_frame + 119))
-#define local_28 (*(uint3 *)(pf_stack_frame + 120))
+#define local_28 (*(uint *)(pf_stack_frame + 120) & 0xffffffU)
 #define local_25 (*(byte *)(pf_stack_frame + 123))
 #define local_23 (*(byte *)(pf_stack_frame + 125))
 #define local_22 (*(byte *)(pf_stack_frame + 126))
@@ -52754,7 +52754,7 @@ LAB_404380a8:
 #define local_2b (*(undefined1 *)(pf_stack_frame + 53))
 #define local_2a (*(undefined1 *)(pf_stack_frame + 54))
 #define local_29 (*(undefined1 *)(pf_stack_frame + 55))
-#define local_28 (*(uint3 *)(pf_stack_frame + 56))
+#define local_28 (*(uint *)(pf_stack_frame + 56) & 0xffffffU)
 #define local_25 (*(byte *)(pf_stack_frame + 59))
 #define local_23 (*(byte *)(pf_stack_frame + 61))
 #define local_22 (*(byte *)(pf_stack_frame + 62))
@@ -56741,7 +56741,7 @@ undefined4 recovered_4043cf04(uint *param_1,uint param_2)
         if (0x1f < iVar10) {
           iVar10 = 0x20;
         }
-        uVar12 = SignedSaturate(param_1[4] + iVar10,0x20);
+        uVar12 = pf_arm_qadd32(param_1[4],iVar10);
         SignedDoesSaturate(uVar12,0x20);
         iVar10 = -0x20;
         if (-0x20 < cVar2) {
@@ -56751,7 +56751,7 @@ undefined4 recovered_4043cf04(uint *param_1,uint param_2)
         if (0x1f < iVar10) {
           iVar10 = 0x20;
         }
-        uVar12 = SignedSaturate(param_1[5] + iVar10,0x20);
+        uVar12 = pf_arm_qadd32(param_1[5],iVar10);
         SignedDoesSaturate(uVar12,0x20);
         param_1[5] = uVar12;
       }
@@ -60732,10 +60732,10 @@ undefined4 recovered_40440ea4(char *param_1,uint param_2,uint *param_3)
         if (0x1f < (int)uVar7) {
           uVar7 = 0x20;
         }
-        uVar8 = SignedSaturate(param_3[4] + iVar9,0x20);
+        uVar8 = pf_arm_qadd32(param_3[4],iVar9);
         SignedDoesSaturate(uVar8,0x20);
         param_3[4] = uVar8;
-        uVar7 = SignedSaturate(param_3[5] + uVar7,0x20);
+        uVar7 = pf_arm_qadd32(param_3[5],uVar7);
         SignedDoesSaturate(uVar7,0x20);
         param_3[5] = uVar7;
         goto LAB_40440fb0;

@@ -56262,7 +56262,7 @@ undefined8 recovered_2035ae0(long *param_1)
   }
   local_30 = *param_1;
   bStack_27 = bVar1 & 0x1f;
-  local_20 = (uint)*(uint3 *)(param_1 + 1);
+  local_20 = ((uint)param_1[1] & 0xffffffU);
   bVar2 = *(byte *)((long)param_1 + 0xb);
   uStack_24 = (uint)bVar2;
   puVar3 = PTR_DAT_02132f20;
@@ -59592,7 +59592,7 @@ LAB_0203a470:
 #define local_58 (*(char * *)(pf_stack_frame + 144))
 #define local_4c (*(uint *)(pf_stack_frame + 156))
 #define local_48 (*(ulong *)(pf_stack_frame + 160))
-#define local_40 (*(uint3 *)(pf_stack_frame + 168))
+#define local_40 (*(uint *)(pf_stack_frame + 168) & 0xffffffU)
 #define local_3d (*(byte *)(pf_stack_frame + 171))
 #define local_3b (*(byte *)(pf_stack_frame + 173))
 #define local_3a (*(byte *)(pf_stack_frame + 174))
@@ -65801,7 +65801,7 @@ LAB_02043388:
 #define local_54 (*(uint *)(pf_stack_frame + 52))
 #define local_50 (*(long *)(pf_stack_frame + 56))
 #define local_48 (*(long *)(pf_stack_frame + 64))
-#define local_40 (*(uint3 *)(pf_stack_frame + 72))
+#define local_40 (*(uint *)(pf_stack_frame + 72) & 0xffffffU)
 #define local_3d (*(byte *)(pf_stack_frame + 75))
 #define local_3b (*(byte *)(pf_stack_frame + 77))
 #define local_3a (*(byte *)(pf_stack_frame + 78))

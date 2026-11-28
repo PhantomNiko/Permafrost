@@ -476,5 +476,30 @@
     ],
     "validator": "tests/kernel_memory_arm32_110.py",
     "cases": 1748
+  },
+  "reviewed_xhci_residual_lengths": {
+    "contract": "Read transfer residuals as 24 bits, excluding the adjacent completion code, in cached HID, control-transfer and wait paths.",
+    "entries": [
+      "4042a47c",
+      "4042f628",
+      "4043856c"
+    ],
+    "validator": "tests/kernel_xhci_lengths_110.py",
+    "cases": 90
+  },
+  "reviewed_signed_input_additions": {
+    "contract": "Widen each signed 32-bit register operand before saturating addition. All sixteen replacements match native QADD instructions.",
+    "entries": [
+      "4041e11c",
+      "4041ed24",
+      "4041f94c",
+      "4042100c",
+      "40421404",
+      "4043cf04",
+      "40440ea4"
+    ],
+    "validator": "tests/kernel_hid_mouse_arm32_110.py",
+    "reports": 1512,
+    "native_qadd_cases": 305
   }
 }

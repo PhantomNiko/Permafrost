@@ -856,3 +856,18 @@ semantics in 1,748 comparisons. The rebuilt source VM now renders the complete
 desktop within 60 seconds. These observations supersede the earlier partial
 rendering result. Mouse/keyboard, application and persistence comparisons remain
 open, and 1.1 is not yet a release target or tag.
+
+USB transfer residual fields in the 1.1 ARM32, BIOS and x64 kernels now retain
+exactly 24 bits. A four-byte recovery type had included the adjacent completion
+code, making successful ARM32 mouse packets appear empty. Native event-ring
+snapshots exposed this mismatch. Ninety direct/cached event and output-canary
+cases pass on each of the four CPUs; the unchanged ARM64 decoder serves as a
+regression check. The earlier ARM32 source fails with residual 0x01000000 for
+a successful zero-residual completion, while the corrected source returns zero.
+
+ARM32 input additions now interpret each register operand as signed before
+widening and saturating. All sixteen repaired operations across seven helpers
+match native QADD instructions. This prevents negative relative motion from
+becoming INT32_MAX. A total of 1,512 native/C report cases and 305 direct native
+QADD comparisons cover signed deltas, buttons, packet lengths, buffer guards
+and positive/negative overflow. Rebuilt VM menu and keyboard checks are pending.

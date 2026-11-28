@@ -523,5 +523,15 @@
     "address": "204c9b0",
     "contract": "Resolve the seven internal sentinel jump targets through the shared allocation-entry validator, then continue the native scratch read/write path. Internal jump targets must not be called as standalone functions.",
     "validator": "tests/kernel_pfs_writer_i386.py"
+  },
+  "reviewed_xhci_residual_lengths": {
+    "contract": "Read transfer residuals as 24 bits, excluding the adjacent completion code, in cached HID, control-transfer and wait paths.",
+    "entries": [
+      "2030c90",
+      "2034d80",
+      "203c8f0"
+    ],
+    "validator": "tests/kernel_xhci_lengths_110.py",
+    "cases": 90
   }
 }
