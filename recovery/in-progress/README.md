@@ -841,3 +841,18 @@ data reads and writes use the requested width. The kext port-read entry also
 retains its port argument. Eighty native/C instruction-level transactions match,
 including invalid widths, output canaries and complete PCI select/restore traffic.
 The updated VM image is under test.
+
+The x64 kernel now preserves partition-service host arguments (280 combined
+host-entry cases) and EFI wait durations with the Microsoft calling convention
+(72 wait cases). The tracked C firmware owns its paging tables, reserves native
+MMIO storage, maps a separate high framebuffer alias and retires EFI with the
+complete boot cache available. The source x64 VM discovers ATA storage, passes
+storage/USB handoff and displays the full desktop within 60 seconds at 2 GiB.
+Host paging tests cover four/five-level trees and allocation exhaustion; all
+four firmware architectures compile.
+
+ARM32 aligned memory copying and filling retain native byte-tail and overlap
+semantics in 1,748 comparisons. The rebuilt source VM now renders the complete
+desktop within 60 seconds. These observations supersede the earlier partial
+rendering result. Mouse/keyboard, application and persistence comparisons remain
+open, and 1.1 is not yet a release target or tag.

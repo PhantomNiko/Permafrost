@@ -1379,3 +1379,19 @@ with an unrelated RCX value and stall during network driver initialization.
 Seventy-two native/C duration, pointer-selection, hardware-fast-path, stack
 alignment and EFI-status comparisons pass. Full firmware retirement and USB
 handoff remain under verification.
+
+The 1.1 x64 C firmware now reserves its MMIO window and page-table pool,
+copies the final EFI translation tables into owned memory, and supplies the
+native WFE paging fields. A separate high virtual framebuffer alias preserves
+rendering when native MMIO setup removes physical identity aliases. The loader
+caches the complete boot volume before retiring EFI services and switches to
+its owned tables only after ExitBootServices succeeds. Unsupported cache sizes
+fail before retirement instead of leaving unavailable boot extents.
+
+The tracked firmware VM discovers its ATA boot disk, passes the storage and
+USB firmware handoff gates, runs the startup script, and presents the desktop
+wallpaper, menu, dock and icons within 60 seconds with 2 GiB of RAM. This does
+not establish input, application or persistence parity. Firmware compilation
+passes on all four CPUs. A host C test verifies four/five-level table copying,
+existing mappings, device identity coverage, unaligned framebuffer aliases,
+original-table immutability, allocation bounds and pool-exhaustion handling.
