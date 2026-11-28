@@ -49800,6 +49800,9 @@
         "recovered_10045788": "terror_ui_window_set_content_size",
         "DAT_10045788": "terror_ui_window_set_content_size"
       }
+    },
+    "global_types": {
+      "DAT_1004f234": "uint:4"
     }
   }
 }

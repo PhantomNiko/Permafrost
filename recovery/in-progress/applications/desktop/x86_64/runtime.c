@@ -102,7 +102,7 @@ char * recovered_10000630(void)
 #undef DAT_1004f1f4
 #define DAT_1004f1f4 (*(uint *)(((uintptr_t)pf_module_state + 0x9bc8U)))
 #undef DAT_1004f234
-#define DAT_1004f234 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x9c08U)))
+#define DAT_1004f234 (*(uint32_t *)(((uintptr_t)pf_module_state + 0x9c08U)))
 #undef DAT_1004f238
 #define DAT_1004f238 (*(uint *)(((uintptr_t)pf_module_state + 0x9c0cU)))
 #undef DAT_1004f23c

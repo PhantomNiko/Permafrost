@@ -1210,6 +1210,8 @@ def main():
                 typename='uint128'
             if re.search(r'\(\*' + re.escape(name) + r'\)\(', source):
                 typename = 'code *'
+            if name in current.get('global_types',{}):
+                typename=ctype(current['global_types'][name])
             location='0x%xU' % number
             if current.get('state_anchor') and current['state_base'] <= number < current['state_end']:
                 location='((uintptr_t)%s + 0x%xU)' % (current['state_anchor'],number-current['state_base'])

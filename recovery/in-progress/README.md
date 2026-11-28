@@ -1013,3 +1013,11 @@ owner leases and rejection, complete argument tuples, and guarded partial-
 sector reads and read-modify-writes. The fixtures check actual transferred
 bytes as well as native/source parity. ARM64 already preserved these arguments
 and passes the same checks without a source change.
+
+The x64 desktop cursor X view now retains its native dword width. The native
+relative-motion block adds a dword from this field; the earlier byte view
+truncated X above 255, including later cursor rendering and dirty-region
+comparisons. Recovery metadata can now specify a reviewed global type without
+widening adjacent byte fields. The translation fixture verifies that isolation,
+and the complete x64 pointer-event regression still passes. Relative-motion
+VM click tests now use steps below the native HID decoder's 32-pixel limit.
