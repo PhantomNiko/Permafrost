@@ -460,5 +460,11 @@
       "4044562c",
       "4044566c"
     ]
+  },
+  "reviewed_framebuffer_callback_arguments": {
+    "address": "404b6418",
+    "contract": "Pass x, y, width and height to kernel-owned and scoped framebuffer presenters. The unowned callback previously received no arguments and rejected display updates.",
+    "validator": "tests/kernel_framebuffer_callback_arm32_110.py",
+    "cases": 32
   }
 }

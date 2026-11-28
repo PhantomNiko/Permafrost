@@ -165653,7 +165653,7 @@ void recovered_404b6418(uint param_1,uint param_2,uint param_3,uint param_4)
       DAT_4066cf9c = 0;
       if (local_120 != (code *)0x0) {
         if (local_11c == 0) {
-          (*local_120)();
+          (*local_120)(param_1,param_2,param_3,param_4);
         }
         else {
           iVar8 = recovered_404a84f8((int *)((uint)&local_120 | 4),10,(uint)local_120,auStack_12c);
