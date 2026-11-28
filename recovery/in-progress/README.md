@@ -756,3 +756,11 @@ comparisons pass. In the VM the volume mounts writable; allocation then reports
 an unknown PolynyaFS status, so persistence and the SDK roundtrip remain open.
 The current candidate image and SDK were repackaged after the earlier driver
 fixes; this BIOS descriptor change is still being validated separately.
+
+Directory-preflight visitors now explicitly accept all four callback arguments
+and return canonical 32-bit statuses on IA32, x64 and ARM32, matching the existing
+ARM64 repair. All four architectures pass 48 native comparisons each. Before
+repair IA32 could return 0xdeadbe01 instead of 1 and test the context argument
+instead of the stop pointer. The BIOS write API now reports success, but readback
+still fails; persistence has not been established and mutator status propagation
+is being investigated.

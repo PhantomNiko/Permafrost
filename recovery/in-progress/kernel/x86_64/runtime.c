@@ -211048,14 +211048,8 @@ LAB_020df72f:
  * Address: 0x20df760
  */
 
-bool recovered_20df760(void)
-
-{
-  unsigned char pf_stack_frame[72] __attribute__((aligned(16))) = {0};
-
-  long in_RCX;
-
-  return in_RCX == 0;
+int recovered_20df760(void *context,void *location,void *entry,void *stop){
+ (void)context;(void)location;(void)entry;return stop==0;
 }
 
 

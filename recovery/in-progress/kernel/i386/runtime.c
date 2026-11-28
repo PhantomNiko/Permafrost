@@ -189330,7 +189330,7 @@ LAB_020ce4b3:
  * Address: 0x20ce4d0
  */
 
-bool recovered_20ce4d0(int in_stack_00000010)
+int recovered_20ce4d0(uint context,uint location,uint entry,int in_stack_00000010)
 
 {
   unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};

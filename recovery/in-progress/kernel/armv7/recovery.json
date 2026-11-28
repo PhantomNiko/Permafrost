@@ -445,5 +445,11 @@
         "(double)CONCAT44(in_stack_ffffff3c,(int)((ulonglong)uVar8 >> 0x20))": "(double)(uint)param_6"
       }
     }
+  },
+  "reviewed_pfs_preflight_callback_abi": {
+    "address": "404ddb68",
+    "contract": "Directory visitor receives context, location, entry and stop pointer, returning a canonical 32-bit status equal to stop == NULL.",
+    "validator": "tests/kernel_pfs_preflight_callback_110.py",
+    "cases": 48
   }
 }

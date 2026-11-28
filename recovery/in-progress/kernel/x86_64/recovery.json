@@ -513,5 +513,11 @@
       "0x15"
     ],
     "reason": "Native Type1 scale, coordinates and advance occupy double fields in the context. Preserve their IEEE bits when accessing the recovered integer pointer view."
+  },
+  "reviewed_pfs_preflight_callback_abi": {
+    "address": "20df760",
+    "contract": "Directory visitor receives context, location, entry and stop pointer, returning a canonical 32-bit status equal to stop == NULL.",
+    "validator": "tests/kernel_pfs_preflight_callback_110.py",
+    "cases": 48
   }
 }

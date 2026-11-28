@@ -203458,14 +203458,8 @@ undefined4 recovered_404dd7bc(char *param_1,uint param_2,char *param_3)
  * Address: 0x404ddb68
  */
 
-bool recovered_404ddb68(void)
-
-{
-  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
-
-  int in_r3;
-
-  return in_r3 == 0;
+int recovered_404ddb68(void *context,void *location,void *entry,void *stop){
+ (void)context;(void)location;(void)entry;return stop==0;
 }
 
 

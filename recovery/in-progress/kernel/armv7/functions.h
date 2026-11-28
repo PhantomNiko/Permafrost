@@ -1637,7 +1637,7 @@ uint recovered_404dd018(char *param_1,int param_2);
 int recovered_404dd148(uint param_1,uint param_2);
 undefined4 recovered_404dd4c8(char *param_1,uint param_2,int *param_3,char *param_4);
 undefined4 recovered_404dd7bc(char *param_1,uint param_2,char *param_3);
-bool recovered_404ddb68(void);
+int recovered_404ddb68(void *context,void *location,void *entry,void *stop);
 undefined4 recovered_404ddb74(char *param_1,uint param_2,undefined1 *param_3);
 undefined4 recovered_404ddd68(int *param_1,undefined4 *param_2,int *param_3);
 void recovered_404de00c(int param_1,uint *param_2,int param_3);

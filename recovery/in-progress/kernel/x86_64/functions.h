@@ -1637,7 +1637,7 @@ ulong recovered_20dee80(char *param_1,long param_2);
 int recovered_20defa0(ulong param_1);
 undefined8 recovered_20df1d0(char *param_1,ulong param_2,int *param_3,char *param_4);
 ulong recovered_20df440(char *param_1,ulong param_2,char *param_3);
-bool recovered_20df760(void);
+int recovered_20df760(void *context,void *location,void *entry,void *stop);
 undefined1 * recovered_20df770(char *param_1,ulong param_2,undefined1 *param_3);
 undefined8 recovered_20df910(int *param_1,undefined8 *param_2,long *param_3);
 void recovered_20dfd00(long param_1,long param_2,long param_3);

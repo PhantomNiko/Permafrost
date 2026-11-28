@@ -504,5 +504,11 @@
   "reviewed_device_prefix_scan": {
     "function": "2093ba0",
     "reason": "Native validation scans a byte register while retaining the copied device label for storage_device_address. Keep the label intact instead of overwriting its first byte during iteration."
+  },
+  "reviewed_pfs_preflight_callback_abi": {
+    "address": "20ce4d0",
+    "contract": "cdecl callback accepts context, location, entry and stop pointer; returns a canonical 32-bit status equal to stop == NULL, preserving the native XOR EAX and SETE AL result.",
+    "validator": "tests/kernel_pfs_preflight_callback_110.py",
+    "cases": 48
   }
 }

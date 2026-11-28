@@ -1622,7 +1622,7 @@ int recovered_20cdae0(int in_ECX,int in_EDX);
 int recovered_20cdbe0(uint in_ECX,uint in_EDX);
 undefined4 recovered_20cdf10(int in_ECX,int in_EDX,int *param_3,char *param_4);
 undefined4 recovered_20ce1a0(int in_ECX,int in_EDX,char *param_3);
-bool recovered_20ce4d0(int in_stack_00000010);
+int recovered_20ce4d0(uint context,uint location,uint entry,int in_stack_00000010);
 undefined4 recovered_20ce4f0(char *in_ECX,uint in_EDX,undefined1 *param_3);
 undefined4 recovered_20ce6c0(int *in_ECX,undefined4 *in_EDX,int *param_3);
 void recovered_20ce900(int in_ECX,uint *in_EDX,int param_3);
