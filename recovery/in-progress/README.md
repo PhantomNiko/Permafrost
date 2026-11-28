@@ -942,3 +942,13 @@ renders the framebuffer pattern, accepts relative mouse/left-button/keyboard
 input and persists the completion file. This supersedes its earlier 800x600
 firmware fallback. The BIOS PS/2 VM also passes pointer, key and persistence
 checks; BIOS USB mouse recovery remains open.
+
+
+IA32 platform port and PCI services now retain native byte/word/dword accesses;
+80 instruction-level native/C workflows pass, including PCI save/select/restore,
+invalid widths and guarded outputs. The same audit found truncated PM timer
+and UHCI accesses in both x86 kernels. Fourteen fixed-width functions per CPU
+now match native IN/OUT widths and operation counts. Forty-eight timer cases
+per CPU match masked port values, MMIO fallback, unavailable/null outputs and
+lock cleanup. The x64 service-port regression checks still pass all 80 cases.
+These source fixes are being integrated into the desktop VM comparisons.

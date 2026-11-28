@@ -478,6 +478,72 @@
       },
       "204c9b0": {
         "uVar2 = param_4[2];\n  uVar3 = param_4[3];\n  iVar7 = uVar3 + (0xfffffff9 < uVar2);\n  if (iVar7 == 0 && (uint)(6 < uVar2 + 6) <= (uint)-iVar7) {\n                    /* WARNING: Could not recover jumptable at 0x0204ca35. Too many branches */\n                    /* WARNING: Treating indirect jump as call */\n    iVar7 = (*(code *)(&PTR_LAB_0210f0cc)[uVar2 + 6])();\n    return iVar7;\n  }\n  if (uVar3 + (0xffffefff < uVar2) < (uint)(uVar2 + 0x1000 < 0xffc)) {\n    return 10;\n  }\n  if (uVar3 == param_3 && uVar2 == param_2 ||\n      uVar1 <= uVar3 && (uint)(uVar2 < (uint)param_1[2]) <= uVar3 - uVar1) {\n    return 10;\n  }": "/* Native write validation uses the same allocation sentinel contract as\n   * reads; the original jump targets are internal branches, not callbacks. */\n  iVar7=recovered_2047310(param_2,param_3,param_1[2],param_1[3],(int)param_4);\n  if(iVar7)return iVar7;"
+      },
+      "2005b10": {
+        "uVar3 = in(param_1);": "uVar3 = pf_x86_in32(param_1);",
+        "uVar2 = in(param_1);": "uVar2 = pf_x86_in16(param_1);"
+      },
+      "2005b60": {
+        "out(param_1,param_3);": "pf_x86_out32(param_1,param_3);",
+        "out(param_1,(short)param_3);": "pf_x86_out16(param_1,(ushort)param_3);"
+      },
+      "20065f0": {
+        "in(0xcf8)": "pf_x86_in32(0xcf8)",
+        "out(0xcf8,": "pf_x86_out32(0xcf8,",
+        "uVar9 = in(uVar5);": "uVar9 = pf_x86_in32(uVar5);",
+        "uVar5 = in(uVar5);": "uVar5 = pf_x86_in16(uVar5);"
+      },
+      "20068b0": {
+        "in(0xcf8)": "pf_x86_in32(0xcf8)",
+        "out(0xcf8,": "pf_x86_out32(0xcf8,",
+        "out(uVar9,param_6);": "pf_x86_out32(uVar9,param_6);",
+        "out(uVar9,(short)param_6);": "pf_x86_out16(uVar9,(ushort)param_6);"
+      },
+      "20072e0": {
+        "in(": "pf_x86_in32("
+      },
+      "2007a90": {
+        "in(": "pf_x86_in32("
+      },
+      "200ded0": {
+        "in(": "pf_x86_in32("
+      },
+      "20148a0": {
+        "in(": "pf_x86_in16(",
+        "out(": "pf_x86_out16("
+      },
+      "201b4f0": {
+        "in(": "pf_x86_in32("
+      },
+      "201e6b0": {
+        "in(": "pf_x86_in16(",
+        "out(": "pf_x86_out16("
+      },
+      "201f8a0": {
+        "in(": "pf_x86_in16("
+      },
+      "2026ab0": {
+        "in(": "pf_x86_in32("
+      },
+      "2027430": {
+        "in(": "pf_x86_in32("
+      },
+      "20275c0": {
+        "in(": "pf_x86_in32("
+      },
+      "20277a0": {
+        "in(": "pf_x86_in32("
+      },
+      "203ed00": {
+        "in(": "pf_x86_in16(",
+        "out(": "pf_x86_out16("
+      },
+      "203f1b0": {
+        "in(": "pf_x86_in16(",
+        "out(": "pf_x86_out16("
+      },
+      "20410a0": {
+        "out(": "pf_x86_out16("
       }
     }
   },
