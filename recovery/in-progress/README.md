@@ -803,3 +803,12 @@ feature globals and propagates MMIO write results, including both halves of
 queue addresses. Fifty complete native/C startup and failure rollback workflows
 match PCI reads, MMIO writes, DMA requests and returned status. The old global
 reference aliased PCI space and wrapped a write to address 0x13 in the VM.
+
+ARM32 virtio graphics now preserves hardware operation statuses and rebases
+its remaining startup, resource, cleanup and queue state references. Request
+and response descriptors retain both DMA address words, and completion polling
+reads live memory. Fifty native/C startup and rollback workflows, twenty ring
+submissions across low/high DMA addresses and index wraps, and two complete
+framebuffer/resource/presentation workflows pass. The VM now loads the source
+GPU driver successfully; startup proceeds to a WinterShell theme-call failure,
+so desktop and input parity remain open.

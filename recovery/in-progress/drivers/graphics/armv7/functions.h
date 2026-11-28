@@ -31,14 +31,14 @@ recovered_10006660(int *param_1,undefined4 param_2,undefined4 param_3,undefined4
                   undefined4 param_5);
 int recovered_100066d0(int param_1);
 bool recovered_100066f8(int *param_1,int param_2,int param_3,undefined4 *param_4);
-void recovered_10006744(int *param_1,int param_2,int param_3,undefined4 param_4);
+uint recovered_10006744(int *param_1,int param_2,int param_3,undefined4 param_4);
 undefined4 recovered_1000675c(int *param_1,undefined4 param_2,undefined4 param_3,int param_4);
 undefined4 recovered_100067c8(int *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4);
 undefined4 recovered_1000682c(int *param_1,undefined4 param_2);
 bool recovered_10006874(int *param_1,int param_2);
-void recovered_10006930(int *param_1,int param_2,undefined4 param_3);
+uint recovered_10006930(int *param_1,int param_2,undefined4 param_3);
 void recovered_1000694c(int *param_1);
-void recovered_10006988(int *param_1,int param_2,int param_3,int param_4);
+uint recovered_10006988(int *param_1,int param_2,int param_3,int param_4);
 void recovered_100069a4(int *param_1,undefined4 param_2);
 undefined4
 recovered_100069e4(undefined4 *param_1,undefined4 param_2,int param_3,undefined4 param_4,int param_5
@@ -47,7 +47,7 @@ bool recovered_10006a5c(int *param_1,int param_2,int param_3,undefined4 param_4,
 void recovered_10006aa4(int *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4);
 bool recovered_10006aec(int *param_1,byte *param_2,uint param_3,uint param_4,uint param_5,
                        int *param_6);
-void recovered_10006b50(int *param_1,int param_2,int param_3,undefined4 param_4);
+uint recovered_10006b50(int *param_1,int param_2,int param_3,undefined4 param_4);
 bool recovered_10006b68(int *param_1,int param_2,undefined4 *param_3);
 void recovered_10006bb4(undefined4 param_1);
 bool recovered_10006be0(undefined4 param_1,uint param_2,uint *param_3);

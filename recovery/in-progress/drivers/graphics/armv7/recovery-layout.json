@@ -459,5 +459,19 @@
       "1000767c": {}
     },
     "source_replacement_groups": {}
+  },
+  "reviewed_modern_graphics_workflows": {
+    "contract": "Rebase native PC-relative state references; preserve MMIO read/write statuses through reset, negotiation, queue setup, submission and rollback. DMA descriptors retain both address words. Completion reads remain volatile. Framebuffer resource setup uses the native geometry, allocation length and ownership flags.",
+    "validators": {
+      "tests/graphics_init_arm32_110.py": 50,
+      "tests/graphics_queue_arm32_110.py": 20,
+      "tests/graphics_resources_arm32_110.py": 2
+    },
+    "status_wrappers": [
+      "10006744",
+      "10006930",
+      "10006988",
+      "10006b50"
+    ]
   }
 }
