@@ -1710,7 +1710,7 @@ recovered_10001ea8(int *param_1,byte *param_2,uint param_3,uint param_4,uint par
           uVar3 = (ulong)uStack_54;
         }
         else {
-          uVar2 = (*(code *)(ulong)(uint)param_1[0x2e])();
+          uVar2 = (*(code *)(ulong)(uint)param_1[0x2e])(uVar4 & local_5c,(uint)iVar1,param_5 + param_4,param_6);
           if ((int)uVar2 == 0) {
             return uVar2;
           }

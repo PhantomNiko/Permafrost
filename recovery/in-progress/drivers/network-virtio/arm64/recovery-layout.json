@@ -42,7 +42,9 @@
       "1000206c": {},
       "10002394": {},
       "10002318": {},
-      "10001ea8": {},
+      "10001ea8": {
+        "(*(code *)(ulong)(uint)param_1[0x2e])()": "(*(code *)(ulong)(uint)param_1[0x2e])(uVar4 & local_5c,(uint)iVar1,param_5 + param_4,param_6)"
+      },
       "100018ec": {},
       "1000217c": {},
       "10000478": {},

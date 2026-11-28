@@ -740,3 +740,10 @@ self, and parameter names. Losing that argument could report a binding failure
 as an out-of-memory error during runFile. Repeated file calls now match native
 behavior alongside command, provider ownership, file and 331 lexer comparisons.
 The updated module is being checked in the BIOS image.
+
+ARM64 virtio input, network and RNG capability mapping now supplies all four
+arguments to the extended MMIO API. The recovered calls previously omitted
+these arguments, preventing input initialization. Three native/C validators
+cover 96 total address, span, output, overflow and failure cases. VM traces now
+show input queue and event-buffer DMA mappings under both the reference and C
+kernels. Interactive input and firmware handoff still require validation.
