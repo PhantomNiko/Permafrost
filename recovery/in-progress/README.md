@@ -916,3 +916,15 @@ UEFI x64, ARM32 and ARM64, render a framebuffer pattern, and persist their resul
 files. Absolute USB tablet motion and the left button are also observed on all
 four CPUs. These tests do not establish relative mouse, application-wide or
 complete VM parity.
+
+
+The retained-service firmware now takes a QEMU boot mouse's interrupt endpoint
+and transports signed relative reports through the existing bridge. Its
+bounded queue rejects short/error reports and retains all three button bits.
+A host fixture checks all 65,536 signed delta pairs, output guards, endpoint
+handoff and queue overflow/wrap. Relative motion and left-button input pass in
+the x64, ARM32 and ARM64 source VMs together with typed input and persisted
+completion files. Pointer protocol handles are collected after raw HID
+subscriptions replace firmware drivers, avoiding stale handles. BIOS USB mouse
+input remains unresolved; its PS/2 path is being checked separately.
+The source SDK integration probe is retained in `tests/vm_io_probe_110.c`.

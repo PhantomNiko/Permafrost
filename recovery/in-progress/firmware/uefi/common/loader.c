@@ -217,6 +217,7 @@ static RelativePointer *relative_devices[8];
 static AbsolutePointer *absolute_devices[8];
 static unsigned relative_count,absolute_count;
 #include "usb_tablet.h"
+#include "usb_mouse.h"
 #include "usb_keyboard.h"
 static void pointer_devices(void){
     relative_count=absolute_count=0;
@@ -252,6 +253,7 @@ static int32_t bounded_i32(int64_t value){
 static uint32_t pointer_read(uint32_t *out){
     if(!out)return 0;
     if(usb_tablet_available)return usb_tablet_read(out);
+    if(usb_mouse_available)return usb_mouse_read(out);
     clear(out,32);uint32_t changed=0;
     for(unsigned i=0;i<relative_count;i++){
         RelativePointer *device=relative_devices[i];RelativeState state={0};
@@ -602,11 +604,14 @@ Status EFI_ABI pf_efi_entry(void *image,System *table){
         preferred[8]=1280;preferred[9]=800;preferred[10]=32;preferred[11]=1;
         (void)video_change_one(selected_video,preferred);
     }
-    pointer_devices();usb_tablet_devices();
+    usb_tablet_devices();usb_mouse_devices();
 #if defined(__arm__) || defined(__aarch64__)
     usb_keyboard_devices();
 #endif
-    context[PF_EFI_INPUT_CAPABILITIES/4]|=(usb_tablet_available || usb_keyboard_available)?PF_EFI_INPUT_USB_OWNED:0;
+    /* Raw HID ownership may disconnect a firmware pointer driver. Publish
+     * protocol handles only after those subscriptions have been replaced. */
+    pointer_devices();
+    context[PF_EFI_INPUT_CAPABILITIES/4]|=(usb_tablet_available || usb_mouse_available || usb_keyboard_available)?PF_EFI_INPUT_USB_OWNED:0;
 #if defined(__aarch64__)
     void *kernel_stack=allocate(0x200000,0);
     if(!kernel_stack){message("Kernel stack reservation failed.\r\n");return (Status)-1;}
