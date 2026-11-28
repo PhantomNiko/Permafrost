@@ -232015,61 +232015,45 @@ bool recovered_20f5710(long param_1,char *param_2)
  * Address: 0x20f5780
  */
 
-void recovered_20f5780(char *param_1)
-
-{
-  unsigned char pf_stack_frame[88] __attribute__((aligned(16))) = {0};
-
-  uint128 auVar1;
-  int iVar2;
-  undefined8 uVar3;
-  ulong uVar4;
-  ulong uVar5;
-
-  if (((param_1 == (char *)0x0) || (*(long *)(param_1 + 0x20) != 0)) || (param_1[0xb0] == '\0')) {
-    return;
+/* HLT resumes after an interrupt; it does not terminate the idle routine.
+ * Preserve the caller's interrupt mask and restart idle time accounting. */
+void recovered_20f5780(char *cpu){
+ if(!cpu || *(uint64_t *)(cpu+0x20) || !cpu[0xb0])return;
+ recovered_200d150();
+ if(cpu[0]==1){
+  uint64_t now=0;
+  uint8_t ready=(uint8_t)recovered_20253e0((long *)&now);
+  uint32_t ticks=cpu[1]?0:recovered_2010490();
+  if(cpu[0]==1){
+   cpu[0]=0;
+   uint64_t elapsed;
+   if(cpu[1]==1){
+    uint64_t previous=*(uint64_t *)(cpu+8);
+    if(!ready || now<previous)goto pf_idle_wait;
+    elapsed=now-previous;
+   }else elapsed=(uint64_t)(uint32_t)(ticks-*(uint32_t *)(cpu+0x10))*0xd6a1U;
+   if(elapsed>UINT32_MAX)elapsed=UINT32_MAX;
+   uint64_t total=elapsed+*(uint32_t *)(cpu+0x14);
+   uint64_t quotient=(uint64_t)(((uint128)total*0x131587ba2fbd0ULL)>>64);
+   *(uint32_t *)(cpu+0x14)=(uint32_t)(total-quotient*0xd6a1U);
+   if(total>0xd6a0U)__atomic_fetch_add((uint32_t *)(cpu+0x18),(uint32_t)(total/0xd6a1U),__ATOMIC_SEQ_CST);
   }
-  recovered_200d150();
-  if (*param_1 == '\x01') {
-    local_20 = 0;
-    uVar3 = recovered_20253e0((long *)&local_20);
-    iVar2 = 0;
-    if (param_1[1] == '\0') {
-      iVar2 = recovered_2010490();
-    }
-    if (*param_1 == '\x01') {
-      *param_1 = '\0';
-      if (param_1[1] == '\x01') {
-        if (((char)uVar3 == '\0') ||
-           (uVar4 = local_20 - *(ulong *)(param_1 + 8), local_20 < *(ulong *)(param_1 + 8)))
-        goto code_r0x020f5877;
-        uVar5 = 0xffffffff;
-        if (uVar4 < 0xffffffff) {
-          uVar5 = uVar4;
-        }
-        uVar5 = *(uint *)(param_1 + 0x14) + uVar5;
-      }
-      else {
-        uVar4 = (ulong)(uint)(iVar2 - *(int *)(param_1 + 0x10)) * 0xd6a1;
-        uVar5 = 0xffffffff;
-        if (uVar4 < 0xffffffff) {
-          uVar5 = uVar4;
-        }
-        uVar5 = *(uint *)(param_1 + 0x14) + uVar5;
-      }
-      PF_PART8(auVar1, 8) = 0;
-      PF_PART8(auVar1, 0) = uVar5;
-      *(int *)(param_1 + 0x14) = (int)uVar5 + SUB164(auVar1 * ZEXT816(0x131587ba2fbd0),8) * -0xd6a1;
-      if (0xd6a0 < uVar5) {
-        __atomic_fetch_add(&(*(int *)(param_1 + 0x18)),(int)(uVar5 / 0xd6a1),__ATOMIC_SEQ_CST);
-      }
-    }
-  }
-code_r0x020f5877:
-  do {
-                    /* WARNING: Do nothing block with infinite loop */
-  } while( true );
+ }
+pf_idle_wait:;
+ uintptr_t saved_flags;
+ __asm__ volatile("pushfq; popq %0; cli; sti; hlt; cli":"=r"(saved_flags)::"memory","cc");
+ if(saved_flags&0x200U)pf_write_in_IF(1);
+ if(cpu[0]==0){
+  uint64_t now=0;
+  uint8_t ready=(uint8_t)recovered_20253e0((long *)&now);
+  uint32_t ticks=ready?0:recovered_2010490();
+  cpu[1]=ready;
+  *(uint64_t *)(cpu+8)=now;
+  *(uint32_t *)(cpu+0x10)=ticks;
+  cpu[0]=1;
+ }
 }
+
 
 #undef local_20
 

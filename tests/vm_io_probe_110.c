@@ -16,7 +16,7 @@ static uintptr_t framebuffer_address(const WmBaremetalProgramFramebufferInfo *in
 }
 int main(void){
  unsigned keys[16]={0},count=0,motion=0,buttons=0,flags=0,polls=0;
- int last_x=0,last_y=0;char text[512];
+ int last_x=0,last_y=0,delta_x=0,delta_y=0;char text[512];
  unsigned mode=wm_program_enter_graphics_mode();
  WmBaremetalProgramFramebufferInfo info={0};unsigned ready=wm_program_framebuffer_info(&info);
  uintptr_t address=framebuffer_address(&info);
@@ -35,12 +35,13 @@ int main(void){
   if(wm_program_pointer_state(&pointer)){
    polls++;flags|=pointer.flags;
    if(pointer.dx || pointer.dy || pointer.x!=last_x || pointer.y!=last_y)motion++;
+   delta_x+=pointer.dx;delta_y+=pointer.dy;
    last_x=pointer.x;last_y=pointer.y;buttons|=pointer.buttons;
   }
   if(key && count<16){keys[count++]=key;if((key&255)==13 || count==16)break;}
   wm_program_wait_microseconds(1000);
  }
- length=snprintf(text,sizeof text,"count=%u motion=%u buttons=%x flags=%x polls=%u keys=",count,motion,buttons,flags,polls);
+ length=snprintf(text,sizeof text,"count=%u motion=%u buttons=%x flags=%x polls=%u dx=%d dy=%d keys=",count,motion,buttons,flags,polls,delta_x,delta_y);
  for(unsigned i=0;i<count && length<470;i++)length+=snprintf(text+length,sizeof(text)-length,"%x,",keys[i]);
  wm_program_write_file("\\Home\\PFVmIOResult.txt",text,length);
  if(drawable){

@@ -1021,3 +1021,15 @@ comparisons. Recovery metadata can now specify a reviewed global type without
 widening adjacent byte fields. The translation fixture verifies that isolation,
 and the complete x64 pointer-event regression still passes. Relative-motion
 VM click tests now use steps below the native HID decoder's 32-pixel limit.
+
+The x64 scheduler idle routine now resumes after HLT, restores the saved
+interrupt mask, and restarts idle timestamps. The decompiler had treated HLT
+as a non-returning loop and omitted the following native instructions. That
+became visible once APIC preemption was enabled: the first idle transition
+parked the desktop and SDK input loop indefinitely. The recovered C routine
+passes 483 native/C accounting and wake cases, including clock failure,
+backward time, tick wrap, saturated elapsed time, cached interrupt wake state,
+interrupt masks and buffer guards. A source SDK VM now receives and persists
+the same six keys, ten mouse events and accumulated (80,40) motion as the
+native-kernel control with preemption enabled. Its full desktop again opens
+the source TerrorUI test through native USB mouse input.

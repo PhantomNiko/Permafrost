@@ -661,7 +661,12 @@
         1280,
         800,
         32
-      ]
+      ],
+      "accumulated_motion": [
+        80,
+        40
+      ],
+      "preemption_enabled": true
     },
     "storage_callback_and_partial_sector_110": {
       "architectures": [
@@ -673,6 +678,11 @@
       "native_workflows_per_cpu": 192,
       "owner_leases": true,
       "data_and_buffer_guards": true
+    },
+    "x64_idle_wake_110": {
+      "native_workflows": 483,
+      "vm_native_usb_io_with_preemption": true,
+      "vm_desktop_source_window_opens": true
     }
   },
   "executable_payloads_in_vm_checks": "Original OS payloads retained only in ignored differential-test images.",

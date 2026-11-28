@@ -733,5 +733,8 @@
     ],
     "validator": "tests/kernel_xhci_lengths_110.py",
     "cases": 90
+  },
+  "reviewed_native_contracts": {
+    "20f5780": "HLT resumes into interrupt-mask restoration and idle timestamp initialization; recovered as C with an architectural wait boundary."
   }
 }
