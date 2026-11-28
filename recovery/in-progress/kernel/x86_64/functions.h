@@ -1402,18 +1402,11 @@ void recovered_20c1c70(uint param_1);
 ulong recovered_20c1da0(void);
 ulong recovered_20c2210(void);
 ulong recovered_20c23d0(void);
-void recovered_20c2660(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
-                      undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
-                      undefined1 *param_9,undefined8 param_10,undefined8 param_11,
-                      undefined8 param_12,undefined8 param_13,undefined8 param_14,
-                      undefined1 param_15);
+void recovered_20c2660(const char *message);
 ulong recovered_20c2690(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
                        undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
                        int *param_9,char *param_10);
-void recovered_20c2970(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
-                      undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
-                      char *param_9,undefined8 param_10,undefined8 param_11,undefined8 param_12,
-                      undefined8 param_13,undefined8 param_14,undefined1 param_15);
+void recovered_20c2970(const char *format,...);
 ulong recovered_20c2ae0(undefined8 param_1,uint *param_2);
 void recovered_20c2d20(void);
 undefined4 * recovered_20c3430(undefined4 *param_1,long param_2);

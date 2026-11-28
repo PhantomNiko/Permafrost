@@ -901,3 +901,18 @@ A separate control using the original complete boot envelope and the source
 kernel reaches native ATA mounting but faults while formatting a CPU startup
 diagnostic. The reference kernel completes the SDK probe in that envelope.
 This additional control failure remains under investigation.
+
+
+The x64 boot-progress formatter and its platform callback now expose their
+native integer/variadic ABI. The synthetic SIMD parameter prefix had made the
+callback read a driver-path stack fragment as a string pointer during native
+CPU startup. Eighteen native/C workflows cover register and stack arguments,
+callback messages, suppression, truncation, multiline output and lock cleanup.
+The original-boot-envelope VM control now passes CPU startup, completes the SDK
+file roundtrip and persists `files-main=0 constructor=7` with this correction.
+
+Direct source-SDK VM probes now receive a, b, shifted C and Enter on BIOS i386,
+UEFI x64, ARM32 and ARM64, render a framebuffer pattern, and persist their result
+files. Absolute USB tablet motion and the left button are also observed on all
+four CPUs. These tests do not establish relative mouse, application-wide or
+complete VM parity.
