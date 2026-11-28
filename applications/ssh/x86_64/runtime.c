@@ -19591,41 +19591,11 @@ LAB_100149ea:
     local_6d9 = 0;
     in_R9 = (undefined1 *)(ulong)uVar333;
     pcVar320 = (char *)((long)(local_40 + 1) + (long)in_R9);
-    PF_PART8(auVar339, 0) =
-         CONCAT17(-(pcVar320[7] == PF_PART1(local_4f8, 7)),
-                  CONCAT16(-(pcVar320[6] == PF_PART1(local_4f8, 6)),
-                           CONCAT15(-(pcVar320[5] == PF_PART1(local_4f8, 5)),
-                                    CONCAT14(-(pcVar320[4] == PF_PART1(local_4f8, 4)),
-                                             CONCAT13(-(pcVar320[3] == PF_PART1(local_4f8, 3)),
-                                                      CONCAT12(-(pcVar320[2] == PF_PART1(local_4f8, 2)),
-                                                               CONCAT11(-(pcVar320[1] ==
-                                                                         PF_PART1(local_4f8, 1)),
-                                                                        -(*pcVar320 ==
-                                                                         (char)local_4f8))))))));
-    ((uint8_t *)(void *)&auVar339)[8] = -(pcVar320[8] == (char)uStack_4f0);
-    ((uint8_t *)(void *)&auVar339)[9] = -(pcVar320[9] == PF_PART1(uStack_4f0, 1));
-    ((uint8_t *)(void *)&auVar339)[10] = -(pcVar320[10] == PF_PART1(uStack_4f0, 2));
-    ((uint8_t *)(void *)&auVar339)[0xb] = -(pcVar320[0xb] == PF_PART1(uStack_4f0, 3));
-    ((uint8_t *)(void *)&auVar339)[0xc] = -(pcVar320[0xc] == PF_PART1(uStack_4f0, 4));
-    ((uint8_t *)(void *)&auVar339)[0xd] = -(pcVar320[0xd] == PF_PART1(uStack_4f0, 5));
-    ((uint8_t *)(void *)&auVar339)[0xe] = -(pcVar320[0xe] == PF_PART1(uStack_4f0, 6));
-    ((uint8_t *)(void *)&auVar339)[0xf] = -(pcVar320[0xf] == PF_PART1(uStack_4f0, 7));
-    if ((ushort)((ushort)(SUB161(auVar339 >> 7,0) & 1) |
-                 (ushort)(SUB161(auVar339 >> 0xf,0) & 1) << 1 |
-                 (ushort)(SUB161(auVar339 >> 0x17,0) & 1) << 2 |
-                 (ushort)(SUB161(auVar339 >> 0x1f,0) & 1) << 3 |
-                 (ushort)(SUB161(auVar339 >> 0x27,0) & 1) << 4 |
-                 (ushort)(SUB161(auVar339 >> 0x2f,0) & 1) << 5 |
-                 (ushort)(SUB161(auVar339 >> 0x37,0) & 1) << 6 |
-                 (ushort)(SUB161(auVar339 >> 0x3f,0) & 1) << 7 |
-                 (ushort)(SUB161(auVar339 >> 0x47,0) & 1) << 8 |
-                 (ushort)(SUB161(auVar339 >> 0x4f,0) & 1) << 9 |
-                 (ushort)(SUB161(auVar339 >> 0x57,0) & 1) << 10 |
-                 (ushort)(SUB161(auVar339 >> 0x5f,0) & 1) << 0xb |
-                 (ushort)(SUB161(auVar339 >> 0x67,0) & 1) << 0xc |
-                 (ushort)(SUB161(auVar339 >> 0x6f,0) & 1) << 0xd |
-                 (ushort)(SUB161(auVar339 >> 0x77,0) & 1) << 0xe |
-                (ushort)(((uint8_t *)(void *)&auVar339)[0xf] >> 7) << 0xf) != 0xffff) {
+    /* Native PCMPEQB compares raw octets, independent of signed char. */
+    unsigned tag_difference=0;
+    for(unsigned tag_index=0;tag_index<16;++tag_index)
+      tag_difference|=((const uint8_t *)pcVar320)[tag_index]^((const uint8_t *)&local_4f8)[tag_index];
+    if(tag_difference) {
       puVar315 = local_40;
       param_1 = (long)local_f8;
 LAB_100184bf:

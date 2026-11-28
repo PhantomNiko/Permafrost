@@ -299,9 +299,7 @@ switchD_1000081f_caseD_5:
  * Address: 0x10000934
  */
 
-byte recovered_10000934(undefined8 param_1,int *********param_2,ulong param_3,ulong param_4,
-                       undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
-                       char *param_9)
+byte recovered_10000934(char *param_9)
 
 {
   unsigned char pf_stack_frame[12384] __attribute__((aligned(16))) = {0};
@@ -317,8 +315,7 @@ byte recovered_10000934(undefined8 param_1,int *********param_2,ulong param_3,ul
   if (param_9 != (char *)0x0) {
     uVar2 = (**(code **)(DAT_1003b010 + 0x2a0))(param_9,local_3024);
     if ((char)uVar2 != '\0') {
-      bVar1 = recovered_100009bc(extraout_XMM0_Qa,param_2,param_3,param_4,param_5,param_6,param_7,
-                                 param_8,(char *)local_3024);
+      bVar1 = recovered_100009bc((char *)local_3024);
       uVar3 = (**(code **)(DAT_1003b010 + 0x2a8))(local_1c,local_20);
       bVar1 = (int)CONCAT71(extraout_var,bVar1) != 0 & (byte)uVar3;
     }
@@ -342,9 +339,7 @@ byte recovered_10000934(undefined8 param_1,int *********param_2,ulong param_3,ul
  * Address: 0x100009bc
  */
 
-byte recovered_100009bc(undefined8 param_1,int *********param_2,ulong param_3,ulong param_4,
-                       undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
-                       char *param_9)
+byte recovered_100009bc(char *param_9)
 
 {
   unsigned char pf_stack_frame[112] __attribute__((aligned(16))) = {0};
@@ -372,8 +367,7 @@ byte recovered_100009bc(undefined8 param_1,int *********param_2,ulong param_3,ul
         }
         else {
           uVar2 = (**(code **)(DAT_1003b010 + 0x68))();
-          uVar4 = recovered_10004d00(extraout_XMM0_Qa,param_2,param_3,param_4,param_5,param_6,
-                                     param_7,param_8,(long)local_28,local_20);
+          uVar4 = recovered_10004d00(0,0,0,0,0,0,0,0,(long)local_28,local_20);
           bVar1 = 0;
           if ((char)uVar4 != '\0') {
             uVar2 = (**(code **)(DAT_1003b010 + 0x58))(uVar2);
@@ -401,9 +395,7 @@ byte recovered_100009bc(undefined8 param_1,int *********param_2,ulong param_3,ul
  * Address: 0x10000a8d
  */
 
-byte recovered_10000a8d(undefined8 param_1,int *********param_2,ulong param_3,ulong param_4,
-                       undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
-                       int param_9,char *param_10)
+byte recovered_10000a8d(int param_9,char *param_10)
 
 {
   unsigned char pf_stack_frame[96] __attribute__((aligned(16))) = {0};
@@ -419,8 +411,7 @@ byte recovered_10000a8d(undefined8 param_1,int *********param_2,ulong param_3,ul
   if (param_10 != (char *)0x0) {
     uVar2 = (**(code **)(DAT_1003b010 + 0x298))(param_9,&local_24);
     if ((char)uVar2 != '\0') {
-      bVar1 = recovered_100009bc(extraout_XMM0_Qa,param_2,param_3,param_4,param_5,param_6,param_7,
-                                 param_8,param_10);
+      bVar1 = recovered_100009bc(param_10);
       uVar2 = (**(code **)(DAT_1003b010 + 0x2a8))(local_24,param_9);
       bVar1 = (int)CONCAT71(extraout_var,bVar1) != 0 & (byte)uVar2;
     }

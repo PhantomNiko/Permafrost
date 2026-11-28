@@ -97,6 +97,7 @@ def exercise(path,module_file=None):
   results.append((command,result,list(events),record))
  # File loading covers line collection, nested values and hexadecimal prefixes.
  script=[b'colours = {\n WindowBackground=$F6F6F6,\n Text=$202020,\n}\nTundraAutoTime=true\n',b'desktop = {\n title="Sleet",\n menu="Document|Clipboard|View",\n}\n']
+ script.append(Path('assets/disk/files/Config/ssh.wsh').read_bytes())
  current=[b'']
  def read_file(c,a,z,u):
   data=current[0];pointer=allocate(len(data)+1);cpu.mem_write(pointer,data+b'\0');cpu.mem_write(arg(1),struct.pack('<Q',pointer));cpu.mem_write(arg(2),struct.pack('<Q',len(data)));leave(1)

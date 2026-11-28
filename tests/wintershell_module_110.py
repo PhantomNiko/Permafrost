@@ -98,13 +98,26 @@ def exercise(path,module_file=None):
   assert set(allocs)==baseline,(module_file,function,'ownership mismatch')
  # File loading covers line collection, nested values and hexadecimal prefixes.
  script=[b'colours = {\n WindowBackground=$F6F6F6,\n Text=$202020,\n}\nTundraAutoTime=true\n',b'desktop = {\n title="Sleet",\n menu="Document|Clipboard|View",\n}\n']
+ script.append(Path('assets/disk/files/Config/ssh.wsh').read_bytes())
  current=[b'']
  def read_file(c,a,z,u):
   data=current[0];pointer=allocate(len(data)+1);cpu.mem_write(pointer,data+b'\0');cpu.mem_write(arg(1),struct.pack('<Q',pointer));cpu.mem_write(arg(2),struct.pack('<Q',len(data)));leave(1)
  target=int.from_bytes(cpu.mem_read(0x2132620+0x198,8),'little');cpu.hook_add(UC_HOOK_CODE,read_file,begin=target,end=target)
+ def scope_path(c,a,z,u):
+  path,scope=arg(0),arg(1);payload=text(path)
+  events.append(('scope-path',payload));cpu.mem_write(scope,bytes(0x300c));cpu.mem_write(scope,payload+b'\0');cpu.mem_write(scope+0x3004,struct.pack('<II',4,9));leave(1)
+ def scope_device(c,a,z,u):
+  device,old=arg(0),arg(1);events.append(('scope-device',device));cpu.mem_write(old,struct.pack('<I',4));leave(1)
+ def scope_end(c,a,z,u):events.append(('scope-end',arg(0),arg(1)));leave(1)
+ for slot,callback in [(0x2a0,scope_path),(0x298,scope_device),(0x2a8,scope_end)]:
+  target=int.from_bytes(cpu.mem_read(0x2132620+slot,8),'little');cpu.hook_add(UC_HOOK_CODE,callback,begin=target,end=target)
+ lib.exports['public_file']=entry('_wm_kernel_program_ws_run_file')
+ lib.exports['device_file']=entry('_wm_kernel_program_ws_run_file_on_device')
  lib.exports['load_file']=entry('_wm_kernel_program_ws_run_file_impl')
  for data in script:
-  current[0]=data;cpu.mem_write(0x3000000,b'theme.wsh\0');events.clear();status=lib.call('load_file',*([0]*8+[0x3000000]if source_module else[0x3000000]),result_bits=8);assert status==1,(module_file,events)
+  current[0]=data;cpu.mem_write(0x3000000,b'theme.wsh\0');events.clear();status=lib.call('load_file',0x3000000,result_bits=8);assert status==1,(module_file,events)
+  assert lib.call('public_file',0x3000000,result_bits=8)==1,(module_file,'public file ABI')
+  assert lib.call('device_file',9,0x3000000,result_bits=8)==1,(module_file,'device file ABI')
   record=[]
   for name in [b'colours.WindowBackground',b'colours.Text',b'TundraAutoTime',b'desktop.title',b'desktop.menu']:
    cpu.mem_write(0x3002000,name+b'\0');cpu.mem_write(0x3003000,bytes(64));got=lib.call('get',0x3002000,0x3003000,result_bits=32);value=bytes(cpu.mem_read(0x3003000,64));pointer=int.from_bytes(value[16:24],'little')if got else 0;record.append((got,value[:12],text(pointer)if pointer else b''))

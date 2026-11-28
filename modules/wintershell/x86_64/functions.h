@@ -8,15 +8,9 @@ extern uint8_t pf_module_state[];
 undefined1 recovered_100004c0(char *param_1,long param_2);
 undefined8 * recovered_100007cc(undefined8 *param_1);
 void recovered_100007ec(undefined8 *param_1);
-byte recovered_10000934(undefined8 param_1,int *********param_2,ulong param_3,ulong param_4,
-                       undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
-                       char *param_9);
-byte recovered_100009bc(undefined8 param_1,int *********param_2,ulong param_3,ulong param_4,
-                       undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
-                       char *param_9);
-byte recovered_10000a8d(undefined8 param_1,int *********param_2,ulong param_3,ulong param_4,
-                       undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
-                       int param_9,char *param_10);
+byte recovered_10000934(char *param_9);
+byte recovered_100009bc(char *param_9);
+byte recovered_10000a8d(int param_9,char *param_10);
 ulong recovered_10000b07(char *param_1,undefined8 *param_2);
 ulong recovered_10000d2a(char *param_1);
 ulong recovered_10000d9c(uchar *param_1);

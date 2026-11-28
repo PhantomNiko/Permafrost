@@ -82,7 +82,7 @@ def exercise(path):
   data=current[0];pointer=allocate(len(data)+1);cpu.mem_write(pointer,data+b'\0');cpu.mem_write(arg(1),struct.pack('<I',pointer));cpu.mem_write(arg(2),struct.pack('<I',len(data)));leave(1)
  address=names['_fs_read_file'];cpu.hook_add(UC_HOOK_CODE,read_file,begin=address,end=address)
  offset=rn['_wm_kernel_program_ws_run_file_impl'];lib.exports['load_file']=mod.base+offset if path==reference else symbols['_recovered_%x'%(0x10000000+offset)]
- for data in [b'colours = {\n WindowBackground=$F6F6F6,\n Text=$202020,\n}\nTundraAutoTime=true\n',b'desktop = {\n title="Sleet",\n menu="Document|Clipboard|View",\n}\n']:
+ for data in [b'colours = {\n WindowBackground=$F6F6F6,\n Text=$202020,\n}\nTundraAutoTime=true\n',b'desktop = {\n title="Sleet",\n menu="Document|Clipboard|View",\n}\n',Path('assets/disk/files/Config/ssh.wsh').read_bytes()]:
   current[0]=data;cpu.mem_write(0x3000000,b'theme.wsh\0');events.clear();lib.native=path==reference;status=lib.call('load_file',0x3000000,result_bits=8);lib.native=False;assert status==1,(path,events)
   record=[]
   for name in [b'colours.WindowBackground',b'colours.Text',b'TundraAutoTime',b'desktop.title',b'desktop.menu']:
