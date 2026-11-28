@@ -604,7 +604,9 @@
     "arm64_mmio_poll_regression": "Without volatile, a busy register cleared on the second read was read only once and rejected. Corrected polling observes changes like the native bounded loop; timer gate failure remains under investigation.",
     "wintershell_i386_repeated_file_call_regression": "Local variable name argument and three callers restored; repeated runFile calls plus command, file, provider ownership and 331 lexer comparisons match the reference.",
     "arm64_virtio_capability_mapping_cases": 96,
-    "arm64_virtio_capability_mapping_regression": "Input, network and RNG now pass BAR low/high, span and output arguments to the extended MMIO mapper. Native/C routines match 32 cases per driver. Repaired input queues and event buffers map in both native-kernel and C-kernel VM traces; interactive input and handoff remain unverified."
+    "arm64_virtio_capability_mapping_regression": "Input, network and RNG now pass BAR low/high, span and output arguments to the extended MMIO mapper. Native/C routines match 32 cases per driver. Repaired input queues and event buffers map in both native-kernel and C-kernel VM traces; interactive input and handoff remain unverified.",
+    "i386_bios_block_inventory_cases": 32,
+    "i386_bios_sdk_vm": "Runtime entry and main execute. Publishing BIOS-backed block callbacks removes the read-only mount failure. File allocation now fails with an unknown PolynyaFS status; the stdio roundtrip and persistence remain unverified."
   },
   "executable_payloads_in_vm_checks": "Original OS payloads retained only in ignored differential-test images.",
   "kernel_compilation": "All four candidate C kernels link; full VM parity remains incomplete.",

@@ -747,3 +747,12 @@ these arguments, preventing input initialization. Three native/C validators
 cover 96 total address, span, output, overflow and failure cases. VM traces now
 show input queue and event-buffer DMA mappings under both the reference and C
 kernels. Interactive input and firmware handoff still require validation.
+
+The BIOS SDK probe reaches CRT startup and main. Its first file close was
+rejected because the BIOS firmware advertised an empty block descriptor, so
+the kernel mounted PolynyaFS read-only. BIOS-backed read/write/flush callbacks
+now populate that descriptor. Thirty-two native/C media and callback guard
+comparisons pass. In the VM the volume mounts writable; allocation then reports
+an unknown PolynyaFS status, so persistence and the SDK roundtrip remain open.
+The current candidate image and SDK were repackaged after the earlier driver
+fixes; this BIOS descriptor change is still being validated separately.

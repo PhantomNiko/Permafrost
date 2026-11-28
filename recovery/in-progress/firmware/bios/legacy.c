@@ -2,6 +2,7 @@
  * Pooka's Free Software License. */
 #include "bios.h"
 #include "pfs.h"
+#include "uefi/common/platform.h"
 #include <stddef.h>
 static uint8_t sector[512];
 static uint8_t directory[512];
@@ -126,6 +127,23 @@ static int transfer(uint32_t lba,void *out,unsigned write){
  *(volatile uint16_t *)(packet+4)=0;*(volatile uint16_t *)(packet+6)=0x1000;*(volatile uint32_t *)(packet+8)=lba;*(volatile uint32_t *)(packet+12)=0;
  struct pf_bios_regs r={.eax=0x4300,.edx=drive,.esi=0x6000};return pf_bios_interrupt(0x13,&r);
 }
+/* The native WFE inventory also queries the block protocol when deciding
+ * whether a filesystem can be mounted writable. Publish real BIOS-backed
+ * callbacks rather than an empty descriptor at the advertised address. */
+static Status bios_block_transfer(Block *block,uint32_t media,uint64_t lba,uintptr_t bytes,void *buffer,unsigned write){
+ if(block!=(Block *)0x47000 || media || !buffer || !bytes || (bytes&511) || lba>=disk_sectors || bytes/512>disk_sectors-lba)return 1;
+ for(unsigned n=0;n<bytes/512;n++)if(!transfer((uint32_t)lba+n,(uint8_t *)buffer+n*512,write))return 1;
+ return 0;
+}
+static Status bios_block_read(Block *block,uint32_t media,uint64_t lba,uintptr_t bytes,void *buffer){return bios_block_transfer(block,media,lba,bytes,buffer,0);}
+static Status bios_block_write(Block *block,uint32_t media,uint64_t lba,uintptr_t bytes,void *buffer){return bios_block_transfer(block,media,lba,bytes,buffer,1);}
+static Status bios_block_flush(Block *block){return block!=(Block *)0x47000;}
+static void block_context(void){
+ Block *block=(void *)0x47000;Media *media=(void *)0x47100;
+ zero(block,sizeof(*block));zero(media,sizeof(*media));
+ media->present=1;media->block_size=512;media->last=disk_sectors-1;
+ block->media=media;block->read=bios_block_read;block->write=bios_block_write;block->flush=bios_block_flush;
+}
 static uint32_t bridge(uint32_t *request){
  if(!request)return 0;uint32_t result=0;
  switch(request[0]){
@@ -160,7 +178,7 @@ static void handoff(uint32_t partition,uint32_t partition_sectors){
 
  kernel_first&=~4095U;kernel_last=(kernel_last+4095U)&~4095U;memory_map();zero(context,0x2540);zero(command,256);context[0]=0x33454657;context[1]=11;context[2]=0x2540;
  context[9]=0;context[10]=disk_sectors;context[11]=partition;context[12]=partition_sectors;context[0x21]=disk_sectors;
- context[0x1530/4]=1;context[0x1538/4]=0x47000;((uint64_t *)((unsigned char *)context+0x1738))[0]=0x47000;context[0x1b38/4]=0;context[0x1d38/4]=disk_sectors;
+ block_context();context[0x1530/4]=1;context[0x1538/4]=0x47000;((uint64_t *)((unsigned char *)context+0x1738))[0]=0x47000;context[0x1b38/4]=0;context[0x1d38/4]=disk_sectors;
  context[0x45]=(uintptr_t)bridge;context[0x46]=(uintptr_t)command;context[0x8c]=0x1001;context[0x8d]=0x50000;context[0x8e]=65536;
  unsigned count=*(uint32_t *)0x608c;if(count>16)count=16;context[0x24]=count;context[0x8f]=0x34364857;context[0x90]=count;uint64_t top=0;
  for(unsigned n=0;n<count;n++){uint32_t base=((uint32_t *)0x6090)[n*2],length=((uint32_t *)0x6090)[n*2+1];context[0x25+n]=base;context[0x35+n]=length;((uint64_t *)(context+0x92))[n]=base;((uint64_t *)(context+0x112))[n]=length;if(top<(uint64_t)base+length)top=(uint64_t)base+length;}
