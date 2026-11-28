@@ -68951,6 +68951,7 @@ undefined4 recovered_10071910(undefined4 *arg_ecx,int arg_edx)
   uint uVar1;
   code *pcVar2;
   int iVar3;
+  uint32_t file_info[3] = {0,0,0};
 
   recovered_100553b0((int *)&local_54,arg_ecx);
   local_20 = auStackY_100 + 0x80;
@@ -68964,9 +68965,14 @@ undefined4 recovered_10071910(undefined4 *arg_ecx,int arg_edx)
      (((uVar1 = Ram00280808, 0xb < uVar1 && (uVar1 = Ram00280808, 0x37 < uVar1)) &&
       (pcVar2 = (code *)Ram00280834, pcVar2 != (code *)0x0)))) {
     local_44 = 1;
-    iVar3 = (*pcVar2)();
+    iVar3 = ((int (*)(const void *,void *))pcVar2)(local_54 ? local_54 : (void *)"",file_info);
     if (iVar3 != 0) {
       *(undefined4 *)(arg_edx + 4) = 0;
+      if (file_info[1]) {
+        if (!file_info[0]) { local_68=0; goto LAB_10071a43; }
+        local_44=2;
+        recovered_100a74c0(arg_edx,*(undefined4 *)arg_edx,file_info[0],file_info[0]+file_info[1]);
+      }
       local_68 = 1;
       goto LAB_10071a43;
     }
@@ -70162,6 +70168,7 @@ recovered_10073da0(undefined4 *arg_ecx,undefined4 *arg_edx,undefined4 *param_3,u
   int iVar3;
   undefined4 uVar4;
   void *pvVar5;
+  uint32_t file_info[3] = {0,0,0};
 
   recovered_100553b0((int *)&local_54,arg_ecx);
   pvVar5 = local_54;
@@ -70181,9 +70188,9 @@ recovered_10073da0(undefined4 *arg_ecx,undefined4 *arg_edx,undefined4 *param_3,u
      ((uVar1 = Ram00280808, 0x37 < uVar1 && (pcVar2 = (code *)Ram00280834, pcVar2 != (code *)0x0))))
   {
     local_44 = 1;
-    iVar3 = (*pcVar2)();
+    iVar3 = ((int (*)(const void *,void *))pcVar2)(local_54 ? local_54 : (void *)"",file_info);
     if (iVar3 == 0) goto LAB_10073ea9;
-    *arg_edx = 0;
+    *arg_edx = file_info[1];
     arg_edx[1] = 0;
     param_3[1] = 0;
     *param_3 = 0;

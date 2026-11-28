@@ -9,8 +9,10 @@ void _Unwind_SjLj_Resume(void);
 #define recovered_10004ae2 _Unwind_SjLj_Resume
 void _Unwind_SjLj_Unregister(undefined4 *param_1);
 #define recovered_10004ae8 _Unwind_SjLj_Unregister
-void * _ZN12WinterScript17runScriptFilePathERKN2wm6stringE(void *output,void *vm,void *argument0);
-#define recovered_10004aee _ZN12WinterScript17runScriptFilePathERKN2wm6stringE
+typedef struct { uint32_t words[5]; } pf_winterscript_file_result;
+extern pf_winterscript_file_result _ZN12WinterScript17runScriptFilePathERKN2wm6stringE(void *vm,void *path);
+__attribute__((used,noinline)) static void pf_command_result_10004aee(void *out,void *vm,void *path){ pf_winterscript_file_result value=_ZN12WinterScript17runScriptFilePathERKN2wm6stringE(vm,path);__builtin_memcpy(out,&value,sizeof value);}
+#define recovered_10004aee pf_command_result_10004aee
 void _ZN12WinterScript9runScriptERKN2wm6stringE(int param_1,undefined4 *in_stack_00000008);
 #define recovered_10004af4 _ZN12WinterScript9runScriptERKN2wm6stringE
 void _ZN12WinterScriptC1Ev(int *in_stack_00000004);

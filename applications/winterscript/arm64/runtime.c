@@ -115,7 +115,7 @@ undefined8 recovered_100006d0(int param_1,long param_2)
          ((0x37 < uRam0000000082010808 && (uRam0000000082010834 != 0)))))) &&
        (iVar3 = (*(code *)(ulong)uRam0000000082010834)(str_100032e4,&uStack_1090), iVar3 != 0)) {
       recovered_10000ed8((long *)apvStack_80,((uintptr_t)pf_module_state + 0x568U));
-      _ZN12WinterScript17runScriptFilePathERKN2wm6stringE(&uStack_1080,apvStack_1e78,apvStack_80);
+      pf_command_result_10002d88(&uStack_1080,apvStack_1e78,apvStack_80);
       _ZdlPv(apvStack_80[0]);
       recovered_10000d50(((uintptr_t)pf_module_state + 0x571U));
       recovered_10000d2c(((uintptr_t)pf_module_state + 0x568U));
@@ -128,7 +128,7 @@ undefined8 recovered_100006d0(int param_1,long param_2)
     }
   }
   if (local_10a8 != 0) {
-    _ZN12WinterScript17runScriptFilePathERKN2wm6stringE(&uStack_1080,apvStack_1e78,&local_10b0);
+    pf_command_result_10002d88(&uStack_1080,apvStack_1e78,&local_10b0);
     if ((int)uStack_1080 != 0) {
       recovered_10001280((long *)apvStack_80,(undefined4 *)&uStack_1080);
       recovered_10001258(apvStack_80);

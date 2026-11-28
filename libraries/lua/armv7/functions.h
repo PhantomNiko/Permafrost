@@ -89,7 +89,7 @@ double recovered_10005a70(double value);
 double recovered_10005b20(double value);
 ulonglong recovered_10005b40(uint low,uint high);
 ulonglong recovered_10005c00(uint low,uint high);
-uint recovered_10005c88(uint param_1,uint param_2);
+double recovered_10005c88(uint low,uint high);
 double recovered_10005cd0(uint low,uint high);
 float recovered_10005d60(float left,float right);
 float recovered_10005da4(float value,int *exponent);

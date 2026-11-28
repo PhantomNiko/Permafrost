@@ -10589,6 +10589,12 @@
     "0x55a10": 3,
     "0x13b70": 3,
     "0x503c0": 3,
-    "0x66f20": 3
+    "0x66f20": 3,
+    "0x73f10": 4,
+    "0x967e0": 3
+  },
+  "reviewed_native_contracts": {
+    "0x73da0": "Filesystem stat call receives the normalized path and 12-byte file info; forwards the returned file size into the native 64-bit count output.",
+    "0x71910": "Filesystem read receives the normalized path and file info; copies dataPhysical..dataPhysical+size through the native byte-vector insertion routine. Verified with real native/source command and runtime file workflows."
   }
 }

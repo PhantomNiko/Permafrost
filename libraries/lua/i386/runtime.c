@@ -46437,10 +46437,10 @@ LAB_1003c652:
       }
     }
   }
-  *piVar12 = (int)(piVar12 + 0xc);
-  piVar12[-1] = 0x1003c7e1;
-  recovered_10007560((undefined4 *)*piVar12);
-  return (void *)piVar12[0x21];
+  /* Native ESP differs after the hidden-result pop. The exception context
+   * and result are explicit C locals, independent of that native stack view. */
+  recovered_10007560(&local_1a0);
+  return output;
 }
 
 #undef DAT_1003caf0

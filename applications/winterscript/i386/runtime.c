@@ -268,7 +268,7 @@ LAB_10001055:
         local_1cdc = 0x1c;
         recovered_100020c0((int *)&local_1ca4,((uintptr_t)pf_module_state + 0x3d6U),8);
         local_1cdc = 0x1d;
-        _ZN12WinterScript17runScriptFilePathERKN2wm6stringE(&local_1c58,&local_1bdc,&local_1ca4);
+        pf_command_result_10004aee(&local_1c58,&local_1bdc,&local_1ca4);
         _ZdlPv(local_1ca4);
         local_1cdc = 0x1e;
         wm_lua_write(str_10004ebb,9);
@@ -308,7 +308,7 @@ LAB_10001055:
 LAB_100013e0:
   if (local_1c64 != 0) {
     local_1cdc = 0x29;
-    _ZN12WinterScript17runScriptFilePathERKN2wm6stringE(&local_1c58,&local_1bdc,&local_1c68);
+    pf_command_result_10004aee(&local_1c58,&local_1bdc,&local_1c68);
     if (local_1c58 != 0) {
       local_1cdc = 0x2a;
       recovered_10002230((int *)&local_1c40,&local_1c58);

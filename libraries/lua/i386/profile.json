@@ -11800,5 +11800,8 @@
   },
   "native_result_function_pointers": [
     "0x435b0"
-  ]
+  ],
+  "reviewed_native_contracts": {
+    "0x3c0b0": "callHandle unregisters its registered local_1a0 SjLj context and returns the explicit output pointer. Native ESP aliases are not C stack pointers; full builtin print and real-file workflows verify the corrected cleanup."
+  }
 }

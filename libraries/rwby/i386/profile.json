@@ -11433,5 +11433,8 @@
     "0x87f0": 1,
     "0x85b0": 1,
     "0x8b40": 2
+  },
+  "reviewed_native_contracts": {
+    "0x25aa0": "Unregister the local_90 SjLj context registered by this function and return the explicit output pointer. Verified by native/source file execution with integer, float and string builtin calls."
   }
 }

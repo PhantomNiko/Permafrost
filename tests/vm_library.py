@@ -11,8 +11,9 @@ from vm_fixtures import fixtures
 from unicorn.arm64_const import UC_ARM64_REG_X8
 
 
-def evaluate(path, language, code, api_base=None):
+def evaluate(path, language, code, api_base=None, configure=None):
     lib=DLL(path,instruction_limit=200000000,poison_allocations=True,poison_stack=True,api_base=api_base)
+    if configure is not None:configure(lib)
     if language=='winterscript':
         for address,text in((0x3001000,code.encode()),(0x3001200,b'answer')):
             target=address-0x1000

@@ -1470,3 +1470,22 @@ string ownership. The ARM64 parser retains its strlen input; the x64 provider
 has its native three-pointer public ABI. ARM32 also keeps its parsed float
 instead of overwriting it with a decompiler placeholder. Each CPU passes 25
 native parser/CSV workflows with guarded outputs and successful-call ownership.
+
+
+Full interpreter print/file workflows exposed additional ABI and cleanup defects.
+The i386 Lua and Rwby builtin call paths now unregister their actual local SjLj
+contexts, instead of reconstructed native ESP aliases. ARM32 Lua preserves both
+words of unsigned 64-bit conversion results; 906 native float/double comparisons
+pass, including the previously incorrect printing of 2.5. All four Lua backends
+pass six complete builtin-print scripts. All three language commands execute
+three real script files per CPU against both native and recovered libraries,
+with matching output and file effects (36 paired command workflows).
+
+Standalone WinterScript now exposes its serializer and deserializer with the
+native hidden-result ABI on i386 and ARM64. Nineteen bytecode compile,
+serialize, deserialize and reserialize workflows pass per CPU. Its command
+imports use native 20-byte i386 and 40-byte ARM64 results. The i386 runtime's
+file stat/read paths now pass complete filesystem arguments and copy the
+returned bytes into the native vector. Booted archive validation waits for the
+asynchronous output and verifies the extracted script bytes before recording
+completion. Final VM validation remains open.

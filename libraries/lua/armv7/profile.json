@@ -11842,5 +11842,8 @@
       "offset": 28288,
       "weak": false
     }
-  ]
+  ],
+  "reviewed_native_contracts": {
+    "0x5c88": "Unsigned 64-bit to double preserves both native result words; callers use the complete double. Verified against 906 native double/float conversions and full print/file workflows."
+  }
 }

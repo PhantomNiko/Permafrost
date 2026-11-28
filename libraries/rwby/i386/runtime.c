@@ -30700,10 +30700,10 @@ LAB_10026412:
   recovered_10006570(local_b0);
   piVar5 = (int *)((int)(uintptr_t)(pf_stack_frame + 240) + -0xd0);
 LAB_100264f4:
-  *piVar5 = (int)(piVar5 + 0x10);
-  piVar5[-1] = 0x10026500;
-  recovered_10006b40((undefined4 *)*piVar5);
-  return piVar5[0x1e];
+  /* The hidden-result pop is a native stack detail. Keep the C context
+   * and saved result explicit when leaving a callback dispatch. */
+  recovered_10006b40(&local_90);
+  return (uintptr_t)arg_ecx;
 }
 
 #undef DAT_10047734

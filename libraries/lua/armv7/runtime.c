@@ -198,16 +198,9 @@ void recovered_1000246c(float param_1)
  * Address: 0x1000247c
  */
 
-float recovered_1000247c(uint in_r0,uint in_r1)
-
+float recovered_1000247c(uint low,uint high)
 {
-  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
-
-  uint uVar1;
-  undefined4 extraout_r1 = 0;
-
-  uVar1 = recovered_10005c88(in_r0,in_r1);
-  return (float)pf_bits_double(CONCAT44(extraout_r1,uVar1));
+    return (float)recovered_10005c88(low,high);
 }
 
 
@@ -4460,33 +4453,17 @@ ulonglong recovered_10005c00(uint low,uint high)
  * Address: 0x10005c88
  */
 
-uint recovered_10005c88(uint param_1,uint param_2)
-
+/* Native unsigned 64-bit conversion returns both R0 and R1. */
+double recovered_10005c88(uint low,uint high)
 {
-  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
-
-  byte bVar1;
-  double dVar2;
-  double dVar3;
-  double dVar4;
-
-  if (param_1 == 0 && param_2 == 0) {
-    return 0;
-  }
-  dVar2 = 1.0;
-  dVar3 = 0.0;
-  do {
-    dVar4 = dVar3 + dVar2;
-    dVar2 = dVar2 + dVar2;
-    if ((param_1 & 1) == 0) {
-      dVar4 = dVar3;
+    double weight=1.0,result=0.0;
+    while(low || high) {
+        double sum=result+weight;
+        if(low&1)result=sum;
+        weight+=weight;
+        low=(low>>1)|(high<<31);high>>=1;
     }
-    dVar3 = dVar4;
-    bVar1 = (byte)param_2;
-    param_2 = param_2 >> 1;
-    param_1 = (uint)(bVar1 & 1) << 0x1f | param_1 >> 1;
-  } while (param_1 != 0 || param_2 != 0);
-  return SUB84(dVar3,0);
+    return result;
 }
 
 
@@ -19532,12 +19509,12 @@ void recovered_100162b8(int *param_1,undefined4 param_2,undefined4 param_3)
         dVar17 = -dVar17;
       }
       uVar19 = recovered_10005c00(SUB84(dVar17,0),(uint)(pf_double_bits(dVar17) >> 0x20));
-      uVar5 = recovered_10005c88((uint)uVar19,(uint)(uVar19 >> 0x20));
+      double integral = recovered_10005c88((uint)uVar19,(uint)(uVar19 >> 0x20));
       dVar4 = DAT_100165d8;
       *local_98 = 0;
       local_98[1] = 0;
       local_98[2] = 0;
-      dVar17 = (dVar17 - pf_bits_double(CONCAT44(extraout_r1,uVar5))) * dVar4 + 0.5;
+      dVar17 = (dVar17 - integral) * dVar4 + 0.5;
       uVar20 = recovered_10005c00(SUB84(dVar17,0),(uint)(pf_double_bits(dVar17) >> 0x20));
       iVar8 = (int)(uVar20 >> 0x20);
       uVar5 = (uint)uVar20;
@@ -78851,9 +78828,9 @@ void recovered_1005b238(undefined1 *param_1,int param_2,undefined4 param_3,int p
     if (param_5 == 0) {
       local_90 = 0xffffffff;
       uVar6 = recovered_1005b57c((uint *)(iVar2 + 0x38));
-      uVar4 = recovered_10005c88((uint)uVar6,(uint)((ulonglong)uVar6 >> 0x20));
+      double random_word = recovered_10005c88((uint)uVar6,(uint)((ulonglong)uVar6 >> 0x20));
       local_9c = 2;
-      local_a8 = pf_bits_double(CONCAT44(extraout_r1,uVar4)) * DAT_1005b538 + 0.0;
+      local_a8 = random_word * DAT_1005b538 + 0.0;
       local_b0[0] = 2;
       local_90 = 1;
       recovered_1001488c(param_1,local_b0);
