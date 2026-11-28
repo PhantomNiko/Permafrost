@@ -1,20 +1,20 @@
-# Permafrost 1.0 SDK
+# Permafrost 1.1 SDK
 
 The relocatable `.sdk` bundle targets Permafrost on i386, x86-64, ARM32
 (`armv7`) and ARM64. Its host tools require Python 3 and Apple Clang/Clang++ on
 macOS 15. It includes the recovered Tayga C/C++ headers, startup objects,
-runtime archives and all twelve native libraries for each architecture.
+runtime archives and all thirteen native libraries for each architecture.
 
 ```sh
 python3 tools/sdk.py
-build/Permafrost1.0.sdk/bin/pf-cc --arch arm64 \
-  build/Permafrost1.0.sdk/Examples/runtime.c -o hello
-build/Permafrost1.0.sdk/bin/pf-cc --arch arm64 \
-  build/Permafrost1.0.sdk/Examples/runtime.cpp -o hello-cpp
+build/Permafrost1.1.sdk/bin/pf-cc --arch arm64 \
+  build/Permafrost1.1.sdk/Examples/runtime.c -o hello
+build/Permafrost1.1.sdk/bin/pf-cc --arch arm64 \
+  build/Permafrost1.1.sdk/Examples/runtime.cpp -o hello-cpp
 ```
 
-Copy the matching architecture's executable into `Tayga/root` on the user
-volume and run it through Tayga. `pf-tayga-cc` is an alias for `pf-cc`.
+Copy the matching architecture's executable into `Home` and run it from
+WinterShell. `pf-tayga-cc` is an alias for `pf-cc`.
 `--clang-arg` passes a compiler option. Multiple source files may be linked
 into one executable. `--library INSTALL_NAME=DYLIB` links a native library;
 the matching thin DLLs are under `usr/lib/ARCH`.

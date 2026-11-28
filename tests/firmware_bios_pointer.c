@@ -17,7 +17,7 @@ static void write_port(unsigned port,unsigned value){
 }
 #define PF_PS2_INPUT read_port
 #define PF_PS2_OUTPUT write_port
-#include "../recovery/in-progress/firmware/bios/ps2.h"
+#include "../firmware/bios/ps2.h"
 int main(void){
  assert(pf_bios_ps2_pointer_init());assert(configuration==0x41);
  struct {uint32_t before,out[8],after;} result={0x12345678,{0},0x87654321};

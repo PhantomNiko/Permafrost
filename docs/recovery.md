@@ -1,32 +1,32 @@
 # Source recovery
 
-The current target is Permafrost 1.0, recovered from the supplied 1.0r232 Beta.
+The current target is Permafrost 1.1, recovered from the supplied 1.1r344 Beta.
 Normal builds consume the following source trees:
 
 | Directory | Contents |
 | --- | --- |
-| `kernel/ARCH` | Architecture-specific kernel implementation and initialized state |
+| `kernel/ARCH` | Architecture-specific kernels and initialized state |
 | `kernel` | Shared freestanding compiler, formatting and memory support |
-| `firmware` | C BIOS loader and execution-mode boundaries |
-| `firmware/uefi/common` | Shared source EFI loader and service contexts |
-| `libraries/NAME/ARCH` | Twelve recovered native libraries |
-| `drivers/NAME/ARCH` | Source hardware drivers, selected by `drivers/manifest.json` |
-| `applications` | Desktop, terminal, tools, compiler and other guest applications |
+| `firmware/bios` | C BIOS boot sector and PolynyaFS loader |
+| `firmware/uefi/common` | Shared EFI loader and service contexts |
+| `libraries/NAME/ARCH` | Thirteen recovered native libraries |
+| `drivers/NAME/ARCH` | Source hardware drivers |
+| `modules/NAME/ARCH` | Stage4 and WinterShell |
+| `applications` | Desktop, terminal, tools and language runtimes |
 | `sdk` | Public headers, C/C++ runtime sources and examples |
-| `assets/disk` | Non-executable assets and the retained embedded Mach distribution |
+| `assets/disk/files` | Individually hash-checked non-program resources |
 
-Recovered entry identifiers map to original function names in architecture ABI
-and profile metadata. Initialized state is represented as C data; it does not
-contain original instruction streams. Builders reconstruct Mach-O containers,
-relocations, DLL exports and compatibility entries from source and metadata.
-Small inline instruction sequences implement hardware access, context switching
-and architectural entry boundaries that C cannot express directly.
+Sibling source repositories supply Zastruga, PicoFrost, Sleet and Amur; see
+`DEPENDENCIES.md`. The default build consumes `recovery/build-manifest.json`
+and never opens the reference image. Previous milestones remain in Git history.
 
-Reference executables are optional test inputs for the native/source comparison
-fixtures under `tests`. They are excluded from normal builds. The image asset
-manifest records hashes and identifies the embedded Mach exception. The release
-provenance manifest records every installed source-built binary and retained
-Mach file. Previous source milestones remain available through Git history.
+Recovered entry identifiers map to original functions in architecture ABI and
+profile metadata. Initialized state is represented as C data. Builders
+reconstruct Mach-O containers, relocations, exports and compatibility entries
+from source and metadata. Small inline instruction sequences implement hardware
+access, context switching and architectural boundaries that C cannot express.
 
-Mach is deliberately outside this recovery effort. Its binary distribution and
-associated notices are preserved without decompilation or relicensing.
+Reference executables are optional inputs for native/source comparison fixtures
+under `tests`, excluded from normal builds. Release provenance records every
+installed source-built program and hashed resource. Embedded Mach is deliberately
+outside this recovery effort and is absent from the current reference.

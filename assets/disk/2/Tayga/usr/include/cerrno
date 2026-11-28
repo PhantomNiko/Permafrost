@@ -1,6 +1,0 @@
-#ifndef WINTER_HEADER_CERRNO
-#define WINTER_HEADER_CERRNO
-
-#include "errno.h"
-
-#endif

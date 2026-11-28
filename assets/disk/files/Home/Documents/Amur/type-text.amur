@@ -1,0 +1,46 @@
+Invite Clowder Yarnwork;
+Invite Foreign["c"] {
+	Header "/Library/Headers/TundraWindow.h" As Window;
+	Link "/Library/Native/TundraWindow.dylib";
+};
+
+Trick Wake() -> Paw32 {
+	Loaf window = Window.CreateWindow("Text demo", 760, 220);
+	Sniff (window == (Stray As Feral[Aloof])) { Fetch 1; }
+	Window.ClearWindow(window, 245 As Claw8, 245 As Claw8, 245 As Claw8);
+	Roam Yarn text = "";
+	Roam Mood changed = Happy;
+	Prowl (not Window.WindowShouldClose(window)) {
+		Window.UpdateKeyboardState();
+		Roam Paw32 character = Window.Tundra_window_read_character(window);
+		Prowl (character != 0) {
+			Sniff (character == 8) {
+				Sniff (#text > 0) { text = Yarnwork.Slice(text, 0, #text - 1); }
+			} Whiff (character == 13) {
+				text = "";
+			} Whiff (character >= 32 and character <= 126 and #text < 72) {
+				Loaf Litter[Claw8] bytes = [character As Claw8];
+				text ..= Yarnwork.FromBytes(bytes);
+			}
+			changed = Happy;
+			character = Window.Tundra_window_read_character(window);
+		}
+		Sniff (changed) {
+			Loaf image = Window.Tundra_font_render_default("Type here: " .. text .. "|", 1u, 20, 20, 20, 255 As Claw8);
+			Sniff (image != (Stray As Feral[Window.PlushImage])) {
+				:3 A full-size new canvas removes old glyphs and preserves the font size
+				Loaf canvas = Window.Tundra_image_create(760, 220, 245 As Claw8, 245 As Claw8, 245 As Claw8, 255 As Claw8);
+				Sniff (canvas != (Stray As Feral[Window.PlushImage])) {
+					Window.Tundra_image_blit(canvas, image, 20, 20);
+					Window.PushImage(window, canvas);
+					Window.Tundra_image_free(canvas);
+				}
+				Window.Tundra_image_free(image);
+			}
+			changed = Grumpy;
+		}
+		Window.UpdateWindow(window);
+	}
+	Window.DestroyWindow(window);
+	Fetch 0;
+}

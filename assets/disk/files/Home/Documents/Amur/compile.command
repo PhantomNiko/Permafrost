@@ -1,0 +1,1 @@
+\Binary\Amur {Input: AmurTest, Output: "\Home\Documents\Amur\AmurTest", Kind: "programme", Architectures: {"all"}, Include: "\Home\Documents\Amur"}

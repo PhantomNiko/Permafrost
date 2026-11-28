@@ -1,0 +1,8 @@
+Invite Foreign["c"] {
+	Header "AmurStarter.h" As Extension;
+	Link "\\Home\\Documents\\Amur\\AmurStarter.dylib";
+};
+
+Trick Wake() -> Paw32 {
+	Fetch Extension.RunAmurScript();
+}

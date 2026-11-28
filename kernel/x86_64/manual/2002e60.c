@@ -1,16 +1,21 @@
+/* Reused after matching normalized native instructions and named data references. */
 /* Reviewed instruction-equivalent C. Pooka's Free Software License. */
 #include "functions.h"
 
-int recovered_2002e60(int param_1)
+char * recovered_2002e60(char *param_1,char param_2,long param_3)
 
 {
   unsigned char frame[64] __attribute__((aligned(16))) = {0};
 
-  int iVar1;
-
-  iVar1 = param_1 + -0x20;
-  if (param_1 - 0x7bU < 0xffffffe6) {
-    iVar1 = param_1;
+  if (param_3 == 0) {
+    return (char *)0x0;
   }
-  return iVar1;
+  do {
+    if (*param_1 == param_2) {
+      return param_1;
+    }
+    param_1 = param_1 + 1;
+    param_3 = param_3 + -1;
+  } while (param_3 != 0);
+  return (char *)0x0;
 }

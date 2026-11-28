@@ -31,7 +31,7 @@ int main(void *words,unsigned count,unsigned operation){
 ''')
         obj = folder / 'probe.o'
         compile_object(source, obj, 'x86_64',
-                       [args.source, 'recovery/in-progress/sdk/include', 'sdk/include', 'kernel'],
+                       [args.source, 'sdk/include', 'sdk/include', 'kernel'],
                        pic=True, extra_flags=['-w'])
         binary = folder / 'probe'
         compiler = folder / 'compiler.o'

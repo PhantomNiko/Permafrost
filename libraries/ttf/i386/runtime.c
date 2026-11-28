@@ -7805,7 +7805,7 @@ void recovered_1000a580(int *param_1,uint param_2)
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: ((uintptr_t)pf_module_state+0x6820U)
+ * Address: ((uintptr_t)pf_module_state+0x280820U)
  */
 
 uint recovered_1000a5e0(ulong param_1)
@@ -7824,7 +7824,7 @@ uint recovered_1000a5e0(ulong param_1)
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: ((uintptr_t)pf_module_state+0x6830U)
+ * Address: ((uintptr_t)pf_module_state+0x280830U)
  */
 
 void recovered_1000a5f0(int *param_1,int param_2)
@@ -7844,7 +7844,7 @@ void recovered_1000a5f0(int *param_1,int param_2)
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: ((uintptr_t)pf_module_state+0x686cU)
+ * Address: ((uintptr_t)pf_module_state+0x28086cU)
  */
 
 int recovered_1000a62c(int *param_1,int *param_2)
@@ -7871,7 +7871,7 @@ int recovered_1000a62c(int *param_1,int *param_2)
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: ((uintptr_t)pf_module_state+0x68d8U)
+ * Address: ((uintptr_t)pf_module_state+0x2808d8U)
  */
 
 uint recovered_1000a698(int param_1,undefined4 param_2)
@@ -7887,11 +7887,11 @@ uint recovered_1000a698(int param_1,undefined4 param_2)
 
 
 #undef DAT_1000a6e8
-#define DAT_1000a6e8 (*(uint *)(((uintptr_t)pf_module_state + 0x6928U)))
+#define DAT_1000a6e8 (*(uint *)(((uintptr_t)pf_module_state + 0x280928U)))
 #undef DAT_1000a6ec
-#define DAT_1000a6ec (*(int *)(((uintptr_t)pf_module_state + 0x692cU)))
+#define DAT_1000a6ec (*(int *)(((uintptr_t)pf_module_state + 0x28092cU)))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: ((uintptr_t)pf_module_state+0x6900U)
+ * Address: ((uintptr_t)pf_module_state+0x280900U)
  */
 
 uint recovered_1000a6c0(byte *param_1,int param_2)
@@ -7913,7 +7913,7 @@ uint recovered_1000a6c0(byte *param_1,int param_2)
 #undef DAT_1000a6ec
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: ((uintptr_t)pf_module_state+0x6930U)
+ * Address: ((uintptr_t)pf_module_state+0x280930U)
  */
 
 void recovered_1000a6f0(int *param_1,uint param_2,undefined4 *param_3)
@@ -7928,7 +7928,7 @@ void recovered_1000a6f0(int *param_1,uint param_2,undefined4 *param_3)
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: ((uintptr_t)pf_module_state+0x693cU)
+ * Address: ((uintptr_t)pf_module_state+0x28093cU)
  */
 
 void recovered_1000a6fc(int *param_1,uint param_2,undefined4 *param_3)
@@ -7954,7 +7954,7 @@ void recovered_1000a6fc(int *param_1,uint param_2,undefined4 *param_3)
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: ((uintptr_t)pf_module_state+0x69a4U)
+ * Address: ((uintptr_t)pf_module_state+0x2809a4U)
  */
 
 void recovered_1000a764(int *param_1,uint param_2)
@@ -7984,7 +7984,7 @@ void recovered_1000a764(int *param_1,uint param_2)
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: ((uintptr_t)pf_module_state+0x6a00U)
+ * Address: ((uintptr_t)pf_module_state+0x280a00U)
  */
 
 void recovered_1000a7c0(int *param_1,uint param_2)
@@ -13401,3 +13401,5 @@ double pf_release_exp(double value) {
 float pf_release_expf(float value){return (float)pf_release_exp((double)value);}
 long double pf_release_expl(long double value){return (long double)pf_release_exp((double)value);}
 double pf_release_difftime(long end,long start){return (double)end-(double)start;}
+
+#include "../common/metrics110.h"

@@ -1,32 +1,15 @@
-# Activity Monitor recovery checkpoint
+The 1.1 Activity Monitor has recovered C implementations for IA32, x64,
+ARM32 and ARM64. Seven native comparisons per CPU cover unavailable and
+populated process statistics, partial-alpha text and all five graph tabs.
+ARM32 retains the consecutive variadic words used for 64-bit byte counts and
+unit strings. IA32 shared formats relocate their byte-unit strings. ARM64
+button and selector tail forwards are expressed as reviewed C calls.
 
-Pooka's Free Software License applies to this recovered application source.
+These checks do not complete VM integration or release-wide compatibility.
+Pooka's Free Software License applies to these sources.
 
-All four architectures build entirely from C with the recovered TerrorUI DLL:
-
-```sh
-python3 tools/application_native.py applications/activity-monitor/x86_64 build/activity-monitor --library /lib/TerrorUI.dylib=build/lib-100/TerrorUI/x86_64/TerrorUI
-```
-
-The builder uses source DLL exports to declare imports. No reference executable
-is a build input. Initialized data includes seven string-pointer fixups that
-were implicit in the fixed-address reference executable, without dyld rebases.
-
-`tests/activity_monitor.py` compares reference and recovered applications through
-the same recovered TerrorUI DLL. Controlled kernel services exercise populated
-process, device and system statistics, sample history, window queries, clipping,
-text rendering and partial-alpha glyphs. The fixture requires all seven process
-column labels, so missing text pointers cannot produce a vacuous match.
-
-All four builds match populated statistics and glyph frames through the real
-source TerrorUI DLL. Additional full-height comparisons exercise pointer-selected
-memory (ARM64), disk-activity (ARM32), disk-usage (i386) and network (x86-64) tabs.
-The fixture asserts that the requested tab's content was actually exercised.
-ARM32 formatted-size branches preserve their packed variadic argument words;
-i386 also recovers its fixed-address data and tab jump table. ARM64 expands
-machine-outlined sequences before recovery to preserve caller stack addresses.
-
-The source application opens and updates in an x86-64 mixed desktop diagnostic.
-That disk retains other reference components and is not a release image. Native
-VM checks for the other three applications and complete source-image comparison
-remain unfinished. The canonical build target has not advanced.
+The ARM32 and x64 device enumeration paths now retain the pointer arguments
+of their free helpers. Nine native comparisons per CPU cover initial buffers,
+reuse, growth, replacement, empty results, and failed queries/fills. The ARM32
+fix also opens Activity Monitor in the integrated source-built VM without the
+previous invalid free. Full VM parity remains pending.

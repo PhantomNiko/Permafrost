@@ -1,0 +1,31 @@
+Invite Foreign["c"] {
+	Header "/Library/Headers/TundraWindow.h" As Window;
+	Link "/Library/Native/TundraWindow.dylib";
+};
+
+Trick Wake() -> Paw32 {
+	Loaf window = Window.CreateWindow("Hello world", 420, 180);
+	Sniff (window == (Stray As Feral[Aloof])) { Fetch 1; }
+	Loaf image = Window.Tundra_font_render_default("Hello world!", 2u, 20, 20, 20, 255 As Claw8);
+	Sniff (image == (Stray As Feral[Window.PlushImage])) {
+		Meow["line"]("The system font could not be rendered.");
+		Window.DestroyWindow(window);
+		Fetch 1;
+	}
+	Loaf canvas = Window.Tundra_image_create(420, 180, 245 As Claw8, 245 As Claw8, 245 As Claw8, 255 As Claw8);
+	Sniff (canvas == (Stray As Feral[Window.PlushImage])) {
+		Window.Tundra_image_free(image);
+		Window.DestroyWindow(window);
+		Fetch 1;
+	}
+	Window.Tundra_image_blit(canvas, image, 20, 20);
+	Window.PushImage(window, canvas);
+	Window.Tundra_image_free(canvas);
+	Window.Tundra_image_free(image);
+	Prowl (not Window.WindowShouldClose(window)) {
+		Window.UpdateKeyboardState();
+		Window.UpdateWindow(window);
+	}
+	Window.DestroyWindow(window);
+	Fetch 0;
+}

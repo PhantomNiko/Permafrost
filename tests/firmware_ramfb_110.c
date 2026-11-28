@@ -9,7 +9,7 @@ static int fixture_submit(volatile uint8_t *transfer);
 #define PF_RAMFB_SELECT fixture_select
 #define PF_RAMFB_READ fixture_read
 #define PF_RAMFB_SUBMIT fixture_submit
-#include "../recovery/in-progress/firmware/uefi/common/loader.c"
+#include "../firmware/uefi/common/loader.c"
 static unsigned selected,position,submitted,failure;
 static uint64_t expected_pixels;
 static uint64_t read_be64(const uint8_t *p){return (uint64_t)be32(p)<<32|be32(p+4);}

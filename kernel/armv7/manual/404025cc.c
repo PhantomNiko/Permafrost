@@ -1,19 +1,9 @@
-/* Reviewed instruction-equivalent C. Pooka's Free Software License. */
-#include "functions.h"
-
-void recovered_404025cc(int param_1,int param_2)
-
-{
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
-
-  char cVar1;
-  int iVar2;
-
-  iVar2 = 0;
-  do {
-    cVar1 = *(char *)(param_2 + iVar2);
-    *(char *)(param_1 + iVar2) = cVar1;
-    iVar2 = iVar2 + 1;
-  } while (cVar1 != '\0');
-  return;
+void *recovered_404025cc(void *dest,int value,size_t count){
+ unsigned char *d=dest;unsigned char byte=(unsigned char)value;
+ while(count && ((uintptr_t)d&3)){*d++=byte;--count;}
+ uint32_t word=0x01010101U*byte;
+ while(count>=16){uint32_t *out=(uint32_t *)d;out[0]=word;out[1]=word;out[2]=word;out[3]=word;d+=16;count-=16;}
+ while(count>=4){*(uint32_t *)d=word;d+=4;count-=4;}
+ while(count--)*d++=byte;
+ return dest;
 }

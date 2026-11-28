@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
-#include "../recovery/in-progress/firmware/uefi/common/paging.h"
+#include "../firmware/uefi/common/paging.h"
 #define ADDRESS_MASK 0x000ffffffffff000ULL
 static uint64_t lookup(uint64_t *table,unsigned levels,uint64_t address){
     for(unsigned level=levels;level;--level){

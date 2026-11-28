@@ -8,7 +8,8 @@ from elf32 import Object, link
 
 
 def build_bios(output, source=None):
-    legacy=Path('firmware/legacy.c');boot_source=Path('firmware/boot-sector.c');shared=[]
+    source = Path('firmware/bios') if source is None else Path(source)
+    legacy=source/'legacy.c';boot_source=source/'boot-sector.c';shared=[]
     if source is not None:
         source=Path(source);profile=json.loads((source/'build.json').read_text())
         name=Path(profile['legacy_source'])
@@ -55,7 +56,7 @@ def build_bios(output, source=None):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out',type=Path,default=Path('build/firmware'))
-    parser.add_argument("--source",type=Path,help="candidate source folder with build.json")
+    parser.add_argument("--source",type=Path,help="BIOS source folder with build.json")
     args=parser.parse_args()
     build_bios(args.out,source=args.source)
 

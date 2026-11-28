@@ -7,12 +7,12 @@
 #elif defined(__arm__)
 #define WM_BAREMETAL_PROGRAM_API_PHYSICAL 0x40010800u
 #else
-#define WM_BAREMETAL_PROGRAM_API_PHYSICAL 0x00006800u
+#define WM_BAREMETAL_PROGRAM_API_PHYSICAL 0x00280800u
 #endif
 #endif
 #define WM_BAREMETAL_PROGRAM_API_MAGIC 0x50414d57u
 #ifndef PERMAFROST_API_VERSION
-#define PERMAFROST_API_VERSION 1000000u
+#define PERMAFROST_API_VERSION 1100000u
 #endif
 #define WM_BAREMETAL_PROGRAM_API_BASE_VERSION 1u
 #define WM_BAREMETAL_PROGRAM_API_VERSION PERMAFROST_API_VERSION
@@ -127,7 +127,51 @@
 #define WM_BAREMETAL_PROGRAM_API_THREAD_CREATE_EX_FN_OFFSET 400u
 #define WM_BAREMETAL_PROGRAM_API_PROCESS_REQUEST_SCHEDULING_FN_OFFSET 404u
 #define WM_BAREMETAL_PROGRAM_API_APP_WINDOW_UPDATE_QUERY_FN_OFFSET 408u
-#define WM_BAREMETAL_PROGRAM_API_STRUCT_SIZE 412u
+#define WM_BAREMETAL_PROGRAM_API_WLAN_SCAN_FN_OFFSET 432u
+#define WM_BAREMETAL_PROGRAM_API_WLAN_NETWORK_COUNT_FN_OFFSET 436u
+#define WM_BAREMETAL_PROGRAM_API_WLAN_NETWORK_INFO_FN_OFFSET 440u
+#define WM_BAREMETAL_PROGRAM_API_WLAN_ASSOCIATE_FN_OFFSET 444u
+#define WM_BAREMETAL_PROGRAM_API_WLAN_DISCONNECT_FN_OFFSET 448u
+#define WM_BAREMETAL_PROGRAM_API_WLAN_STATUS_FN_OFFSET 452u
+#define WM_BAREMETAL_PROGRAM_API_EXPAND_DISK_EX_FN_OFFSET 456u
+#define WM_BAREMETAL_PROGRAM_API_LIST_DIRECTORY_EX_FN_OFFSET 460u
+#define WM_BAREMETAL_PROGRAM_API_LIST_DEVICES_EX_FN_OFFSET 464u
+#define WM_BAREMETAL_PROGRAM_API_LIST_DIRECTORY_ON_DEVICE_EX_FN_OFFSET 468u
+#define WM_BAREMETAL_PROGRAM_API_PLATFORM_SERVICE_COUNT_FN_OFFSET 472u
+#define WM_BAREMETAL_PROGRAM_API_PLATFORM_SERVICE_STATE_FN_OFFSET 476u
+#define WM_BAREMETAL_PROGRAM_API_PLATFORM_SERVICE_CONTROL_FN_OFFSET 480u
+#define WM_BAREMETAL_PROGRAM_API_APP_WINDOW_SNAPSHOT_FN_OFFSET 484u
+#define WM_BAREMETAL_PROGRAM_API_DEVICE_STATS_EX_FN_OFFSET 488u
+#define WM_BAREMETAL_PROGRAM_API_LIST_ALL_DEVICES_FN_OFFSET 492u
+#define WM_BAREMETAL_PROGRAM_API_DEVICE_READ_FN_OFFSET 496u
+#define WM_BAREMETAL_PROGRAM_API_DEVICE_WRITE_FN_OFFSET 500u
+#define WM_BAREMETAL_PROGRAM_API_HOST_READLINE_EX_FN_OFFSET 504u
+#define WM_BAREMETAL_PROGRAM_API_WS_RUN_FILE_FN_OFFSET 508u
+#define WM_BAREMETAL_PROGRAM_API_WS_RUN_FILE_ON_DEVICE_FN_OFFSET 512u
+#define WM_BAREMETAL_PROGRAM_API_WS_GET_VARIABLE_FN_OFFSET 516u
+#define WM_BAREMETAL_PROGRAM_API_APP_WINDOW_SET_CUSTOM_MENUS_FN_OFFSET 520u
+#define WM_BAREMETAL_PROGRAM_API_APP_WINDOW_COPY_CUSTOM_MENUS_FN_OFFSET 524u
+#define WM_BAREMETAL_PROGRAM_API_FONT_TEXT_METRICS_FN_OFFSET 528u
+#define WM_BAREMETAL_PROGRAM_API_APP_WINDOW_UPDATE_RECT_FN_OFFSET 532u
+#define WM_BAREMETAL_PROGRAM_API_FILE_INFO_ON_DEVICE_FN_OFFSET 536u
+#define WM_BAREMETAL_PROGRAM_API_READ_FILE_ON_DEVICE_FN_OFFSET 540u
+#define WM_BAREMETAL_PROGRAM_API_DEVICE_ADDRESS_FN_OFFSET 544u
+#define WM_BAREMETAL_PROGRAM_API_FLUSH_PATH_FN_OFFSET 548u
+#define WM_BAREMETAL_PROGRAM_API_POINTER_STATE_EX_FN_OFFSET 552u
+#define WM_BAREMETAL_PROGRAM_API_APP_WINDOW_POINTER_EVENT_EX_FN_OFFSET 556u
+#define WM_BAREMETAL_PROGRAM_API_APP_WINDOW_POINTER_STATE_EX_FN_OFFSET 560u
+#define WM_BAREMETAL_PROGRAM_API_APP_WINDOW_POINTER_CAPTURE_FN_OFFSET 564u
+#define WM_BAREMETAL_PROGRAM_API_SYSTEM_HOTKEY_POLL_FN_OFFSET 568u
+#define WM_BAREMETAL_PROGRAM_API_TERMINAL_OPEN_FN_OFFSET 572u
+#define WM_BAREMETAL_PROGRAM_API_TERMINAL_DRAIN_FN_OFFSET 576u
+#define WM_BAREMETAL_PROGRAM_API_TERMINAL_INPUT_STATE_FN_OFFSET 580u
+#define WM_BAREMETAL_PROGRAM_API_TERMINAL_SUBMIT_FN_OFFSET 584u
+#define WM_BAREMETAL_PROGRAM_API_TERMINAL_CANCEL_FN_OFFSET 588u
+#define WM_BAREMETAL_PROGRAM_API_CLIPBOARD_WRITE_FN_OFFSET 592u
+#define WM_BAREMETAL_PROGRAM_API_CLIPBOARD_READ_FN_OFFSET 596u
+#define WM_BAREMETAL_PROGRAM_API_CLIPBOARD_INFO_FN_OFFSET 600u
+#define WM_BAREMETAL_PROGRAM_API_CLIPBOARD_CLEAR_FN_OFFSET 604u
+#define WM_BAREMETAL_PROGRAM_API_STRUCT_SIZE 608u
 
 #define WM_BAREMETAL_PROGRAM_FONT_RENDER_FLAG_FIXED_WIDTH 0x80000000u
 #define WM_BAREMETAL_PROGRAM_FONT_RENDER_SCALE_MASK 0x0000ffffu
@@ -200,9 +244,9 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#include "formats.h"
-#include "gpu.h"
-#include "network.h"
+#include <permafrost/formats.h>
+#include <permafrost/gpu.h>
+#include <permafrost/network.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -261,6 +305,12 @@ typedef struct WmBaremetalProgramAppWindowInfo {
 	char editMenu[160];
 	char windowMenu[160];
 } WmBaremetalProgramAppWindowInfo;
+
+/* Source image dimensions followed by the damaged client rectangle. */
+typedef struct WmBaremetalProgramAppWindowRectUpdate {
+ uint32_t width,height,stride;
+ uint32_t x,y,rectWidth,rectHeight;
+} WmBaremetalProgramAppWindowRectUpdate;
 
 typedef struct WmBaremetalProgramAppWindowPointerInfo {
 	uint32_t flags;
@@ -538,6 +588,51 @@ typedef struct WmBaremetalProgramApi {
 	uint32_t threadCreateExFn;
 	uint32_t processRequestSchedulingFn;
 	uint32_t appWindowUpdateQueryFn;
+	uint32_t reserved19c[5];
+	uint32_t wlanScanFn;
+	uint32_t wlanNetworkCountFn;
+	uint32_t wlanNetworkInfoFn;
+	uint32_t wlanAssociateFn;
+	uint32_t wlanDisconnectFn;
+	uint32_t wlanStatusFn;
+	uint32_t expandDiskExFn;
+	uint32_t listDirectoryExFn;
+	uint32_t listDevicesExFn;
+	uint32_t listDirectoryOnDeviceExFn;
+	uint32_t platformServiceCountFn;
+	uint32_t platformServiceStateFn;
+	uint32_t platformServiceControlFn;
+	uint32_t appWindowSnapshotFn;
+	uint32_t deviceStatsExFn;
+	uint32_t listAllDevicesFn;
+	uint32_t deviceReadFn;
+	uint32_t deviceWriteFn;
+	uint32_t hostReadlineExFn;
+	uint32_t wsRunFileFn;
+	uint32_t wsRunFileOnDeviceFn;
+	uint32_t wsGetVariableFn;
+	uint32_t appWindowSetCustomMenusFn;
+	uint32_t appWindowCopyCustomMenusFn;
+	uint32_t fontTextMetricsFn;
+	uint32_t appWindowUpdateRectFn;
+	uint32_t fileInfoOnDeviceFn;
+	uint32_t readFileOnDeviceFn;
+	uint32_t deviceAddressFn;
+	uint32_t flushPathFn;
+	uint32_t pointerStateExFn;
+	uint32_t appWindowPointerEventExFn;
+	uint32_t appWindowPointerStateExFn;
+	uint32_t appWindowPointerCaptureFn;
+	uint32_t systemHotkeyPollFn;
+	uint32_t terminalOpenFn;
+	uint32_t terminalDrainFn;
+	uint32_t terminalInputStateFn;
+	uint32_t terminalSubmitFn;
+	uint32_t terminalCancelFn;
+	uint32_t clipboardWriteFn;
+	uint32_t clipboardReadFn;
+	uint32_t clipboardInfoFn;
+	uint32_t clipboardClearFn;
 } WmBaremetalProgramApi;
 
 #ifndef WM_BAREMETAL_PROGRAM_X64_BRIDGE_PHYSICAL
@@ -2230,6 +2325,106 @@ static inline uint32_t wm_program_time_sync_network(
 	}
 	const uint32_t address = api->timeSyncNetworkFn;
 	return address ? ((WmBaremetalProgramTimeSyncNetworkFn)(uintptr_t)address)(server, outInfo, errorText, errorTextSize) : 0u;
+#endif
+}
+
+/* The owned-file service returns allocated bytes; release them with wm_program_free. */
+static inline uint32_t wm_program_read_file_on_device(int32_t deviceId,
+        const char *path, WmBaremetalProgramFileInfo *outFile) {
+#ifdef WM_BAREMETAL_PROGRAM_USE_X64_BRIDGE
+ return (uint32_t)WM_PROGRAM_X64_CALL3(WM_BAREMETAL_PROGRAM_API_READ_FILE_ON_DEVICE_FN_OFFSET, deviceId, path, outFile);
+#else
+ const volatile WmBaremetalProgramApi *api=wm_program_api();
+ if(!wm_program_api_field_ready(api,WM_BAREMETAL_PROGRAM_API_READ_FILE_ON_DEVICE_FN_OFFSET))return 0u;
+ uint32_t address=api->readFileOnDeviceFn;
+ return address?((uint32_t (*)(int32_t,const char *,WmBaremetalProgramFileInfo *))(uintptr_t)address)(deviceId,path,outFile):0u;
+#endif
+}
+static inline uint32_t wm_program_ws_run_file_on_device(int32_t deviceId,const char *path) {
+#ifdef WM_BAREMETAL_PROGRAM_USE_X64_BRIDGE
+ return (uint32_t)WM_PROGRAM_X64_CALL2(WM_BAREMETAL_PROGRAM_API_WS_RUN_FILE_ON_DEVICE_FN_OFFSET, deviceId, path);
+#else
+ const volatile WmBaremetalProgramApi *api=wm_program_api();
+ if(!wm_program_api_field_ready(api,WM_BAREMETAL_PROGRAM_API_WS_RUN_FILE_ON_DEVICE_FN_OFFSET))return 0u;
+ uint32_t address=api->wsRunFileOnDeviceFn;
+ return address?(uint32_t)((unsigned char (*)(int32_t,const char *))(uintptr_t)address)(deviceId,path):0u;
+#endif
+}
+
+static inline uint32_t wm_program_terminal_open(void) {
+#ifdef WM_BAREMETAL_PROGRAM_USE_X64_BRIDGE
+ return (uint32_t)WM_PROGRAM_X64_CALL0(WM_BAREMETAL_PROGRAM_API_TERMINAL_OPEN_FN_OFFSET);
+#else
+ const volatile WmBaremetalProgramApi *api=wm_program_api();
+ if(!wm_program_api_field_ready(api,WM_BAREMETAL_PROGRAM_API_TERMINAL_OPEN_FN_OFFSET))return 0u;
+ uint32_t address=api->terminalOpenFn;
+ return address?(uint32_t)((uint32_t (*)(void))(uintptr_t)address)():0u;
+#endif
+}
+
+static inline uint32_t wm_program_terminal_drain(char *output,uint32_t capacity) {
+#ifdef WM_BAREMETAL_PROGRAM_USE_X64_BRIDGE
+ return (uint32_t)WM_PROGRAM_X64_CALL2(WM_BAREMETAL_PROGRAM_API_TERMINAL_DRAIN_FN_OFFSET, output,capacity);
+#else
+ const volatile WmBaremetalProgramApi *api=wm_program_api();
+ if(!wm_program_api_field_ready(api,WM_BAREMETAL_PROGRAM_API_TERMINAL_DRAIN_FN_OFFSET))return 0u;
+ uint32_t address=api->terminalDrainFn;
+ return address?(uint32_t)((uint32_t (*)(char *,uint32_t))(uintptr_t)address)(output,capacity):0u;
+#endif
+}
+
+static inline uint32_t wm_program_terminal_input_state(void) {
+#ifdef WM_BAREMETAL_PROGRAM_USE_X64_BRIDGE
+ return (uint32_t)WM_PROGRAM_X64_CALL0(WM_BAREMETAL_PROGRAM_API_TERMINAL_INPUT_STATE_FN_OFFSET)&255u;
+#else
+ const volatile WmBaremetalProgramApi *api=wm_program_api();
+ if(!wm_program_api_field_ready(api,WM_BAREMETAL_PROGRAM_API_TERMINAL_INPUT_STATE_FN_OFFSET))return 0u;
+ uint32_t address=api->terminalInputStateFn;
+ return address?((uint32_t (*)(void))(uintptr_t)address)()&255u:0u;
+#endif
+}
+
+static inline uint32_t wm_program_terminal_submit(const char *line) {
+#ifdef WM_BAREMETAL_PROGRAM_USE_X64_BRIDGE
+ return (uint32_t)WM_PROGRAM_X64_CALL1(WM_BAREMETAL_PROGRAM_API_TERMINAL_SUBMIT_FN_OFFSET, line);
+#else
+ const volatile WmBaremetalProgramApi *api=wm_program_api();
+ if(!wm_program_api_field_ready(api,WM_BAREMETAL_PROGRAM_API_TERMINAL_SUBMIT_FN_OFFSET))return 0u;
+ uint32_t address=api->terminalSubmitFn;
+ return address?(uint32_t)((uint32_t (*)(const char *))(uintptr_t)address)(line):0u;
+#endif
+}
+
+static inline uint32_t wm_program_terminal_cancel(void) {
+#ifdef WM_BAREMETAL_PROGRAM_USE_X64_BRIDGE
+ return (uint32_t)WM_PROGRAM_X64_CALL0(WM_BAREMETAL_PROGRAM_API_TERMINAL_CANCEL_FN_OFFSET);
+#else
+ const volatile WmBaremetalProgramApi *api=wm_program_api();
+ if(!wm_program_api_field_ready(api,WM_BAREMETAL_PROGRAM_API_TERMINAL_CANCEL_FN_OFFSET))return 0u;
+ uint32_t address=api->terminalCancelFn;
+ return address?(uint32_t)((uint32_t (*)(void))(uintptr_t)address)():0u;
+#endif
+}
+
+static inline uint32_t wm_program_ws_get_variable(const char *name,WmBaremetalProgramWinterScriptValue *outValue) {
+#ifdef WM_BAREMETAL_PROGRAM_USE_X64_BRIDGE
+ return (uint32_t)WM_PROGRAM_X64_CALL2(WM_BAREMETAL_PROGRAM_API_WS_GET_VARIABLE_FN_OFFSET, name,outValue);
+#else
+ const volatile WmBaremetalProgramApi *api=wm_program_api();
+ if(!wm_program_api_field_ready(api,WM_BAREMETAL_PROGRAM_API_WS_GET_VARIABLE_FN_OFFSET))return 0u;
+ uint32_t address=api->wsGetVariableFn;
+ return address?(uint32_t)((uint32_t (*)(const char *,WmBaremetalProgramWinterScriptValue *))(uintptr_t)address)(name,outValue):0u;
+#endif
+}
+
+static inline uint32_t wm_program_app_window_update_rect(uint32_t window,const void *pixels,const WmBaremetalProgramAppWindowRectUpdate *rect) {
+#ifdef WM_BAREMETAL_PROGRAM_USE_X64_BRIDGE
+ return (uint32_t)WM_PROGRAM_X64_CALL3(WM_BAREMETAL_PROGRAM_API_APP_WINDOW_UPDATE_RECT_FN_OFFSET, window,pixels,rect);
+#else
+ const volatile WmBaremetalProgramApi *api=wm_program_api();
+ if(!wm_program_api_field_ready(api,WM_BAREMETAL_PROGRAM_API_APP_WINDOW_UPDATE_RECT_FN_OFFSET))return 0u;
+ uint32_t address=api->appWindowUpdateRectFn;
+ return address?(uint32_t)((uint32_t (*)(uint32_t,const void *,const WmBaremetalProgramAppWindowRectUpdate *))(uintptr_t)address)(window,pixels,rect):0u;
 #endif
 }
 

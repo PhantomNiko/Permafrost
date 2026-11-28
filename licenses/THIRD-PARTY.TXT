@@ -1,12 +1,13 @@
-Permafrost 1.0 component scope
+Permafrost 1.1 component scope
 
 The current firmware and WinterLua are in-house implementations. The current
 build does not include OpenBIOS or upstream Lua.
 
-The embedded Mach distribution is retained unchanged and is excluded from
-reverse engineering. Its supplied notices remain in the image's recovery
-volume under license/Mach-Kernel-LICENSE.txt, license/Mach-Kernel-README.txt
-and license/Acks.md. Pooka's Free Software License does not replace these terms.
+Embedded Mach is excluded from reverse engineering and absent from this
+reference. Its own notices apply when present in historical milestones.
+
+EBGaramond08-Regular.ttf is distributed under the SIL Open Font License.
+Its notice is in licenses/EBGaramond08-OFL.txt and the image acknowledgements.
 
 Historical milestones using external components retain their licenses and
 notices. Their sources are obtained from:

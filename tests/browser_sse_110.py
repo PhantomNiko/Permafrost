@@ -32,7 +32,7 @@ def definitions(header):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--header', type=Path, default=Path(
-        'recovery/in-progress/applications/glacier/x86_64/functions.h'))
+        'applications/glacier/x86_64/functions.h'))
     args = parser.parse_args()
     wrapper = '''
 #include "support.h"

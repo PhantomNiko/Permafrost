@@ -1,13 +1,13 @@
-/* Optional extension to the recovered WFE4 boot context.
+/* Optional extension to the recovered WFE11 boot context.
  * Legacy fields remain unchanged. Pooka's Free Software License. */
 #pragma once
 #include <stdint.h>
-#define PF_EFI_CONTEXT_VERSION 5U
-#define PF_EFI_CONTEXT_NATIVE_BYTES 0x2138U
-#define PF_EFI_BRIDGE_EXTENSION 0x2138U
-#define PF_EFI_BRIDGE_POINTER 0x2140U
-#define PF_EFI_CONTEXT_BYTES 0x2150U
-#define PF_EFI_INPUT_CAPABILITIES 0x2148U
+#define PF_EFI_CONTEXT_VERSION 11U
+#define PF_EFI_CONTEXT_NATIVE_BYTES 0x2548U
+#define PF_EFI_BRIDGE_EXTENSION 0x2548U
+#define PF_EFI_BRIDGE_POINTER 0x2550U
+#define PF_EFI_CONTEXT_BYTES 0x2560U
+#define PF_EFI_INPUT_CAPABILITIES 0x2558U
 #define PF_EFI_INPUT_USB_OWNED 1U
 #define PF_EFI_PRESENT_SUPPORTED 2U
 #define PF_EFI_PRESENT_ACTIVE 4U

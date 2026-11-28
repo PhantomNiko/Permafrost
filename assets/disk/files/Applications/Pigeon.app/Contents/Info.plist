@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleName</key><string>Pigeon</string>
+	<key>CFBundleExecutable</key><string>Pigeon</string>
+	<key>CFBundleDisplayName</key><string>Pigeon</string>
+	<key>CFBundleIdentifier</key><string>FarWest.Permafrost.Pigeon</string>
+	<key>CFBundlePackageType</key><string>APPL</string>
+	<key>pWindow</key><string>FollowDefault</string>
+	<key>CFBundleIconFile</key><string>AppIcon.png</string>
+</dict>
+</plist>

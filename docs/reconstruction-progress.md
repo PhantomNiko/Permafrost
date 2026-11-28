@@ -1,4 +1,4 @@
-# Permafrost 1.0 recovery record
+# Permafrost recovery record
 
 The recovered sources have been promoted into the active source tree. These
 chronological working notes record comparisons and repairs; later entries
@@ -1455,3 +1455,18 @@ interrupt-state cases, and its RAM flash programmer passes 72 ROM transaction,
 verification and guard cases. Six integer helper entries pass 3,798 independent
 native/C/Python comparisons. Full firmware compilation remains in progress;
 these component checks do not certify the complete MCU image.
+
+The normal build now selects the recovered 1.1 source layout and checked-in,
+individually hashed PolynyaFS resources. The older 1.0 build target was removed;
+its milestone remains in Git history. A full four-architecture build completes
+without reading the reference image. Both output disk names use the verified
+hybrid BIOS/EFI layout. The relocatable SDK passes all 24 C/C++ execution cases
+and its outside-checkout rebuild/cross-compile checks. All 73 rebuilt driver
+slices pass native API admission comparisons. Final VM validation remains open.
+
+Booted command checks exposed missing WinterShell launch argument contracts.
+IA32 and ARM32 now forward the complete value/output tuple and retain CSV
+string ownership. The ARM64 parser retains its strlen input; the x64 provider
+has its native three-pointer public ABI. ARM32 also keeps its parsed float
+instead of overwriting it with a decompiler placeholder. Each CPU passes 25
+native parser/CSV workflows with guarded outputs and successful-call ownership.

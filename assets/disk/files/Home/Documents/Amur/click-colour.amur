@@ -1,0 +1,25 @@
+Invite Clowder Tally;
+Invite Clowder Naptime;
+Invite Foreign["c"] {
+	Header "/Library/Headers/TundraWindow.h" As Window;
+	Link "/Library/Native/TundraWindow.dylib";
+};
+
+Trick Wake() -> Paw32 {
+	Loaf window = Window.CreateWindow("Click to randomise the framebuffer colour", 480, 300);
+	Sniff (window == (Stray As Feral[Aloof])) { Fetch 1; }
+	Tally.RandomSeed(Naptime.Now() As Paw32);
+	Window.ClearWindow(window, 80 As Claw8, 120 As Claw8, 180 As Claw8);
+	Prowl (not Window.WindowShouldClose(window)) {
+		Window.UpdateKeyboardState();
+		Sniff (Window.Tundra_window_mouse_pressed(window, 0)) {
+			Window.ClearWindow(window,
+				(Tally.Random(1, 256) - 1) As Claw8,
+				(Tally.Random(1, 256) - 1) As Claw8,
+				(Tally.Random(1, 256) - 1) As Claw8);
+		}
+		Window.UpdateWindow(window);
+	}
+	Window.DestroyWindow(window);
+	Fetch 0;
+}

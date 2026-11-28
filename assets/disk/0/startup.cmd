@@ -1,2 +1,0 @@
-Tayga.app
-Tundra.app

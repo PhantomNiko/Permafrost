@@ -1,0 +1,26 @@
+Invite Foreign["c"] {
+	Header "/Library/Headers/TundraWindow.h" As Window;
+	Header "/Library/Headers/WinterPNG.h" As PNG;
+	Link "/Library/Native/TundraWindow.dylib";
+	Link "/Library/Native/WinterPNG.dylib";
+};
+
+Trick Wake() -> Paw32 {
+	:3 The decoding function is provided by WinterPNG.dylib, this works with other file formats too not just png, it just started out with png only support on macOS
+	Loaf image = PNG.Winter_png_load_file("\\Home\\Photos\\Hello.png");
+	:3 You need a double backslash because Amur also supports some non Permafrost targets which makes Permafrost the odd one out
+	Sniff (image == (Stray As Feral[PNG.PlushImage])) {
+		Meow["line"]("Image could not be decoded!!");
+		Fetch 1;
+	}
+	Loaf window = Window.CreateWindow("Image test", image.width, image.height);
+	Sniff (window == (Stray As Feral[Aloof])) { PNG.Winter_png_free_image(image); Fetch 1; }
+	Window.PushImage(window, image As Feral[Window.PlushImage]);
+	PNG.Winter_png_free_image(image);
+	Prowl (not Window.WindowShouldClose(window)) {
+		Window.UpdateKeyboardState();
+		Window.UpdateWindow(window);
+	}
+	Window.DestroyWindow(window);
+	Fetch 0;
+}

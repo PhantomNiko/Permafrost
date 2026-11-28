@@ -36,7 +36,7 @@ uint32_t probe_script(int32_t device,const char *path){return wm_program_ws_run_
 }
 #endif
 '''
-p=argparse.ArgumentParser(description=__doc__);p.add_argument('--headers',type=Path,default=Path('recovery/in-progress/sdk/include'));a=p.parse_args()
+p=argparse.ArgumentParser(description=__doc__);p.add_argument('--headers',type=Path,default=Path('sdk/include'));a=p.parse_args()
 with tempfile.TemporaryDirectory(prefix='permafrost-sdk-api-')as directory:
  folder=Path(directory)
  for arch,target in TARGETS.items():

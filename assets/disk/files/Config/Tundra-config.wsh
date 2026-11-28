@@ -1,0 +1,17 @@
+@@TundraMode = "solid"
+@@TundraMode = "clear"
+@@TundraMode = "blur"
+TundraMode = "refract"
+TundraBackground = 50
+TundraShadow = 0
+TundraCornerSharpness = 25
+TundraRefractRange = 35
+TundraRefractChromaticAberration = 15
+TundraBlurRange = 8
+TundraTimezone = "UTC"
+TundraAutoTime = true
+TundraTimeServer = "pool.ntp.org"
+background = "\Home\Photos\holly.png"
+TundraFont = "\Fonts\EBGaramond08-Regular.ttf"
+
+runFile("\Config\Theme\PolynyaOS.wsh")

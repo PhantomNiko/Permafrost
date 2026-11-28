@@ -13,7 +13,7 @@ int main(void)
                         WM_BAREMETAL_PROGRAM_LAUNCH_NONBLOCKING;
     wm_program_write_file("\\Home\\PFAppStart.txt","started",7);
     uint32_t desktop=wm_program_launch_file("\\Applications\\Tundra.app",mode);
-    for(unsigned i=0;i<100;++i) {
+    for(unsigned i=0;i<10;++i) {
         wm_program_thread_yield();
         wm_program_wait_microseconds(100000);
     }

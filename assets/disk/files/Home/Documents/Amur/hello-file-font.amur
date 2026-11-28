@@ -1,0 +1,34 @@
+Invite Foreign["c"] {
+	Header "/Library/Headers/TundraWindow.h" As Window;
+	Link "/Library/Native/TundraWindow.dylib";
+};
+
+Trick Wake() -> Paw32 {
+	:3 Change this path and size to try another installed font file
+	Loaf font = Window.Macos_font_load("\\Fonts\\EBGaramond08-Regular.ttf", 40.0f);
+	Sniff (font == (Stray As Feral[Aloof])) {
+		Meow["line"]("The requested font file could not be opened");
+		Fetch 1;
+	}
+	Loaf image = Window.Macos_font_render(font, "Hello world!", 35, 60, 130, 1.0);
+	Window.Macos_font_free(font);
+	Sniff (image == (Stray As Feral[Window.PlushImage])) { Fetch 1; }
+	Loaf window = Window.CreateWindow("Hello world", 480, 200);
+	Sniff (window == (Stray As Feral[Aloof])) { Window.Tundra_image_free(image); Fetch 1; }
+	Loaf canvas = Window.Tundra_image_create(480, 200, 245 As Claw8, 245 As Claw8, 245 As Claw8, 255 As Claw8);
+	Sniff (canvas == (Stray As Feral[Window.PlushImage])) {
+		Window.Tundra_image_free(image);
+		Window.DestroyWindow(window);
+		Fetch 1;
+	}
+	Window.Tundra_image_blit(canvas, image, 20, 20);
+	Window.PushImage(window, canvas);
+	Window.Tundra_image_free(canvas);
+	Window.Tundra_image_free(image);
+	Prowl (not Window.WindowShouldClose(window)) {
+		Window.UpdateKeyboardState();
+		Window.UpdateWindow(window);
+	}
+	Window.DestroyWindow(window);
+	Fetch 0;
+}

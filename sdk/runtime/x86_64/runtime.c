@@ -855,7 +855,7 @@ int recovered_10035410(int value)
 
 /* Preserve the guest heap callback ABI; Pooka's Free Software License. */
 void * recovered_10035420(ulong size){
- volatile uint32_t *api=(volatile uint32_t *)0x6800U;
+ volatile uint32_t *api=(volatile uint32_t *)0x280800U;
  if(api[0]==0x50414d57U && api[1] && api[2]>=0x50U && api[0x4c/4]) {return ((void * (*)(ulong))(uintptr_t)api[0x4c/4])(size);}
  return 0;
 }
@@ -863,14 +863,14 @@ void * recovered_10035420(ulong size){
 
 /* Preserve the guest heap callback ABI; Pooka's Free Software License. */
 void recovered_10035470(void *pointer){
- volatile uint32_t *api=(volatile uint32_t *)0x6800U;
+ volatile uint32_t *api=(volatile uint32_t *)0x280800U;
  if(api[0]==0x50414d57U && api[1] && api[2]>=0x54U && api[0x50/4]) {((void (*)(void *))(uintptr_t)api[0x50/4])(pointer);return;}
 }
 
 
 /* Preserve the guest heap callback ABI; Pooka's Free Software License. */
 void * recovered_100354c0(void *pointer,ulong size){
- volatile uint32_t *api=(volatile uint32_t *)0x6800U;
+ volatile uint32_t *api=(volatile uint32_t *)0x280800U;
  if(api[0]==0x50414d57U && api[1] && api[2]>=0x58U && api[0x54/4]) {return ((void * (*)(void *,ulong))(uintptr_t)api[0x54/4])(pointer,size);}
  return 0;
 }
@@ -2685,21 +2685,21 @@ char * recovered_10037030(char *destination,char *source)
 
 
 #undef DAT_00006800
-#define DAT_00006800 (*(uint8_t *)(0x6800U))
+#define DAT_00006800 (*(uint8_t *)(0x280800U))
 #undef DAT_00006804
-#define DAT_00006804 (*(uint8_t *)(0x6804U))
+#define DAT_00006804 (*(uint8_t *)(0x280804U))
 #undef DAT_00006808
-#define DAT_00006808 (*(uint8_t *)(0x6808U))
+#define DAT_00006808 (*(uint8_t *)(0x280808U))
 #undef DAT_0000684c
-#define DAT_0000684c (*(uint8_t *)(0x684cU))
+#define DAT_0000684c (*(uint8_t *)(0x28084cU))
 #undef _DAT_00006800
-#define _DAT_00006800 (*(int *)(0x6800U))
+#define _DAT_00006800 (*(int *)(0x280800U))
 #undef _DAT_00006804
-#define _DAT_00006804 (*(int *)(0x6804U))
+#define _DAT_00006804 (*(int *)(0x280804U))
 #undef _DAT_00006808
-#define _DAT_00006808 (*(uint *)(0x6808U))
+#define _DAT_00006808 (*(uint *)(0x280808U))
 #undef _DAT_0000684c
-#define _DAT_0000684c (*(uint *)(0x684cU))
+#define _DAT_0000684c (*(uint *)(0x28084cU))
 /* Recovered working notes; Pooka's Free Software License.
  * Address: 0x10037050
  */
@@ -3124,21 +3124,21 @@ undefined * recovered_10037640(void)
 #undef DAT_1004a3f0
 
 #undef DAT_00006800
-#define DAT_00006800 (*(uint8_t *)(0x6800U))
+#define DAT_00006800 (*(uint8_t *)(0x280800U))
 #undef DAT_00006804
-#define DAT_00006804 (*(uint8_t *)(0x6804U))
+#define DAT_00006804 (*(uint8_t *)(0x280804U))
 #undef DAT_00006808
-#define DAT_00006808 (*(uint8_t *)(0x6808U))
+#define DAT_00006808 (*(uint8_t *)(0x280808U))
 #undef DAT_00006968
-#define DAT_00006968 (*(uint8_t *)(0x6968U))
+#define DAT_00006968 (*(uint8_t *)(0x280968U))
 #undef _DAT_00006800
-#define _DAT_00006800 (*(int *)(0x6800U))
+#define _DAT_00006800 (*(int *)(0x280800U))
 #undef _DAT_00006804
-#define _DAT_00006804 (*(int *)(0x6804U))
+#define _DAT_00006804 (*(int *)(0x280804U))
 #undef _DAT_00006808
-#define _DAT_00006808 (*(uint *)(0x6808U))
+#define _DAT_00006808 (*(uint *)(0x280808U))
 #undef _DAT_00006968
-#define _DAT_00006968 (*(uint *)(0x6968U))
+#define _DAT_00006968 (*(uint *)(0x280968U))
 #define uStack_18 (*(undefined8 *)(frame + 40))
 #define uStack_20 (*(undefined8 *)(frame + 32))
 #define local_28 (*(undefined1 (*)[8])(frame + 24))
@@ -5035,25 +5035,25 @@ void recovered_10039de0(int *param_1,int *param_2)
 #undef uRam0000000010048f98
 
 #undef DAT_00006800
-#define DAT_00006800 (*(uint8_t *)(0x6800U))
+#define DAT_00006800 (*(uint8_t *)(0x280800U))
 #undef DAT_00006804
-#define DAT_00006804 (*(uint8_t *)(0x6804U))
+#define DAT_00006804 (*(uint8_t *)(0x280804U))
 #undef DAT_00006808
-#define DAT_00006808 (*(uint8_t *)(0x6808U))
+#define DAT_00006808 (*(uint8_t *)(0x280808U))
 #undef DAT_0000689c
-#define DAT_0000689c (*(uint8_t *)(0x689cU))
+#define DAT_0000689c (*(uint8_t *)(0x28089cU))
 #undef DAT_1004be10
 #define DAT_1004be10 (*(int *)(((uintptr_t)pf_module_state + 0x50daU)))
 #undef DAT_1004be14
 #define DAT_1004be14 (*(uint *)(((uintptr_t)pf_module_state + 0x50deU)))
 #undef _DAT_00006800
-#define _DAT_00006800 (*(int *)(0x6800U))
+#define _DAT_00006800 (*(int *)(0x280800U))
 #undef _DAT_00006804
-#define _DAT_00006804 (*(int *)(0x6804U))
+#define _DAT_00006804 (*(int *)(0x280804U))
 #undef _DAT_00006808
-#define _DAT_00006808 (*(uint *)(0x6808U))
+#define _DAT_00006808 (*(uint *)(0x280808U))
 #undef _DAT_0000689c
-#define _DAT_0000689c (*(uint *)(0x689cU))
+#define _DAT_0000689c (*(uint *)(0x28089cU))
 /* Recovered working notes; Pooka's Free Software License.
  * Address: 0x10039e80
  */
@@ -5095,25 +5095,25 @@ void recovered_10039e80(int *param_1)
 #undef _DAT_0000689c
 
 #undef DAT_00006800
-#define DAT_00006800 (*(uint8_t *)(0x6800U))
+#define DAT_00006800 (*(uint8_t *)(0x280800U))
 #undef DAT_00006804
-#define DAT_00006804 (*(uint8_t *)(0x6804U))
+#define DAT_00006804 (*(uint8_t *)(0x280804U))
 #undef DAT_00006808
-#define DAT_00006808 (*(uint8_t *)(0x6808U))
+#define DAT_00006808 (*(uint8_t *)(0x280808U))
 #undef DAT_0000689c
-#define DAT_0000689c (*(uint8_t *)(0x689cU))
+#define DAT_0000689c (*(uint8_t *)(0x28089cU))
 #undef DAT_1004be10
 #define DAT_1004be10 (*(int *)(((uintptr_t)pf_module_state + 0x50daU)))
 #undef DAT_1004be14
 #define DAT_1004be14 (*(uint *)(((uintptr_t)pf_module_state + 0x50deU)))
 #undef _DAT_00006800
-#define _DAT_00006800 (*(int *)(0x6800U))
+#define _DAT_00006800 (*(int *)(0x280800U))
 #undef _DAT_00006804
-#define _DAT_00006804 (*(int *)(0x6804U))
+#define _DAT_00006804 (*(int *)(0x280804U))
 #undef _DAT_00006808
-#define _DAT_00006808 (*(uint *)(0x6808U))
+#define _DAT_00006808 (*(uint *)(0x280808U))
 #undef _DAT_0000689c
-#define _DAT_0000689c (*(uint *)(0x689cU))
+#define _DAT_0000689c (*(uint *)(0x28089cU))
 /* Recovered working notes; Pooka's Free Software License.
  * Address: 0x10039f10
  */
@@ -5696,13 +5696,13 @@ LAB_1003ae26:
 #undef local_31
 
 #undef DAT_00006800
-#define DAT_00006800 (*(uint8_t *)(0x6800U))
+#define DAT_00006800 (*(uint8_t *)(0x280800U))
 #undef DAT_00006804
-#define DAT_00006804 (*(uint8_t *)(0x6804U))
+#define DAT_00006804 (*(uint8_t *)(0x280804U))
 #undef DAT_00006808
-#define DAT_00006808 (*(uint8_t *)(0x6808U))
+#define DAT_00006808 (*(uint8_t *)(0x280808U))
 #undef DAT_00006944
-#define DAT_00006944 (*(uint8_t *)(0x6944U))
+#define DAT_00006944 (*(uint8_t *)(0x280944U))
 #undef DAT_100489c0
 #define DAT_100489c0 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x1c8aU)))
 #undef DAT_100489e8
@@ -5724,13 +5724,13 @@ LAB_1003ae26:
 #undef DAT_1004b6a8
 #define DAT_1004b6a8 (*(char *)(((uintptr_t)pf_module_state + 0x4972U)))
 #undef _DAT_00006800
-#define _DAT_00006800 (*(int *)(0x6800U))
+#define _DAT_00006800 (*(int *)(0x280800U))
 #undef _DAT_00006804
-#define _DAT_00006804 (*(int *)(0x6804U))
+#define _DAT_00006804 (*(int *)(0x280804U))
 #undef _DAT_00006808
-#define _DAT_00006808 (*(uint *)(0x6808U))
+#define _DAT_00006808 (*(uint *)(0x280808U))
 #undef _DAT_00006944
-#define _DAT_00006944 (*(uint *)(0x6944U))
+#define _DAT_00006944 (*(uint *)(0x280944U))
 #undef _DAT_1004b1a8
 #define _DAT_1004b1a8 (*(uint32_t *)(((uintptr_t)pf_module_state + 0x4472U)))
 /* Recovered working notes; Pooka's Free Software License.
@@ -6735,27 +6735,27 @@ int recovered_1003b980(void *stream)
 #undef DAT_1004a954
 
 #undef DAT_00006800
-#define DAT_00006800 (*(uint8_t *)(0x6800U))
+#define DAT_00006800 (*(uint8_t *)(0x280800U))
 #undef DAT_00006804
-#define DAT_00006804 (*(uint8_t *)(0x6804U))
+#define DAT_00006804 (*(uint8_t *)(0x280804U))
 #undef DAT_00006808
-#define DAT_00006808 (*(uint8_t *)(0x6808U))
+#define DAT_00006808 (*(uint8_t *)(0x280808U))
 #undef DAT_00006838
-#define DAT_00006838 (*(uint8_t *)(0x6838U))
+#define DAT_00006838 (*(uint8_t *)(0x280838U))
 #undef DAT_000068d0
-#define DAT_000068d0 (*(uint8_t *)(0x68d0U))
+#define DAT_000068d0 (*(uint8_t *)(0x2808d0U))
 #undef DAT_100489e8
 #define DAT_100489e8 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x1cb2U)))
 #undef _DAT_00006800
-#define _DAT_00006800 (*(int *)(0x6800U))
+#define _DAT_00006800 (*(int *)(0x280800U))
 #undef _DAT_00006804
-#define _DAT_00006804 (*(int *)(0x6804U))
+#define _DAT_00006804 (*(int *)(0x280804U))
 #undef _DAT_00006808
-#define _DAT_00006808 (*(uint *)(0x6808U))
+#define _DAT_00006808 (*(uint *)(0x280808U))
 #undef _DAT_00006838
-#define _DAT_00006838 (*(uint *)(0x6838U))
+#define _DAT_00006838 (*(uint *)(0x280838U))
 #undef _DAT_000068d0
-#define _DAT_000068d0 (*(uint *)(0x68d0U))
+#define _DAT_000068d0 (*(uint *)(0x2808d0U))
 #undef str_100487d9
 #define str_100487d9 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x1aa3U)))
 #undef str_10048e24
@@ -6920,13 +6920,13 @@ LAB_1003bc6a:
 #undef DAT_1004a954
 
 #undef DAT_00006800
-#define DAT_00006800 (*(uint8_t *)(0x6800U))
+#define DAT_00006800 (*(uint8_t *)(0x280800U))
 #undef DAT_00006804
-#define DAT_00006804 (*(uint8_t *)(0x6804U))
+#define DAT_00006804 (*(uint8_t *)(0x280804U))
 #undef DAT_00006808
-#define DAT_00006808 (*(uint8_t *)(0x6808U))
+#define DAT_00006808 (*(uint8_t *)(0x280808U))
 #undef DAT_0000694c
-#define DAT_0000694c (*(uint8_t *)(0x694cU))
+#define DAT_0000694c (*(uint8_t *)(0x28094cU))
 #undef DAT_100489fc
 #define DAT_100489fc (*(uint8_t *)(((uintptr_t)pf_module_state + 0x1cc6U)))
 #undef DAT_10048e34
@@ -6938,13 +6938,13 @@ LAB_1003bc6a:
 #undef DAT_1004c630
 #define DAT_1004c630 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x58faU)))
 #undef _DAT_00006800
-#define _DAT_00006800 (*(int *)(0x6800U))
+#define _DAT_00006800 (*(int *)(0x280800U))
 #undef _DAT_00006804
-#define _DAT_00006804 (*(int *)(0x6804U))
+#define _DAT_00006804 (*(int *)(0x280804U))
 #undef _DAT_00006808
-#define _DAT_00006808 (*(uint *)(0x6808U))
+#define _DAT_00006808 (*(uint *)(0x280808U))
 #undef _DAT_0000694c
-#define _DAT_0000694c (*(uint *)(0x694cU))
+#define _DAT_0000694c (*(uint *)(0x28094cU))
 #define local_238 (*(undefined1 (*)[520])(frame + 24))
 /* Recovered working notes; Pooka's Free Software License.
  * Address: 0x1003bce0
@@ -7065,23 +7065,23 @@ ulong recovered_1003bce0(void *ptr,ulong size,ulong count,void *stream)
 #undef local_238
 
 #undef DAT_00006800
-#define DAT_00006800 (*(uint8_t *)(0x6800U))
+#define DAT_00006800 (*(uint8_t *)(0x280800U))
 #undef DAT_00006804
-#define DAT_00006804 (*(uint8_t *)(0x6804U))
+#define DAT_00006804 (*(uint8_t *)(0x280804U))
 #undef DAT_00006808
-#define DAT_00006808 (*(uint8_t *)(0x6808U))
+#define DAT_00006808 (*(uint8_t *)(0x280808U))
 #undef DAT_00006948
-#define DAT_00006948 (*(uint8_t *)(0x6948U))
+#define DAT_00006948 (*(uint8_t *)(0x280948U))
 #undef DAT_1004a954
 #define DAT_1004a954 (*(uint32_t *)(((uintptr_t)pf_module_state + 0x3c1eU)))
 #undef _DAT_00006800
-#define _DAT_00006800 (*(int *)(0x6800U))
+#define _DAT_00006800 (*(int *)(0x280800U))
 #undef _DAT_00006804
-#define _DAT_00006804 (*(int *)(0x6804U))
+#define _DAT_00006804 (*(int *)(0x280804U))
 #undef _DAT_00006808
-#define _DAT_00006808 (*(uint *)(0x6808U))
+#define _DAT_00006808 (*(uint *)(0x280808U))
 #undef _DAT_00006948
-#define _DAT_00006948 (*(uint *)(0x6948U))
+#define _DAT_00006948 (*(uint *)(0x280948U))
 /* Recovered working notes; Pooka's Free Software License.
  * Address: 0x1003bf70
  */
@@ -7704,23 +7704,23 @@ uint recovered_1003c620(int *param_1,undefined8 in_XMM1_Qa,undefined8 in_XMM2_Qa
 #undef local_9
 
 #undef DAT_00006800
-#define DAT_00006800 (*(uint8_t *)(0x6800U))
+#define DAT_00006800 (*(uint8_t *)(0x280800U))
 #undef DAT_00006804
-#define DAT_00006804 (*(uint8_t *)(0x6804U))
+#define DAT_00006804 (*(uint8_t *)(0x280804U))
 #undef DAT_00006808
-#define DAT_00006808 (*(uint8_t *)(0x6808U))
+#define DAT_00006808 (*(uint8_t *)(0x280808U))
 #undef DAT_0000694c
-#define DAT_0000694c (*(uint8_t *)(0x694cU))
+#define DAT_0000694c (*(uint8_t *)(0x28094cU))
 #undef DAT_100489fc
 #define DAT_100489fc (*(uint8_t *)(((uintptr_t)pf_module_state + 0x1cc6U)))
 #undef _DAT_00006800
-#define _DAT_00006800 (*(int *)(0x6800U))
+#define _DAT_00006800 (*(int *)(0x280800U))
 #undef _DAT_00006804
-#define _DAT_00006804 (*(int *)(0x6804U))
+#define _DAT_00006804 (*(int *)(0x280804U))
 #undef _DAT_00006808
-#define _DAT_00006808 (*(uint *)(0x6808U))
+#define _DAT_00006808 (*(uint *)(0x280808U))
 #undef _DAT_0000694c
-#define _DAT_0000694c (*(uint *)(0x694cU))
+#define _DAT_0000694c (*(uint *)(0x28094cU))
 #define local_a (*(byte (*)[2])(frame + 22))
 /* Recovered working notes; Pooka's Free Software License.
  * Address: 0x1003c690
@@ -8854,29 +8854,29 @@ int recovered_1003d9d0(char *path)
 
 
 #undef DAT_00006800
-#define DAT_00006800 (*(uint8_t *)(0x6800U))
+#define DAT_00006800 (*(uint8_t *)(0x280800U))
 #undef DAT_00006804
-#define DAT_00006804 (*(uint8_t *)(0x6804U))
+#define DAT_00006804 (*(uint8_t *)(0x280804U))
 #undef DAT_00006808
-#define DAT_00006808 (*(uint8_t *)(0x6808U))
+#define DAT_00006808 (*(uint8_t *)(0x280808U))
 #undef DAT_0000683c
-#define DAT_0000683c (*(uint8_t *)(0x683cU))
+#define DAT_0000683c (*(uint8_t *)(0x28083cU))
 #undef DAT_000068d4
-#define DAT_000068d4 (*(uint8_t *)(0x68d4U))
+#define DAT_000068d4 (*(uint8_t *)(0x2808d4U))
 #undef DAT_100489e8
 #define DAT_100489e8 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x1cb2U)))
 #undef DAT_1004a954
 #define DAT_1004a954 (*(uint32_t *)(((uintptr_t)pf_module_state + 0x3c1eU)))
 #undef _DAT_00006800
-#define _DAT_00006800 (*(int *)(0x6800U))
+#define _DAT_00006800 (*(int *)(0x280800U))
 #undef _DAT_00006804
-#define _DAT_00006804 (*(int *)(0x6804U))
+#define _DAT_00006804 (*(int *)(0x280804U))
 #undef _DAT_00006808
-#define _DAT_00006808 (*(uint *)(0x6808U))
+#define _DAT_00006808 (*(uint *)(0x280808U))
 #undef _DAT_0000683c
-#define _DAT_0000683c (*(uint *)(0x683cU))
+#define _DAT_0000683c (*(uint *)(0x28083cU))
 #undef _DAT_000068d4
-#define _DAT_000068d4 (*(uint *)(0x68d4U))
+#define _DAT_000068d4 (*(uint *)(0x2808d4U))
 #undef str_100487d9
 #define str_100487d9 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x1aa3U)))
 #undef str_10048e24
@@ -8993,29 +8993,29 @@ void recovered_1003db60(char *in_RDI,undefined8 *in_R8,undefined8 in_XMM1_Qa,und
 
 
 #undef DAT_00006800
-#define DAT_00006800 (*(uint8_t *)(0x6800U))
+#define DAT_00006800 (*(uint8_t *)(0x280800U))
 #undef DAT_00006804
-#define DAT_00006804 (*(uint8_t *)(0x6804U))
+#define DAT_00006804 (*(uint8_t *)(0x280804U))
 #undef DAT_00006808
-#define DAT_00006808 (*(uint8_t *)(0x6808U))
+#define DAT_00006808 (*(uint8_t *)(0x280808U))
 #undef DAT_00006888
-#define DAT_00006888 (*(uint8_t *)(0x6888U))
+#define DAT_00006888 (*(uint8_t *)(0x280888U))
 #undef DAT_000068d8
-#define DAT_000068d8 (*(uint8_t *)(0x68d8U))
+#define DAT_000068d8 (*(uint8_t *)(0x2808d8U))
 #undef DAT_100489e8
 #define DAT_100489e8 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x1cb2U)))
 #undef DAT_1004a954
 #define DAT_1004a954 (*(uint32_t *)(((uintptr_t)pf_module_state + 0x3c1eU)))
 #undef _DAT_00006800
-#define _DAT_00006800 (*(int *)(0x6800U))
+#define _DAT_00006800 (*(int *)(0x280800U))
 #undef _DAT_00006804
-#define _DAT_00006804 (*(int *)(0x6804U))
+#define _DAT_00006804 (*(int *)(0x280804U))
 #undef _DAT_00006808
-#define _DAT_00006808 (*(uint *)(0x6808U))
+#define _DAT_00006808 (*(uint *)(0x280808U))
 #undef _DAT_00006888
-#define _DAT_00006888 (*(uint *)(0x6888U))
+#define _DAT_00006888 (*(uint *)(0x280888U))
 #undef _DAT_000068d8
-#define _DAT_000068d8 (*(uint *)(0x68d8U))
+#define _DAT_000068d8 (*(uint *)(0x2808d8U))
 #undef str_100487d9
 #define str_100487d9 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x1aa3U)))
 #undef str_10048e24
@@ -9917,27 +9917,27 @@ LAB_1003e6c1:
 #undef DAT_1004a954
 
 #undef DAT_00006800
-#define DAT_00006800 (*(uint8_t *)(0x6800U))
+#define DAT_00006800 (*(uint8_t *)(0x280800U))
 #undef DAT_00006804
-#define DAT_00006804 (*(uint8_t *)(0x6804U))
+#define DAT_00006804 (*(uint8_t *)(0x280804U))
 #undef DAT_00006808
-#define DAT_00006808 (*(uint8_t *)(0x6808U))
+#define DAT_00006808 (*(uint8_t *)(0x280808U))
 #undef DAT_00006834
-#define DAT_00006834 (*(uint8_t *)(0x6834U))
+#define DAT_00006834 (*(uint8_t *)(0x280834U))
 #undef DAT_000068c8
-#define DAT_000068c8 (*(uint8_t *)(0x68c8U))
+#define DAT_000068c8 (*(uint8_t *)(0x2808c8U))
 #undef DAT_100489e8
 #define DAT_100489e8 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x1cb2U)))
 #undef _DAT_00006800
-#define _DAT_00006800 (*(int *)(0x6800U))
+#define _DAT_00006800 (*(int *)(0x280800U))
 #undef _DAT_00006804
-#define _DAT_00006804 (*(int *)(0x6804U))
+#define _DAT_00006804 (*(int *)(0x280804U))
 #undef _DAT_00006808
-#define _DAT_00006808 (*(uint *)(0x6808U))
+#define _DAT_00006808 (*(uint *)(0x280808U))
 #undef _DAT_00006834
-#define _DAT_00006834 (*(uint *)(0x6834U))
+#define _DAT_00006834 (*(uint *)(0x280834U))
 #undef _DAT_000068c8
-#define _DAT_000068c8 (*(uint *)(0x68c8U))
+#define _DAT_000068c8 (*(uint *)(0x2808c8U))
 #undef str_100487d9
 #define str_100487d9 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x1aa3U)))
 #undef str_10048e24
@@ -10025,27 +10025,27 @@ recovered_1003e780(long param_1,char *param_2,long param_3,undefined8 in_XMM0_Qa
 #undef local_128
 
 #undef DAT_00006800
-#define DAT_00006800 (*(uint8_t *)(0x6800U))
+#define DAT_00006800 (*(uint8_t *)(0x280800U))
 #undef DAT_00006804
-#define DAT_00006804 (*(uint8_t *)(0x6804U))
+#define DAT_00006804 (*(uint8_t *)(0x280804U))
 #undef DAT_00006808
-#define DAT_00006808 (*(uint8_t *)(0x6808U))
+#define DAT_00006808 (*(uint8_t *)(0x280808U))
 #undef DAT_00006884
-#define DAT_00006884 (*(uint8_t *)(0x6884U))
+#define DAT_00006884 (*(uint8_t *)(0x280884U))
 #undef DAT_000068cc
-#define DAT_000068cc (*(uint8_t *)(0x68ccU))
+#define DAT_000068cc (*(uint8_t *)(0x2808ccU))
 #undef DAT_100489e8
 #define DAT_100489e8 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x1cb2U)))
 #undef _DAT_00006800
-#define _DAT_00006800 (*(int *)(0x6800U))
+#define _DAT_00006800 (*(int *)(0x280800U))
 #undef _DAT_00006804
-#define _DAT_00006804 (*(int *)(0x6804U))
+#define _DAT_00006804 (*(int *)(0x280804U))
 #undef _DAT_00006808
-#define _DAT_00006808 (*(uint *)(0x6808U))
+#define _DAT_00006808 (*(uint *)(0x280808U))
 #undef _DAT_00006884
-#define _DAT_00006884 (*(uint *)(0x6884U))
+#define _DAT_00006884 (*(uint *)(0x280884U))
 #undef _DAT_000068cc
-#define _DAT_000068cc (*(uint *)(0x68ccU))
+#define _DAT_000068cc (*(uint *)(0x2808ccU))
 #undef str_100487d9
 #define str_100487d9 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x1aa3U)))
 #undef str_10048e24
@@ -10389,29 +10389,29 @@ undefined8 recovered_1003ee00(uint param_1,undefined8 *param_2,undefined8 *in_R8
 #undef str_10048e38
 
 #undef DAT_00006800
-#define DAT_00006800 (*(uint8_t *)(0x6800U))
+#define DAT_00006800 (*(uint8_t *)(0x280800U))
 #undef DAT_00006804
-#define DAT_00006804 (*(uint8_t *)(0x6804U))
+#define DAT_00006804 (*(uint8_t *)(0x280804U))
 #undef DAT_00006808
-#define DAT_00006808 (*(uint8_t *)(0x6808U))
+#define DAT_00006808 (*(uint8_t *)(0x280808U))
 #undef DAT_0000688c
-#define DAT_0000688c (*(uint8_t *)(0x688cU))
+#define DAT_0000688c (*(uint8_t *)(0x28088cU))
 #undef DAT_000068dc
-#define DAT_000068dc (*(uint8_t *)(0x68dcU))
+#define DAT_000068dc (*(uint8_t *)(0x2808dcU))
 #undef DAT_100489e8
 #define DAT_100489e8 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x1cb2U)))
 #undef DAT_1004a954
 #define DAT_1004a954 (*(uint32_t *)(((uintptr_t)pf_module_state + 0x3c1eU)))
 #undef _DAT_00006800
-#define _DAT_00006800 (*(int *)(0x6800U))
+#define _DAT_00006800 (*(int *)(0x280800U))
 #undef _DAT_00006804
-#define _DAT_00006804 (*(int *)(0x6804U))
+#define _DAT_00006804 (*(int *)(0x280804U))
 #undef _DAT_00006808
-#define _DAT_00006808 (*(uint *)(0x6808U))
+#define _DAT_00006808 (*(uint *)(0x280808U))
 #undef _DAT_0000688c
-#define _DAT_0000688c (*(uint *)(0x688cU))
+#define _DAT_0000688c (*(uint *)(0x28088cU))
 #undef _DAT_000068dc
-#define _DAT_000068dc (*(uint *)(0x68dcU))
+#define _DAT_000068dc (*(uint *)(0x2808dcU))
 #undef str_100487d9
 #define str_100487d9 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x1aa3U)))
 #undef str_10048e24
@@ -11609,25 +11609,25 @@ undefined8 recovered_1003fe40(long param_1,undefined8 *in_R8)
 #undef local_a8
 
 #undef DAT_00006800
-#define DAT_00006800 (*(uint8_t *)(0x6800U))
+#define DAT_00006800 (*(uint8_t *)(0x280800U))
 #undef DAT_00006804
-#define DAT_00006804 (*(uint8_t *)(0x6804U))
+#define DAT_00006804 (*(uint8_t *)(0x280804U))
 #undef DAT_00006808
-#define DAT_00006808 (*(uint8_t *)(0x6808U))
+#define DAT_00006808 (*(uint8_t *)(0x280808U))
 #undef DAT_00006954
-#define DAT_00006954 (*(uint8_t *)(0x6954U))
+#define DAT_00006954 (*(uint8_t *)(0x280954U))
 #undef DAT_1004a6d8
 #define DAT_1004a6d8 (*(void * *)(((uintptr_t)pf_module_state + 0x39a2U)))
 #undef DAT_1004a820
 #define DAT_1004a820 (*(void * *)(((uintptr_t)pf_module_state + 0x3aeaU)))
 #undef _DAT_00006800
-#define _DAT_00006800 (*(int *)(0x6800U))
+#define _DAT_00006800 (*(int *)(0x280800U))
 #undef _DAT_00006804
-#define _DAT_00006804 (*(int *)(0x6804U))
+#define _DAT_00006804 (*(int *)(0x280804U))
 #undef _DAT_00006808
-#define _DAT_00006808 (*(uint *)(0x6808U))
+#define _DAT_00006808 (*(uint *)(0x280808U))
 #undef _DAT_00006954
-#define _DAT_00006954 (*(uint *)(0x6954U))
+#define _DAT_00006954 (*(uint *)(0x280954U))
 #define local_228 (*(char (*)[527])(frame + 24))
 #define local_19 (*(undefined1 *)(frame + 551))
 /* Recovered working notes; Pooka's Free Software License.
@@ -11906,25 +11906,25 @@ undefined8 recovered_10040350(long param_1)
 #undef DAT_1004b6e0
 
 #undef DAT_00006800
-#define DAT_00006800 (*(uint8_t *)(0x6800U))
+#define DAT_00006800 (*(uint8_t *)(0x280800U))
 #undef DAT_00006804
-#define DAT_00006804 (*(uint8_t *)(0x6804U))
+#define DAT_00006804 (*(uint8_t *)(0x280804U))
 #undef DAT_00006808
-#define DAT_00006808 (*(uint8_t *)(0x6808U))
+#define DAT_00006808 (*(uint8_t *)(0x280808U))
 #undef DAT_00006830
-#define DAT_00006830 (*(uint8_t *)(0x6830U))
+#define DAT_00006830 (*(uint8_t *)(0x280830U))
 #undef DAT_0000689c
-#define DAT_0000689c (*(uint8_t *)(0x689cU))
+#define DAT_0000689c (*(uint8_t *)(0x28089cU))
 #undef _DAT_00006800
-#define _DAT_00006800 (*(int *)(0x6800U))
+#define _DAT_00006800 (*(int *)(0x280800U))
 #undef _DAT_00006804
-#define _DAT_00006804 (*(int *)(0x6804U))
+#define _DAT_00006804 (*(int *)(0x280804U))
 #undef _DAT_00006808
-#define _DAT_00006808 (*(uint *)(0x6808U))
+#define _DAT_00006808 (*(uint *)(0x280808U))
 #undef _DAT_00006830
-#define _DAT_00006830 (*(uint *)(0x6830U))
+#define _DAT_00006830 (*(uint *)(0x280830U))
 #undef _DAT_0000689c
-#define _DAT_0000689c (*(uint *)(0x689cU))
+#define _DAT_0000689c (*(uint *)(0x28089cU))
 /* Recovered working notes; Pooka's Free Software License.
  * Address: 0x10040390
  */
@@ -11968,25 +11968,25 @@ LAB_100403e0:
 #undef _DAT_0000689c
 
 #undef DAT_00006800
-#define DAT_00006800 (*(uint8_t *)(0x6800U))
+#define DAT_00006800 (*(uint8_t *)(0x280800U))
 #undef DAT_00006804
-#define DAT_00006804 (*(uint8_t *)(0x6804U))
+#define DAT_00006804 (*(uint8_t *)(0x280804U))
 #undef DAT_00006808
-#define DAT_00006808 (*(uint8_t *)(0x6808U))
+#define DAT_00006808 (*(uint8_t *)(0x280808U))
 #undef DAT_00006830
-#define DAT_00006830 (*(uint8_t *)(0x6830U))
+#define DAT_00006830 (*(uint8_t *)(0x280830U))
 #undef DAT_0000689c
-#define DAT_0000689c (*(uint8_t *)(0x689cU))
+#define DAT_0000689c (*(uint8_t *)(0x28089cU))
 #undef _DAT_00006800
-#define _DAT_00006800 (*(int *)(0x6800U))
+#define _DAT_00006800 (*(int *)(0x280800U))
 #undef _DAT_00006804
-#define _DAT_00006804 (*(int *)(0x6804U))
+#define _DAT_00006804 (*(int *)(0x280804U))
 #undef _DAT_00006808
-#define _DAT_00006808 (*(uint *)(0x6808U))
+#define _DAT_00006808 (*(uint *)(0x280808U))
 #undef _DAT_00006830
-#define _DAT_00006830 (*(uint *)(0x6830U))
+#define _DAT_00006830 (*(uint *)(0x280830U))
 #undef _DAT_0000689c
-#define _DAT_0000689c (*(uint *)(0x689cU))
+#define _DAT_0000689c (*(uint *)(0x28089cU))
 /* Recovered working notes; Pooka's Free Software License.
  * Address: 0x10040420
  */
@@ -12030,29 +12030,29 @@ LAB_10040470:
 #undef _DAT_0000689c
 
 #undef DAT_00006800
-#define DAT_00006800 (*(uint8_t *)(0x6800U))
+#define DAT_00006800 (*(uint8_t *)(0x280800U))
 #undef DAT_00006804
-#define DAT_00006804 (*(uint8_t *)(0x6804U))
+#define DAT_00006804 (*(uint8_t *)(0x280804U))
 #undef DAT_00006808
-#define DAT_00006808 (*(uint8_t *)(0x6808U))
+#define DAT_00006808 (*(uint8_t *)(0x280808U))
 #undef DAT_00006830
-#define DAT_00006830 (*(uint8_t *)(0x6830U))
+#define DAT_00006830 (*(uint8_t *)(0x280830U))
 #undef DAT_0000689c
-#define DAT_0000689c (*(uint8_t *)(0x689cU))
+#define DAT_0000689c (*(uint8_t *)(0x28089cU))
 #undef DAT_1004b6d4
 #define DAT_1004b6d4 (*(uint *)(((uintptr_t)pf_module_state + 0x499eU)))
 #undef DAT_1004b6e0
 #define DAT_1004b6e0 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x49aaU)))
 #undef _DAT_00006800
-#define _DAT_00006800 (*(int *)(0x6800U))
+#define _DAT_00006800 (*(int *)(0x280800U))
 #undef _DAT_00006804
-#define _DAT_00006804 (*(int *)(0x6804U))
+#define _DAT_00006804 (*(int *)(0x280804U))
 #undef _DAT_00006808
-#define _DAT_00006808 (*(uint *)(0x6808U))
+#define _DAT_00006808 (*(uint *)(0x280808U))
 #undef _DAT_00006830
-#define _DAT_00006830 (*(uint *)(0x6830U))
+#define _DAT_00006830 (*(uint *)(0x280830U))
 #undef _DAT_0000689c
-#define _DAT_0000689c (*(uint *)(0x689cU))
+#define _DAT_0000689c (*(uint *)(0x28089cU))
 /* Recovered working notes; Pooka's Free Software License.
  * Address: 0x100404b0
  */
@@ -12110,25 +12110,25 @@ LAB_10040530:
 #undef _DAT_0000689c
 
 #undef DAT_00006800
-#define DAT_00006800 (*(uint8_t *)(0x6800U))
+#define DAT_00006800 (*(uint8_t *)(0x280800U))
 #undef DAT_00006804
-#define DAT_00006804 (*(uint8_t *)(0x6804U))
+#define DAT_00006804 (*(uint8_t *)(0x280804U))
 #undef DAT_00006808
-#define DAT_00006808 (*(uint8_t *)(0x6808U))
+#define DAT_00006808 (*(uint8_t *)(0x280808U))
 #undef DAT_00006830
-#define DAT_00006830 (*(uint8_t *)(0x6830U))
+#define DAT_00006830 (*(uint8_t *)(0x280830U))
 #undef DAT_0000689c
-#define DAT_0000689c (*(uint8_t *)(0x689cU))
+#define DAT_0000689c (*(uint8_t *)(0x28089cU))
 #undef _DAT_00006800
-#define _DAT_00006800 (*(int *)(0x6800U))
+#define _DAT_00006800 (*(int *)(0x280800U))
 #undef _DAT_00006804
-#define _DAT_00006804 (*(int *)(0x6804U))
+#define _DAT_00006804 (*(int *)(0x280804U))
 #undef _DAT_00006808
-#define _DAT_00006808 (*(uint *)(0x6808U))
+#define _DAT_00006808 (*(uint *)(0x280808U))
 #undef _DAT_00006830
-#define _DAT_00006830 (*(uint *)(0x6830U))
+#define _DAT_00006830 (*(uint *)(0x280830U))
 #undef _DAT_0000689c
-#define _DAT_0000689c (*(uint *)(0x689cU))
+#define _DAT_0000689c (*(uint *)(0x28089cU))
 /* Recovered working notes; Pooka's Free Software License.
  * Address: 0x10040570
  */
@@ -12283,21 +12283,21 @@ undefined8 recovered_10040680(int param_1)
 #undef DAT_1004a954
 
 #undef DAT_00006800
-#define DAT_00006800 (*(uint8_t *)(0x6800U))
+#define DAT_00006800 (*(uint8_t *)(0x280800U))
 #undef DAT_00006804
-#define DAT_00006804 (*(uint8_t *)(0x6804U))
+#define DAT_00006804 (*(uint8_t *)(0x280804U))
 #undef DAT_00006808
-#define DAT_00006808 (*(uint8_t *)(0x6808U))
+#define DAT_00006808 (*(uint8_t *)(0x280808U))
 #undef DAT_00006944
-#define DAT_00006944 (*(uint8_t *)(0x6944U))
+#define DAT_00006944 (*(uint8_t *)(0x280944U))
 #undef _DAT_00006800
-#define _DAT_00006800 (*(int *)(0x6800U))
+#define _DAT_00006800 (*(int *)(0x280800U))
 #undef _DAT_00006804
-#define _DAT_00006804 (*(int *)(0x6804U))
+#define _DAT_00006804 (*(int *)(0x280804U))
 #undef _DAT_00006808
-#define _DAT_00006808 (*(uint *)(0x6808U))
+#define _DAT_00006808 (*(uint *)(0x280808U))
 #undef _DAT_00006944
-#define _DAT_00006944 (*(uint *)(0x6944U))
+#define _DAT_00006944 (*(uint *)(0x280944U))
 #define local_628 (*(undefined1 (*)[12])(frame + 24))
 #define local_61c (*(undefined4 *)(frame + 36))
 /* Recovered working notes; Pooka's Free Software License.
@@ -12347,23 +12347,23 @@ undefined8 recovered_10040730(void)
 
 
 #undef DAT_00006800
-#define DAT_00006800 (*(uint8_t *)(0x6800U))
+#define DAT_00006800 (*(uint8_t *)(0x280800U))
 #undef DAT_00006804
-#define DAT_00006804 (*(uint8_t *)(0x6804U))
+#define DAT_00006804 (*(uint8_t *)(0x280804U))
 #undef DAT_00006808
-#define DAT_00006808 (*(uint8_t *)(0x6808U))
+#define DAT_00006808 (*(uint8_t *)(0x280808U))
 #undef DAT_00006944
-#define DAT_00006944 (*(uint8_t *)(0x6944U))
+#define DAT_00006944 (*(uint8_t *)(0x280944U))
 #undef DAT_1004a954
 #define DAT_1004a954 (*(uint32_t *)(((uintptr_t)pf_module_state + 0x3c1eU)))
 #undef _DAT_00006800
-#define _DAT_00006800 (*(int *)(0x6800U))
+#define _DAT_00006800 (*(int *)(0x280800U))
 #undef _DAT_00006804
-#define _DAT_00006804 (*(int *)(0x6804U))
+#define _DAT_00006804 (*(int *)(0x280804U))
 #undef _DAT_00006808
-#define _DAT_00006808 (*(uint *)(0x6808U))
+#define _DAT_00006808 (*(uint *)(0x280808U))
 #undef _DAT_00006944
-#define _DAT_00006944 (*(uint *)(0x6944U))
+#define _DAT_00006944 (*(uint *)(0x280944U))
 #define local_630 (*(undefined1 (*)[12])(frame + 16))
 #define local_624 (*(int *)(frame + 28))
 /* Recovered working notes; Pooka's Free Software License.
@@ -12417,21 +12417,21 @@ int recovered_10040740(int param_1)
 #undef local_624
 
 #undef DAT_00006800
-#define DAT_00006800 (*(uint8_t *)(0x6800U))
+#define DAT_00006800 (*(uint8_t *)(0x280800U))
 #undef DAT_00006804
-#define DAT_00006804 (*(uint8_t *)(0x6804U))
+#define DAT_00006804 (*(uint8_t *)(0x280804U))
 #undef DAT_00006808
-#define DAT_00006808 (*(uint8_t *)(0x6808U))
+#define DAT_00006808 (*(uint8_t *)(0x280808U))
 #undef DAT_00006944
-#define DAT_00006944 (*(uint8_t *)(0x6944U))
+#define DAT_00006944 (*(uint8_t *)(0x280944U))
 #undef _DAT_00006800
-#define _DAT_00006800 (*(int *)(0x6800U))
+#define _DAT_00006800 (*(int *)(0x280800U))
 #undef _DAT_00006804
-#define _DAT_00006804 (*(int *)(0x6804U))
+#define _DAT_00006804 (*(int *)(0x280804U))
 #undef _DAT_00006808
-#define _DAT_00006808 (*(uint *)(0x6808U))
+#define _DAT_00006808 (*(uint *)(0x280808U))
 #undef _DAT_00006944
-#define _DAT_00006944 (*(uint *)(0x6944U))
+#define _DAT_00006944 (*(uint *)(0x280944U))
 #define local_628 (*(undefined1 (*)[12])(frame + 24))
 #define local_61c (*(undefined4 *)(frame + 36))
 /* Recovered working notes; Pooka's Free Software License.
@@ -12503,15 +12503,15 @@ void recovered_100408f0(long param_1,long *param_2,undefined8 *in_R8,undefined8 
 
 
 #undef DAT_00006800
-#define DAT_00006800 (*(uint8_t *)(0x6800U))
+#define DAT_00006800 (*(uint8_t *)(0x280800U))
 #undef DAT_00006804
-#define DAT_00006804 (*(uint8_t *)(0x6804U))
+#define DAT_00006804 (*(uint8_t *)(0x280804U))
 #undef DAT_00006808
-#define DAT_00006808 (*(uint8_t *)(0x6808U))
+#define DAT_00006808 (*(uint8_t *)(0x280808U))
 #undef DAT_00006830
-#define DAT_00006830 (*(uint8_t *)(0x6830U))
+#define DAT_00006830 (*(uint8_t *)(0x280830U))
 #undef DAT_0000689c
-#define DAT_0000689c (*(uint8_t *)(0x689cU))
+#define DAT_0000689c (*(uint8_t *)(0x28089cU))
 #undef DAT_100489c0
 #define DAT_100489c0 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x1c8aU)))
 #undef DAT_1004a954
@@ -12521,15 +12521,15 @@ void recovered_100408f0(long param_1,long *param_2,undefined8 *in_R8,undefined8 
 #undef DAT_1004b6e0
 #define DAT_1004b6e0 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x49aaU)))
 #undef _DAT_00006800
-#define _DAT_00006800 (*(int *)(0x6800U))
+#define _DAT_00006800 (*(int *)(0x280800U))
 #undef _DAT_00006804
-#define _DAT_00006804 (*(int *)(0x6804U))
+#define _DAT_00006804 (*(int *)(0x280804U))
 #undef _DAT_00006808
-#define _DAT_00006808 (*(uint *)(0x6808U))
+#define _DAT_00006808 (*(uint *)(0x280808U))
 #undef _DAT_00006830
-#define _DAT_00006830 (*(uint *)(0x6830U))
+#define _DAT_00006830 (*(uint *)(0x280830U))
 #undef _DAT_0000689c
-#define _DAT_0000689c (*(uint *)(0x689cU))
+#define _DAT_0000689c (*(uint *)(0x28089cU))
 #define local_238 (*(char (*)[520])(frame + 24))
 /* Recovered working notes; Pooka's Free Software License.
  * Address: 0x10040900
@@ -12795,21 +12795,21 @@ undefined8 recovered_10040c90(void)
 
 
 #undef DAT_00006800
-#define DAT_00006800 (*(uint8_t *)(0x6800U))
+#define DAT_00006800 (*(uint8_t *)(0x280800U))
 #undef DAT_00006804
-#define DAT_00006804 (*(uint8_t *)(0x6804U))
+#define DAT_00006804 (*(uint8_t *)(0x280804U))
 #undef DAT_00006808
-#define DAT_00006808 (*(uint8_t *)(0x6808U))
+#define DAT_00006808 (*(uint8_t *)(0x280808U))
 #undef DAT_0000689c
-#define DAT_0000689c (*(uint8_t *)(0x689cU))
+#define DAT_0000689c (*(uint8_t *)(0x28089cU))
 #undef _DAT_00006800
-#define _DAT_00006800 (*(int *)(0x6800U))
+#define _DAT_00006800 (*(int *)(0x280800U))
 #undef _DAT_00006804
-#define _DAT_00006804 (*(int *)(0x6804U))
+#define _DAT_00006804 (*(int *)(0x280804U))
 #undef _DAT_00006808
-#define _DAT_00006808 (*(uint *)(0x6808U))
+#define _DAT_00006808 (*(uint *)(0x280808U))
 #undef _DAT_0000689c
-#define _DAT_0000689c (*(uint *)(0x689cU))
+#define _DAT_0000689c (*(uint *)(0x28089cU))
 /* Recovered working notes; Pooka's Free Software License.
  * Address: 0x10040ca0
  */
@@ -12838,21 +12838,21 @@ undefined8 recovered_10040ca0(void)
 #undef _DAT_0000689c
 
 #undef DAT_00006800
-#define DAT_00006800 (*(uint8_t *)(0x6800U))
+#define DAT_00006800 (*(uint8_t *)(0x280800U))
 #undef DAT_00006804
-#define DAT_00006804 (*(uint8_t *)(0x6804U))
+#define DAT_00006804 (*(uint8_t *)(0x280804U))
 #undef DAT_00006808
-#define DAT_00006808 (*(uint8_t *)(0x6808U))
+#define DAT_00006808 (*(uint8_t *)(0x280808U))
 #undef DAT_0000689c
-#define DAT_0000689c (*(uint8_t *)(0x689cU))
+#define DAT_0000689c (*(uint8_t *)(0x28089cU))
 #undef _DAT_00006800
-#define _DAT_00006800 (*(int *)(0x6800U))
+#define _DAT_00006800 (*(int *)(0x280800U))
 #undef _DAT_00006804
-#define _DAT_00006804 (*(int *)(0x6804U))
+#define _DAT_00006804 (*(int *)(0x280804U))
 #undef _DAT_00006808
-#define _DAT_00006808 (*(uint *)(0x6808U))
+#define _DAT_00006808 (*(uint *)(0x280808U))
 #undef _DAT_0000689c
-#define _DAT_0000689c (*(uint *)(0x689cU))
+#define _DAT_0000689c (*(uint *)(0x28089cU))
 /* Recovered working notes; Pooka's Free Software License.
  * Address: 0x10040cf0
  */
@@ -12881,21 +12881,21 @@ undefined8 recovered_10040cf0(void)
 #undef _DAT_0000689c
 
 #undef DAT_00006800
-#define DAT_00006800 (*(uint8_t *)(0x6800U))
+#define DAT_00006800 (*(uint8_t *)(0x280800U))
 #undef DAT_00006804
-#define DAT_00006804 (*(uint8_t *)(0x6804U))
+#define DAT_00006804 (*(uint8_t *)(0x280804U))
 #undef DAT_00006808
-#define DAT_00006808 (*(uint8_t *)(0x6808U))
+#define DAT_00006808 (*(uint8_t *)(0x280808U))
 #undef DAT_0000689c
-#define DAT_0000689c (*(uint8_t *)(0x689cU))
+#define DAT_0000689c (*(uint8_t *)(0x28089cU))
 #undef _DAT_00006800
-#define _DAT_00006800 (*(int *)(0x6800U))
+#define _DAT_00006800 (*(int *)(0x280800U))
 #undef _DAT_00006804
-#define _DAT_00006804 (*(int *)(0x6804U))
+#define _DAT_00006804 (*(int *)(0x280804U))
 #undef _DAT_00006808
-#define _DAT_00006808 (*(uint *)(0x6808U))
+#define _DAT_00006808 (*(uint *)(0x280808U))
 #undef _DAT_0000689c
-#define _DAT_0000689c (*(uint *)(0x689cU))
+#define _DAT_0000689c (*(uint *)(0x28089cU))
 /* Recovered working notes; Pooka's Free Software License.
  * Address: 0x10040d40
  */
@@ -13116,21 +13116,21 @@ undefined8 recovered_10040f40(undefined8 param_1,long param_2)
 #undef DAT_1004a954
 
 #undef DAT_00006800
-#define DAT_00006800 (*(uint8_t *)(0x6800U))
+#define DAT_00006800 (*(uint8_t *)(0x280800U))
 #undef DAT_00006804
-#define DAT_00006804 (*(uint8_t *)(0x6804U))
+#define DAT_00006804 (*(uint8_t *)(0x280804U))
 #undef DAT_00006808
-#define DAT_00006808 (*(uint8_t *)(0x6808U))
+#define DAT_00006808 (*(uint8_t *)(0x280808U))
 #undef DAT_0000689c
-#define DAT_0000689c (*(uint8_t *)(0x689cU))
+#define DAT_0000689c (*(uint8_t *)(0x28089cU))
 #undef _DAT_00006800
-#define _DAT_00006800 (*(int *)(0x6800U))
+#define _DAT_00006800 (*(int *)(0x280800U))
 #undef _DAT_00006804
-#define _DAT_00006804 (*(int *)(0x6804U))
+#define _DAT_00006804 (*(int *)(0x280804U))
 #undef _DAT_00006808
-#define _DAT_00006808 (*(uint *)(0x6808U))
+#define _DAT_00006808 (*(uint *)(0x280808U))
 #undef _DAT_0000689c
-#define _DAT_0000689c (*(uint *)(0x689cU))
+#define _DAT_0000689c (*(uint *)(0x28089cU))
 /* Recovered working notes; Pooka's Free Software License.
  * Address: 0x10040f80
  */
@@ -13490,23 +13490,23 @@ undefined8 recovered_10041320(void)
 
 
 #undef DAT_00006800
-#define DAT_00006800 (*(uint8_t *)(0x6800U))
+#define DAT_00006800 (*(uint8_t *)(0x280800U))
 #undef DAT_00006804
-#define DAT_00006804 (*(uint8_t *)(0x6804U))
+#define DAT_00006804 (*(uint8_t *)(0x280804U))
 #undef DAT_00006808
-#define DAT_00006808 (*(uint8_t *)(0x6808U))
+#define DAT_00006808 (*(uint8_t *)(0x280808U))
 #undef DAT_00006944
-#define DAT_00006944 (*(uint8_t *)(0x6944U))
+#define DAT_00006944 (*(uint8_t *)(0x280944U))
 #undef DAT_1004a954
 #define DAT_1004a954 (*(uint32_t *)(((uintptr_t)pf_module_state + 0x3c1eU)))
 #undef _DAT_00006800
-#define _DAT_00006800 (*(int *)(0x6800U))
+#define _DAT_00006800 (*(int *)(0x280800U))
 #undef _DAT_00006804
-#define _DAT_00006804 (*(int *)(0x6804U))
+#define _DAT_00006804 (*(int *)(0x280804U))
 #undef _DAT_00006808
-#define _DAT_00006808 (*(uint *)(0x6808U))
+#define _DAT_00006808 (*(uint *)(0x280808U))
 #undef _DAT_00006944
-#define _DAT_00006944 (*(uint *)(0x6944U))
+#define _DAT_00006944 (*(uint *)(0x280944U))
 #define local_630 (*(undefined1 (*)[12])(frame + 16))
 #define local_624 (*(int *)(frame + 28))
 /* Recovered working notes; Pooka's Free Software License.
@@ -14592,21 +14592,21 @@ undefined8 recovered_10041e10(void)
 
 
 #undef DAT_00006800
-#define DAT_00006800 (*(uint8_t *)(0x6800U))
+#define DAT_00006800 (*(uint8_t *)(0x280800U))
 #undef DAT_00006804
-#define DAT_00006804 (*(uint8_t *)(0x6804U))
+#define DAT_00006804 (*(uint8_t *)(0x280804U))
 #undef DAT_00006808
-#define DAT_00006808 (*(uint8_t *)(0x6808U))
+#define DAT_00006808 (*(uint8_t *)(0x280808U))
 #undef DAT_00006944
-#define DAT_00006944 (*(uint8_t *)(0x6944U))
+#define DAT_00006944 (*(uint8_t *)(0x280944U))
 #undef _DAT_00006800
-#define _DAT_00006800 (*(int *)(0x6800U))
+#define _DAT_00006800 (*(int *)(0x280800U))
 #undef _DAT_00006804
-#define _DAT_00006804 (*(int *)(0x6804U))
+#define _DAT_00006804 (*(int *)(0x280804U))
 #undef _DAT_00006808
-#define _DAT_00006808 (*(uint *)(0x6808U))
+#define _DAT_00006808 (*(uint *)(0x280808U))
 #undef _DAT_00006944
-#define _DAT_00006944 (*(uint *)(0x6944U))
+#define _DAT_00006944 (*(uint *)(0x280944U))
 #define local_628 (*(undefined1 (*)[12])(frame + 24))
 #define local_61c (*(int *)(frame + 36))
 /* Recovered working notes; Pooka's Free Software License.
@@ -14725,13 +14725,13 @@ undefined8 recovered_10041f10(void)
 
 
 #undef DAT_00006800
-#define DAT_00006800 (*(uint8_t *)(0x6800U))
+#define DAT_00006800 (*(uint8_t *)(0x280800U))
 #undef DAT_00006804
-#define DAT_00006804 (*(uint8_t *)(0x6804U))
+#define DAT_00006804 (*(uint8_t *)(0x280804U))
 #undef DAT_00006808
-#define DAT_00006808 (*(uint8_t *)(0x6808U))
+#define DAT_00006808 (*(uint8_t *)(0x280808U))
 #undef DAT_00006954
-#define DAT_00006954 (*(uint8_t *)(0x6954U))
+#define DAT_00006954 (*(uint8_t *)(0x280954U))
 #undef DAT_100489c0
 #define DAT_100489c0 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x1c8aU)))
 #undef DAT_1004a6d8
@@ -14741,13 +14741,13 @@ undefined8 recovered_10041f10(void)
 #undef DAT_1004a950
 #define DAT_1004a950 (*(int *)(((uintptr_t)pf_module_state + 0x3c1aU)))
 #undef _DAT_00006800
-#define _DAT_00006800 (*(int *)(0x6800U))
+#define _DAT_00006800 (*(int *)(0x280800U))
 #undef _DAT_00006804
-#define _DAT_00006804 (*(int *)(0x6804U))
+#define _DAT_00006804 (*(int *)(0x280804U))
 #undef _DAT_00006808
-#define _DAT_00006808 (*(uint *)(0x6808U))
+#define _DAT_00006808 (*(uint *)(0x280808U))
 #undef _DAT_00006954
-#define _DAT_00006954 (*(uint *)(0x6954U))
+#define _DAT_00006954 (*(uint *)(0x280954U))
 #define local_448 (*(char (*)[512])(frame + 24))
 #define local_248 (*(char (*)[520])(frame + 536))
 #define local_40 (*(int * *)(frame + 1056))
@@ -20276,21 +20276,21 @@ int recovered_10045c10(int value)
 
 
 #undef DAT_00006800
-#define DAT_00006800 (*(uint8_t *)(0x6800U))
+#define DAT_00006800 (*(uint8_t *)(0x280800U))
 #undef DAT_00006804
-#define DAT_00006804 (*(uint8_t *)(0x6804U))
+#define DAT_00006804 (*(uint8_t *)(0x280804U))
 #undef DAT_00006808
-#define DAT_00006808 (*(uint8_t *)(0x6808U))
+#define DAT_00006808 (*(uint8_t *)(0x280808U))
 #undef DAT_00006968
-#define DAT_00006968 (*(uint8_t *)(0x6968U))
+#define DAT_00006968 (*(uint8_t *)(0x280968U))
 #undef _DAT_00006800
-#define _DAT_00006800 (*(int *)(0x6800U))
+#define _DAT_00006800 (*(int *)(0x280800U))
 #undef _DAT_00006804
-#define _DAT_00006804 (*(int *)(0x6804U))
+#define _DAT_00006804 (*(int *)(0x280804U))
 #undef _DAT_00006808
-#define _DAT_00006808 (*(uint *)(0x6808U))
+#define _DAT_00006808 (*(uint *)(0x280808U))
 #undef _DAT_00006968
-#define _DAT_00006968 (*(uint *)(0x6968U))
+#define _DAT_00006968 (*(uint *)(0x280968U))
 #define local_20 (*(undefined1 (*)[16])(frame + 16))
 #define local_10 (*(uint *)(frame + 32))
 /* Recovered working notes; Pooka's Free Software License.

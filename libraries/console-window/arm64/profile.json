@@ -1,321 +1,338 @@
 {
   "module": "PermafrostWindow",
   "architecture": "arm64",
-  "version": "1.0",
+  "version": "1.1",
   "install_name": "/lib/PermafrostWindow.dylib",
   "functions": {
     "0x610": "recovered_10000610",
-    "0x61c": "recovered_1000061c",
-    "0x8a0": "recovered_100008a0",
-    "0x8ec": "recovered_100008ec",
-    "0x92c": "recovered_1000092c",
-    "0x968": "recovered_10000968",
-    "0x998": "recovered_10000998",
-    "0xa70": "recovered_10000a70",
-    "0xab4": "recovered_10000ab4",
-    "0xb00": "recovered_10000b00",
-    "0xb50": "recovered_10000b50",
-    "0xb58": "recovered_10000b58",
-    "0xbb8": "recovered_10000bb8",
-    "0xbd8": "recovered_10000bd8",
-    "0xc18": "recovered_10000c18",
-    "0xc64": "recovered_10000c64",
-    "0xc6c": "recovered_10000c6c",
-    "0xc78": "recovered_10000c78",
-    "0xcbc": "recovered_10000cbc",
-    "0xd00": "recovered_10000d00",
-    "0xd4c": "recovered_10000d4c",
-    "0xe24": "recovered_10000e24",
-    "0xf38": "recovered_10000f38",
-    "0xfd0": "recovered_10000fd0",
-    "0xfd4": "recovered_10000fd4",
-    "0xfd8": "recovered_10000fd8",
-    "0x1144": "recovered_10001144",
-    "0x1174": "recovered_10001174",
-    "0x1184": "recovered_10001184",
-    "0x1194": "recovered_10001194",
-    "0x11a8": "recovered_100011a8",
-    "0x11c4": "recovered_100011c4",
-    "0x11d4": "recovered_100011d4",
-    "0x11e4": "recovered_100011e4",
-    "0x11f8": "recovered_100011f8",
-    "0x120c": "recovered_1000120c",
-    "0x1230": "recovered_10001230",
-    "0x1258": "recovered_10001258",
-    "0x125c": "recovered_1000125c",
-    "0x1274": "recovered_10001274",
-    "0x12b0": "recovered_100012b0",
-    "0x12d8": "recovered_100012d8",
-    "0x1320": "recovered_10001320",
-    "0x1360": "recovered_10001360",
-    "0x139c": "recovered_1000139c",
+    "0x63c": "recovered_1000063c",
+    "0x674": "recovered_10000674",
+    "0x8f8": "recovered_100008f8",
+    "0x934": "recovered_10000934",
+    "0xb30": "recovered_10000b30",
+    "0xb6c": "recovered_10000b6c",
+    "0xbcc": "recovered_10000bcc",
+    "0xc20": "recovered_10000c20",
+    "0xc70": "recovered_10000c70",
+    "0xcb4": "recovered_10000cb4",
+    "0xce0": "recovered_10000ce0",
+    "0xe9c": "recovered_10000e9c",
+    "0xed4": "recovered_10000ed4",
+    "0xf18": "recovered_10000f18",
+    "0xf40": "recovered_10000f40",
+    "0xfb4": "recovered_10000fb4",
+    "0x115c": "recovered_1000115c",
+    "0x11a0": "recovered_100011a0",
+    "0x11ec": "recovered_100011ec",
+    "0x123c": "recovered_1000123c",
+    "0x1244": "recovered_10001244",
+    "0x12a4": "recovered_100012a4",
+    "0x12c4": "recovered_100012c4",
+    "0x1304": "recovered_10001304",
+    "0x1350": "recovered_10001350",
+    "0x1358": "recovered_10001358",
+    "0x1364": "recovered_10001364",
     "0x13a8": "recovered_100013a8",
-    "0x13b4": "recovered_100013b4",
-    "0x142c": "recovered_1000142c",
-    "0x1460": "recovered_10001460",
-    "0x14d4": "recovered_100014d4",
-    "0x14f8": "recovered_100014f8",
-    "0x1558": "recovered_10001558",
-    "0x1574": "recovered_10001574",
-    "0x15a0": "recovered_100015a0",
-    "0x15dc": "recovered_100015dc",
-    "0x1688": "recovered_10001688",
-    "0x169c": "recovered_1000169c",
-    "0x16f0": "recovered_100016f0",
-    "0x1734": "recovered_10001734",
-    "0x1780": "recovered_10001780",
-    "0x1790": "recovered_10001790",
-    "0x17f0": "recovered_100017f0",
-    "0x1840": "recovered_10001840",
-    "0x1868": "recovered_10001868",
-    "0x188c": "recovered_1000188c",
-    "0x18c0": "recovered_100018c0",
+    "0x13e8": "recovered_100013e8",
+    "0x1434": "recovered_10001434",
+    "0x150c": "recovered_1000150c",
+    "0x1620": "recovered_10001620",
+    "0x16b8": "recovered_100016b8",
+    "0x16bc": "recovered_100016bc",
+    "0x16c0": "recovered_100016c0",
+    "0x16e4": "recovered_100016e4",
+    "0x184c": "recovered_1000184c",
+    "0x1878": "recovered_10001878",
+    "0x1888": "recovered_10001888",
+    "0x1898": "recovered_10001898",
+    "0x18ac": "recovered_100018ac",
+    "0x18c8": "recovered_100018c8",
     "0x18d8": "recovered_100018d8",
-    "0x18f0": "recovered_100018f0",
-    "0x190c": "recovered_1000190c",
-    "0x1930": "recovered_10001930",
-    "0x1948": "recovered_10001948",
-    "0x1970": "recovered_10001970",
-    "0x1988": "recovered_10001988",
-    "0x19a0": "recovered_100019a0",
-    "0x19b8": "recovered_100019b8",
-    "0x19cc": "recovered_100019cc",
-    "0x19e4": "recovered_100019e4",
-    "0x19fc": "recovered_100019fc",
-    "0x1a0c": "recovered_10001a0c",
-    "0x1b10": "recovered_10001b10",
-    "0x1b40": "recovered_10001b40",
-    "0x1c64": "recovered_10001c64",
-    "0x1df4": "recovered_10001df4",
-    "0x1e0c": "recovered_10001e0c",
-    "0x2334": "recovered_10002334",
-    "0x2370": "recovered_10002370",
-    "0x23c0": "recovered_100023c0",
-    "0x2464": "recovered_10002464",
-    "0x248c": "recovered_1000248c",
-    "0x2514": "recovered_10002514",
-    "0x2584": "recovered_10002584",
-    "0x26cc": "recovered_100026cc",
-    "0x2784": "recovered_10002784",
-    "0x2810": "recovered_10002810",
-    "0x2818": "recovered_10002818",
-    "0x2820": "recovered_10002820",
-    "0x2884": "recovered_10002884",
-    "0x28a8": "recovered_100028a8",
-    "0x28d4": "recovered_100028d4",
-    "0x28f8": "recovered_100028f8",
-    "0x2970": "recovered_10002970",
-    "0x2974": "recovered_10002974",
-    "0x2978": "recovered_10002978",
-    "0x2980": "recovered_10002980",
-    "0x2bbc": "recovered_10002bbc",
-    "0x2c0c": "recovered_10002c0c",
-    "0x2c94": "recovered_10002c94",
-    "0x2cc8": "recovered_10002cc8",
-    "0x2d0c": "recovered_10002d0c",
-    "0x2e40": "recovered_10002e40",
-    "0x2f24": "recovered_10002f24",
-    "0x3034": "recovered_10003034",
-    "0x30c8": "recovered_100030c8",
-    "0x30ec": "recovered_100030ec",
-    "0x3160": "recovered_10003160",
-    "0x316c": "recovered_1000316c",
+    "0x18e8": "recovered_100018e8",
+    "0x18fc": "recovered_100018fc",
+    "0x1910": "recovered_10001910",
+    "0x1934": "recovered_10001934",
+    "0x195c": "recovered_1000195c",
+    "0x1960": "recovered_10001960",
+    "0x1978": "recovered_10001978",
+    "0x19b4": "recovered_100019b4",
+    "0x19dc": "recovered_100019dc",
+    "0x1a1c": "recovered_10001a1c",
+    "0x1a5c": "recovered_10001a5c",
+    "0x1a9c": "recovered_10001a9c",
+    "0x1ad8": "recovered_10001ad8",
+    "0x1ae4": "recovered_10001ae4",
+    "0x1af0": "recovered_10001af0",
+    "0x1b68": "recovered_10001b68",
+    "0x1b9c": "recovered_10001b9c",
+    "0x1c10": "recovered_10001c10",
+    "0x1c34": "recovered_10001c34",
+    "0x1c94": "recovered_10001c94",
+    "0x1cb0": "recovered_10001cb0",
+    "0x1cdc": "recovered_10001cdc",
+    "0x1d18": "recovered_10001d18",
+    "0x1dc4": "recovered_10001dc4",
+    "0x1dd8": "recovered_10001dd8",
+    "0x1e2c": "recovered_10001e2c",
+    "0x1e70": "recovered_10001e70",
+    "0x1ebc": "recovered_10001ebc",
+    "0x1ecc": "recovered_10001ecc",
+    "0x1f2c": "recovered_10001f2c",
+    "0x1f7c": "recovered_10001f7c",
+    "0x1fa4": "recovered_10001fa4",
+    "0x1fc8": "recovered_10001fc8",
+    "0x1ffc": "recovered_10001ffc",
+    "0x2014": "recovered_10002014",
+    "0x202c": "recovered_1000202c",
+    "0x2048": "recovered_10002048",
+    "0x206c": "recovered_1000206c",
+    "0x2084": "recovered_10002084",
+    "0x20ac": "recovered_100020ac",
+    "0x20c4": "recovered_100020c4",
+    "0x20dc": "recovered_100020dc",
+    "0x20f4": "recovered_100020f4",
+    "0x2108": "recovered_10002108",
+    "0x2120": "recovered_10002120",
+    "0x2138": "recovered_10002138",
+    "0x2148": "recovered_10002148",
+    "0x224c": "recovered_1000224c",
+    "0x227c": "recovered_1000227c",
+    "0x23a0": "recovered_100023a0",
+    "0x2530": "recovered_10002530",
+    "0x2548": "recovered_10002548",
+    "0x2aec": "recovered_10002aec",
+    "0x2b28": "recovered_10002b28",
+    "0x2bc8": "recovered_10002bc8",
+    "0x2c14": "recovered_10002c14",
+    "0x2c3c": "recovered_10002c3c",
+    "0x2cc0": "recovered_10002cc0",
+    "0x2d40": "recovered_10002d40",
+    "0x2d90": "recovered_10002d90",
+    "0x2de4": "recovered_10002de4",
+    "0x2e04": "recovered_10002e04",
+    "0x2e8c": "recovered_10002e8c",
+    "0x3024": "recovered_10003024",
+    "0x30dc": "recovered_100030dc",
+    "0x3168": "recovered_10003168",
+    "0x3170": "recovered_10003170",
     "0x3178": "recovered_10003178",
-    "0x318c": "recovered_1000318c",
-    "0x31b0": "recovered_100031b0",
-    "0x31e8": "recovered_100031e8",
+    "0x31dc": "recovered_100031dc",
+    "0x3200": "recovered_10003200",
     "0x322c": "recovered_1000322c",
+    "0x3250": "recovered_10003250",
     "0x32c8": "recovered_100032c8",
-    "0x3328": "recovered_10003328",
-    "0x33c8": "recovered_100033c8",
-    "0x33f4": "recovered_100033f4",
-    "0x33f8": "recovered_100033f8",
-    "0x33fc": "recovered_100033fc",
-    "0x3400": "recovered_10003400",
-    "0x3404": "recovered_10003404",
-    "0x3408": "recovered_10003408",
-    "0x342c": "recovered_1000342c",
-    "0x345c": "recovered_1000345c",
-    "0x34fc": "recovered_100034fc",
-    "0x3500": "recovered_10003500",
-    "0x3504": "recovered_10003504",
-    "0x3518": "recovered_10003518",
-    "0x35e4": "recovered_100035e4",
-    "0x35f8": "recovered_100035f8",
-    "0x3634": "recovered_10003634",
-    "0x3678": "recovered_10003678",
-    "0x368c": "recovered_1000368c",
-    "0x3694": "recovered_10003694",
-    "0x36a4": "recovered_100036a4",
-    "0x36c4": "recovered_100036c4",
-    "0x36f4": "recovered_100036f4",
-    "0x36f8": "recovered_100036f8",
-    "0x3710": "recovered_10003710",
-    "0x3728": "recovered_10003728",
-    "0x3740": "recovered_10003740",
-    "0x3758": "recovered_10003758",
-    "0x3760": "recovered_10003760",
-    "0x3770": "recovered_10003770",
-    "0x3780": "recovered_10003780",
-    "0x3784": "recovered_10003784",
-    "0x37cc": "recovered_100037cc",
-    "0x37dc": "recovered_100037dc",
-    "0x37e4": "recovered_100037e4",
-    "0x383c": "recovered_1000383c",
-    "0x385c": "recovered_1000385c",
-    "0x38c0": "recovered_100038c0",
-    "0x38f0": "recovered_100038f0",
-    "0x3904": "recovered_10003904",
-    "0x3930": "recovered_10003930",
-    "0x393c": "recovered_1000393c",
-    "0x3948": "recovered_10003948",
-    "0x3968": "recovered_10003968",
-    "0x3a04": "recovered_10003a04",
-    "0x3a10": "recovered_10003a10",
-    "0x3a18": "recovered_10003a18",
-    "0x3a24": "recovered_10003a24",
-    "0x3a64": "recovered_10003a64",
-    "0x3af0": "recovered_10003af0",
-    "0x3af4": "recovered_10003af4",
-    "0x3afc": "recovered_10003afc",
-    "0x3b0c": "recovered_10003b0c",
-    "0x3b44": "recovered_10003b44",
-    "0x3b60": "recovered_10003b60",
-    "0x3b78": "recovered_10003b78",
-    "0x3b90": "recovered_10003b90",
-    "0x3ba8": "recovered_10003ba8",
-    "0x3bc0": "recovered_10003bc0",
+    "0x32cc": "recovered_100032cc",
+    "0x32d0": "recovered_100032d0",
+    "0x32d8": "recovered_100032d8",
+    "0x3514": "recovered_10003514",
+    "0x3564": "recovered_10003564",
+    "0x35ec": "recovered_100035ec",
+    "0x3620": "recovered_10003620",
+    "0x3664": "recovered_10003664",
+    "0x3798": "recovered_10003798",
+    "0x387c": "recovered_1000387c",
+    "0x398c": "recovered_1000398c",
+    "0x3a20": "recovered_10003a20",
+    "0x3a44": "recovered_10003a44",
+    "0x3ab8": "recovered_10003ab8",
+    "0x3ac4": "recovered_10003ac4",
+    "0x3ad0": "recovered_10003ad0",
+    "0x3ae4": "recovered_10003ae4",
+    "0x3b08": "recovered_10003b08",
+    "0x3b40": "recovered_10003b40",
+    "0x3b84": "recovered_10003b84",
+    "0x3c20": "recovered_10003c20",
     "0x3c80": "recovered_10003c80",
-    "0x3c9c": "recovered_10003c9c",
-    "0x3ca0": "recovered_10003ca0",
-    "0x3cb0": "recovered_10003cb0",
-    "0x3cfc": "recovered_10003cfc",
-    "0x3e40": "recovered_10003e40",
-    "0x3e44": "recovered_10003e44",
-    "0x401c": "recovered_1000401c",
-    "0x4110": "recovered_10004110",
-    "0x4148": "recovered_10004148",
-    "0x4174": "recovered_10004174",
-    "0x41ec": "recovered_100041ec",
-    "0x42ec": "recovered_100042ec",
-    "0x4328": "recovered_10004328",
-    "0x4330": "recovered_10004330",
-    "0x4560": "recovered_10004560",
-    "0x49d8": "recovered_100049d8",
-    "0x49e8": "recovered_100049e8",
-    "0x4a60": "recovered_10004a60",
-    "0x4ae4": "recovered_10004ae4",
-    "0x4b18": "recovered_10004b18",
-    "0x4b60": "recovered_10004b60",
-    "0x4b90": "recovered_10004b90",
-    "0x4bac": "recovered_10004bac",
-    "0x4c1c": "recovered_10004c1c",
-    "0x4c30": "recovered_10004c30",
-    "0x4c64": "recovered_10004c64",
-    "0x502c": "recovered_1000502c",
-    "0x5044": "recovered_10005044",
-    "0x5064": "recovered_10005064",
-    "0x50e4": "recovered_100050e4",
-    "0x511c": "recovered_1000511c",
-    "0x513c": "recovered_1000513c",
-    "0x52b8": "recovered_100052b8",
-    "0x52bc": "recovered_100052bc",
-    "0x52c0": "recovered_100052c0",
-    "0x52c4": "recovered_100052c4",
-    "0x52c8": "recovered_100052c8",
-    "0x52cc": "recovered_100052cc",
-    "0x52d0": "recovered_100052d0",
-    "0x5604": "recovered_10005604",
-    "0x5658": "recovered_10005658",
-    "0x5670": "recovered_10005670",
-    "0x56b8": "recovered_100056b8",
-    "0x56e0": "recovered_100056e0",
-    "0x57c8": "recovered_100057c8",
-    "0x57ec": "recovered_100057ec",
-    "0x5838": "recovered_10005838",
-    "0x5870": "recovered_10005870",
-    "0x58e8": "recovered_100058e8",
-    "0x591c": "recovered_1000591c",
-    "0x5938": "recovered_10005938",
-    "0x59a4": "recovered_100059a4",
-    "0x59d4": "recovered_100059d4",
-    "0x5a14": "recovered_10005a14",
-    "0x5a3c": "recovered_10005a3c",
-    "0x5a88": "recovered_10005a88",
-    "0x5ac0": "recovered_10005ac0",
-    "0x5afc": "recovered_10005afc",
-    "0x5b4c": "recovered_10005b4c",
-    "0x5b88": "recovered_10005b88",
-    "0x5bec": "recovered_10005bec",
-    "0x5c04": "recovered_10005c04",
-    "0x5c38": "recovered_10005c38",
-    "0x5c70": "recovered_10005c70",
-    "0x5ce4": "recovered_10005ce4",
-    "0x5d78": "recovered_10005d78",
-    "0x5d8c": "recovered_10005d8c",
-    "0x5e70": "recovered_10005e70",
-    "0x5e8c": "recovered_10005e8c",
-    "0x5eb8": "recovered_10005eb8",
-    "0x5f0c": "recovered_10005f0c",
-    "0x5f50": "recovered_10005f50",
-    "0x5fd4": "recovered_10005fd4",
-    "0x603c": "recovered_1000603c",
-    "0x60b0": "recovered_100060b0",
-    "0x60bc": "recovered_100060bc",
-    "0x60e8": "recovered_100060e8"
+    "0x3d20": "recovered_10003d20",
+    "0x3d4c": "recovered_10003d4c",
+    "0x3d50": "recovered_10003d50",
+    "0x3d54": "recovered_10003d54",
+    "0x3d58": "recovered_10003d58",
+    "0x3d5c": "recovered_10003d5c",
+    "0x3d60": "recovered_10003d60",
+    "0x3d90": "recovered_10003d90",
+    "0x3e30": "recovered_10003e30",
+    "0x3e34": "recovered_10003e34",
+    "0x3e38": "recovered_10003e38",
+    "0x3e4c": "recovered_10003e4c",
+    "0x3f18": "recovered_10003f18",
+    "0x3f2c": "recovered_10003f2c",
+    "0x3f88": "recovered_10003f88",
+    "0x3fec": "recovered_10003fec",
+    "0x4000": "recovered_10004000",
+    "0x4008": "recovered_10004008",
+    "0x4018": "recovered_10004018",
+    "0x4044": "recovered_10004044",
+    "0x4074": "recovered_10004074",
+    "0x4078": "recovered_10004078",
+    "0x4090": "recovered_10004090",
+    "0x40a8": "recovered_100040a8",
+    "0x40c0": "recovered_100040c0",
+    "0x40d8": "recovered_100040d8",
+    "0x40e0": "recovered_100040e0",
+    "0x40f0": "recovered_100040f0",
+    "0x4100": "recovered_10004100",
+    "0x4104": "recovered_10004104",
+    "0x41ac": "recovered_100041ac",
+    "0x41dc": "recovered_100041dc",
+    "0x421c": "recovered_1000421c",
+    "0x424c": "recovered_1000424c",
+    "0x4254": "recovered_10004254",
+    "0x42b4": "recovered_100042b4",
+    "0x42d4": "recovered_100042d4",
+    "0x4338": "recovered_10004338",
+    "0x4368": "recovered_10004368",
+    "0x437c": "recovered_1000437c",
+    "0x43a8": "recovered_100043a8",
+    "0x43b4": "recovered_100043b4",
+    "0x43c0": "recovered_100043c0",
+    "0x43ec": "recovered_100043ec",
+    "0x4488": "recovered_10004488",
+    "0x4494": "recovered_10004494",
+    "0x449c": "recovered_1000449c",
+    "0x44a8": "recovered_100044a8",
+    "0x44e8": "recovered_100044e8",
+    "0x4574": "recovered_10004574",
+    "0x4578": "recovered_10004578",
+    "0x4580": "recovered_10004580",
+    "0x4590": "recovered_10004590",
+    "0x45c8": "recovered_100045c8",
+    "0x45e4": "recovered_100045e4",
+    "0x45fc": "recovered_100045fc",
+    "0x4614": "recovered_10004614",
+    "0x462c": "recovered_1000462c",
+    "0x4644": "recovered_10004644",
+    "0x4704": "recovered_10004704",
+    "0x4720": "recovered_10004720",
+    "0x4724": "recovered_10004724",
+    "0x4734": "recovered_10004734",
+    "0x4780": "recovered_10004780",
+    "0x48c4": "recovered_100048c4",
+    "0x48c8": "recovered_100048c8",
+    "0x4aa0": "recovered_10004aa0",
+    "0x4b94": "recovered_10004b94",
+    "0x4bc8": "recovered_10004bc8",
+    "0x4bf0": "recovered_10004bf0",
+    "0x4c70": "recovered_10004c70",
+    "0x4d70": "recovered_10004d70",
+    "0x4dac": "recovered_10004dac",
+    "0x4db4": "recovered_10004db4",
+    "0x4fe4": "recovered_10004fe4",
+    "0x545c": "recovered_1000545c",
+    "0x546c": "recovered_1000546c",
+    "0x54e4": "recovered_100054e4",
+    "0x5568": "recovered_10005568",
+    "0x559c": "recovered_1000559c",
+    "0x55e4": "recovered_100055e4",
+    "0x5614": "recovered_10005614",
+    "0x5630": "recovered_10005630",
+    "0x56a0": "recovered_100056a0",
+    "0x56b4": "recovered_100056b4",
+    "0x56e8": "recovered_100056e8",
+    "0x5ab0": "recovered_10005ab0",
+    "0x5ac8": "recovered_10005ac8",
+    "0x5ae8": "recovered_10005ae8",
+    "0x5b68": "recovered_10005b68",
+    "0x5ba0": "recovered_10005ba0",
+    "0x5bc0": "recovered_10005bc0",
+    "0x5d3c": "recovered_10005d3c",
+    "0x5d40": "recovered_10005d40",
+    "0x5d44": "recovered_10005d44",
+    "0x5d48": "recovered_10005d48",
+    "0x5d4c": "recovered_10005d4c",
+    "0x5d50": "recovered_10005d50",
+    "0x5d54": "recovered_10005d54",
+    "0x6088": "recovered_10006088",
+    "0x60dc": "recovered_100060dc",
+    "0x60f4": "recovered_100060f4",
+    "0x613c": "recovered_1000613c",
+    "0x6164": "recovered_10006164",
+    "0x624c": "recovered_1000624c",
+    "0x6270": "recovered_10006270",
+    "0x62bc": "recovered_100062bc",
+    "0x62f4": "recovered_100062f4",
+    "0x636c": "recovered_1000636c",
+    "0x63a0": "recovered_100063a0",
+    "0x63bc": "recovered_100063bc",
+    "0x6428": "recovered_10006428",
+    "0x6458": "recovered_10006458",
+    "0x6498": "recovered_10006498",
+    "0x64c0": "recovered_100064c0",
+    "0x650c": "recovered_1000650c",
+    "0x6544": "recovered_10006544",
+    "0x6580": "recovered_10006580",
+    "0x65d0": "recovered_100065d0",
+    "0x660c": "recovered_1000660c",
+    "0x6670": "recovered_10006670",
+    "0x6688": "recovered_10006688",
+    "0x66bc": "recovered_100066bc",
+    "0x66f4": "recovered_100066f4",
+    "0x6768": "recovered_10006768",
+    "0x67fc": "recovered_100067fc",
+    "0x6810": "recovered_10006810",
+    "0x68f4": "recovered_100068f4",
+    "0x6910": "recovered_10006910",
+    "0x693c": "recovered_1000693c",
+    "0x6990": "recovered_10006990",
+    "0x69d4": "recovered_100069d4",
+    "0x6a58": "recovered_10006a58",
+    "0x6ac0": "recovered_10006ac0",
+    "0x6b34": "recovered_10006b34",
+    "0x6b40": "recovered_10006b40",
+    "0x6b6c": "recovered_10006b6c"
   },
   "exports": [
     {
       "name": "__Unwind_Resume",
-      "address": 14872,
+      "address": 17564,
       "section": 1,
       "weak": false
     },
     {
       "name": "__Unwind_SjLj_ForcedUnwind",
-      "address": 14652,
+      "address": 17332,
       "section": 1,
       "weak": false
     },
     {
       "name": "__Unwind_SjLj_RaiseException",
-      "address": 14640,
+      "address": 17320,
       "section": 1,
       "weak": false
     },
     {
       "name": "__Unwind_SjLj_Register",
-      "address": 14576,
+      "address": 17256,
       "section": 1,
       "weak": false
     },
     {
       "name": "__Unwind_SjLj_Resume",
-      "address": 14664,
+      "address": 17344,
       "section": 1,
       "weak": false
     },
     {
       "name": "__Unwind_SjLj_Resume_or_Rethrow",
-      "address": 14852,
+      "address": 17544,
       "section": 1,
       "weak": false
     },
     {
       "name": "__Unwind_SjLj_Unregister",
-      "address": 14596,
+      "address": 17276,
       "section": 1,
       "weak": false
     },
     {
       "name": "__ZSt7nothrow",
-      "address": 25253,
+      "address": 27941,
       "section": 2,
       "weak": false
     },
     {
       "name": "__ZSt9terminatev",
-      "address": 13944,
+      "address": 16364,
       "section": 1,
       "weak": false
     },
@@ -339,127 +356,127 @@
     },
     {
       "name": "__ZdaPv",
-      "address": 14096,
+      "address": 16528,
       "section": 1,
       "weak": false
     },
     {
       "name": "__ZdaPvm",
-      "address": 14144,
+      "address": 16576,
       "section": 1,
       "weak": false
     },
     {
       "name": "__ZdlPv",
-      "address": 14072,
+      "address": 16504,
       "section": 1,
       "weak": false
     },
     {
       "name": "__ZdlPvm",
-      "address": 14120,
+      "address": 16552,
       "section": 1,
       "weak": false
     },
     {
       "name": "__Znam",
-      "address": 14068,
+      "address": 16500,
       "section": 1,
       "weak": false
     },
     {
       "name": "__Znwm",
-      "address": 14020,
+      "address": 16452,
       "section": 1,
       "weak": false
     },
     {
       "name": "___ashldi3",
-      "address": 2672,
+      "address": 4444,
       "section": 1,
       "weak": false
     },
     {
       "name": "___ashrdi3",
-      "address": 2816,
+      "address": 4588,
       "section": 1,
       "weak": false
     },
     {
       "name": "___bzero",
-      "address": 4052,
+      "address": 5820,
       "section": 1,
       "weak": false
     },
     {
       "name": "___cxa_allocate_exception",
-      "address": 14212,
+      "address": 16644,
       "section": 1,
       "weak": false
     },
     {
       "name": "___cxa_atexit",
-      "address": 14168,
+      "address": 16600,
       "section": 1,
       "weak": false
     },
     {
       "name": "___cxa_begin_catch",
-      "address": 13988,
+      "address": 16408,
       "section": 1,
       "weak": false
     },
     {
       "name": "___cxa_end_catch",
-      "address": 14308,
+      "address": 16980,
       "section": 1,
       "weak": false
     },
     {
       "name": "___cxa_free_exception",
-      "address": 14284,
+      "address": 16812,
       "section": 1,
       "weak": false
     },
     {
       "name": "___cxa_guard_abort",
-      "address": 14208,
+      "address": 16640,
       "section": 1,
       "weak": false
     },
     {
       "name": "___cxa_guard_acquire",
-      "address": 14176,
+      "address": 16608,
       "section": 1,
       "weak": false
     },
     {
       "name": "___cxa_guard_release",
-      "address": 14192,
+      "address": 16624,
       "section": 1,
       "weak": false
     },
     {
       "name": "___cxa_pure_virtual",
-      "address": 15088,
+      "address": 17780,
       "section": 1,
       "weak": false
     },
     {
       "name": "___cxa_rethrow",
-      "address": 14528,
+      "address": 17208,
       "section": 1,
       "weak": false
     },
     {
       "name": "___cxa_throw",
-      "address": 14396,
+      "address": 17076,
       "section": 1,
       "weak": false
     },
     {
       "name": "___divdi3",
-      "address": 3032,
+      "address": 4804,
       "section": 1,
       "weak": false
     },
@@ -471,349 +488,349 @@
     },
     {
       "name": "___dynamic_cast",
-      "address": 14884,
+      "address": 17576,
       "section": 1,
       "weak": false
     },
     {
       "name": "___fixdfdi",
-      "address": 6032,
+      "address": 7884,
       "section": 1,
       "weak": false
     },
     {
       "name": "___fixunsdfdi",
-      "address": 6128,
+      "address": 7980,
       "section": 1,
       "weak": false
     },
     {
       "name": "___floatdidf",
-      "address": 6248,
+      "address": 8100,
       "section": 1,
       "weak": false
     },
     {
       "name": "___floatundidf",
-      "address": 6208,
+      "address": 8060,
       "section": 1,
       "weak": false
     },
     {
       "name": "___gxx_personality_sj0",
-      "address": 14864,
+      "address": 17556,
       "section": 1,
       "weak": false
     },
     {
       "name": "___gxx_personality_v0",
-      "address": 13964,
+      "address": 16384,
       "section": 1,
       "weak": false
     },
     {
       "name": "___lshrdi3",
-      "address": 2740,
+      "address": 4512,
       "section": 1,
       "weak": false
     },
     {
       "name": "___moddi3",
-      "address": 3096,
+      "address": 4868,
       "section": 1,
       "weak": false
     },
     {
       "name": "___udivdi3",
-      "address": 2896,
+      "address": 4668,
       "section": 1,
       "weak": false
     },
     {
       "name": "___umoddi3",
-      "address": 3000,
+      "address": 4772,
       "section": 1,
       "weak": false
     },
     {
       "name": "__tlv_bootstrap",
-      "address": 15092,
+      "address": 17784,
       "section": 1,
       "weak": false
     },
     {
       "name": "_abort",
-      "address": 3172,
+      "address": 4944,
       "section": 1,
       "weak": false
     },
     {
       "name": "_abs",
-      "address": 3180,
+      "address": 4952,
       "section": 1,
       "weak": false
     },
     {
       "name": "_baremetal_load_raw_image",
-      "address": 21200,
+      "address": 23892,
       "section": 1,
       "weak": false
     },
     {
       "name": "_baremetal_save_raw_image",
-      "address": 21196,
+      "address": 23888,
       "section": 1,
       "weak": false
     },
     {
       "name": "_bzero",
-      "address": 4048,
+      "address": 5816,
       "section": 1,
       "weak": false
     },
     {
       "name": "_captureWindow",
-      "address": 20580,
+      "address": 23272,
       "section": 1,
       "weak": false
     },
     {
       "name": "_ceil",
-      "address": 5492,
+      "address": 7344,
       "section": 1,
       "weak": false
     },
     {
       "name": "_ceilf",
-      "address": 6448,
+      "address": 8300,
       "section": 1,
       "weak": false
     },
     {
       "name": "_clearTouchBar",
-      "address": 21192,
+      "address": 23884,
       "section": 1,
       "weak": false
     },
     {
       "name": "_clearWindow",
-      "address": 20548,
+      "address": 23240,
       "section": 1,
       "weak": false
     },
     {
       "name": "_clock",
-      "address": 13572,
+      "address": 15928,
       "section": 1,
       "weak": false
     },
     {
       "name": "_closeWindow",
-      "address": 18904,
+      "address": 21596,
       "section": 1,
       "weak": false
     },
     {
       "name": "_consumeKeyboardState",
-      "address": 21176,
+      "address": 23868,
       "section": 1,
       "weak": false
     },
     {
       "name": "_cos",
-      "address": 5940,
+      "address": 7792,
       "section": 1,
       "weak": false
     },
     {
       "name": "_cosf",
-      "address": 6628,
+      "address": 8480,
       "section": 1,
       "weak": false
     },
     {
       "name": "_createWindow",
-      "address": 16876,
+      "address": 19568,
       "section": 1,
       "weak": false
     },
     {
       "name": "_destroyWindow",
-      "address": 18920,
+      "address": 21612,
       "section": 1,
       "weak": false
     },
     {
       "name": "_difftime",
-      "address": 15520,
+      "address": 18212,
       "section": 1,
       "weak": false
     },
     {
       "name": "_exp",
-      "address": 15296,
+      "address": 17988,
       "section": 1,
       "weak": false
     },
     {
       "name": "_expf",
-      "address": 15488,
+      "address": 18180,
       "section": 1,
       "weak": false
     },
     {
       "name": "_expl",
-      "address": 15516,
+      "address": 18208,
       "section": 1,
       "weak": false
     },
     {
       "name": "_fabs",
-      "address": 6016,
+      "address": 7868,
       "section": 1,
       "weak": false
     },
     {
       "name": "_fabsf",
-      "address": 6652,
+      "address": 8504,
       "section": 1,
       "weak": false
     },
     {
       "name": "_floor",
-      "address": 5464,
+      "address": 7316,
       "section": 1,
       "weak": false
     },
     {
       "name": "_floorf",
-      "address": 6412,
+      "address": 8264,
       "section": 1,
       "weak": false
     },
     {
       "name": "_fmod",
-      "address": 5332,
+      "address": 7184,
       "section": 1,
       "weak": false
     },
     {
       "name": "_fmodf",
-      "address": 6284,
+      "address": 8136,
       "section": 1,
       "weak": false
     },
     {
       "name": "_free",
-      "address": 3260,
+      "address": 5032,
       "section": 1,
       "weak": false
     },
     {
       "name": "_frexp",
-      "address": 5216,
+      "address": 7068,
       "section": 1,
       "weak": false
     },
     {
       "name": "_frexpf",
-      "address": 6336,
+      "address": 8188,
       "section": 1,
       "weak": false
     },
     {
       "name": "_getMouseButtonState",
-      "address": 20764,
+      "address": 23456,
       "section": 1,
       "weak": false
     },
     {
       "name": "_getMousePosition",
-      "address": 20708,
+      "address": 23400,
       "section": 1,
       "weak": false
     },
     {
       "name": "_getTouchBarButtonState",
-      "address": 21188,
+      "address": 23880,
       "section": 1,
       "weak": false
     },
     {
       "name": "_getWindowSize",
-      "address": 19172,
+      "address": 21864,
       "section": 1,
       "weak": false
     },
     {
       "name": "_getWindowTitle",
-      "address": 19040,
+      "address": 21732,
       "section": 1,
       "weak": false
     },
     {
       "name": "_getenv",
-      "address": 13564,
+      "address": 15920,
       "section": 1,
       "weak": false
     },
     {
       "name": "_isalnum",
-      "address": 4520,
+      "address": 6316,
       "section": 1,
       "weak": false
     },
     {
       "name": "_isalpha",
-      "address": 4500,
+      "address": 6296,
       "section": 1,
       "weak": false
     },
     {
       "name": "_isblank",
-      "address": 4548,
+      "address": 6344,
       "section": 1,
       "weak": false
     },
     {
       "name": "_isdigit",
-      "address": 15100,
+      "address": 17792,
       "section": 1,
       "weak": false
     },
     {
       "name": "_isfinite",
-      "address": 15272,
+      "address": 17964,
       "section": 1,
       "weak": false
     },
     {
       "name": "_islower",
-      "address": 4468,
+      "address": 6264,
       "section": 1,
       "weak": false
     },
     {
       "name": "_isprint",
-      "address": 4564,
+      "address": 6360,
       "section": 1,
       "weak": false
     },
     {
       "name": "_isspace",
-      "address": 15116,
+      "address": 17808,
       "section": 1,
       "weak": false
     },
     {
       "name": "_isupper",
-      "address": 4484,
+      "address": 6280,
       "section": 1,
       "weak": false
     },
     {
       "name": "_isxdigit",
-      "address": 15172,
+      "address": 17864,
       "section": 1,
       "weak": false
     },
@@ -1101,181 +1118,181 @@
     },
     {
       "name": "_ldexp",
-      "address": 5164,
+      "address": 7016,
       "section": 1,
       "weak": false
     },
     {
       "name": "_ldexpf",
-      "address": 6360,
+      "address": 8212,
       "section": 1,
       "weak": false
     },
     {
       "name": "_llround",
-      "address": 5768,
+      "address": 7620,
       "section": 1,
       "weak": false
     },
     {
       "name": "_localeconv",
-      "address": 5032,
+      "address": 6884,
       "section": 1,
       "weak": false
     },
     {
       "name": "_log",
-      "address": 5596,
+      "address": 7448,
       "section": 1,
       "weak": false
     },
     {
       "name": "_logf",
-      "address": 6560,
+      "address": 8412,
       "section": 1,
       "weak": false
     },
     {
       "name": "_longjmp",
-      "address": 13876,
+      "address": 16264,
       "section": 1,
       "weak": false
     },
     {
       "name": "_lround",
-      "address": 6584,
+      "address": 8436,
       "section": 1,
       "weak": false
     },
     {
       "name": "_malloc",
-      "address": 3192,
+      "address": 4964,
       "section": 1,
       "weak": false
     },
     {
       "name": "_memchr",
-      "address": 13320,
+      "address": 5824,
       "section": 1,
       "weak": false
     },
     {
       "name": "_memcmp",
-      "address": 4056,
+      "address": 5860,
       "section": 1,
       "weak": false
     },
     {
       "name": "_memcpy",
-      "address": 3404,
+      "address": 5172,
       "section": 1,
       "weak": false
     },
     {
       "name": "_memmove",
-      "address": 3620,
+      "address": 5388,
       "section": 1,
       "weak": false
     },
     {
       "name": "_memset",
-      "address": 3896,
+      "address": 5664,
       "section": 1,
       "weak": false
     },
     {
       "name": "_pow",
-      "address": 5368,
+      "address": 7220,
       "section": 1,
       "weak": false
     },
     {
       "name": "_powf",
-      "address": 6384,
+      "address": 8236,
       "section": 1,
       "weak": false
     },
     {
       "name": "_pushImage",
-      "address": 19372,
+      "address": 22064,
       "section": 1,
       "weak": false
     },
     {
       "name": "_realloc",
-      "address": 3328,
+      "address": 5096,
       "section": 1,
       "weak": false
     },
     {
       "name": "_round",
-      "address": 15536,
+      "address": 18228,
       "section": 1,
       "weak": false
     },
     {
       "name": "_setTouchBarButtonImage",
-      "address": 21184,
+      "address": 23876,
       "section": 1,
       "weak": false
     },
     {
       "name": "_setTouchBarButtonText",
-      "address": 21180,
+      "address": 23872,
       "section": 1,
       "weak": false
     },
     {
       "name": "_setWindowSize",
-      "address": 19224,
+      "address": 21916,
       "section": 1,
       "weak": false
     },
     {
       "name": "_setWindowTitle",
-      "address": 19344,
+      "address": 22036,
       "section": 1,
       "weak": false
     },
     {
       "name": "_setjmp",
-      "address": 13816,
+      "address": 16172,
       "section": 1,
       "weak": false
     },
     {
       "name": "_setlocale",
-      "address": 5020,
+      "address": 6872,
       "section": 1,
       "weak": false
     },
     {
       "name": "_sin",
-      "address": 5788,
+      "address": 7640,
       "section": 1,
       "weak": false
     },
     {
       "name": "_sinf",
-      "address": 6604,
+      "address": 8456,
       "section": 1,
       "weak": false
     },
     {
       "name": "_snprintf",
-      "address": 9316,
+      "address": 11284,
       "section": 1,
       "weak": false
     },
     {
       "name": "_sqrt",
-      "address": 5536,
+      "address": 7388,
       "section": 1,
       "weak": false
     },
     {
       "name": "_sqrtf",
-      "address": 6536,
+      "address": 8388,
       "section": 1,
       "weak": false
     },
@@ -1299,169 +1316,175 @@
     },
     {
       "name": "_strchr",
-      "address": 4784,
+      "address": 6580,
       "section": 1,
       "weak": false
     },
     {
       "name": "_strcmp",
-      "address": 4656,
+      "address": 6452,
       "section": 1,
       "weak": false
     },
     {
       "name": "_strcoll",
-      "address": 4696,
+      "address": 6492,
       "section": 1,
       "weak": false
     },
     {
       "name": "_strcpy",
-      "address": 4700,
+      "address": 6496,
+      "section": 1,
+      "weak": false
+    },
+    {
+      "name": "_strcspn",
+      "address": 6684,
       "section": 1,
       "weak": false
     },
     {
       "name": "_strdup",
-      "address": 4724,
+      "address": 6520,
       "section": 1,
       "weak": false
     },
     {
       "name": "_strerror",
-      "address": 13404,
+      "address": 15760,
       "section": 1,
       "weak": false
     },
     {
       "name": "_strlen",
-      "address": 4620,
+      "address": 6416,
       "section": 1,
       "weak": false
     },
     {
       "name": "_strncmp",
-      "address": 13356,
+      "address": 15712,
       "section": 1,
       "weak": false
     },
     {
       "name": "_strpbrk",
-      "address": 4896,
+      "address": 6748,
       "section": 1,
       "weak": false
     },
     {
       "name": "_strspn",
-      "address": 4824,
+      "address": 6620,
       "section": 1,
       "weak": false
     },
     {
       "name": "_strstr",
-      "address": 4960,
+      "address": 6812,
       "section": 1,
       "weak": false
     },
     {
       "name": "_strtod",
-      "address": 7268,
+      "address": 9120,
       "section": 1,
       "weak": false
     },
     {
       "name": "_strtof",
-      "address": 7668,
+      "address": 9520,
       "section": 1,
       "weak": false
     },
     {
       "name": "_strtol",
-      "address": 6668,
+      "address": 8520,
       "section": 1,
       "weak": false
     },
     {
       "name": "_strtoll",
-      "address": 15936,
+      "address": 18628,
       "section": 1,
       "weak": false
     },
     {
       "name": "_strtoul",
-      "address": 6976,
+      "address": 8828,
       "section": 1,
       "weak": false
     },
     {
       "name": "_strtoull",
-      "address": 15612,
+      "address": 18304,
       "section": 1,
       "weak": false
     },
     {
       "name": "_system",
-      "address": 13568,
+      "address": 15924,
       "section": 1,
       "weak": false
     },
     {
       "name": "_time",
-      "address": 5044,
+      "address": 6896,
       "section": 1,
       "weak": false
     },
     {
       "name": "_tolower",
-      "address": 4580,
+      "address": 6376,
       "section": 1,
       "weak": false
     },
     {
       "name": "_toupper",
-      "address": 4600,
+      "address": 6396,
       "section": 1,
       "weak": false
     },
     {
       "name": "_trunc",
-      "address": 6472,
+      "address": 8324,
       "section": 1,
       "weak": false
     },
     {
       "name": "_truncf",
-      "address": 6512,
+      "address": 8364,
       "section": 1,
       "weak": false
     },
     {
       "name": "_updateKeyboardState",
-      "address": 19556,
+      "address": 22248,
       "section": 1,
       "weak": false
     },
     {
       "name": "_updateWindow",
-      "address": 19504,
+      "address": 22196,
       "section": 1,
       "weak": false
     },
     {
       "name": "_vsnprintf",
-      "address": 7692,
+      "address": 9544,
       "section": 1,
       "weak": false
     },
     {
       "name": "_windowShouldClose",
-      "address": 20524,
+      "address": 23216,
       "section": 1,
       "weak": false
     },
     {
       "name": "_winterboot_sjlj_jump",
-      "address": 13796,
+      "address": 16152,
       "section": 1,
       "weak": false
     },
@@ -1473,79 +1496,115 @@
     },
     {
       "name": "_wm_lua_flush_output",
-      "address": 10264,
+      "address": 12656,
       "section": 1,
       "weak": false
     },
     {
       "name": "_wm_lua_readline",
-      "address": 10488,
+      "address": 12880,
       "section": 1,
       "weak": false
     },
     {
       "name": "_wm_lua_show_banner",
-      "address": 10372,
+      "address": 12764,
       "section": 1,
       "weak": false
     },
     {
       "name": "_wm_lua_show_help",
-      "address": 10452,
+      "address": 12844,
       "section": 1,
       "weak": false
     },
     {
       "name": "_wm_lua_write",
-      "address": 9932,
+      "address": 12324,
       "section": 1,
       "weak": false
     },
     {
       "name": "_wm_lua_write_errorf",
-      "address": 10272,
+      "address": 12664,
       "section": 1,
       "weak": false
     },
     {
       "name": "_wm_lua_writeline",
-      "address": 10256,
+      "address": 12648,
       "section": 1,
       "weak": false
     },
     {
       "name": "_wm_math_isfinite",
-      "address": 15200,
+      "address": 17892,
       "section": 1,
       "weak": false
     },
     {
       "name": "_wm_math_isfinitef",
-      "address": 15224,
+      "address": 17916,
       "section": 1,
       "weak": false
     },
     {
       "name": "_wm_math_isfinitel",
-      "address": 15248,
+      "address": 17940,
+      "section": 1,
+      "weak": false
+    },
+    {
+      "name": "_wm_probe_heap_add_region",
+      "address": 2864,
+      "section": 1,
+      "weak": false
+    },
+    {
+      "name": "_wm_probe_heap_add_regions",
+      "address": 2296,
       "section": 1,
       "weak": false
     },
     {
       "name": "_wm_probe_heap_alloc",
-      "address": 2456,
+      "address": 3252,
+      "section": 1,
+      "weak": false
+    },
+    {
+      "name": "_wm_probe_heap_alloc_below",
+      "address": 3740,
+      "section": 1,
+      "weak": false
+    },
+    {
+      "name": "_wm_probe_heap_alloc_range",
+      "address": 3796,
+      "section": 1,
+      "weak": false
+    },
+    {
+      "name": "_wm_probe_heap_free",
+      "address": 3864,
       "section": 1,
       "weak": false
     },
     {
       "name": "_wm_probe_heap_free_bytes",
-      "address": 2208,
+      "address": 2924,
       "section": 1,
       "weak": false
     },
     {
       "name": "_wm_probe_heap_free_bytes64",
-      "address": 2284,
+      "address": 3020,
+      "section": 1,
+      "weak": false
+    },
+    {
+      "name": "_wm_probe_heap_realloc",
+      "address": 4020,
       "section": 1,
       "weak": false
     },
@@ -1557,588 +1616,588 @@
     },
     {
       "name": "_wm_probe_heap_total_bytes",
-      "address": 2348,
+      "address": 3104,
       "section": 1,
       "weak": false
     },
     {
       "name": "_wm_probe_heap_total_bytes64",
-      "address": 2408,
+      "address": 3184,
       "section": 1,
       "weak": false
     },
     {
       "name": "_wmfs_clear_virtual_files",
-      "address": 13304,
+      "address": 15696,
       "section": 1,
       "weak": false
     },
     {
       "name": "_wmfs_clearerr",
-      "address": 12664,
+      "address": 15056,
       "section": 1,
       "weak": false
     },
     {
       "name": "_wmfs_export_image",
-      "address": 13316,
+      "address": 15708,
       "section": 1,
       "weak": false
     },
     {
       "name": "_wmfs_fclose",
-      "address": 11464,
+      "address": 13856,
       "section": 1,
       "weak": false
     },
     {
       "name": "_wmfs_feof",
-      "address": 12640,
+      "address": 15032,
       "section": 1,
       "weak": false
     },
     {
       "name": "_wmfs_ferror",
-      "address": 12652,
+      "address": 15044,
       "section": 1,
       "weak": false
     },
     {
       "name": "_wmfs_fflush",
-      "address": 12524,
+      "address": 14916,
       "section": 1,
       "weak": false
     },
     {
       "name": "_wmfs_fopen",
-      "address": 10624,
+      "address": 13016,
       "section": 1,
       "weak": false
     },
     {
       "name": "_wmfs_fread",
-      "address": 11532,
+      "address": 13924,
       "section": 1,
       "weak": false
     },
     {
       "name": "_wmfs_freopen",
-      "address": 11412,
+      "address": 13804,
       "section": 1,
       "weak": false
     },
     {
       "name": "_wmfs_fseek",
-      "address": 12340,
+      "address": 14732,
       "section": 1,
       "weak": false
     },
     {
       "name": "_wmfs_ftell",
-      "address": 12488,
+      "address": 14880,
       "section": 1,
       "weak": false
     },
     {
       "name": "_wmfs_fwrite",
-      "address": 12068,
+      "address": 14460,
       "section": 1,
       "weak": false
     },
     {
       "name": "_wmfs_getc",
-      "address": 11840,
+      "address": 14232,
       "section": 1,
       "weak": false
     },
     {
       "name": "_wmfs_image_data",
-      "address": 13308,
+      "address": 15700,
       "section": 1,
       "weak": false
     },
     {
       "name": "_wmfs_image_size",
-      "address": 13312,
+      "address": 15704,
       "section": 1,
       "weak": false
     },
     {
       "name": "_wmfs_is_mounted",
-      "address": 10616,
+      "address": 13008,
       "section": 1,
       "weak": false
     },
     {
       "name": "_wmfs_mount_image",
-      "address": 10608,
+      "address": 13000,
       "section": 1,
       "weak": false
     },
     {
       "name": "_wmfs_read_entire_file",
-      "address": 13096,
+      "address": 15488,
       "section": 1,
       "weak": false
     },
     {
       "name": "_wmfs_register_virtual_file",
-      "address": 13300,
+      "address": 15692,
       "section": 1,
       "weak": false
     },
     {
       "name": "_wmfs_remove",
-      "address": 12720,
+      "address": 15112,
       "section": 1,
       "weak": false
     },
     {
       "name": "_wmfs_rename",
-      "address": 12844,
+      "address": 15236,
       "section": 1,
       "weak": false
     },
     {
       "name": "_wmfs_ungetc",
-      "address": 12684,
+      "address": 15076,
       "section": 1,
       "weak": false
     },
     {
       "name": "_wmfs_unmount",
-      "address": 10612,
+      "address": 13004,
       "section": 1,
       "weak": false
     },
     {
       "name": "_wmfs_write_entire_file",
-      "address": 13256,
+      "address": 15648,
       "section": 1,
       "weak": false
     }
   ],
   "relocations": [
     {
-      "offset": 7668,
+      "offset": 4976,
       "width": 8,
       "target": {
         "kind": "function",
-        "address": "0x368c"
+        "address": "0x4000"
       },
       "tag": 0
     },
     {
-      "offset": 7676,
+      "offset": 4984,
       "width": 8,
       "target": {
         "kind": "data",
-        "offset": 24316
+        "offset": 21624
       },
       "tag": 0
     },
     {
-      "offset": 7684,
+      "offset": 4992,
       "width": 8,
       "target": {
         "kind": "data",
-        "offset": 24307
+        "offset": 21615
       },
       "tag": 0
     },
     {
-      "offset": 7692,
+      "offset": 5000,
       "width": 8,
       "target": {
         "kind": "data",
-        "offset": 24308
+        "offset": 21616
       },
       "tag": 0
     },
     {
-      "offset": 7700,
+      "offset": 5008,
       "width": 8,
       "target": {
         "kind": "data",
-        "offset": 24309
+        "offset": 21617
       },
       "tag": 0
     },
     {
-      "offset": 7708,
+      "offset": 5016,
       "width": 8,
       "target": {
         "kind": "data",
-        "offset": 24310
+        "offset": 21618
       },
       "tag": 0
     },
     {
-      "offset": 7716,
+      "offset": 5024,
       "width": 8,
       "target": {
         "kind": "data",
-        "offset": 24311
+        "offset": 21619
       },
       "tag": 0
     },
     {
-      "offset": 7724,
+      "offset": 5032,
       "width": 8,
       "target": {
         "kind": "data",
-        "offset": 24312
+        "offset": 21620
       },
       "tag": 0
     },
     {
-      "offset": 7732,
+      "offset": 5040,
       "width": 8,
       "target": {
         "kind": "data",
-        "offset": 24313
+        "offset": 21621
       },
       "tag": 0
     },
     {
-      "offset": 7740,
+      "offset": 5048,
       "width": 8,
       "target": {
         "kind": "data",
-        "offset": 24314
+        "offset": 21622
       },
       "tag": 0
     },
     {
-      "offset": 7748,
+      "offset": 5056,
       "width": 8,
       "target": {
         "kind": "data",
-        "offset": 24315
+        "offset": 21623
       },
       "tag": 0
     },
     {
-      "offset": 7756,
+      "offset": 5064,
       "width": 8,
       "target": {
         "kind": "data",
-        "offset": 24281
+        "offset": 21589
       },
       "tag": 0
     },
     {
-      "offset": 7764,
+      "offset": 5072,
       "width": 8,
       "target": {
         "kind": "data",
-        "offset": 24282
+        "offset": 21590
       },
       "tag": 0
     },
     {
-      "offset": 7772,
+      "offset": 5080,
       "width": 8,
       "target": {
         "kind": "data",
-        "offset": 24283
+        "offset": 21591
       },
       "tag": 0
     },
     {
-      "offset": 7780,
+      "offset": 5088,
       "width": 8,
       "target": {
         "kind": "data",
-        "offset": 24284
+        "offset": 21592
       },
       "tag": 0
     },
     {
-      "offset": 7788,
+      "offset": 5096,
       "width": 8,
       "target": {
         "kind": "data",
-        "offset": 24285
+        "offset": 21593
       },
       "tag": 0
     },
     {
-      "offset": 7796,
+      "offset": 5104,
       "width": 8,
       "target": {
         "kind": "data",
-        "offset": 24286
+        "offset": 21594
       },
       "tag": 0
     },
     {
-      "offset": 7804,
+      "offset": 5112,
       "width": 8,
       "target": {
         "kind": "data",
-        "offset": 24287
+        "offset": 21595
       },
       "tag": 0
     },
     {
-      "offset": 7812,
+      "offset": 5120,
       "width": 8,
       "target": {
         "kind": "data",
-        "offset": 24288
+        "offset": 21596
       },
       "tag": 0
     },
     {
-      "offset": 7820,
+      "offset": 5128,
       "width": 8,
       "target": {
         "kind": "data",
-        "offset": 24289
+        "offset": 21597
       },
       "tag": 0
     },
     {
-      "offset": 7828,
+      "offset": 5136,
       "width": 8,
       "target": {
         "kind": "data",
-        "offset": 24290
+        "offset": 21598
       },
       "tag": 0
     },
     {
-      "offset": 7836,
+      "offset": 5144,
       "width": 8,
       "target": {
         "kind": "data",
-        "offset": 24291
+        "offset": 21599
       },
       "tag": 0
     },
     {
-      "offset": 7844,
+      "offset": 5152,
       "width": 8,
       "target": {
         "kind": "data",
-        "offset": 24292
+        "offset": 21600
       },
       "tag": 0
     },
     {
-      "offset": 7852,
+      "offset": 5160,
       "width": 8,
       "target": {
         "kind": "data",
-        "offset": 24293
+        "offset": 21601
       },
       "tag": 0
     },
     {
-      "offset": 7860,
+      "offset": 5168,
       "width": 8,
       "target": {
         "kind": "data",
-        "offset": 24294
+        "offset": 21602
       },
       "tag": 0
     },
     {
-      "offset": 7868,
+      "offset": 5176,
       "width": 8,
       "target": {
         "kind": "data",
-        "offset": 24295
+        "offset": 21603
       },
       "tag": 0
     },
     {
-      "offset": 7876,
+      "offset": 5184,
       "width": 8,
       "target": {
         "kind": "data",
-        "offset": 24296
+        "offset": 21604
       },
       "tag": 0
     },
     {
-      "offset": 7884,
+      "offset": 5192,
       "width": 8,
       "target": {
         "kind": "data",
-        "offset": 24297
+        "offset": 21605
       },
       "tag": 0
     },
     {
-      "offset": 7892,
+      "offset": 5200,
       "width": 8,
       "target": {
         "kind": "data",
-        "offset": 24298
+        "offset": 21606
       },
       "tag": 0
     },
     {
-      "offset": 7900,
+      "offset": 5208,
       "width": 8,
       "target": {
         "kind": "data",
-        "offset": 24299
+        "offset": 21607
       },
       "tag": 0
     },
     {
-      "offset": 7908,
+      "offset": 5216,
       "width": 8,
       "target": {
         "kind": "data",
-        "offset": 24300
+        "offset": 21608
       },
       "tag": 0
     },
     {
-      "offset": 7916,
+      "offset": 5224,
       "width": 8,
       "target": {
         "kind": "data",
-        "offset": 24301
+        "offset": 21609
       },
       "tag": 0
     },
     {
-      "offset": 7924,
+      "offset": 5232,
       "width": 8,
       "target": {
         "kind": "data",
-        "offset": 24302
+        "offset": 21610
       },
       "tag": 0
     },
     {
-      "offset": 7932,
+      "offset": 5240,
       "width": 8,
       "target": {
         "kind": "data",
-        "offset": 24303
+        "offset": 21611
       },
       "tag": 0
     },
     {
-      "offset": 7940,
+      "offset": 5248,
       "width": 8,
       "target": {
         "kind": "data",
-        "offset": 24304
+        "offset": 21612
       },
       "tag": 0
     },
     {
-      "offset": 7948,
+      "offset": 5256,
       "width": 8,
       "target": {
         "kind": "data",
-        "offset": 24305
+        "offset": 21613
       },
       "tag": 0
     },
     {
-      "offset": 7956,
+      "offset": 5264,
       "width": 8,
       "target": {
         "kind": "data",
-        "offset": 24306
+        "offset": 21614
       },
       "tag": 0
     },
     {
-      "offset": 24052,
+      "offset": 21360,
       "width": 8,
       "target": {
         "kind": "data",
-        "offset": 326
+        "offset": 329
       },
       "tag": 0
     },
     {
-      "offset": 24060,
+      "offset": 21368,
       "width": 8,
       "target": {
         "kind": "data",
-        "offset": 328
+        "offset": 331
       },
       "tag": 0
     },
     {
-      "offset": 24068,
+      "offset": 21376,
       "width": 8,
       "target": {
         "kind": "data",
-        "offset": 328
+        "offset": 331
       },
       "tag": 0
     },
     {
-      "offset": 24076,
+      "offset": 21384,
       "width": 8,
       "target": {
         "kind": "data",
-        "offset": 328
+        "offset": 331
       },
       "tag": 0
     },
     {
-      "offset": 24084,
+      "offset": 21392,
       "width": 8,
       "target": {
         "kind": "data",
-        "offset": 328
+        "offset": 331
       },
       "tag": 0
     },
     {
-      "offset": 24092,
+      "offset": 21400,
       "width": 8,
       "target": {
         "kind": "data",
-        "offset": 326
+        "offset": 329
       },
       "tag": 0
     },
     {
-      "offset": 24100,
+      "offset": 21408,
       "width": 8,
       "target": {
         "kind": "data",
-        "offset": 328
+        "offset": 331
       },
       "tag": 0
     },
     {
-      "offset": 24108,
+      "offset": 21416,
       "width": 8,
       "target": {
         "kind": "data",
-        "offset": 328
+        "offset": 331
       },
       "tag": 0
     },
     {
-      "offset": 24116,
+      "offset": 21424,
       "width": 8,
       "target": {
         "kind": "data",
-        "offset": 328
+        "offset": 331
       },
       "tag": 0
     },
     {
-      "offset": 24124,
+      "offset": 21432,
       "width": 8,
       "target": {
         "kind": "data",
-        "offset": 328
+        "offset": 331
       },
       "tag": 0
     }
@@ -2146,282 +2205,282 @@
   "data_exports": [
     {
       "name": "__ZSt7nothrow",
-      "offset": 153,
+      "offset": 149,
       "weak": false
     },
     {
       "name": "__ZTVN10__cxxabiv117__class_type_infoE",
-      "offset": 24180,
+      "offset": 21488,
       "weak": false
     },
     {
       "name": "__ZTVN10__cxxabiv120__si_class_type_infoE",
-      "offset": 24212,
+      "offset": 21520,
       "weak": false
     },
     {
       "name": "__ZTVN10__cxxabiv121__vmi_class_type_infoE",
-      "offset": 24244,
+      "offset": 21552,
       "weak": false
     },
     {
       "name": "___dso_handle",
-      "offset": 24172,
+      "offset": 21480,
       "weak": false
     },
     {
       "name": "_key0",
-      "offset": 24316,
+      "offset": 21624,
       "weak": false
     },
     {
       "name": "_key1",
-      "offset": 24307,
+      "offset": 21615,
       "weak": false
     },
     {
       "name": "_key2",
-      "offset": 24308,
+      "offset": 21616,
       "weak": false
     },
     {
       "name": "_key3",
-      "offset": 24309,
+      "offset": 21617,
       "weak": false
     },
     {
       "name": "_key4",
-      "offset": 24310,
+      "offset": 21618,
       "weak": false
     },
     {
       "name": "_key5",
-      "offset": 24311,
+      "offset": 21619,
       "weak": false
     },
     {
       "name": "_key6",
-      "offset": 24312,
+      "offset": 21620,
       "weak": false
     },
     {
       "name": "_key7",
-      "offset": 24313,
+      "offset": 21621,
       "weak": false
     },
     {
       "name": "_key8",
-      "offset": 24314,
+      "offset": 21622,
       "weak": false
     },
     {
       "name": "_key9",
-      "offset": 24315,
+      "offset": 21623,
       "weak": false
     },
     {
       "name": "_keya",
-      "offset": 24281,
+      "offset": 21589,
       "weak": false
     },
     {
       "name": "_keyb",
-      "offset": 24282,
+      "offset": 21590,
       "weak": false
     },
     {
       "name": "_keyback",
-      "offset": 24319,
+      "offset": 21627,
       "weak": false
     },
     {
       "name": "_keyc",
-      "offset": 24283,
+      "offset": 21591,
       "weak": false
     },
     {
       "name": "_keyd",
-      "offset": 24284,
+      "offset": 21592,
       "weak": false
     },
     {
       "name": "_keydelete",
-      "offset": 24320,
+      "offset": 21628,
       "weak": false
     },
     {
       "name": "_keydown",
-      "offset": 24278,
+      "offset": 21586,
       "weak": false
     },
     {
       "name": "_keye",
-      "offset": 24285,
+      "offset": 21593,
       "weak": false
     },
     {
       "name": "_keyf",
-      "offset": 24286,
+      "offset": 21594,
       "weak": false
     },
     {
       "name": "_keyg",
-      "offset": 24287,
+      "offset": 21595,
       "weak": false
     },
     {
       "name": "_keyh",
-      "offset": 24288,
+      "offset": 21596,
       "weak": false
     },
     {
       "name": "_keyi",
-      "offset": 24289,
+      "offset": 21597,
       "weak": false
     },
     {
       "name": "_keyj",
-      "offset": 24290,
+      "offset": 21598,
       "weak": false
     },
     {
       "name": "_keyk",
-      "offset": 24291,
+      "offset": 21599,
       "weak": false
     },
     {
       "name": "_keyl",
-      "offset": 24292,
+      "offset": 21600,
       "weak": false
     },
     {
       "name": "_keylastchar",
-      "offset": 24322,
+      "offset": 21630,
       "weak": false
     },
     {
       "name": "_keyleft",
-      "offset": 24279,
+      "offset": 21587,
       "weak": false
     },
     {
       "name": "_keym",
-      "offset": 24293,
+      "offset": 21601,
       "weak": false
     },
     {
       "name": "_keyminus",
-      "offset": 24317,
+      "offset": 21625,
       "weak": false
     },
     {
       "name": "_keyn",
-      "offset": 24294,
+      "offset": 21602,
       "weak": false
     },
     {
       "name": "_keyo",
-      "offset": 24295,
+      "offset": 21603,
       "weak": false
     },
     {
       "name": "_keyp",
-      "offset": 24296,
+      "offset": 21604,
       "weak": false
     },
     {
       "name": "_keyperiod",
-      "offset": 24318,
+      "offset": 21626,
       "weak": false
     },
     {
       "name": "_keyq",
-      "offset": 24297,
+      "offset": 21605,
       "weak": false
     },
     {
       "name": "_keyr",
-      "offset": 24298,
+      "offset": 21606,
       "weak": false
     },
     {
       "name": "_keyreturn",
-      "offset": 24276,
+      "offset": 21584,
       "weak": false
     },
     {
       "name": "_keyright",
-      "offset": 24280,
+      "offset": 21588,
       "weak": false
     },
     {
       "name": "_keys",
-      "offset": 24299,
+      "offset": 21607,
       "weak": false
     },
     {
       "name": "_keyspace",
-      "offset": 24321,
+      "offset": 21629,
       "weak": false
     },
     {
       "name": "_keyt",
-      "offset": 24300,
+      "offset": 21608,
       "weak": false
     },
     {
       "name": "_keyu",
-      "offset": 24301,
+      "offset": 21609,
       "weak": false
     },
     {
       "name": "_keyup",
-      "offset": 24277,
+      "offset": 21585,
       "weak": false
     },
     {
       "name": "_keyv",
-      "offset": 24302,
+      "offset": 21610,
       "weak": false
     },
     {
       "name": "_keyw",
-      "offset": 24303,
+      "offset": 21611,
       "weak": false
     },
     {
       "name": "_keyx",
-      "offset": 24304,
+      "offset": 21612,
       "weak": false
     },
     {
       "name": "_keyy",
-      "offset": 24305,
+      "offset": 21613,
       "weak": false
     },
     {
       "name": "_keyz",
-      "offset": 24306,
+      "offset": 21614,
       "weak": false
     },
     {
       "name": "_stderr",
-      "offset": 24164,
+      "offset": 21472,
       "weak": false
     },
     {
       "name": "_stdin",
-      "offset": 24148,
+      "offset": 21456,
       "weak": false
     },
     {
       "name": "_stdout",
-      "offset": 24156,
+      "offset": 21464,
       "weak": false
     },
     {
       "name": "_wm_errno",
-      "offset": 24140,
+      "offset": 21448,
       "weak": false
     }
   ]

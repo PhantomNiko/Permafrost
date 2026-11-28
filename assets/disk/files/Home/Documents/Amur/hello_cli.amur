@@ -1,0 +1,4 @@
+Trick Wake() -> Paw32 {
+	Meow["line"]("Hello, world!");
+	Fetch 0;
+}

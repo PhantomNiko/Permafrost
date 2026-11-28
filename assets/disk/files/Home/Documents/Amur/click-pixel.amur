@@ -1,0 +1,31 @@
+Invite Foreign["c"] {
+	Header "/Library/Headers/TundraWindow.h" As Window;
+	Link "/Library/Native/TundraWindow.dylib";
+};
+
+Trick Wake() -> Paw32 {
+	Loaf window = Window.CreateWindow("Painter", 480, 300);
+	Sniff (window == (Stray As Feral[Aloof])) { Fetch 1; }
+	Sniff (not Window.Tundra_window_set_clear_background(window)) {
+		Meow["line"]("The compositor could not select clear window mode");
+		Window.DestroyWindow(window);
+		Fetch 1;
+	}
+	Loaf canvas = Window.Tundra_image_create(480, 300, 0 As Claw8, 0 As Claw8, 0 As Claw8, 0 As Claw8);
+	Sniff (canvas == (Stray As Feral[Window.PlushImage])) { Window.DestroyWindow(window); Fetch 1; }
+	Window.PushImage(window, canvas);
+	Prowl (not Window.WindowShouldClose(window)) {
+		Window.UpdateKeyboardState();
+		Sniff (Window.Tundra_window_mouse_pressed(window, 0)) {
+			Roam Paw32 x = 0;
+			Roam Paw32 y = 0;
+			Window.GetMousePosition(window, &x, &y);
+			Window.Tundra_image_set_pixel(canvas, x, y, 0 As Claw8, 0 As Claw8, 0 As Claw8, 255 As Claw8);
+			Window.PushImage(window, canvas);
+		}
+		Window.UpdateWindow(window);
+	}
+	Window.Tundra_image_free(canvas);
+	Window.DestroyWindow(window);
+	Fetch 0;
+}

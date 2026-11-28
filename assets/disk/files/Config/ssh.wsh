@@ -1,0 +1,31 @@
+@@ Permafrost SSH host configuration. \Binary\ssh runs this file with WinterShell
+@@ before it starts, then reads these variables from the global environment.
+@@ It is ordinary WinterShell: values are WinterScript expressions, strings are
+@@ quoted, /n is a line break, and @@ begins a comment.
+
+@@ Permafrost has no user accounts, so the user name is whatever you require
+@@ here. Either value may be the "*" wildcard: a "*" user accepts any name, and
+@@ a "*" password accepts any password (and the "none" method, so clients
+@@ connect without a prompt). Set both to "*" only on a trusted network.
+port = 22
+username = "*"
+password = "winter"
+
+@@ Address configuration. dhcp = true asks the network for a lease; set it to
+@@ false and fill in the static values instead.
+dhcp = true
+address = ""
+netmask = ""
+gateway = ""
+
+@@ The welcome banner shown when a WinterShell session opens (/n is a line break).
+banner = "Welcome to Permafrost./nType exit to disconnect."
+hostname = "permafrost"
+
+@@ host_key = a string of 64 hexadecimal digits pins the Ed25519 host key seed.
+@@ When it is empty the key is generated on first start and kept in
+@@ \Config\ssh_host_ed25519_key.
+@@ max_sessions limits simultaneous clients (1-4); verbose logs every command.
+host_key = ""
+max_sessions = 4
+verbose = false

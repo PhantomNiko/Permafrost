@@ -3,539 +3,1197 @@
  * separately in recovery metadata. */
 #include "functions.h"
 
-#undef DAT_1000c074
-#define DAT_1000c074 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x1bb8U)))
+#undef DAT_1000d090
+#define DAT_1000d090 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x5b3U)))
+#undef DAT_1000d098
+#define DAT_1000d098 (*(int *)(((uintptr_t)pf_module_state + 0x5bbU)))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10000bc0
+ * Address: 0x10000c40
  */
 
-void recovered_10000bc0(void)
+/* WARNING: Removing unreachable block (ram,0x10000c7c) */
+
+void recovered_10000c40(void)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
-  DAT_1000c074 = 0;
-  recovered_10000bd0();
-  return;
+  int iVar1;
+
+  iVar1 = DAT_1000d098;
+  { __typeof__(DAT_1000d098) pf_atomic_old = __atomic_exchange_n(&(DAT_1000d098),1,__ATOMIC_SEQ_CST);
+}
+  if (iVar1 == 0) {
+    DAT_1000d090 = 0;
+    recovered_10000ca0();
+    DAT_1000d098 = 0;
+    return;
+  }
+  do {
+  } while( true );
 }
 
-#undef DAT_1000c074
+#undef DAT_1000d090
+#undef DAT_1000d098
 
-#undef DAT_00006088
-#define DAT_00006088 (*(uint8_t *)(0x6088U))
-#undef DAT_0000608c
-#define DAT_0000608c (*(uint8_t *)(0x608cU))
-#undef DAT_00006090
-#define DAT_00006090 (*(uint8_t *)(0x6090U))
-#undef DAT_00006094
-#define DAT_00006094 (*(uint8_t *)(0x6094U))
-#undef DAT_00300000
-#define DAT_00300000 (*(uint8_t *)(0x300000U))
-#undef DAT_00300004
-#define DAT_00300004 (*(uint8_t *)(0x300004U))
-#undef DAT_00300008
-#define DAT_00300008 (*(uint8_t *)(0x300008U))
-#undef DAT_0030000c
-#define DAT_0030000c (*(uint8_t *)(0x30000cU))
-#undef DAT_02000000
-#define DAT_02000000 (*(uint8_t *)(0x2000000U))
-#undef DAT_02000004
-#define DAT_02000004 (*(uint8_t *)(0x2000004U))
-#undef DAT_02000008
-#define DAT_02000008 (*(uint8_t *)(0x2000008U))
-#undef DAT_0200000c
-#define DAT_0200000c (*(uint8_t *)(0x200000cU))
-#undef DAT_1000c074
-#define DAT_1000c074 (*(char *)(((uintptr_t)pf_module_state + 0x1bb8U)))
-#undef DAT_1000c078
-#define DAT_1000c078 (*(uint32_t *)(((uintptr_t)pf_module_state + 0x1bbcU)))
-#undef DAT_1000c07c
-#define DAT_1000c07c (*(int *)(((uintptr_t)pf_module_state + 0x1bc0U)))
-#undef _DAT_00006088
-#define _DAT_00006088 (*(uint *)(0x6088U))
-#undef _DAT_0000608c
-#define _DAT_0000608c (*(uint *)(0x608cU))
-#undef _DAT_00300000
-#define _DAT_00300000 (*(int *)(0x300000U))
-#undef _DAT_00300004
-#define _DAT_00300004 (*(uint32_t *)(0x300004U))
-#undef _DAT_00300008
-#define _DAT_00300008 (*(uint *)(0x300008U))
-#undef _DAT_02000000
-#define _DAT_02000000 (*(int *)(0x2000000U))
-#undef _DAT_02000004
-#define _DAT_02000004 (*(uint32_t *)(0x2000004U))
-#undef _DAT_02000008
-#define _DAT_02000008 (*(uint32_t *)(0x2000008U))
-#define auStack_a4 (*(uint (*)[34])(frame + 28))
-#define local_1c (*(uint *)(frame + 164))
-#define local_18 (*(uint *)(frame + 168))
-#define local_14 (*(uint *)(frame + 172))
+#undef DAT_00280088
+#define DAT_00280088 (*(uint8_t *)(0x280088U))
+#undef DAT_0028008c
+#define DAT_0028008c (*(uint8_t *)(0x28008cU))
+#undef DAT_00280090
+#define DAT_00280090 (*(uint8_t *)(0x280090U))
+#undef DAT_00280094
+#define DAT_00280094 (*(uint8_t *)(0x280094U))
+#undef DAT_1000d090
+#define DAT_1000d090 (*(char *)(((uintptr_t)pf_module_state + 0x5b3U)))
+#undef DAT_1000d094
+#define DAT_1000d094 (*(int *)(((uintptr_t)pf_module_state + 0x5b7U)))
+#undef DAT_1000d09c
+#define DAT_1000d09c (*(int *)(((uintptr_t)pf_module_state + 0x5bfU)))
+#undef _DAT_00280088
+#define _DAT_00280088 (*(uint *)(0x280088U))
+#undef _DAT_0028008c
+#define _DAT_0028008c (*(uint *)(0x28008cU))
+#define local_9c (*(uint (*)[39])(pf_stack_frame + 20))
+#define local_90 (*(ulong *)(pf_stack_frame + 32))
+#define local_8c (*(uint (*)[35])(pf_stack_frame + 36))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10000bd0
+ * Address: 0x10000ca0
  */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void recovered_10000bd0(void)
+void recovered_10000ca0(void)
 
 {
-  unsigned char frame[224] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[208] __attribute__((aligned(16))) = {0};
 
   uint uVar1;
   uint uVar2;
   uint *puVar3;
   uint uVar4;
+  ulong size;
   uint uVar5;
-  undefined4 *puVar6;
-  uint uVar7;
-  int iVar8;
+  uint uVar6;
+  ulong *puVar7;
+  uint uVar8;
   int iVar9;
-  uint uVar10;
+  int iVar10;
+  bool bVar11;
 
-  local_14 = 0;
-  if (DAT_1000c074 != '\0') {
+  local_9c[0] = 0;
+  if (DAT_1000d090 != '\0') {
     return;
   }
-  DAT_1000c078 = 0;
-  DAT_1000c07c = 0;
-  local_1c = _DAT_0000608c;
-  if (0xf < _DAT_0000608c) {
-    local_1c = 0x10;
+  DAT_1000d094 = 0;
+  DAT_1000d09c = 0;
+  local_9c[1] = 0x10;
+  if (_DAT_0028008c < 0x10) {
+    local_9c[1] = _DAT_0028008c;
   }
-  if (_DAT_0000608c != 0) {
-    uVar7 = 0;
+  if (_DAT_0028008c != 0) {
+    uVar8 = 0;
     uVar4 = 0;
     do {
-      uVar10 = *(uint *)(&DAT_00006090 + uVar4 * 8);
-      uVar2 = *(uint *)(&DAT_00006094 + uVar4 * 8);
-      uVar5 = uVar2 + uVar10;
-      if ((uVar5 < 0x300001) <= CARRY4(uVar2,uVar10) && uVar2 != 0) {
-        if (uVar10 < 0x300001) {
-          uVar10 = 0x300000;
+      uVar5 = *(uint *)(&DAT_00280090 + uVar4 * 8);
+      uVar1 = *(uint *)(&DAT_00280094 + uVar4 * 8);
+      bVar11 = CARRY4(uVar1,uVar5);
+      uVar6 = uVar1 + uVar5;
+      if ((uVar6 < 0x300001) <= bVar11 && uVar1 != 0) {
+        if (uVar5 < 0x300001) {
+          uVar5 = 0x300000;
         }
-        if (uVar7 < 0x10) {
+        if (((uVar8 < 0x10) && (!bVar11)) && (uVar5 <= uVar6)) {
           uVar2 = 0;
-          if (uVar7 != 0) {
-            local_18 = uVar7;
-            uVar2 = uVar7;
+          uVar1 = uVar8;
+          if (uVar8 != 0) {
             do {
-              uVar7 = local_18;
-              if (auStack_a4[uVar2 * 2] <= uVar10) goto LAB_10000c2b;
-              uVar1 = auStack_a4[uVar2 * 2];
-              auStack_a4[uVar2 * 2 + 3] = auStack_a4[uVar2 * 2 + 1];
-              auStack_a4[uVar2 * 2 + 2] = uVar1;
-              uVar2 = uVar2 - 1;
-            } while (uVar2 != 0);
+              uVar2 = uVar1;
+              if (local_9c[uVar2 * 2] <= uVar5) goto LAB_10000d0b;
+              uVar1 = local_9c[uVar2 * 2];
+              local_9c[uVar2 * 2 + 3] = local_9c[uVar2 * 2 + 1];
+              local_9c[uVar2 * 2 + 2] = uVar1;
+              uVar1 = uVar2 - 1;
+            } while (uVar2 - 1 != 0);
             uVar2 = 0;
           }
-LAB_10000c2b:
-          auStack_a4[uVar2 * 2 + 2] = uVar10;
-          auStack_a4[uVar2 * 2 + 3] = uVar5 - uVar10;
-          uVar7 = uVar7 + 1;
+LAB_10000d0b:
+          local_9c[uVar2 * 2 + 2] = uVar5;
+          local_9c[uVar2 * 2 + 3] = uVar6 - uVar5;
+          uVar8 = uVar8 + 1;
         }
       }
       uVar4 = uVar4 + 1;
-    } while (uVar4 != local_1c);
-    if (uVar7 != 0) {
-      iVar9 = 1;
-      if (uVar7 != 1) {
-        iVar8 = uVar7 - 1;
-        puVar3 = auStack_a4 + 4;
-        iVar9 = 1;
+    } while (uVar4 != local_9c[1]);
+    if (uVar8 != 0) {
+      iVar10 = 1;
+      if (uVar8 != 1) {
+        iVar9 = uVar8 - 1;
+        puVar3 = local_8c;
+        iVar10 = 1;
         do {
-          uVar7 = auStack_a4[iVar9 * 2 + 1] + auStack_a4[iVar9 * 2];
-          if (uVar7 < *puVar3) {
-            uVar7 = *puVar3;
-            auStack_a4[iVar9 * 2 + 3] = puVar3[1];
-            auStack_a4[iVar9 * 2 + 2] = uVar7;
-            iVar9 = iVar9 + 1;
+          uVar4 = local_9c[iVar10 * 2 + 1] + local_9c[iVar10 * 2];
+          if (uVar4 < *puVar3) {
+            uVar4 = *puVar3;
+            local_9c[iVar10 * 2 + 3] = puVar3[1];
+            local_9c[iVar10 * 2 + 2] = uVar4;
+            iVar10 = iVar10 + 1;
           }
           else {
-            uVar4 = *puVar3 + puVar3[1];
-            if (uVar7 < uVar4) {
-              auStack_a4[iVar9 * 2 + 1] = uVar4 - auStack_a4[iVar9 * 2];
+            uVar8 = *puVar3 + puVar3[1];
+            if (uVar4 < uVar8) {
+              local_9c[iVar10 * 2 + 1] = uVar8 - local_9c[iVar10 * 2];
             }
           }
           puVar3 = puVar3 + 2;
-          iVar8 = iVar8 + -1;
-        } while (iVar8 != 0);
-        if (iVar9 == 0) goto LAB_10000d70;
+          iVar9 = iVar9 + -1;
+        } while (iVar9 != 0);
+        if (iVar10 == 0) goto LAB_10000e60;
       }
-      puVar3 = auStack_a4 + 3;
+      puVar7 = &local_90;
       do {
-        recovered_10003f70(puVar3[-1],*puVar3,&local_14);
-        puVar3 = puVar3 + 2;
-        iVar9 = iVar9 + -1;
-      } while (iVar9 != 0);
-      if (DAT_1000c078 != 0) goto LAB_10000e76;
+        recovered_10005000(puVar7[-1],*puVar7,local_9c);
+        puVar7 = puVar7 + 2;
+        iVar10 = iVar10 + -1;
+      } while (iVar10 != 0);
+      if (DAT_1000d094 != 0) goto LAB_10000e9b;
     }
   }
-LAB_10000d70:
-  if (_DAT_00006088 < 0x300001) {
-    uVar7 = 0x4000000;
+LAB_10000e60:
+  uVar4 = 0x4000000;
+  if (0x300000 < _DAT_00280088) {
+    uVar4 = _DAT_00280088 & 0xfffffff0;
   }
-  else {
-    uVar7 = _DAT_00006088 & 0xfffffff0;
+  size = 0x3d00000;
+  if (0x300020 < uVar4) {
+    size = uVar4 - 0x300000;
   }
-  uVar4 = 0x3d00000;
-  if (0x300020 < uVar7) {
-    uVar4 = uVar7 - 0x300000;
+  recovered_10005000(0x300000,size,local_9c);
+LAB_10000e9b:
+  if (DAT_1000d09c == 0) {
+    DAT_1000d09c = DAT_1000d094;
   }
-  uVar7 = 0xffffffff;
-  if (uVar4 < 0xffd00000) {
-    uVar7 = uVar4 + 0x300000;
-  }
-  if (uVar7 < 0x1800001) {
-    if (0x20 < uVar4) {
-      _DAT_00300000 = uVar4 - 0x10;
-      _DAT_00300004 = 0;
-      _DAT_00300008 = local_14;
-      DAT_0030000c = 1;
-      puVar6 = &DAT_1000c078;
-      if (DAT_1000c078 != 0) {
-        puVar6 = (undefined4 *)(local_14 + 4);
-      }
-      *puVar6 = 0x300000;
-      if (DAT_1000c07c == 0) {
-        DAT_1000c074 = 1;
-        DAT_1000c07c = 0x300000;
-        return;
-      }
-      DAT_1000c074 = 1;
-      return;
-    }
-  }
-  else {
-    _DAT_00300000 = 0x14ffff0;
-    _DAT_00300004 = 0;
-    _DAT_00300008 = local_14;
-    DAT_0030000c = 1;
-    puVar6 = &DAT_1000c078;
-    if (DAT_1000c078 != 0) {
-      puVar6 = (undefined4 *)(local_14 + 4);
-    }
-    *puVar6 = 0x300000;
-    if (DAT_1000c07c == 0) {
-      DAT_1000c07c = 0x300000;
-    }
-    if ((0x2000000 < uVar7) && (0x20 < (uVar7 & 0xfffffff0) + 0xfe000000)) {
-      _DAT_02000000 = (uVar7 & 0xfffffff0) + 0xfdfffff0;
-      _DAT_02000004 = 0;
-      _DAT_02000008 = 0x300000;
-      DAT_0200000c = 1;
-      puVar6 = &DAT_1000c078;
-      if (DAT_1000c078 != 0) {
-        puVar6 = (undefined4 *)&DAT_00300004;
-      }
-      *puVar6 = 0x2000000;
-      if (DAT_1000c07c == 0) {
-        DAT_1000c074 = 1;
-        DAT_1000c07c = 0x2000000;
-        return;
-      }
-      DAT_1000c074 = 1;
-      return;
-    }
-  }
-LAB_10000e76:
-  if (DAT_1000c07c == 0) {
-    DAT_1000c07c = DAT_1000c078;
-    DAT_1000c074 = 1;
-    return;
-  }
-  DAT_1000c074 = 1;
+  DAT_1000d090 = 1;
   return;
 }
 
-#undef DAT_00006088
-#undef DAT_0000608c
-#undef DAT_00006090
-#undef DAT_00006094
-#undef DAT_00300000
-#undef DAT_00300004
-#undef DAT_00300008
-#undef DAT_0030000c
-#undef DAT_02000000
-#undef DAT_02000004
-#undef DAT_02000008
-#undef DAT_0200000c
-#undef DAT_1000c074
-#undef DAT_1000c078
-#undef DAT_1000c07c
-#undef _DAT_00006088
-#undef _DAT_0000608c
-#undef _DAT_00300000
-#undef _DAT_00300004
-#undef _DAT_00300008
-#undef _DAT_02000000
-#undef _DAT_02000004
-#undef _DAT_02000008
-#undef auStack_a4
-#undef local_1c
-#undef local_18
-#undef local_14
+#undef DAT_00280088
+#undef DAT_0028008c
+#undef DAT_00280090
+#undef DAT_00280094
+#undef DAT_1000d090
+#undef DAT_1000d094
+#undef DAT_1000d09c
+#undef _DAT_00280088
+#undef _DAT_0028008c
+#undef local_9c
+#undef local_90
+#undef local_8c
 
-#undef DAT_1000c078
-#define DAT_1000c078 (*(int * *)(((uintptr_t)pf_module_state + 0x1bbcU)))
+#undef DAT_1000d098
+#define DAT_1000d098 (*(int *)(((uintptr_t)pf_module_state + 0x5bbU)))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10000ef0
+ * Address: 0x10000ec0
  */
 
-int recovered_10000ef0(void)
+/* WARNING: Removing unreachable block (ram,0x10000f0c) */
+
+bool recovered_10000ec0(ulong *addresses,ulong *sizes,ulong count)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   int iVar1;
-  int *piVar2;
+  bool bVar2;
 
-  recovered_10000bd0();
-  iVar1 = 0;
-  for (piVar2 = DAT_1000c078; piVar2 != (int *)0x0; piVar2 = (int *)piVar2[1]) {
-    if ((char)piVar2[3] == '\x01') {
-      iVar1 = iVar1 + *piVar2;
-    }
+  iVar1 = DAT_1000d098;
+  { __typeof__(DAT_1000d098) pf_atomic_old = __atomic_exchange_n(&(DAT_1000d098),1,__ATOMIC_SEQ_CST);
+}
+  if (iVar1 == 0) {
+    bVar2 = recovered_10000f30(addresses,sizes,count);
+    DAT_1000d098 = 0;
+    return bVar2;
   }
-  return iVar1;
+  do {
+  } while( true );
 }
 
-#undef DAT_1000c078
+#undef DAT_1000d098
 
-#undef DAT_1000c078
-#define DAT_1000c078 (*(int *)(((uintptr_t)pf_module_state + 0x1bbcU)))
+#undef DAT_10000001
+#define DAT_10000001 (*(uint8_t *)(0x10000001U))
+#undef DAT_1000d094
+#define DAT_1000d094 (*(uint32_t *)(((uintptr_t)pf_module_state + 0x5b7U)))
+#undef DAT_1000d09c
+#define DAT_1000d09c (*(int * *)(((uintptr_t)pf_module_state + 0x5bfU)))
+#define local_1c (*(int *)(pf_stack_frame + 20))
+#define local_18 (*(int * *)(pf_stack_frame + 24))
 /* Recovered working notes; Pooka's Free Software License.
  * Address: 0x10000f30
  */
 
-void recovered_10000f30(void)
+bool recovered_10000f30(ulong *addresses,ulong *sizes,ulong count)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[80] __attribute__((aligned(16))) = {0};
 
   int iVar1;
+  int *piVar2;
+  uint uVar3;
+  uint uVar4;
+  ulong uVar5;
+  int *piVar6;
+  int *piVar7;
+  int iVar8;
+  uint uVar9;
+  int *piVar10;
+  int *piVar11;
+  ulong uVar12;
+  bool bVar13;
 
-  recovered_10000bd0();
-  for (iVar1 = DAT_1000c078; iVar1 != 0; iVar1 = *(int *)(iVar1 + 4)) {
-  }
-  return;
-}
-
-#undef DAT_1000c078
-
-#undef DAT_1000c078
-#define DAT_1000c078 (*(int * *)(((uintptr_t)pf_module_state + 0x1bbcU)))
-/* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10000f70
- */
-
-int recovered_10000f70(void)
-
-{
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
-
-  int *piVar1;
-  int iVar2;
-
-  recovered_10000bd0();
-  iVar2 = 0;
-  for (piVar1 = DAT_1000c078; piVar1 != (int *)0x0; piVar1 = (int *)piVar1[1]) {
-    iVar2 = iVar2 + *piVar1;
-  }
-  return iVar2;
-}
-
-#undef DAT_1000c078
-
-#undef DAT_1000c078
-#define DAT_1000c078 (*(int *)(((uintptr_t)pf_module_state + 0x1bbcU)))
-/* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10000fa0
- */
-
-void recovered_10000fa0(void)
-
-{
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
-
-  int iVar1;
-
-  recovered_10000bd0();
-  for (iVar1 = DAT_1000c078; iVar1 != 0; iVar1 = *(int *)(iVar1 + 4)) {
-  }
-  return;
-}
-
-#undef DAT_1000c078
-
-#undef DAT_1000c078
-#define DAT_1000c078 (*(uint * *)(((uintptr_t)pf_module_state + 0x1bbcU)))
-#undef DAT_1000c07c
-#define DAT_1000c07c (*(uint * *)(((uintptr_t)pf_module_state + 0x1bc0U)))
-/* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10000fe0
- */
-
-uint * recovered_10000fe0(int param_1)
-
-{
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
-
-  uint *puVar1;
-  uint uVar2;
-  uint *puVar3;
-  uint *puVar4;
-  uint uVar5;
-
-  if (param_1 != 0) {
-    recovered_10000bd0();
-    puVar4 = DAT_1000c078;
-    if (DAT_1000c07c != (uint *)0x0) {
-      puVar4 = DAT_1000c07c;
-    }
-    if (puVar4 != (uint *)0x0) {
-      uVar5 = param_1 + 0xfU & 0xfffffff0;
-      puVar3 = puVar4;
-      do {
-        if ((char)puVar3[3] == '\x01') {
-          uVar2 = *puVar3;
-          if (uVar5 <= uVar2) {
-            if (uVar2 < uVar5 + 0x20) {
-              puVar4 = (uint *)puVar3[1];
-            }
-            else {
-              puVar4 = (uint *)((int)puVar3 + uVar5 + 0x10);
-              *(uint *)((int)puVar3 + uVar5 + 0x10) = (uVar2 - uVar5) + -0x10;
-              uVar2 = puVar3[1];
-              *(uint *)((int)puVar3 + uVar5 + 0x14) = uVar2;
-              *(uint **)((int)puVar3 + uVar5 + 0x18) = puVar3;
-              *(undefined1 *)((int)puVar3 + uVar5 + 0x1c) = 1;
-              if (uVar2 != 0) {
-                *(uint **)(uVar2 + 8) = puVar4;
-              }
-              *puVar3 = uVar5;
-              puVar3[1] = (uint)puVar4;
-            }
-            DAT_1000c07c = DAT_1000c078;
-            *(undefined1 *)(puVar3 + 3) = 0;
-            if (puVar4 != (uint *)0x0) {
-              DAT_1000c07c = puVar4;
-            }
-            return puVar3 + 4;
+  uVar12 = 0;
+  bVar13 = false;
+  if (count != 0 && (sizes != (ulong *)0x0 && addresses != (ulong *)0x0)) {
+    recovered_10000ca0();
+    local_18 = DAT_1000d094;
+    do {
+      piVar6 = (int *)addresses[uVar12];
+      uVar3 = sizes[uVar12];
+      piVar7 = (int *)((int)piVar6 + uVar3);
+      if (CARRY4((uint)piVar6,uVar3)) {
+        piVar7 = (int *)0xffffffff;
+      }
+      if (~(uint)piVar6 < uVar3) {
+        return false;
+      }
+      if (piVar7 <= piVar6) {
+        return false;
+      }
+      if (piVar6 < (int *)0x10000000 && (int *)0x8000000 < piVar7) {
+        if (piVar6 < (int *)0x8000000) {
+          uVar3 = 0x8000000 - (int)piVar6;
+          if (~(uint)piVar6 < uVar3) {
+            return false;
           }
+          uVar9 = ((uint)((int)piVar6 + 0xf) & 0xffffff0) - (int)piVar6;
+          uVar4 = uVar3 - uVar9;
+          if (uVar3 < uVar9 || uVar4 == 0) goto LAB_10001030;
+          bVar13 = 0x20 < (uVar4 & 0xfffffff0);
         }
-        puVar1 = puVar3 + 1;
-        puVar3 = DAT_1000c078;
-        if ((uint *)*puVar1 != (uint *)0x0) {
-          puVar3 = (uint *)*puVar1;
+        else {
+LAB_10001030:
+          bVar13 = false;
         }
-      } while ((puVar3 != (uint *)0x0) && (puVar3 != puVar4));
-    }
-  }
-  return (uint *)0x0;
-}
-
-#undef DAT_1000c078
-#undef DAT_1000c07c
-
-/* Recovered working notes; Pooka's Free Software License.
- * Address: 0x100010a0
- */
-
-longlong recovered_100010a0(uint param_1,int param_2,uint param_3)
-
-{
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
-
-  byte bVar1;
-
-  if (0 < (int)param_3) {
-    if (param_3 < 0x40) {
-      bVar1 = (byte)param_3;
-      if (param_3 < 0x20) {
-        return CONCAT44(param_2 << (bVar1 & 0x1f) | param_1 >> (0x20 - bVar1 & 0x1f),
-                        param_1 << (bVar1 & 0x1f));
+        if ((piVar7 < &DAT_10000001 || 0xffffffde < ((uint)piVar7 & 0xfffffff0) + 0xefffffdf) &&
+           (!bVar13)) {
+          return false;
+        }
       }
-      return (ulonglong)(param_1 << (bVar1 - 0x20 & 0x1f)) << 0x20;
-    }
-    param_1 = 0;
-    param_2 = 0;
-  }
-  return CONCAT44(param_2,param_1);
-}
-
-
-/* Recovered working notes; Pooka's Free Software License.
- * Address: 0x100010e0
- */
-
-ulonglong recovered_100010e0(uint param_1,uint param_2,uint param_3)
-
-{
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
-
-  byte bVar1;
-
-  if (0 < (int)param_3) {
-    if (param_3 < 0x40) {
-      bVar1 = (byte)param_3;
-      if (param_3 < 0x20) {
-        return CONCAT44(param_2 >> (bVar1 & 0x1f),
-                        param_1 >> (bVar1 & 0x1f) | param_2 << (0x20 - bVar1 & 0x1f));
+      else {
+        if ((int *)0xfffffff0 < piVar6) {
+          return false;
+        }
+        uVar4 = ((uint)((int)piVar6 + 0xf) & 0xfffffff0) - (int)piVar6;
+        uVar9 = uVar3 - uVar4;
+        if (uVar3 < uVar4 || uVar9 == 0) {
+          return false;
+        }
+        if ((uVar9 & 0xfffffff0) < 0x21) {
+          return false;
+        }
       }
-      return (ulonglong)(param_2 >> (bVar1 - 0x20 & 0x1f));
-    }
-    param_1 = 0;
-    param_2 = 0;
-  }
-  return CONCAT44(param_2,param_1);
-}
-
-
-/* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10001120
- */
-
-undefined8 recovered_10001120(uint param_1,uint param_2,uint param_3)
-
-{
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
-
-  uint uVar1;
-  byte bVar2;
-
-  uVar1 = param_1;
-  if (0 < (int)param_3) {
-    uVar1 = (int)param_2 >> 0x1f;
-    if (param_3 < 0x40) {
-      bVar2 = (byte)param_3;
-      if (param_3 < 0x20) {
-        return CONCAT44((int)param_2 >> (bVar2 & 0x1f),
-                        param_1 >> (bVar2 & 0x1f) | param_2 << (0x20 - bVar2 & 0x1f));
+      piVar2 = DAT_1000d094;
+      if (uVar12 != 0) {
+        uVar5 = 0;
+        do {
+          piVar11 = (int *)addresses[uVar5];
+          piVar10 = (int *)(sizes[uVar5] + (int)piVar11);
+          if (CARRY4(sizes[uVar5],(uint)piVar11)) {
+            piVar10 = (int *)0xffffffff;
+          }
+          if ((piVar11 < piVar7) && (piVar6 < piVar10)) {
+            return false;
+          }
+          uVar5 = uVar5 + 1;
+        } while (uVar12 != uVar5);
       }
-      return CONCAT44(uVar1,(int)param_2 >> (bVar2 - 0x20 & 0x1f));
+      for (; piVar2 != (int *)0x0; piVar2 = (int *)piVar2[1]) {
+        piVar11 = (int *)(*piVar2 + 0x10U + (int)piVar2);
+        if (CARRY4(*piVar2 + 0x10U,(uint)piVar2)) {
+          piVar11 = (int *)0xffffffff;
+        }
+        if ((piVar2 < piVar7) && (piVar6 < piVar11)) {
+          return false;
+        }
+      }
+      uVar12 = uVar12 + 1;
+    } while (uVar12 != count);
+    piVar6 = (int *)&DAT_1000d094;
+    iVar1 = 0;
+    do {
+      iVar8 = iVar1;
+      iVar1 = *piVar6;
+      piVar6 = (int *)(iVar1 + 4);
+    } while (iVar1 != 0);
+    uVar12 = 0;
+    local_1c = iVar8;
+    do {
+      recovered_10005000(addresses[uVar12],sizes[uVar12],&local_1c);
+      uVar12 = uVar12 + 1;
+    } while (count != uVar12);
+    if (DAT_1000d09c == (int *)0x0) {
+      DAT_1000d09c = DAT_1000d094;
     }
-    param_2 = uVar1;
+    bVar13 = local_1c != iVar8;
   }
-  return CONCAT44(param_2,uVar1);
+  return bVar13;
 }
 
+#undef DAT_10000001
+#undef DAT_1000d094
+#undef DAT_1000d09c
+#undef local_1c
+#undef local_18
 
-#define local_18 (*(uint *)(frame + 24))
-#define local_14 (*(uint *)(frame + 28))
+#undef DAT_1000d098
+#define DAT_1000d098 (*(int *)(((uintptr_t)pf_module_state + 0x5bbU)))
+#define local_24 (*(ulong *)(pf_stack_frame + 28))
+#define local_20 (*(ulong (*)[8])(pf_stack_frame + 32))
 /* Recovered working notes; Pooka's Free Software License.
  * Address: 0x10001170
  */
 
-undefined8 recovered_10001170(uint param_1,uint param_2,uint param_3,uint param_4)
+/* WARNING: Removing unreachable block (ram,0x100011bc) */
+
+bool recovered_10001170(ulong address,ulong size)
 
 {
-  unsigned char frame[80] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[96] __attribute__((aligned(16))) = {0};
+
+  int iVar1;
+  bool bVar2;
+
+  iVar1 = DAT_1000d098;
+  local_20[0] = address;
+  local_24 = size;
+  { __typeof__(DAT_1000d098) pf_atomic_old = __atomic_exchange_n(&(DAT_1000d098),1,__ATOMIC_SEQ_CST);
+}
+  if (iVar1 == 0) {
+    bVar2 = recovered_10000f30(local_20,&local_24,1);
+    DAT_1000d098 = 0;
+    return bVar2;
+  }
+  do {
+  } while( true );
+}
+
+#undef DAT_1000d098
+#undef local_24
+#undef local_20
+
+#undef DAT_1000d094
+#define DAT_1000d094 (*(int * *)(((uintptr_t)pf_module_state + 0x5b7U)))
+#undef DAT_1000d098
+#define DAT_1000d098 (*(int *)(((uintptr_t)pf_module_state + 0x5bbU)))
+/* Recovered working notes; Pooka's Free Software License.
+ * Address: 0x100011f0
+ */
+
+/* WARNING: Removing unreachable block (ram,0x1000122c) */
+
+uint recovered_100011f0(void)
+
+{
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
+
+  int iVar1;
+  uint uVar2;
+  int *piVar3;
+
+  iVar1 = DAT_1000d098;
+  { __typeof__(DAT_1000d098) pf_atomic_old = __atomic_exchange_n(&(DAT_1000d098),1,__ATOMIC_SEQ_CST);
+}
+  if (iVar1 != 0) {
+    do {
+    } while( true );
+  }
+  recovered_10000ca0();
+  uVar2 = 0;
+  for (piVar3 = DAT_1000d094; piVar3 != (int *)0x0; piVar3 = (int *)piVar3[1]) {
+    if ((char)piVar3[3] == '\x01') {
+      uVar2 = uVar2 + *piVar3;
+    }
+  }
+  DAT_1000d098 = 0;
+  return uVar2;
+}
+
+#undef DAT_1000d094
+#undef DAT_1000d098
+
+#undef DAT_1000d094
+#define DAT_1000d094 (*(uint * *)(((uintptr_t)pf_module_state + 0x5b7U)))
+#undef DAT_1000d098
+#define DAT_1000d098 (*(int *)(((uintptr_t)pf_module_state + 0x5bbU)))
+/* Recovered working notes; Pooka's Free Software License.
+ * Address: 0x10001270
+ */
+
+/* WARNING: Removing unreachable block (ram,0x100012ac) */
+
+ulonglong recovered_10001270(void)
+
+{
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
+
+  uint uVar1;
+  uint *puVar2;
+  int iVar3;
+  bool bVar4;
+
+  iVar3 = DAT_1000d098;
+  { __typeof__(DAT_1000d098) pf_atomic_old = __atomic_exchange_n(&(DAT_1000d098),1,__ATOMIC_SEQ_CST);
+}
+  if (iVar3 != 0) {
+    do {
+    } while( true );
+  }
+  recovered_10000ca0();
+  uVar1 = 0;
+  iVar3 = 0;
+  for (puVar2 = DAT_1000d094; puVar2 != (uint *)0x0; puVar2 = (uint *)puVar2[1]) {
+    if ((char)puVar2[3] == '\x01') {
+      bVar4 = CARRY4(uVar1,*puVar2);
+      uVar1 = uVar1 + *puVar2;
+      iVar3 = iVar3 + (uint)bVar4;
+    }
+  }
+  DAT_1000d098 = 0;
+  return CONCAT44(iVar3,uVar1);
+}
+
+#undef DAT_1000d094
+#undef DAT_1000d098
+
+#undef DAT_1000d094
+#define DAT_1000d094 (*(int * *)(((uintptr_t)pf_module_state + 0x5b7U)))
+#undef DAT_1000d098
+#define DAT_1000d098 (*(int *)(((uintptr_t)pf_module_state + 0x5bbU)))
+/* Recovered working notes; Pooka's Free Software License.
+ * Address: 0x100012f0
+ */
+
+/* WARNING: Removing unreachable block (ram,0x1000132c) */
+
+uint recovered_100012f0(void)
+
+{
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
+
+  int *piVar1;
+  int iVar2;
+  uint uVar3;
+
+  iVar2 = DAT_1000d098;
+  { __typeof__(DAT_1000d098) pf_atomic_old = __atomic_exchange_n(&(DAT_1000d098),1,__ATOMIC_SEQ_CST);
+}
+  if (iVar2 != 0) {
+    do {
+    } while( true );
+  }
+  recovered_10000ca0();
+  uVar3 = 0;
+  for (piVar1 = DAT_1000d094; piVar1 != (int *)0x0; piVar1 = (int *)piVar1[1]) {
+    uVar3 = uVar3 + *piVar1;
+  }
+  DAT_1000d098 = 0;
+  return uVar3;
+}
+
+#undef DAT_1000d094
+#undef DAT_1000d098
+
+#undef DAT_1000d094
+#define DAT_1000d094 (*(uint * *)(((uintptr_t)pf_module_state + 0x5b7U)))
+#undef DAT_1000d098
+#define DAT_1000d098 (*(int *)(((uintptr_t)pf_module_state + 0x5bbU)))
+/* Recovered working notes; Pooka's Free Software License.
+ * Address: 0x10001360
+ */
+
+/* WARNING: Removing unreachable block (ram,0x1000139c) */
+
+ulonglong recovered_10001360(void)
+
+{
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
+
+  uint *puVar1;
+  uint uVar2;
+  int iVar3;
+  bool bVar4;
+
+  iVar3 = DAT_1000d098;
+  { __typeof__(DAT_1000d098) pf_atomic_old = __atomic_exchange_n(&(DAT_1000d098),1,__ATOMIC_SEQ_CST);
+}
+  if (iVar3 != 0) {
+    do {
+    } while( true );
+  }
+  recovered_10000ca0();
+  uVar2 = 0;
+  iVar3 = 0;
+  for (puVar1 = DAT_1000d094; puVar1 != (uint *)0x0; puVar1 = (uint *)puVar1[1]) {
+    bVar4 = CARRY4(uVar2,*puVar1);
+    uVar2 = uVar2 + *puVar1;
+    iVar3 = iVar3 + (uint)bVar4;
+  }
+  DAT_1000d098 = 0;
+  return CONCAT44(iVar3,uVar2);
+}
+
+#undef DAT_1000d094
+#undef DAT_1000d098
+
+#undef DAT_1000d098
+#define DAT_1000d098 (*(int *)(((uintptr_t)pf_module_state + 0x5bbU)))
+/* Recovered working notes; Pooka's Free Software License.
+ * Address: 0x100013e0
+ */
+
+/* WARNING: Removing unreachable block (ram,0x1000142c) */
+
+void * recovered_100013e0(ulong size)
+
+{
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
+
+  int iVar1;
+  void *pvVar2;
+
+  iVar1 = DAT_1000d098;
+  { __typeof__(DAT_1000d098) pf_atomic_old = __atomic_exchange_n(&(DAT_1000d098),1,__ATOMIC_SEQ_CST);
+}
+  if (iVar1 == 0) {
+    pvVar2 = recovered_10001450(size,0,0xffffffff);
+    DAT_1000d098 = 0;
+    return pvVar2;
+  }
+  do {
+  } while( true );
+}
+
+#undef DAT_1000d098
+
+#undef DAT_1000d094
+#define DAT_1000d094 (*(uint * *)(((uintptr_t)pf_module_state + 0x5b7U)))
+#undef DAT_1000d09c
+#define DAT_1000d09c (*(uint * *)(((uintptr_t)pf_module_state + 0x5bfU)))
+/* Recovered working notes; Pooka's Free Software License.
+ * Address: 0x10001450
+ */
+
+void * recovered_10001450(ulong size,ulong first,ulong last)
+
+{
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
+
+  uint *puVar1;
+  bool bVar2;
+  uint *puVar3;
+  uint *puVar4;
+  uint *puVar5;
+  uint *chunk;
+  uint *first_00;
+  uint uVar6;
+  uint uVar7;
+  uint uVar8;
+
+  if (0xf < size + 0xf) {
+    recovered_10000ca0();
+    puVar3 = DAT_1000d094;
+    puVar4 = DAT_1000d09c;
+    if (DAT_1000d09c == (uint *)0x0) {
+      puVar4 = DAT_1000d094;
+    }
+    if (puVar4 != (uint *)0x0) {
+      uVar7 = size + 0xf & 0xfffffff0;
+      puVar5 = (uint *)(first + 0xf & 0xfffffff0);
+      chunk = puVar4;
+      do {
+        if (((char)chunk[3] == '\x01') && (uVar8 = *chunk, uVar7 <= uVar8)) {
+          puVar1 = chunk + 4;
+          uVar6 = 0;
+          first_00 = puVar1;
+          if (puVar1 < first) {
+            if ((first < 0xfffffff1) && (puVar1 < (uint *)0xffffffe0)) {
+              first_00 = puVar5;
+              if (puVar5 <= chunk + 0xc) {
+                first_00 = chunk + 0xc;
+              }
+              uVar6 = (int)first_00 - (int)puVar1;
+              if (uVar6 < uVar8) goto LAB_10001532;
+            }
+          }
+          else {
+LAB_10001532:
+            if ((uVar7 - 1 <= last - (int)first_00 && first_00 <= last) &&
+               (uVar7 <= uVar8 - uVar6 && uVar6 <= uVar8)) {
+              if (uVar7 - 1 < uVar8) {
+                bVar2 = 0xffffffef < uVar8;
+                if ((uint)(uVar8 - uVar7 < 0x20) <= -(uint)(uVar8 < uVar7)) {
+                  bVar2 = 0xffffffdf < uVar7;
+                }
+                if (!bVar2) {
+                  if (uVar6 == 0) {
+LAB_10001614:
+                    if ((bool)(~(uVar8 < uVar7) & 0x1f < uVar8 - uVar7)) {
+                      DAT_1000d09c = (uint *)((int)chunk + uVar7 + 0x10);
+                      *(uint *)((int)chunk + uVar7 + 0x10) = (uVar8 - uVar7) - 0x10;
+                      uVar8 = chunk[1];
+                      *(uint *)((int)chunk + uVar7 + 0x14) = uVar8;
+                      *(uint **)((int)chunk + uVar7 + 0x18) = chunk;
+                      *(undefined1 *)((int)chunk + uVar7 + 0x1c) = 1;
+                      if (uVar8 != 0) {
+                        *(uint **)(uVar8 + 8) = DAT_1000d09c;
+                      }
+                      *chunk = uVar7;
+                      chunk[1] = (uint)DAT_1000d09c;
+                    }
+                    else {
+                      DAT_1000d09c = (uint *)chunk[1];
+                    }
+                    *(undefined1 *)(chunk + 3) = 0;
+                    if (DAT_1000d09c == (uint *)0x0) {
+                      DAT_1000d09c = DAT_1000d094;
+                    }
+                    return chunk + 4;
+                  }
+                  if ((uVar6 - 1) + uVar7 < uVar8) {
+                    uVar6 = uVar6 + uVar7;
+                    bVar2 = 0xffffffdf < uVar6;
+                    if (-(uint)(uVar8 < uVar6) < (uint)(uVar8 - uVar6 < 0x20)) {
+                      bVar2 = 0xffffffef < uVar8;
+                    }
+                    if (!bVar2) {
+                      chunk = recovered_100051a0(chunk,(ulong)first_00);
+                      if (chunk == (uint *)0x0) {
+                        return (void *)0x0;
+                      }
+                      uVar8 = *chunk;
+                      goto LAB_10001614;
+                    }
+                  }
+                }
+              }
+              *(undefined1 *)(chunk + 3) = 0;
+            }
+          }
+        }
+        puVar1 = chunk + 1;
+        chunk = puVar3;
+        if ((uint *)*puVar1 != (uint *)0x0) {
+          chunk = (uint *)*puVar1;
+        }
+        if (chunk == (uint *)0x0) {
+          return (void *)0x0;
+        }
+        if (chunk == puVar4) {
+          return (void *)0x0;
+        }
+      } while( true );
+    }
+  }
+  return (void *)0x0;
+}
+
+#undef DAT_1000d094
+#undef DAT_1000d09c
+
+#undef DAT_1000d098
+#define DAT_1000d098 (*(int *)(((uintptr_t)pf_module_state + 0x5bbU)))
+/* Recovered working notes; Pooka's Free Software License.
+ * Address: 0x10001680
+ */
+
+/* WARNING: Removing unreachable block (ram,0x100016cc) */
+
+void * recovered_10001680(ulong size,ulong limit)
+
+{
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
+
+  int iVar1;
+  void *pvVar2;
+
+  iVar1 = DAT_1000d098;
+  { __typeof__(DAT_1000d098) pf_atomic_old = __atomic_exchange_n(&(DAT_1000d098),1,__ATOMIC_SEQ_CST);
+}
+  if (iVar1 == 0) {
+    pvVar2 = recovered_10001450(size,0,limit);
+    DAT_1000d098 = 0;
+    return pvVar2;
+  }
+  do {
+  } while( true );
+}
+
+#undef DAT_1000d098
+
+#undef DAT_1000d098
+#define DAT_1000d098 (*(int *)(((uintptr_t)pf_module_state + 0x5bbU)))
+/* Recovered working notes; Pooka's Free Software License.
+ * Address: 0x100016f0
+ */
+
+/* WARNING: Removing unreachable block (ram,0x1000173c) */
+
+void * recovered_100016f0(ulong size,ulong first,ulong last)
+
+{
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
+
+  int iVar1;
+  void *pvVar2;
+
+  iVar1 = DAT_1000d098;
+  { __typeof__(DAT_1000d098) pf_atomic_old = __atomic_exchange_n(&(DAT_1000d098),1,__ATOMIC_SEQ_CST);
+}
+  if (iVar1 != 0) {
+    do {
+    } while( true );
+  }
+  pvVar2 = (void *)0x0;
+  if (first <= last) {
+    pvVar2 = recovered_10001450(size,first,last);
+  }
+  DAT_1000d098 = 0;
+  return pvVar2;
+}
+
+#undef DAT_1000d098
+
+#undef DAT_1000d098
+#define DAT_1000d098 (*(int *)(((uintptr_t)pf_module_state + 0x5bbU)))
+/* Recovered working notes; Pooka's Free Software License.
+ * Address: 0x10001760
+ */
+
+/* WARNING: Removing unreachable block (ram,0x100017ac) */
+
+void recovered_10001760(void *pointer)
+
+{
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
+
+  int iVar1;
+
+  iVar1 = DAT_1000d098;
+  { __typeof__(DAT_1000d098) pf_atomic_old = __atomic_exchange_n(&(DAT_1000d098),1,__ATOMIC_SEQ_CST);
+}
+  if (iVar1 == 0) {
+    recovered_100017d0(pointer);
+    DAT_1000d098 = 0;
+    return;
+  }
+  do {
+  } while( true );
+}
+
+#undef DAT_1000d098
+
+#undef DAT_1000d09c
+#define DAT_1000d09c (*(uint * *)(((uintptr_t)pf_module_state + 0x5bfU)))
+/* Recovered working notes; Pooka's Free Software License.
+ * Address: 0x100017d0
+ */
+
+void recovered_100017d0(void *pointer)
+
+{
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
+
+  uint *puVar1;
+  uint *puVar2;
+  uint *puVar3;
+  uint uVar4;
+
+  if (pointer == (void *)0x0) {
+    return;
+  }
+  recovered_10000ca0();
+  puVar2 = (uint *)((int)pointer + -0x10);
+  *(undefined1 *)((int)pointer + -4) = 1;
+  puVar3 = *(uint **)((int)pointer + -0xc);
+  if ((puVar3 != (uint *)0x0) && ((char)puVar3[3] == '\x01')) {
+    uVar4 = *puVar2;
+    while (((uVar4 < 0xfffffff0 && ((uint *)((int)pointer + uVar4) == puVar3)) &&
+           (*puVar3 <= -uVar4 - 0x11))) {
+      uVar4 = uVar4 + 0x10 + *puVar3;
+      if (DAT_1000d09c == puVar3) {
+        DAT_1000d09c = puVar2;
+      }
+      *(uint *)((int)pointer + -0x10) = uVar4;
+      puVar3 = (uint *)puVar3[1];
+      *(uint **)((int)pointer + -0xc) = puVar3;
+      if ((puVar3 == (uint *)0x0) || (puVar3[2] = (uint)puVar2, (char)puVar3[3] == '\0')) break;
+    }
+  }
+  puVar3 = *(uint **)((int)pointer + -8);
+  if (puVar3 != (uint *)0x0) {
+    if ((char)puVar3[3] != '\x01') {
+      DAT_1000d09c = puVar2;
+      return;
+    }
+    uVar4 = *puVar3;
+    if ((uint *)((int)puVar3 + uVar4 + 0x10) != puVar2) {
+      DAT_1000d09c = puVar2;
+      return;
+    }
+    puVar2 = (uint *)puVar3[1];
+    if ((puVar2 != (uint *)0x0) && ((char)puVar2[3] == '\x01')) {
+      do {
+        if ((0xffffffef < uVar4) ||
+           (((uint *)((int)puVar3 + uVar4 + 0x10) != puVar2 || (-uVar4 - 0x11 < *puVar2)))) break;
+        uVar4 = uVar4 + 0x10 + *puVar2;
+        *puVar3 = uVar4;
+        puVar1 = (uint *)puVar2[1];
+        puVar3[1] = (uint)puVar1;
+        if (puVar1 == (uint *)0x0) break;
+        if (DAT_1000d09c == puVar2) {
+          DAT_1000d09c = puVar3;
+        }
+        puVar1[2] = (uint)puVar3;
+        puVar2 = puVar1;
+      } while ((char)puVar1[3] != '\0');
+    }
+    puVar2 = puVar3;
+  }
+  DAT_1000d09c = puVar2;
+  return;
+}
+
+#undef DAT_1000d09c
+
+#undef DAT_1000d098
+#define DAT_1000d098 (*(int *)(((uintptr_t)pf_module_state + 0x5bbU)))
+#undef DAT_1000d09c
+#define DAT_1000d09c (*(uint * *)(((uintptr_t)pf_module_state + 0x5bfU)))
+#define local_20 (*(uint * *)(pf_stack_frame + 16))
+/* Recovered working notes; Pooka's Free Software License.
+ * Address: 0x100018f0
+ */
+
+/* WARNING: Removing unreachable block (ram,0x1000193c) */
+
+void * recovered_100018f0(void *pointer,ulong size)
+
+{
+  unsigned char pf_stack_frame[80] __attribute__((aligned(16))) = {0};
+
+  uint *chunk;
+  undefined1 uVar1;
+  uint *puVar2;
+  int iVar3;
+  undefined4 uVar4;
+  bool bVar5;
+  uint *puVar6;
+  void *pvVar7;
+  uint uVar8;
+  undefined4 *puVar9;
+  undefined4 *puVar10;
+  uint uVar11;
+  uint uVar12;
+  undefined4 *puVar13;
+  uint size_00;
+  undefined4 *puVar14;
+
+  iVar3 = DAT_1000d098;
+  { __typeof__(DAT_1000d098) pf_atomic_old = __atomic_exchange_n(&(DAT_1000d098),1,__ATOMIC_SEQ_CST);
+}
+  if (iVar3 != 0) {
+    do {
+    } while( true );
+  }
+  if (pointer == (void *)0x0) {
+    pvVar7 = recovered_10001450(size,0,0xffffffff);
+    DAT_1000d098 = 0;
+    return pvVar7;
+  }
+  if (size == 0) {
+    recovered_100017d0(pointer);
+    DAT_1000d098 = 0;
+    return (void *)0x0;
+  }
+  if (0xfffffff0 < size) {
+    DAT_1000d098 = 0;
+    return (void *)0x0;
+  }
+  recovered_10000ca0();
+  size_00 = size + 0xf & 0xfffffff0;
+  chunk = (uint *)((int)pointer + -0x10);
+  uVar12 = *(uint *)((int)pointer + -0x10);
+  if (size_00 <= uVar12) {
+    if (uVar12 <= size_00 - 1) {
+      DAT_1000d098 = 0;
+      return (void *)0x0;
+    }
+    uVar8 = uVar12 - size_00;
+    bVar5 = 0xffffffdf < size_00;
+    if (-(uint)(uVar12 < size_00) < (uint)(uVar8 < 0x20)) {
+      bVar5 = 0xffffffef < uVar12;
+    }
+    if (!bVar5) {
+      if (uVar8 < 0x20) {
+        DAT_1000d098 = 0;
+        return pointer;
+      }
+      DAT_1000d09c = (uint *)((int)pointer + size_00);
+      *(uint *)((int)pointer + size_00) = uVar8 - 0x10;
+      iVar3 = *(int *)((int)pointer + -0xc);
+      *(int *)((int)pointer + size_00 + 4) = iVar3;
+      *(uint **)((int)pointer + size_00 + 8) = chunk;
+      *(undefined1 *)((int)pointer + size_00 + 0xc) = 1;
+      if (iVar3 != 0) {
+        *(uint **)(iVar3 + 8) = DAT_1000d09c;
+      }
+      *(uint *)((int)pointer + -0x10) = size_00;
+      *(uint **)((int)pointer + -0xc) = DAT_1000d09c;
+      DAT_1000d098 = 0;
+      return pointer;
+    }
+    DAT_1000d098 = 0;
+    return (void *)0x0;
+  }
+  puVar6 = chunk;
+  uVar8 = uVar12;
+  uVar11 = uVar12;
+  do {
+    puVar2 = (uint *)puVar6[1];
+    if ((((puVar2 == (uint *)0x0) || ((char)puVar2[3] != '\x01')) || (0xffffffef < uVar8)) ||
+       (((uint *)((int)puVar6 + uVar11 + 0x10) != puVar2 ||
+        (uVar11 = *puVar2, -uVar8 - 0x11 < uVar11)))) break;
+    uVar8 = uVar8 + 0x10 + uVar11;
+    puVar6 = puVar2;
+  } while (uVar8 < size_00);
+  if (size_00 - 1 < uVar8) {
+    bVar5 = 0xffffffdf < size_00;
+    if (-(uint)(uVar8 < size_00) < (uint)(uVar8 - size_00 < 0x20)) {
+      bVar5 = 0xffffffef < uVar8;
+    }
+    if (!bVar5) {
+      local_20 = DAT_1000d09c;
+      puVar6 = *(uint **)((int)pointer + -0xc);
+      do {
+        if (((puVar6 == (uint *)0x0) || ((char)puVar6[3] != '\x01')) ||
+           ((0xffffffef < uVar12 ||
+            (((uint *)(uVar12 + (int)pointer) != puVar6 || (-uVar12 - 0x11 < *puVar6)))))) break;
+        if (local_20 == puVar6) {
+          local_20 = chunk;
+          DAT_1000d09c = chunk;
+        }
+        uVar12 = uVar12 + 0x10 + *puVar6;
+        *(uint *)((int)pointer + -0x10) = uVar12;
+        puVar6 = (uint *)puVar6[1];
+        *(uint **)((int)pointer + -0xc) = puVar6;
+        if (puVar6 != (uint *)0x0) {
+          puVar6[2] = (uint)chunk;
+        }
+      } while (uVar12 < size_00);
+      if (uVar12 < size_00) {
+        DAT_1000d098 = 0;
+        return (void *)0x0;
+      }
+      bVar5 = recovered_10005200(chunk,size_00);
+      if (bVar5) {
+        DAT_1000d09c = *(uint **)((int)pointer + -0xc);
+      }
+      *(undefined1 *)((int)pointer + -4) = 0;
+      DAT_1000d098 = 0;
+      return pointer;
+    }
+  }
+  puVar9 = recovered_10001450(size_00,0,0xffffffff);
+  if (puVar9 == (undefined4 *)0x0) {
+    DAT_1000d098 = 0;
+    return (void *)0x0;
+  }
+  if (*chunk < size_00) {
+    size_00 = *chunk;
+  }
+  puVar10 = pointer;
+  puVar14 = puVar9;
+  if (size_00 < 8) {
+LAB_10001b65:
+    if (size_00 == 0) goto LAB_10001b7c;
+  }
+  else if ((((uint)puVar9 ^ (uint)pointer) & 3) == 0) {
+    if (((uint)puVar9 & 3) != 0) {
+      puVar13 = puVar9;
+      do {
+        puVar13 = (undefined4 *)((int)puVar13 + 1);
+        uVar1 = *(undefined1 *)puVar10;
+        puVar10 = (undefined4 *)((int)puVar10 + 1);
+        *(undefined1 *)puVar14 = uVar1;
+        puVar14 = (undefined4 *)((int)puVar14 + 1);
+        bVar5 = size_00 == 1;
+        size_00 = size_00 - 1;
+        if (bVar5) break;
+      } while (((uint)puVar13 & 3) != 0);
+    }
+    for (; 0xf < size_00; size_00 = size_00 - 0x10) {
+      *puVar14 = *puVar10;
+      puVar14[1] = puVar10[1];
+      puVar14[2] = puVar10[2];
+      puVar14[3] = puVar10[3];
+      puVar10 = puVar10 + 4;
+      puVar14 = puVar14 + 4;
+    }
+    while( true ) {
+      if (size_00 < 4) break;
+      uVar4 = *puVar10;
+      puVar10 = puVar10 + 1;
+      *puVar14 = uVar4;
+      puVar14 = puVar14 + 1;
+      size_00 = size_00 - 4;
+    }
+    goto LAB_10001b65;
+  }
+  uVar12 = 0;
+  do {
+    *(undefined1 *)((int)puVar14 + uVar12) = *(undefined1 *)((int)puVar10 + uVar12);
+    uVar12 = uVar12 + 1;
+  } while (size_00 != uVar12);
+LAB_10001b7c:
+  recovered_100017d0(pointer);
+  DAT_1000d098 = 0;
+  return puVar9;
+}
+
+#undef DAT_1000d098
+#undef DAT_1000d09c
+#undef local_20
+
+/* Recovered working notes; Pooka's Free Software License.
+ * Address: 0x10001c90
+ */
+
+undefined8 recovered_10001c90(uint param_1,uint param_2,uint param_3)
+
+{
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
+
+  uint uVar1;
+  byte bVar2;
+  uint uVar3;
+
+  if ((int)param_3 < 1) {
+    uVar3 = param_2;
+  }
+  else {
+    uVar3 = 0;
+    uVar1 = 0;
+    if (0x3f < param_3) goto LAB_10001ccb;
+    bVar2 = (byte)param_3;
+    if (0x1f < param_3) {
+      uVar3 = param_1 << (bVar2 & 0x1f);
+      uVar1 = 0;
+      goto LAB_10001ccb;
+    }
+    uVar3 = param_1 >> 0x20 - (bVar2 & 0x1f);
+    param_1 = param_1 << (bVar2 & 0x1f);
+    uVar3 = param_2 << (bVar2 & 0x1f) | uVar3;
+  }
+  uVar1 = param_1;
+LAB_10001ccb:
+  return CONCAT44(uVar3,uVar1);
+}
+
+
+/* Recovered working notes; Pooka's Free Software License.
+ * Address: 0x10001ce0
+ */
+
+undefined8 recovered_10001ce0(uint param_1,uint param_2,uint param_3)
+
+{
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
+
+  uint uVar1;
+  byte bVar2;
+  uint uVar3;
+
+  if ((int)param_3 < 1) {
+    uVar1 = param_1;
+    uVar3 = param_2;
+  }
+  else {
+    uVar1 = 0;
+    uVar3 = 0;
+    if (param_3 < 0x40) {
+      bVar2 = (byte)param_3;
+      if (param_3 < 0x20) {
+        uVar1 = param_1 >> (bVar2 & 0x1f) | param_2 << 0x20 - (bVar2 & 0x1f);
+        uVar3 = param_2 >> (bVar2 & 0x1f);
+      }
+      else {
+        uVar1 = param_2 >> (bVar2 & 0x1f);
+        uVar3 = 0;
+      }
+    }
+  }
+  return CONCAT44(uVar3,uVar1);
+}
+
+
+/* Recovered working notes; Pooka's Free Software License.
+ * Address: 0x10001d30
+ */
+
+undefined8 recovered_10001d30(uint param_1,uint param_2,uint param_3)
+
+{
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
+
+  byte bVar1;
+  uint uVar2;
+
+  uVar2 = param_2;
+  if (0 < (int)param_3) {
+    uVar2 = (int)param_2 >> 0x1f;
+    if (param_3 < 0x40) {
+      bVar1 = (byte)param_3;
+      if (param_3 < 0x20) {
+        param_1 = param_1 >> (bVar1 & 0x1f) | param_2 << 0x20 - (bVar1 & 0x1f);
+        uVar2 = (int)param_2 >> (bVar1 & 0x1f);
+      }
+      else {
+        param_1 = (int)param_2 >> (bVar1 & 0x1f);
+      }
+    }
+    else {
+      param_1 = uVar2;
+    }
+  }
+  return CONCAT44(uVar2,param_1);
+}
+
+
+#define local_24 (*(uint *)(pf_stack_frame + 28))
+#define local_20 (*(uint *)(pf_stack_frame + 32))
+/* Recovered working notes; Pooka's Free Software License.
+ * Address: 0x10001d70
+ */
+
+undefined8 recovered_10001d70(uint param_1,uint param_2,uint param_3,uint param_4)
+
+{
+  unsigned char pf_stack_frame[96] __attribute__((aligned(16))) = {0};
 
   uint uVar1;
   uint uVar2;
-  uint uVar3;
-  byte bVar4;
+  byte bVar3;
+  uint uVar4;
   uint uVar5;
   uint uVar6;
   uint uVar7;
@@ -547,62 +1205,63 @@ undefined8 recovered_10001170(uint param_1,uint param_2,uint param_3,uint param_
 
   if (param_3 == 0 && param_4 == 0) {
     uVar1 = 0;
-    uVar6 = 0;
+    uVar5 = 0;
   }
   else {
+    uVar4 = 0x3f;
     uVar9 = 0;
-    uVar5 = 0x3f;
     iVar10 = 0;
     uVar1 = 0;
-    uVar6 = 0;
+    uVar5 = 0;
     do {
-      bVar4 = (byte)uVar5;
-      uVar8 = 1 << (bVar4 & 0x1f);
-      uVar2 = 0;
-      if ((uVar5 & 0x20) == 0) {
-        uVar2 = uVar8;
+      bVar3 = (byte)uVar4;
+      uVar2 = 1 << (bVar3 & 0x1f);
+      uVar7 = uVar2;
+      if ((uVar4 & 0x20) != 0) {
+        uVar7 = 0;
       }
-      if ((uVar5 & 0x20) == 0) {
-        uVar8 = 0 << (bVar4 & 0x1f) | 1U >> 0x20 - (bVar4 & 0x1f);
+      uVar8 = 0 << (bVar3 & 0x1f) | 1U >> 0x20 - (bVar3 & 0x1f);
+      if ((uVar4 & 0x20) != 0) {
+        uVar8 = uVar2;
       }
-      uVar3 = param_2 >> (bVar4 & 0x1f);
-      if ((uVar5 & 0x20) == 0) {
-        uVar3 = param_1 >> (bVar4 & 0x1f) | param_2 << 0x20 - (bVar4 & 0x1f);
+      uVar2 = param_2 >> (bVar3 & 0x1f);
+      if ((uVar4 & 0x20) == 0) {
+        uVar2 = param_1 >> (bVar3 & 0x1f) | param_2 << 0x20 - (bVar3 & 0x1f);
       }
       uVar11 = iVar10 << 1 | uVar9 >> 0x1f;
-      uVar3 = (uVar3 & 1) + uVar9 * 2;
-      local_18 = 0;
-      local_14 = 0;
+      uVar2 = (uVar2 & 1) + uVar9 * 2;
+      local_20 = 0;
+      local_24 = 0;
       uVar9 = 0;
-      uVar7 = 0;
-      if (param_4 <= uVar11 && (uint)(uVar3 < param_3) <= uVar11 - param_4) {
-        local_14 = param_4;
-        uVar9 = uVar2;
-        uVar7 = param_3;
-        local_18 = uVar8;
+      uVar6 = 0;
+      if (param_4 <= uVar11 && (uint)(uVar2 < param_3) <= uVar11 - param_4) {
+        local_24 = param_4;
+        uVar9 = uVar7;
+        uVar6 = param_3;
+        local_20 = uVar8;
       }
       uVar1 = uVar1 | uVar9;
-      uVar6 = uVar6 | local_18;
-      uVar9 = uVar3 - uVar7;
-      iVar10 = (uVar11 - local_14) - (uint)(uVar3 < uVar7);
-      bVar12 = uVar5 != 0;
-      uVar5 = uVar5 - 1;
+      uVar5 = uVar5 | local_20;
+      uVar9 = uVar2 - uVar6;
+      iVar10 = (uVar11 - local_24) - (uint)(uVar2 < uVar6);
+      bVar12 = uVar4 != 0;
+      uVar4 = uVar4 - 1;
     } while (bVar12);
   }
-  return CONCAT44(uVar6,uVar1);
+  return CONCAT44(uVar5,uVar1);
 }
 
-#undef local_18
-#undef local_14
+#undef local_24
+#undef local_20
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10001250
+ * Address: 0x10001e60
  */
 
-undefined8 recovered_10001250(uint param_1,uint param_2,uint param_3,uint param_4)
+undefined8 recovered_10001e60(uint param_1,uint param_2,uint param_3,uint param_4)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   byte bVar1;
   uint uVar2;
@@ -623,21 +1282,21 @@ undefined8 recovered_10001250(uint param_1,uint param_2,uint param_3,uint param_
     uVar3 = 0x3f;
     iVar4 = 0;
     do {
-      bVar1 = (byte)uVar3 & 0x1f;
-      uVar7 = param_2 >> ((byte)uVar3 & 0x1f);
-      if ((uVar3 & 0x20) == 0) {
-        uVar7 = param_1 >> bVar1 | param_2 << 0x20 - bVar1;
-      }
       uVar5 = iVar4 << 1 | uVar2 >> 0x1f;
-      uVar7 = (uVar7 & 1) + uVar2 * 2;
-      uVar6 = 0;
-      uVar8 = 0;
-      if (param_4 <= uVar5 && (uint)(uVar7 < param_3) <= uVar5 - param_4) {
-        uVar6 = param_4;
-        uVar8 = param_3;
+      bVar1 = (byte)uVar3 & 0x1f;
+      uVar8 = param_2 >> ((byte)uVar3 & 0x1f);
+      if ((uVar3 & 0x20) == 0) {
+        uVar8 = param_1 >> bVar1 | param_2 << 0x20 - bVar1;
       }
-      uVar2 = uVar7 - uVar8;
-      iVar4 = (uVar5 - uVar6) - (uint)(uVar7 < uVar8);
+      uVar8 = (uVar8 & 1) + uVar2 * 2;
+      uVar6 = 0;
+      uVar7 = 0;
+      if (param_4 <= uVar5 && (uint)(uVar8 < param_3) <= uVar5 - param_4) {
+        uVar6 = param_4;
+        uVar7 = param_3;
+      }
+      uVar2 = uVar8 - uVar7;
+      iVar4 = (uVar5 - uVar6) - (uint)(uVar8 < uVar7);
       bVar9 = uVar3 != 0;
       uVar3 = uVar3 - 1;
     } while (bVar9);
@@ -646,17 +1305,16 @@ undefined8 recovered_10001250(uint param_1,uint param_2,uint param_3,uint param_
 }
 
 
-#define local_24 (*(uint *)(frame + 28))
-#define local_20 (*(uint *)(frame + 32))
-#define local_1c (*(uint *)(frame + 36))
+#define local_34 (*(uint *)(pf_stack_frame + 28))
+#define local_30 (*(uint *)(pf_stack_frame + 32))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x100012c0
+ * Address: 0x10001ed0
  */
 
-undefined8 recovered_100012c0(uint param_1,uint param_2,uint param_3,uint param_4)
+undefined8 recovered_10001ed0(uint param_1,uint param_2,uint param_3,uint param_4)
 
 {
-  unsigned char frame[96] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[112] __attribute__((aligned(16))) = {0};
 
   uint uVar1;
   uint uVar2;
@@ -670,79 +1328,81 @@ undefined8 recovered_100012c0(uint param_1,uint param_2,uint param_3,uint param_
   uint uVar10;
   uint uVar11;
   uint uVar12;
-  int iVar13;
-  uint uVar14;
-  bool bVar15;
+  uint uVar13;
+  int iVar14;
+  uint uVar15;
+  bool bVar16;
 
   if (param_3 == 0 && param_4 == 0) {
-    uVar1 = 0;
     uVar2 = 0;
+    uVar1 = 0;
   }
   else {
     uVar1 = (int)param_2 >> 0x1f;
-    uVar11 = 0;
-    uVar12 = ((param_2 ^ uVar1) - uVar1) - (uint)((param_1 ^ uVar1) < uVar1);
+    uVar11 = ((param_2 ^ uVar1) - uVar1) - (uint)((param_1 ^ uVar1) < uVar1);
     uVar2 = (int)param_4 >> 0x1f;
-    uVar8 = (param_3 ^ uVar2) - uVar2;
-    uVar6 = ((param_4 ^ uVar2) - uVar2) - (uint)((param_3 ^ uVar2) < uVar2);
-    uVar7 = 0x3f;
-    iVar13 = 0;
+    uVar7 = (param_3 ^ uVar2) - uVar2;
+    uVar2 = ((param_4 ^ uVar2) - uVar2) - (uint)((param_3 ^ uVar2) < uVar2);
+    uVar6 = 0x3f;
+    uVar8 = 0;
+    iVar14 = 0;
+    uVar12 = 0;
     uVar3 = 0;
-    uVar2 = 0;
     do {
-      bVar5 = (byte)uVar7;
-      local_1c = 1 << (bVar5 & 0x1f);
-      uVar10 = 0;
-      if ((uVar7 & 0x20) == 0) {
-        uVar10 = local_1c;
+      bVar5 = (byte)uVar6;
+      uVar13 = 1 << (bVar5 & 0x1f);
+      uVar10 = uVar13;
+      if ((uVar6 & 0x20) != 0) {
+        uVar10 = 0;
       }
-      if ((uVar7 & 0x20) == 0) {
-        local_1c = 0 << (bVar5 & 0x1f) | 1U >> 0x20 - (bVar5 & 0x1f);
+      uVar4 = 0 << (bVar5 & 0x1f) | 1U >> 0x20 - (bVar5 & 0x1f);
+      if ((uVar6 & 0x20) != 0) {
+        uVar4 = uVar13;
       }
-      uVar4 = uVar12 >> (bVar5 & 0x1f);
-      if ((uVar7 & 0x20) == 0) {
-        uVar4 = (param_1 ^ uVar1) - uVar1 >> (bVar5 & 0x1f) | uVar12 << 0x20 - (bVar5 & 0x1f);
+      uVar13 = uVar11 >> (bVar5 & 0x1f);
+      if ((uVar6 & 0x20) == 0) {
+        uVar13 = (param_1 ^ uVar1) - uVar1 >> (bVar5 & 0x1f) | uVar11 << 0x20 - (bVar5 & 0x1f);
       }
-      uVar14 = iVar13 << 1 | uVar11 >> 0x1f;
-      uVar4 = (uVar4 & 1) + uVar11 * 2;
-      local_20 = 0;
-      local_24 = 0;
+      uVar15 = iVar14 << 1 | uVar8 >> 0x1f;
+      uVar13 = (uVar13 & 1) + uVar8 * 2;
+      local_30 = 0;
+      local_34 = 0;
       uVar9 = 0;
-      uVar11 = 0;
-      if (uVar6 <= uVar14 && (uint)(uVar4 < uVar8) <= uVar14 - uVar6) {
-        local_20 = local_1c;
-        uVar9 = uVar6;
-        uVar11 = uVar10;
-        local_24 = uVar8;
+      uVar8 = 0;
+      if (uVar2 <= uVar15 && (uint)(uVar13 < uVar7) <= uVar15 - uVar2) {
+        uVar9 = uVar7;
+        uVar8 = uVar10;
+        local_34 = uVar2;
+        local_30 = uVar4;
       }
-      uVar3 = uVar3 | uVar11;
-      uVar2 = uVar2 | local_20;
-      uVar11 = uVar4 - local_24;
-      iVar13 = (uVar14 - uVar9) - (uint)(uVar4 < local_24);
-      bVar15 = uVar7 != 0;
-      uVar7 = uVar7 - 1;
-    } while (bVar15);
-    uVar1 = uVar3;
-    if (param_2 >> 0x1f != param_4 >> 0x1f) {
-      uVar1 = -uVar3;
-      uVar2 = -(uint)(uVar3 != 0) - uVar2;
+      uVar12 = uVar12 | uVar8;
+      uVar3 = uVar3 | local_30;
+      uVar8 = uVar13 - uVar9;
+      iVar14 = (uVar15 - local_34) - (uint)(uVar13 < uVar9);
+      bVar16 = uVar6 != 0;
+      uVar6 = uVar6 - 1;
+    } while (bVar16);
+    uVar2 = -uVar12;
+    uVar1 = -(uint)(uVar12 != 0) - uVar3;
+    if (param_2 >> 0x1f == param_4 >> 0x1f) {
+      uVar2 = uVar12;
+      uVar1 = uVar3;
     }
   }
-  return CONCAT44(uVar2,uVar1);
+  return CONCAT44(uVar1,uVar2);
 }
 
-#undef local_24
-#undef local_20
-#undef local_1c
+#undef local_34
+#undef local_30
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10001400
+ * Address: 0x10002020
  */
 
-undefined8 recovered_10001400(uint param_1,uint param_2,uint param_3,uint param_4)
+undefined8 recovered_10002020(uint param_1,uint param_2,uint param_3,uint param_4)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   byte bVar1;
   uint uVar2;
@@ -750,18 +1410,18 @@ undefined8 recovered_10001400(uint param_1,uint param_2,uint param_3,uint param_
   uint uVar4;
   uint uVar5;
   uint uVar6;
-  int iVar7;
-  uint uVar8;
-  uint uVar9;
+  uint uVar7;
+  int iVar8;
+  int iVar9;
   uint uVar10;
   uint uVar11;
-  int iVar12;
+  uint uVar12;
   uint uVar13;
   bool bVar14;
 
   if (param_3 == 0 && param_4 == 0) {
     uVar2 = 0;
-    iVar12 = 0;
+    iVar8 = 0;
   }
   else {
     uVar2 = (int)param_2 >> 0x1f;
@@ -771,45 +1431,45 @@ undefined8 recovered_10001400(uint param_1,uint param_2,uint param_3,uint param_
     uVar4 = ((param_4 ^ uVar3) - uVar3) - (uint)((param_3 ^ uVar3) < uVar3);
     uVar3 = 0;
     uVar5 = 0x3f;
-    iVar7 = 0;
+    iVar9 = 0;
     do {
+      uVar10 = iVar9 << 1 | uVar3 >> 0x1f;
       bVar1 = (byte)uVar5 & 0x1f;
-      uVar11 = uVar13 >> ((byte)uVar5 & 0x1f);
+      uVar12 = uVar13 >> ((byte)uVar5 & 0x1f);
       if ((uVar5 & 0x20) == 0) {
-        uVar11 = (param_1 ^ uVar2) - uVar2 >> bVar1 | uVar13 << 0x20 - bVar1;
+        uVar12 = (param_1 ^ uVar2) - uVar2 >> bVar1 | uVar13 << 0x20 - bVar1;
       }
-      uVar8 = iVar7 << 1 | uVar3 >> 0x1f;
-      uVar11 = (uVar11 & 1) + uVar3 * 2;
-      uVar9 = 0;
-      uVar10 = 0;
-      if (uVar4 <= uVar8 && (uint)(uVar11 < uVar6) <= uVar8 - uVar4) {
-        uVar9 = uVar6;
-        uVar10 = uVar4;
+      uVar12 = (uVar12 & 1) + uVar3 * 2;
+      uVar7 = 0;
+      uVar11 = 0;
+      if (uVar4 <= uVar10 && (uint)(uVar12 < uVar6) <= uVar10 - uVar4) {
+        uVar7 = uVar6;
+        uVar11 = uVar4;
       }
-      uVar3 = uVar11 - uVar9;
-      iVar7 = (uVar8 - uVar10) - (uint)(uVar11 < uVar9);
+      uVar3 = uVar12 - uVar7;
+      iVar9 = (uVar10 - uVar11) - (uint)(uVar12 < uVar7);
       bVar14 = uVar5 != 0;
       uVar5 = uVar5 - 1;
     } while (bVar14);
     uVar2 = -uVar3;
-    iVar12 = -(uint)(uVar3 != 0) - iVar7;
+    iVar8 = -(uint)(uVar3 != 0) - iVar9;
     if (-1 < (int)param_2) {
       uVar2 = uVar3;
-      iVar12 = iVar7;
+      iVar8 = iVar9;
     }
   }
-  return CONCAT44(iVar12,uVar2);
+  return CONCAT44(iVar8,uVar2);
 }
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x100014c0
+ * Address: 0x100020f0
  */
 
-void recovered_100014c0(void)
+void recovered_100020f0(void)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   do {
                     /* WARNING: Do nothing block with infinite loop */
@@ -818,50 +1478,171 @@ void recovered_100014c0(void)
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x100014e0
+ * Address: 0x10002110
  */
 
-int recovered_100014e0(uint param_1)
+int recovered_10002110(int param_1)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
-  return (param_1 ^ (int)param_1 >> 0x1f) - ((int)param_1 >> 0x1f);
+  int iVar1;
+
+  iVar1 = -param_1;
+  if (-param_1 < 0) {
+    iVar1 = param_1;
+  }
+  return iVar1;
 }
 
 
-/* Native packed API allocation bridge; Pooka's Free Software License. */
-void * recovered_10001500(uintptr_t size) {
- volatile uint32_t *api=(volatile uint32_t *)(uintptr_t)0x6800U;
- if(api[0]!=0x50414d57U||!api[1]||api[2]<80U||!api[19]){return 0;}
- return ((void * (*)(uintptr_t))(uintptr_t)api[19])(size);
+#undef DAT_00280800
+#define DAT_00280800 (*(uint8_t *)(0x280800U))
+#undef DAT_00280804
+#define DAT_00280804 (*(uint8_t *)(0x280804U))
+#undef DAT_00280808
+#define DAT_00280808 (*(uint8_t *)(0x280808U))
+#undef Ram00280800
+#define Ram00280800 (*(uint32_t *)(0x280800U))
+#undef Ram00280804
+#define Ram00280804 (*(uint32_t *)(0x280804U))
+#undef Ram00280808
+#define Ram00280808 (*(uint32_t *)(0x280808U))
+#undef UINT_0028084c
+#define UINT_0028084c (*(uint *)(0x28084cU))
+/* Recovered working notes; Pooka's Free Software License.
+ * Address: 0x10002130
+ */
+
+void * recovered_10002130(ulong size)
+
+{
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
+
+  int iVar1;
+  uint uVar2;
+  code *pcVar3;
+  void *pvVar4;
+
+  iVar1 = Ram00280800;
+  if ((((iVar1 == 0x50414d57) && (iVar1 = Ram00280804, iVar1 != 0)) &&
+      (uVar2 = Ram00280808, 0xb < uVar2)) &&
+     ((uVar2 = Ram00280808, 0x4f < uVar2 && (pcVar3 = (code *)UINT_0028084c, pcVar3 != (code *)0x0))
+     )) {
+    pvVar4 = (*pcVar3)(size);
+    return pvVar4;
+  }
+  return (void *)0x0;
 }
 
+#undef DAT_00280800
+#undef DAT_00280804
+#undef DAT_00280808
+#undef Ram00280800
+#undef Ram00280804
+#undef Ram00280808
+#undef UINT_0028084c
 
-/* Native packed API allocation bridge; Pooka's Free Software License. */
-void recovered_10001540(void *pointer) {
- volatile uint32_t *api=(volatile uint32_t *)(uintptr_t)0x6800U;
- if(api[0]!=0x50414d57U||!api[1]||api[2]<84U||!api[20]){return;}
- ((void (*)(void *))(uintptr_t)api[20])(pointer);
+#undef DAT_00280800
+#define DAT_00280800 (*(uint8_t *)(0x280800U))
+#undef DAT_00280804
+#define DAT_00280804 (*(uint8_t *)(0x280804U))
+#undef DAT_00280808
+#define DAT_00280808 (*(uint8_t *)(0x280808U))
+#undef Ram00280800
+#define Ram00280800 (*(uint32_t *)(0x280800U))
+#undef Ram00280804
+#define Ram00280804 (*(uint32_t *)(0x280804U))
+#undef Ram00280808
+#define Ram00280808 (*(uint32_t *)(0x280808U))
+#undef UINT_00280850
+#define UINT_00280850 (*(uint *)(0x280850U))
+/* Recovered working notes; Pooka's Free Software License.
+ * Address: 0x10002180
+ */
+
+void recovered_10002180(void *pointer)
+
+{
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
+
+  int iVar1;
+  uint uVar2;
+  code *pcVar3;
+
+  iVar1 = Ram00280800;
+  if ((((iVar1 == 0x50414d57) && (iVar1 = Ram00280804, iVar1 != 0)) &&
+      (uVar2 = Ram00280808, 0xb < uVar2)) &&
+     ((uVar2 = Ram00280808, 0x53 < uVar2 && (pcVar3 = (code *)UINT_00280850, pcVar3 != (code *)0x0))
+     )) {
+    (*pcVar3)(pointer);
+  }
+  return;
 }
 
+#undef DAT_00280800
+#undef DAT_00280804
+#undef DAT_00280808
+#undef Ram00280800
+#undef Ram00280804
+#undef Ram00280808
+#undef UINT_00280850
 
-/* Native packed API allocation bridge; Pooka's Free Software License. */
-void * recovered_10001580(void *pointer,uintptr_t size) {
- volatile uint32_t *api=(volatile uint32_t *)(uintptr_t)0x6800U;
- if(api[0]!=0x50414d57U||!api[1]||api[2]<88U||!api[21]){return 0;}
- return ((void * (*)(void *,uintptr_t))(uintptr_t)api[21])(pointer,size);
+#undef DAT_00280800
+#define DAT_00280800 (*(uint8_t *)(0x280800U))
+#undef DAT_00280804
+#define DAT_00280804 (*(uint8_t *)(0x280804U))
+#undef DAT_00280808
+#define DAT_00280808 (*(uint8_t *)(0x280808U))
+#undef Ram00280800
+#define Ram00280800 (*(uint32_t *)(0x280800U))
+#undef Ram00280804
+#define Ram00280804 (*(uint32_t *)(0x280804U))
+#undef Ram00280808
+#define Ram00280808 (*(uint32_t *)(0x280808U))
+#undef UINT_00280854
+#define UINT_00280854 (*(uint *)(0x280854U))
+/* Recovered working notes; Pooka's Free Software License.
+ * Address: 0x100021d0
+ */
+
+void * recovered_100021d0(void *pointer,ulong size)
+
+{
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
+
+  int iVar1;
+  uint uVar2;
+  code *pcVar3;
+  void *pvVar4;
+
+  iVar1 = Ram00280800;
+  if ((((iVar1 == 0x50414d57) && (iVar1 = Ram00280804, iVar1 != 0)) &&
+      (uVar2 = Ram00280808, 0xb < uVar2)) &&
+     ((uVar2 = Ram00280808, 0x57 < uVar2 && (pcVar3 = (code *)UINT_00280854, pcVar3 != (code *)0x0))
+     )) {
+    pvVar4 = (*pcVar3)(pointer,size);
+    return pvVar4;
+  }
+  return (void *)0x0;
 }
 
+#undef DAT_00280800
+#undef DAT_00280804
+#undef DAT_00280808
+#undef Ram00280800
+#undef Ram00280804
+#undef Ram00280808
+#undef UINT_00280854
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x100015c0
+ * Address: 0x10002220
  */
 
-void recovered_100015c0(undefined4 *param_1,undefined4 *param_2,uint param_3)
+void recovered_10002220(undefined4 *param_1,undefined4 *param_2,uint param_3)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   undefined1 uVar1;
   undefined4 uVar2;
@@ -870,7 +1651,7 @@ void recovered_100015c0(undefined4 *param_1,undefined4 *param_2,uint param_3)
   bool bVar5;
 
   if (7 < param_3) {
-    if ((((uint)param_2 ^ (uint)param_1) & 3) != 0) goto LAB_100015e7;
+    if ((((uint)param_2 ^ (uint)param_1) & 3) != 0) goto LAB_1000224a;
     if (((uint)param_1 & 3) != 0) {
       puVar4 = param_1;
       do {
@@ -902,7 +1683,7 @@ void recovered_100015c0(undefined4 *param_1,undefined4 *param_2,uint param_3)
   if (param_3 == 0) {
     return;
   }
-LAB_100015e7:
+LAB_1000224a:
   uVar3 = 0;
   do {
     *(undefined1 *)((int)param_1 + uVar3) = *(undefined1 *)((int)param_2 + uVar3);
@@ -913,13 +1694,13 @@ LAB_100015e7:
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10001680
+ * Address: 0x100022e0
  */
 
-undefined4 * recovered_10001680(undefined4 *param_1,undefined4 *param_2,uint param_3)
+undefined4 * recovered_100022e0(undefined4 *param_1,undefined4 *param_2,uint param_3)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   uint uVar1;
   undefined1 uVar2;
@@ -1015,15 +1796,15 @@ undefined4 * recovered_10001680(undefined4 *param_1,undefined4 *param_2,uint par
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10001850
+ * Address: 0x100024b0
  */
 
 /* WARNING: Variable defined which should be unmapped: param_1 */
 
-byte * recovered_10001850(byte *param_1,byte param_2,uint param_3)
+byte * recovered_100024b0(byte *param_1,byte param_2,uint param_3)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   byte *pbVar1;
   byte *pbVar2;
@@ -1065,13 +1846,13 @@ byte * recovered_10001850(byte *param_1,byte param_2,uint param_3)
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10001900
+ * Address: 0x10002560
  */
 
-void recovered_10001900(undefined4 *param_1,uint param_2)
+void recovered_10002560(undefined4 *param_1,uint param_2)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   undefined4 *puVar1;
   bool bVar2;
@@ -1107,13 +1888,13 @@ void recovered_10001900(undefined4 *param_1,uint param_2)
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x100019a0
+ * Address: 0x10002600
  */
 
-void recovered_100019a0(undefined4 *param_1,uint param_2)
+void recovered_10002600(undefined4 *param_1,uint param_2)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   undefined4 *puVar1;
   bool bVar2;
@@ -1149,13 +1930,35 @@ void recovered_100019a0(undefined4 *param_1,uint param_2)
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10001a40
+ * Address: 0x100026a0
  */
 
-int recovered_10001a40(uint *param_1,uint *param_2,uint param_3)
+char * recovered_100026a0(char *param_1,char param_2,int param_3)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
+
+  if (param_3 != 0) {
+    do {
+      if (*param_1 == param_2) {
+        return param_1;
+      }
+      param_1 = param_1 + 1;
+      param_3 = param_3 + -1;
+    } while (param_3 != 0);
+  }
+  return (char *)0x0;
+}
+
+
+/* Recovered working notes; Pooka's Free Software License.
+ * Address: 0x100026e0
+ */
+
+int recovered_100026e0(uint *param_1,uint *param_2,uint param_3)
+
+{
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   byte bVar1;
   byte bVar2;
@@ -1167,7 +1970,7 @@ int recovered_10001a40(uint *param_1,uint *param_2,uint param_3)
   uint uVar8;
 
   if (7 < param_3) {
-    if ((((uint)param_2 ^ (uint)param_1) & 3) != 0) goto LAB_10001ade;
+    if ((((uint)param_2 ^ (uint)param_1) & 3) != 0) goto LAB_1000277e;
     if (((uint)param_1 & 3) != 0) {
       uVar7 = param_3;
       puVar6 = param_1;
@@ -1175,7 +1978,7 @@ int recovered_10001a40(uint *param_1,uint *param_2,uint param_3)
         puVar6 = (uint *)((int)puVar6 + 1);
         bVar1 = (byte)*param_1;
         bVar2 = (byte)*param_2;
-        if (bVar1 != bVar2) goto LAB_10001af5;
+        if (bVar1 != bVar2) goto LAB_10002795;
         param_1 = (uint *)((int)param_1 + 1);
         param_2 = (uint *)((int)param_2 + 1);
         param_3 = uVar7 - 1;
@@ -1185,7 +1988,7 @@ int recovered_10001a40(uint *param_1,uint *param_2,uint param_3)
       uVar7 = *param_1;
       uVar8 = *param_2;
       if (uVar7 != uVar8) {
-LAB_10001b26:
+LAB_100027c6:
         if ((char)uVar7 == (char)uVar8) {
           uVar5 = uVar7 >> 8;
           uVar4 = uVar8 >> 8;
@@ -1209,19 +2012,19 @@ LAB_10001b26:
       }
       uVar7 = param_1[1];
       uVar8 = param_2[1];
-      if (uVar7 != uVar8) goto LAB_10001b26;
+      if (uVar7 != uVar8) goto LAB_100027c6;
       uVar7 = param_1[2];
       uVar8 = param_2[2];
-      if (uVar7 != uVar8) goto LAB_10001b26;
+      if (uVar7 != uVar8) goto LAB_100027c6;
       uVar7 = param_1[3];
       uVar8 = param_2[3];
-      if (uVar7 != uVar8) goto LAB_10001b26;
+      if (uVar7 != uVar8) goto LAB_100027c6;
       param_1 = param_1 + 4;
       param_2 = param_2 + 4;
     }
     for (; 3 < param_3; param_3 = param_3 - 4) {
       if (*param_1 != *param_2) {
-        iVar3 = recovered_10001b70((char *)param_1,(char *)param_2);
+        iVar3 = recovered_10002810();
         return iVar3;
       }
       param_1 = param_1 + 1;
@@ -1231,7 +2034,7 @@ LAB_10001b26:
   if (param_3 == 0) {
     return 0;
   }
-LAB_10001ade:
+LAB_1000277e:
   uVar7 = 0;
   while( true ) {
     bVar1 = *(byte *)((int)param_1 + uVar7);
@@ -1242,20 +2045,22 @@ LAB_10001ade:
       return 0;
     }
   }
-LAB_10001af5:
+LAB_10002795:
   return (uint)bVar1 - (uint)bVar2;
 }
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10001b70
+ * Address: 0x10002810
  */
 
-int recovered_10001b70(char *in_ECX,char *in_EDX)
+int recovered_10002810(void)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
+  char *in_ECX;
+  char *in_EDX;
   uint uVar1;
 
   uVar1 = (uint)CONCAT11(*in_EDX,*in_ECX);
@@ -1270,149 +2075,157 @@ int recovered_10001b70(char *in_ECX,char *in_EDX)
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10001bb0
+ * Address: 0x10002860
  */
 
-bool recovered_10001bb0(int param_1)
+bool recovered_10002860(int param_1)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   return param_1 - 0x61U < 0x1a;
 }
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10001bd0
+ * Address: 0x10002880
  */
 
-bool recovered_10001bd0(int param_1)
+bool recovered_10002880(int param_1)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   return param_1 - 0x41U < 0x1a;
 }
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10001bf0
+ * Address: 0x100028a0
  */
 
-bool recovered_10001bf0(uint param_1)
+bool recovered_100028a0(uint param_1)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   return (param_1 & 0xffffffdf) - 0x41 < 0x1a;
 }
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10001c10
+ * Address: 0x100028c0
  */
 
-bool recovered_10001c10(uint param_1)
+bool recovered_100028c0(uint param_1)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   return param_1 - 0x30 < 10 || (param_1 & 0xffffffdf) - 0x41 < 0x1a;
 }
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10001c40
+ * Address: 0x100028f0
  */
 
-bool recovered_10001c40(int param_1)
+bool recovered_100028f0(int param_1)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   return param_1 == 9 || param_1 == 0x20;
 }
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10001c60
+ * Address: 0x10002910
  */
 
-bool recovered_10001c60(int param_1)
+bool recovered_10002910(int param_1)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   return param_1 - 0x20U < 0x5f;
 }
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10001c80
+ * Address: 0x10002930
  */
 
-int recovered_10001c80(int param_1)
+int recovered_10002930(int param_1)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
-
-  if (0xffffffe5 < param_1 - 0x5bU) {
-    param_1 = param_1 + 0x20;
-  }
-  return param_1;
-}
-
-
-/* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10001ca0
- */
-
-int recovered_10001ca0(int param_1)
-
-{
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
-
-  if (0xffffffe5 < param_1 - 0x7bU) {
-    param_1 = param_1 + -0x20;
-  }
-  return param_1;
-}
-
-
-/* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10001cc0
- */
-
-int recovered_10001cc0(int param_1)
-
-{
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   int iVar1;
-  char *pcVar2;
-  int iVar3;
 
-  if (param_1 == 0) {
-    return 0;
+  iVar1 = param_1 + 0x20;
+  if (param_1 - 0x5bU < 0xffffffe6) {
+    iVar1 = param_1;
   }
-  iVar3 = -1;
-  do {
-    iVar1 = iVar3 + 1;
-    pcVar2 = (char *)(param_1 + 1 + iVar3);
-    iVar3 = iVar1;
-  } while (*pcVar2 != '\0');
   return iVar1;
 }
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10001cf0
+ * Address: 0x10002950
  */
 
-int recovered_10001cf0(byte *param_1,byte *param_2)
+int recovered_10002950(int param_1)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
+
+  int iVar1;
+
+  iVar1 = param_1 + -0x20;
+  if (param_1 - 0x7bU < 0xffffffe6) {
+    iVar1 = param_1;
+  }
+  return iVar1;
+}
+
+
+/* Recovered working notes; Pooka's Free Software License.
+ * Address: 0x10002970
+ */
+
+int recovered_10002970(int param_1)
+
+{
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
+
+  char *pcVar1;
+  int iVar2;
+  int iVar3;
+
+  if (param_1 == 0) {
+    iVar2 = 0;
+  }
+  else {
+    iVar3 = -1;
+    do {
+      iVar2 = iVar3 + 1;
+      pcVar1 = (char *)(param_1 + 1 + iVar3);
+      iVar3 = iVar2;
+    } while (*pcVar1 != '\0');
+  }
+  return iVar2;
+}
+
+
+/* Recovered working notes; Pooka's Free Software License.
+ * Address: 0x100029b0
+ */
+
+int recovered_100029b0(byte *param_1,byte *param_2)
+
+{
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   byte bVar1;
   uint uVar2;
@@ -1425,25 +2238,25 @@ int recovered_10001cf0(byte *param_1,byte *param_2)
     do {
       uVar2 = (uint)bVar1;
       param_1 = param_1 + 1;
-      if (bVar1 != *param_2) goto LAB_10001d26;
+      if (bVar1 != *param_2) goto LAB_100029e6;
       param_2 = param_2 + 1;
       bVar1 = *param_1;
     } while (bVar1 != 0);
     uVar2 = 0;
   }
-LAB_10001d26:
+LAB_100029e6:
   return uVar2 - *param_2;
 }
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10001d30
+ * Address: 0x100029f0
  */
 
-int recovered_10001d30(byte *param_1,byte *param_2)
+int recovered_100029f0(byte *param_1,byte *param_2)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   byte bVar1;
   uint uVar2;
@@ -1456,25 +2269,25 @@ int recovered_10001d30(byte *param_1,byte *param_2)
     do {
       uVar2 = (uint)bVar1;
       param_1 = param_1 + 1;
-      if (bVar1 != *param_2) goto LAB_10001d66;
+      if (bVar1 != *param_2) goto LAB_10002a26;
       param_2 = param_2 + 1;
       bVar1 = *param_1;
     } while (bVar1 != 0);
     uVar2 = 0;
   }
-LAB_10001d66:
+LAB_10002a26:
   return uVar2 - *param_2;
 }
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10001d70
+ * Address: 0x10002a30
  */
 
-void recovered_10001d70(int param_1,int param_2)
+void recovered_10002a30(int param_1,int param_2)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   char cVar1;
   int iVar2;
@@ -1489,32 +2302,32 @@ void recovered_10001d70(int param_1,int param_2)
 }
 
 
-#undef DAT_00006800
-#define DAT_00006800 (*(uint8_t *)(0x6800U))
-#undef DAT_00006804
-#define DAT_00006804 (*(uint8_t *)(0x6804U))
-#undef DAT_00006808
-#define DAT_00006808 (*(uint8_t *)(0x6808U))
-#undef DAT_0000684c
-#define DAT_0000684c (*(uint8_t *)(0x684cU))
-#undef _DAT_00006800
-#define _DAT_00006800 (*(int *)(0x6800U))
-#undef _DAT_00006804
-#define _DAT_00006804 (*(int *)(0x6804U))
-#undef _DAT_00006808
-#define _DAT_00006808 (*(uint *)(0x6808U))
-#undef _DAT_0000684c
-#define _DAT_0000684c (*(code * *)(0x684cU))
+#undef DAT_00280800
+#define DAT_00280800 (*(uint8_t *)(0x280800U))
+#undef DAT_00280804
+#define DAT_00280804 (*(uint8_t *)(0x280804U))
+#undef DAT_00280808
+#define DAT_00280808 (*(uint8_t *)(0x280808U))
+#undef DAT_0028084c
+#define DAT_0028084c (*(uint8_t *)(0x28084cU))
+#undef _DAT_00280800
+#define _DAT_00280800 (*(int *)(0x280800U))
+#undef _DAT_00280804
+#define _DAT_00280804 (*(int *)(0x280804U))
+#undef _DAT_00280808
+#define _DAT_00280808 (*(uint *)(0x280808U))
+#undef _DAT_0028084c
+#define _DAT_0028084c (*(code * *)(0x28084cU))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10001d90
+ * Address: 0x10002a60
  */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined4 * recovered_10001d90(undefined4 *param_1)
+undefined4 * recovered_10002a60(undefined4 *param_1)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   uint uVar1;
   undefined4 uVar2;
@@ -1533,28 +2346,28 @@ undefined4 * recovered_10001d90(undefined4 *param_1)
     uVar5 = uVar7;
     uVar7 = uVar5 + 1;
   } while (*(char *)((int)param_1 + uVar5) != '\0');
-  if (_DAT_00006800 != 0x50414d57) {
+  if (_DAT_00280800 != 0x50414d57) {
     return (undefined4 *)0x0;
   }
-  if (_DAT_00006804 == 0) {
+  if (_DAT_00280804 == 0) {
     return (undefined4 *)0x0;
   }
-  if (_DAT_00006808 < 0xc) {
+  if (_DAT_00280808 < 0xc) {
     return (undefined4 *)0x0;
   }
-  if (_DAT_00006808 < 0x50) {
+  if (_DAT_00280808 < 0x50) {
     return (undefined4 *)0x0;
   }
-  if (_DAT_0000684c == (code *)0x0) {
+  if (_DAT_0028084c == (code *)0x0) {
     return (undefined4 *)0x0;
   }
-  puVar4 = (undefined4 *)(*_DAT_0000684c)(uVar7);
+  puVar4 = (undefined4 *)(*_DAT_0028084c)(uVar7);
   if (puVar4 == (undefined4 *)0x0) {
     return (undefined4 *)0x0;
   }
   puVar6 = puVar4;
   if (7 < uVar7) {
-    if ((((uint)puVar4 ^ (uint)param_1) & 3) != 0) goto LAB_10001ea1;
+    if ((((uint)puVar4 ^ (uint)param_1) & 3) != 0) goto LAB_10002b78;
     if (((uint)puVar4 & 3) != 0) {
       uVar8 = 0;
       do {
@@ -1586,7 +2399,7 @@ undefined4 * recovered_10001d90(undefined4 *param_1)
   if (uVar7 == 0) {
     return puVar4;
   }
-LAB_10001ea1:
+LAB_10002b78:
   uVar5 = 0;
   do {
     *(undefined1 *)((int)puVar6 + uVar5) = *(undefined1 *)((int)param_1 + uVar5);
@@ -1595,23 +2408,23 @@ LAB_10001ea1:
   return puVar4;
 }
 
-#undef DAT_00006800
-#undef DAT_00006804
-#undef DAT_00006808
-#undef DAT_0000684c
-#undef _DAT_00006800
-#undef _DAT_00006804
-#undef _DAT_00006808
-#undef _DAT_0000684c
+#undef DAT_00280800
+#undef DAT_00280804
+#undef DAT_00280808
+#undef DAT_0028084c
+#undef _DAT_00280800
+#undef _DAT_00280804
+#undef _DAT_00280808
+#undef _DAT_0028084c
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10001ed0
+ * Address: 0x10002ba0
  */
 
-char * recovered_10001ed0(char *param_1,char param_2)
+char * recovered_10002ba0(char *param_1,char param_2)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   char cVar1;
 
@@ -1632,13 +2445,13 @@ char * recovered_10001ed0(char *param_1,char param_2)
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10001f10
+ * Address: 0x10002be0
  */
 
-int recovered_10001f10(char *param_1,char *param_2)
+int recovered_10002be0(char *param_1,char *param_2)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   int iVar1;
   int iVar2;
@@ -1647,7 +2460,7 @@ int recovered_10001f10(char *param_1,char *param_2)
   char *pcVar5;
 
   if (*param_1 == '\0') {
-LAB_10001f4b:
+LAB_10002c2b:
     iVar2 = 0;
   }
   else {
@@ -1655,7 +2468,7 @@ LAB_10001f4b:
     iVar2 = 0;
     do {
       cVar4 = (char)(uVar3 >> 8);
-      if (cVar4 == '\0') goto LAB_10001f4b;
+      if (cVar4 == '\0') goto LAB_10002c2b;
       pcVar5 = param_2;
       while (pcVar5 = pcVar5 + 1, (char)uVar3 != cVar4) {
         cVar4 = *pcVar5;
@@ -1673,13 +2486,55 @@ LAB_10001f4b:
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10001f60
+ * Address: 0x10002c40
  */
 
-char * recovered_10001f60(char *param_1,char *param_2)
+ulong recovered_10002c40(char *text,char *reject)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
+
+  int iVar1;
+  ulong uVar2;
+  char cVar4;
+  uint uVar3;
+  char *pcVar5;
+
+  if (*text == '\0') {
+    uVar2 = 0;
+  }
+  else {
+    uVar3 = (uint)CONCAT11(*reject,*text);
+    uVar2 = 0;
+    do {
+      cVar4 = (char)(uVar3 >> 8);
+      if (cVar4 != '\0') {
+        pcVar5 = reject;
+        do {
+          pcVar5 = pcVar5 + 1;
+          if ((char)uVar3 == cVar4) {
+            return uVar2;
+          }
+          cVar4 = *pcVar5;
+        } while (cVar4 != '\0');
+      }
+      iVar1 = uVar2 + 1;
+      uVar3 = CONCAT31((int3)(uVar3 >> 8),text[iVar1]);
+      uVar2 = uVar2 + 1;
+    } while (text[iVar1] != '\0');
+  }
+  return uVar2;
+}
+
+
+/* Recovered working notes; Pooka's Free Software License.
+ * Address: 0x10002ca0
+ */
+
+char * recovered_10002ca0(char *param_1,char *param_2)
+
+{
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   char cVar2;
   uint uVar1;
@@ -1709,13 +2564,13 @@ char * recovered_10001f60(char *param_1,char *param_2)
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10001fb0
+ * Address: 0x10002cf0
  */
 
-char * recovered_10001fb0(char *param_1,char *param_2)
+char * recovered_10002cf0(char *param_1,char *param_2)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   char *pcVar1;
   int iVar2;
@@ -1735,7 +2590,7 @@ char * recovered_10001fb0(char *param_1,char *param_2)
           cVar4 = param_2[iVar2 + 1];
           iVar2 = iVar2 + 1;
           pcVar3 = param_1;
-          if (cVar4 == '\0') goto LAB_10001ff3;
+          if (cVar4 == '\0') goto LAB_10002d33;
         }
         pcVar3 = (char *)0x0;
         pcVar1 = param_1 + 1;
@@ -1743,124 +2598,120 @@ char * recovered_10001fb0(char *param_1,char *param_2)
       } while (*pcVar1 != '\0');
     }
   }
-LAB_10001ff3:
+LAB_10002d33:
   return pcVar3;
 }
 
 
-#undef DAT_1000abac
-#define DAT_1000abac (*(uint8_t *)(((uintptr_t)pf_module_state + 0x6f0U)))
+#undef DAT_1000cbc0
+#define DAT_1000cbc0 (*(uint8_t *)(((uintptr_t)pf_module_state + 0xe3U)))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10002000
+ * Address: 0x10002d40
  */
 
-undefined * recovered_10002000(void)
+undefined * recovered_10002d40(void)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
-  return &DAT_1000abac;
+  return &DAT_1000cbc0;
 }
 
-#undef DAT_1000abac
+#undef DAT_1000cbc0
 
-#undef PTR_DAT_1000c004
-#define PTR_DAT_1000c004 (*(uint8_t * *)(((uintptr_t)pf_module_state + 0x1b48U)))
+#undef PTR_DAT_1000d020
+#define PTR_DAT_1000d020 (*(uint8_t * *)(((uintptr_t)pf_module_state + 0x543U)))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10002010
+ * Address: 0x10002d60
  */
 
-undefined ** recovered_10002010(void)
+undefined ** recovered_10002d60(void)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
-  return &PTR_DAT_1000c004;
+  return &PTR_DAT_1000d020;
 }
 
-#undef PTR_DAT_1000c004
+#undef PTR_DAT_1000d020
 
-#undef DAT_00006800
-#define DAT_00006800 (*(uint8_t *)(0x6800U))
-#undef DAT_00006804
-#define DAT_00006804 (*(uint8_t *)(0x6804U))
-#undef DAT_00006808
-#define DAT_00006808 (*(uint8_t *)(0x6808U))
-#undef DAT_00006968
-#define DAT_00006968 (*(uint8_t *)(0x6968U))
-#undef _DAT_00006800
-#define _DAT_00006800 (*(int *)(0x6800U))
-#undef _DAT_00006804
-#define _DAT_00006804 (*(int *)(0x6804U))
-#undef _DAT_00006808
-#define _DAT_00006808 (*(uint *)(0x6808U))
-#undef _DAT_00006968
-#define _DAT_00006968 (*(code * *)(0x6968U))
-#define local_14 (*(undefined4 *)(frame + 28))
-#define local_10 (*(undefined4 *)(frame + 32))
-#define local_c (*(undefined4 *)(frame + 36))
-#define local_20 (*(undefined4 *)(frame + 16))
-#define local_1c (*(undefined4 *)(frame + 20))
-#define local_18 (*(undefined4 *)(frame + 24))
+#undef DAT_00280800
+#define DAT_00280800 (*(uint8_t *)(0x280800U))
+#undef DAT_00280804
+#define DAT_00280804 (*(uint8_t *)(0x280804U))
+#undef DAT_00280808
+#define DAT_00280808 (*(uint8_t *)(0x280808U))
+#undef DAT_00280968
+#define DAT_00280968 (*(uint8_t *)(0x280968U))
+#undef _DAT_00280800
+#define _DAT_00280800 (*(int *)(0x280800U))
+#undef _DAT_00280804
+#define _DAT_00280804 (*(int *)(0x280804U))
+#undef _DAT_00280808
+#define _DAT_00280808 (*(uint *)(0x280808U))
+#undef _DAT_00280968
+#define _DAT_00280968 (*(code * *)(0x280968U))
+#define local_34 (*(undefined4 *)(pf_stack_frame + 28))
+#define local_30 (*(undefined4 *)(pf_stack_frame + 32))
+#define local_2c (*(undefined4 *)(pf_stack_frame + 36))
+#define local_28 (*(undefined4 *)(pf_stack_frame + 40))
+#define local_24 (*(undefined4 *)(pf_stack_frame + 44))
+#define local_20 (*(undefined4 *)(pf_stack_frame + 48))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10002020
+ * Address: 0x10002d80
  */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void recovered_10002020(undefined4 *param_1)
+void recovered_10002d80(undefined4 *param_1)
 
 {
-  unsigned char frame[80] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[112] __attribute__((aligned(16))) = {0};
 
   int iVar1;
 
+  local_34 = 0;
+  local_30 = 0;
+  local_2c = 0;
+  local_28 = 0;
+  local_24 = 0;
   local_20 = 0;
-  local_1c = 0;
-  local_18 = 0;
-  local_14 = 0;
-  local_10 = 0;
-  local_c = 0;
-  if ((((_DAT_00006800 != 0x50414d57) || (_DAT_00006804 == 0)) || (_DAT_00006808 < 0xc)) ||
-     (((_DAT_00006808 < 0x16c || (_DAT_00006968 == (code *)0x0)) ||
-      (iVar1 = (*_DAT_00006968)(&local_20), iVar1 == 0)))) {
-    local_18 = 0x574d4236;
+  if ((((_DAT_00280800 != 0x50414d57) || (_DAT_00280804 == 0)) || (_DAT_00280808 < 0xc)) ||
+     (((_DAT_00280808 < 0x16c || (_DAT_00280968 == (code *)0x0)) ||
+      (iVar1 = (*_DAT_00280968)(&local_34), iVar1 == 0)))) {
+    local_2c = 0x574d4236;
   }
   if (param_1 != (undefined4 *)0x0) {
-    *param_1 = local_18;
+    *param_1 = local_2c;
   }
   return;
 }
 
-#undef DAT_00006800
-#undef DAT_00006804
-#undef DAT_00006808
-#undef DAT_00006968
-#undef _DAT_00006800
-#undef _DAT_00006804
-#undef _DAT_00006808
-#undef _DAT_00006968
-#undef local_14
-#undef local_10
-#undef local_c
+#undef DAT_00280800
+#undef DAT_00280804
+#undef DAT_00280808
+#undef DAT_00280968
+#undef _DAT_00280800
+#undef _DAT_00280804
+#undef _DAT_00280808
+#undef _DAT_00280968
+#undef local_34
+#undef local_30
+#undef local_2c
+#undef local_28
+#undef local_24
 #undef local_20
-#undef local_1c
-#undef local_18
 
-#undef DAT_1000a4c0
-#define DAT_1000a4c0 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x4U)))
-#undef _DAT_1000a4c0
-#define _DAT_1000a4c0 (*(float *)(((uintptr_t)pf_module_state + 0x4U)))
+#undef DAT_1000cae0
+#define DAT_1000cae0 (*(float *)(((uintptr_t)pf_module_state + 0x3U)))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x100020b0
+ * Address: 0x10002e20
  */
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-longdouble recovered_100020b0(double param_1,int param_2)
+longdouble recovered_10002e20(double param_1,int param_2)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   uint uVar1;
   longdouble lVar2;
@@ -1869,7 +2720,7 @@ longdouble recovered_100020b0(double param_1,int param_2)
   if (param_2 < 1) {
     if (param_2 < 0) {
       do {
-        lVar2 = lVar2 * (longdouble)_DAT_1000a4c0;
+        lVar2 = lVar2 * (longdouble)DAT_1000cae0;
         param_2 = param_2 + 1;
       } while (param_2 != 0);
     }
@@ -1884,249 +2735,211 @@ longdouble recovered_100020b0(double param_1,int param_2)
   return lVar2;
 }
 
-#undef DAT_1000a4c0
-#undef _DAT_1000a4c0
+#undef DAT_1000cae0
 
-#undef DAT_1000a4c0
-#define DAT_1000a4c0 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x4U)))
-#undef _DAT_1000a4c0
-#define _DAT_1000a4c0 (*(float *)(((uintptr_t)pf_module_state + 0x4U)))
+#undef DAT_1000cae0
+#define DAT_1000cae0 (*(float *)(((uintptr_t)pf_module_state + 0x3U)))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x100020e0
+ * Address: 0x10002e70
  */
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-void recovered_100020e0(double param_1,int *param_2)
+void recovered_10002e70(double param_1,int *param_2)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
-  double dVar1;
-  int iVar2;
+  int iVar1;
 
   if (param_2 != (int *)0x0) {
     *param_2 = 0;
   }
   if ((param_1 != 0.0) || (NAN(param_1))) {
-    dVar1 = -param_1;
-    if (-param_1 <= param_1) {
-      dVar1 = param_1;
+    if (param_1 < -param_1) {
+      param_1 = -param_1;
     }
-    iVar2 = 0;
-    if (1.0 <= dVar1) {
-      iVar2 = 0;
+    iVar1 = 0;
+    if (1.0 <= param_1) {
+      iVar1 = 0;
       do {
-        dVar1 = dVar1 * (double)_DAT_1000a4c0;
-        iVar2 = iVar2 + 1;
-      } while (1.0 <= dVar1);
+        param_1 = param_1 * (double)DAT_1000cae0;
+        iVar1 = iVar1 + 1;
+      } while (1.0 <= param_1);
     }
-    if (dVar1 < (double)_DAT_1000a4c0 && 0.0 < dVar1) {
+    if (param_1 < (double)DAT_1000cae0 && 0.0 < param_1) {
       do {
-        dVar1 = dVar1 + dVar1;
-        iVar2 = iVar2 + -1;
-        if (dVar1 <= 0.0) break;
-      } while (dVar1 < (double)_DAT_1000a4c0);
+        param_1 = param_1 + param_1;
+        iVar1 = iVar1 + -1;
+        if (param_1 <= 0.0) break;
+      } while (param_1 < (double)DAT_1000cae0);
     }
     if (param_2 != (int *)0x0) {
-      *param_2 = iVar2;
+      *param_2 = iVar1;
     }
   }
   return;
 }
 
-#undef DAT_1000a4c0
-#undef _DAT_1000a4c0
+#undef DAT_1000cae0
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x100021c0
+ * Address: 0x10002f30
  */
 
-longdouble recovered_100021c0(double param_1,double param_2)
+longdouble recovered_10002f30(double param_1,double param_2)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   longdouble lVar1;
+  longdouble lVar2;
 
   lVar1 = (longdouble)param_2;
-  if ((lVar1 != (longdouble)0) || (NAN(lVar1) || NAN((longdouble)0))) {
-    lVar1 = (longdouble)param_1 - lVar1 * (longdouble)(int)ROUND((longdouble)param_1 / lVar1);
-  }
-  else {
-    lVar1 = (longdouble)0;
-  }
-  return lVar1;
-}
-
-
-/* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10002220
- */
-
-longdouble recovered_10002220(double param_1,double param_2)
-
-{
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
-
-  uint uVar1;
-  bool bVar2;
-  uint uVar3;
-  longdouble lVar4;
-  longdouble lVar5;
-
-  lVar4 = (longdouble)param_1;
-  uVar1 = (uint)ROUND(param_2);
-  lVar5 = (longdouble)0;
-  if ((((double)(int)uVar1 == param_2) && (!NAN((double)(int)uVar1) && !NAN(param_2))) &&
-     (lVar5 = (longdouble)1, uVar1 != 0)) {
-    lVar5 = (longdouble)1;
-    uVar3 = (uVar1 ^ (int)uVar1 >> 0x1f) - ((int)uVar1 >> 0x1f);
-    do {
-      if ((uVar3 & 1) != 0) {
-        lVar5 = lVar4 * lVar5;
-      }
-      lVar4 = lVar4 * lVar4;
-      bVar2 = 1 < uVar3;
-      uVar3 = uVar3 >> 1;
-    } while (bVar2);
-    if ((int)uVar1 < 0) {
-      lVar5 = (longdouble)1 / lVar5;
-    }
-  }
-  return lVar5;
-}
-
-
-/* Recovered working notes; Pooka's Free Software License.
- * Address: 0x100022c0
- */
-
-longdouble recovered_100022c0(double param_1)
-
-{
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
-
-  int iVar1;
-  longdouble lVar2;
-  longdouble lVar3;
-
-  iVar1 = (int)ROUND((longdouble)param_1);
-  lVar2 = (longdouble)iVar1;
-  lVar3 = (longdouble)(iVar1 + -1);
-  if (lVar2 <= (longdouble)param_1) {
-    lVar3 = lVar2;
-  }
-  return lVar3;
-}
-
-
-/* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10002310
- */
-
-longdouble recovered_10002310(double param_1)
-
-{
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
-
-  longdouble lVar1;
-  longdouble lVar2;
-  longdouble lVar3;
-
-  lVar1 = (longdouble)param_1;
-  lVar2 = (longdouble)(int)ROUND(lVar1);
-  lVar3 = (longdouble)((int)ROUND(lVar1) + -1);
-  if (lVar2 <= lVar1) {
-    lVar3 = lVar2;
-  }
-  lVar2 = (longdouble)1 + lVar3;
-  if (lVar1 <= lVar3) {
-    lVar2 = lVar3;
+  lVar2 = (longdouble)0;
+  if ((lVar1 != lVar2) || (NAN(lVar1) || NAN(lVar2))) {
+    lVar2 = (longdouble)param_1 - lVar1 * (longdouble)(int)ROUND((longdouble)param_1 / lVar1);
   }
   return lVar2;
 }
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10002370
+ * Address: 0x10002f90
  */
 
-void recovered_10002370(void)
+longdouble recovered_10002f90(double param_1,double param_2)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
+
+  uint uVar1;
+  bool bVar2;
+  longdouble lVar3;
+  uint uVar4;
+  longdouble lVar5;
+  longdouble lVar6;
+
+  lVar5 = (longdouble)param_1;
+  uVar1 = (uint)ROUND(param_2);
+  lVar6 = (longdouble)0;
+  if ((((double)(int)uVar1 == param_2) && (!NAN((double)(int)uVar1) && !NAN(param_2))) &&
+     (lVar6 = (longdouble)1, uVar1 != 0)) {
+    uVar4 = -uVar1;
+    if ((int)-uVar1 < 0) {
+      uVar4 = uVar1;
+    }
+    lVar6 = (longdouble)1;
+    do {
+      lVar3 = lVar6 * lVar5;
+      if ((uVar4 & 1) == 0) {
+        lVar3 = lVar6;
+      }
+      lVar6 = lVar3;
+      lVar5 = lVar5 * lVar5;
+      bVar2 = 1 < uVar4;
+      uVar4 = uVar4 >> 1;
+    } while (bVar2);
+    if ((int)uVar1 < 0) {
+      lVar6 = (longdouble)1 / lVar6;
+    }
+  }
+  return lVar6;
+}
+
+
+/* Recovered working notes; Pooka's Free Software License.
+ * Address: 0x10003020
+ */
+
+longdouble recovered_10003020(double param_1)
+
+{
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
+
+  int iVar1;
+  longdouble lVar2;
+
+  iVar1 = (int)ROUND((longdouble)param_1);
+  lVar2 = (longdouble)iVar1;
+  if ((longdouble)param_1 < lVar2) {
+    lVar2 = (longdouble)(iVar1 + -1);
+  }
+  return lVar2;
+}
+
+
+/* Recovered working notes; Pooka's Free Software License.
+ * Address: 0x10003070
+ */
+
+longdouble recovered_10003070(double param_1)
+
+{
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
+
+  longdouble lVar1;
+  longdouble lVar2;
+
+  lVar1 = (longdouble)param_1;
+  lVar2 = (longdouble)(int)ROUND(lVar1);
+  if (lVar1 < lVar2) {
+    lVar2 = (longdouble)((int)ROUND(lVar1) + -1);
+  }
+  if (lVar2 < lVar1) {
+    lVar2 = (longdouble)1 + lVar2;
+  }
+  return lVar2;
+}
+
+
+/* Recovered working notes; Pooka's Free Software License.
+ * Address: 0x100030d0
+ */
+
+void recovered_100030d0(void)
+
+{
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   return;
 }
 
 
-#undef DAT_1000a4c0
-#define DAT_1000a4c0 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x4U)))
-#undef DAT_1000a4c4
-#define DAT_1000a4c4 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x8U)))
-#undef DAT_1000a4c8
-#define DAT_1000a4c8 (*(uint8_t *)(((uintptr_t)pf_module_state + 0xcU)))
-#undef DAT_1000a4cc
-#define DAT_1000a4cc (*(uint8_t *)(((uintptr_t)pf_module_state + 0x10U)))
-#undef DAT_1000a4d0
-#define DAT_1000a4d0 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x14U)))
-#undef DAT_1000a4d4
-#define DAT_1000a4d4 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x18U)))
-#undef DAT_1000a4d8
-#define DAT_1000a4d8 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x1cU)))
-#undef DAT_1000a4dc
-#define DAT_1000a4dc (*(uint8_t *)(((uintptr_t)pf_module_state + 0x20U)))
-#undef DAT_1000a4e0
-#define DAT_1000a4e0 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x24U)))
-#undef DAT_1000a4e4
-#define DAT_1000a4e4 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x28U)))
-#undef DAT_1000a4e8
-#define DAT_1000a4e8 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x2cU)))
-#undef DAT_1000a4ec
-#define DAT_1000a4ec (*(uint8_t *)(((uintptr_t)pf_module_state + 0x30U)))
-#undef DAT_1000a4f0
-#define DAT_1000a4f0 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x34U)))
-#undef DAT_1000a518
-#define DAT_1000a518 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x5cU)))
-#undef _DAT_1000a4c0
-#define _DAT_1000a4c0 (*(float *)(((uintptr_t)pf_module_state + 0x4U)))
-#undef _DAT_1000a4c4
-#define _DAT_1000a4c4 (*(float *)(((uintptr_t)pf_module_state + 0x8U)))
-#undef _DAT_1000a4c8
-#define _DAT_1000a4c8 (*(float *)(((uintptr_t)pf_module_state + 0xcU)))
-#undef _DAT_1000a4cc
-#define _DAT_1000a4cc (*(float *)(((uintptr_t)pf_module_state + 0x10U)))
-#undef _DAT_1000a4d0
-#define _DAT_1000a4d0 (*(float *)(((uintptr_t)pf_module_state + 0x14U)))
-#undef _DAT_1000a4d4
-#define _DAT_1000a4d4 (*(float *)(((uintptr_t)pf_module_state + 0x18U)))
-#undef _DAT_1000a4d8
-#define _DAT_1000a4d8 (*(float *)(((uintptr_t)pf_module_state + 0x1cU)))
-#undef _DAT_1000a4dc
-#define _DAT_1000a4dc (*(float *)(((uintptr_t)pf_module_state + 0x20U)))
-#undef _DAT_1000a4e0
-#define _DAT_1000a4e0 (*(float *)(((uintptr_t)pf_module_state + 0x24U)))
-#undef _DAT_1000a4e4
-#define _DAT_1000a4e4 (*(float *)(((uintptr_t)pf_module_state + 0x28U)))
-#undef _DAT_1000a4e8
-#define _DAT_1000a4e8 (*(float *)(((uintptr_t)pf_module_state + 0x2cU)))
-#undef _DAT_1000a4ec
-#define _DAT_1000a4ec (*(float *)(((uintptr_t)pf_module_state + 0x30U)))
-#undef _DAT_1000a4f0
-#define _DAT_1000a4f0 (*(float *)(((uintptr_t)pf_module_state + 0x34U)))
-#undef _DAT_1000a518
-#define _DAT_1000a518 (*(double *)(((uintptr_t)pf_module_state + 0x5cU)))
+#undef DAT_1000cae0
+#define DAT_1000cae0 (*(float *)(((uintptr_t)pf_module_state + 0x3U)))
+#undef DAT_1000cae4
+#define DAT_1000cae4 (*(float *)(((uintptr_t)pf_module_state + 0x7U)))
+#undef DAT_1000cae8
+#define DAT_1000cae8 (*(float *)(((uintptr_t)pf_module_state + 0xbU)))
+#undef DAT_1000caec
+#define DAT_1000caec (*(float *)(((uintptr_t)pf_module_state + 0xfU)))
+#undef DAT_1000caf0
+#define DAT_1000caf0 (*(float *)(((uintptr_t)pf_module_state + 0x13U)))
+#undef DAT_1000caf4
+#define DAT_1000caf4 (*(float *)(((uintptr_t)pf_module_state + 0x17U)))
+#undef DAT_1000caf8
+#define DAT_1000caf8 (*(float *)(((uintptr_t)pf_module_state + 0x1bU)))
+#undef DAT_1000cafc
+#define DAT_1000cafc (*(float *)(((uintptr_t)pf_module_state + 0x1fU)))
+#undef DAT_1000cb00
+#define DAT_1000cb00 (*(float *)(((uintptr_t)pf_module_state + 0x23U)))
+#undef DAT_1000cb04
+#define DAT_1000cb04 (*(float *)(((uintptr_t)pf_module_state + 0x27U)))
+#undef DAT_1000cb08
+#define DAT_1000cb08 (*(float *)(((uintptr_t)pf_module_state + 0x2bU)))
+#undef DAT_1000cb0c
+#define DAT_1000cb0c (*(float *)(((uintptr_t)pf_module_state + 0x2fU)))
+#undef DAT_1000cb10
+#define DAT_1000cb10 (*(float *)(((uintptr_t)pf_module_state + 0x33U)))
+#undef DAT_1000cb38
+#define DAT_1000cb38 (*(double *)(((uintptr_t)pf_module_state + 0x5bU)))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10002470
+ * Address: 0x100031d0
  */
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-longdouble recovered_10002470(double param_1)
+longdouble recovered_100031d0(double param_1)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   int iVar1;
   longdouble lVar2;
@@ -2141,22 +2954,22 @@ longdouble recovered_10002470(double param_1)
 
   lVar2 = (longdouble)param_1;
   if (lVar2 <= (longdouble)0) {
-    lVar2 = (longdouble)_DAT_1000a4c4;
+    lVar2 = (longdouble)DAT_1000cae4;
   }
   else {
     iVar1 = 0;
-    if ((longdouble)_DAT_1000a4c8 < lVar2) {
+    if ((longdouble)DAT_1000cae8 < lVar2) {
       iVar1 = 0;
       do {
-        lVar2 = lVar2 * (longdouble)_DAT_1000a4c0;
+        lVar2 = lVar2 * (longdouble)DAT_1000cae0;
         iVar1 = iVar1 + 1;
-      } while ((longdouble)_DAT_1000a4c8 < lVar2);
+      } while ((longdouble)DAT_1000cae8 < lVar2);
     }
-    if (lVar2 < (longdouble)_DAT_1000a4cc) {
+    if (lVar2 < (longdouble)DAT_1000caec) {
       do {
         lVar2 = lVar2 + lVar2;
         iVar1 = iVar1 + -1;
-      } while (lVar2 < (longdouble)_DAT_1000a4cc);
+      } while (lVar2 < (longdouble)DAT_1000caec);
     }
     lVar10 = (-(longdouble)1 + lVar2) / (lVar2 + (longdouble)1);
     lVar2 = lVar10 * lVar10;
@@ -2167,339 +2980,470 @@ longdouble recovered_10002470(double param_1)
     lVar7 = lVar6 * lVar2;
     lVar8 = lVar7 * lVar2;
     lVar9 = lVar8 * lVar2;
-    lVar2 = (lVar9 * lVar2) / (longdouble)_DAT_1000a4f0 +
-            lVar9 / (longdouble)_DAT_1000a4ec +
-            lVar8 / (longdouble)_DAT_1000a4e8 +
-            lVar7 / (longdouble)_DAT_1000a4e4 +
-            lVar6 / (longdouble)_DAT_1000a4e0 +
-            lVar5 / (longdouble)_DAT_1000a4dc +
-            lVar4 / (longdouble)_DAT_1000a4d8 +
-            lVar3 / (longdouble)_DAT_1000a4d4 +
-            (lVar10 * lVar2) / (longdouble)_DAT_1000a4d0 + (longdouble)0 + lVar10;
-    lVar2 = lVar2 + lVar2 + (longdouble)iVar1 * (longdouble)_DAT_1000a518;
+    lVar2 = (lVar9 * lVar2) / (longdouble)DAT_1000cb10 +
+            lVar9 / (longdouble)DAT_1000cb0c +
+            lVar8 / (longdouble)DAT_1000cb08 +
+            lVar7 / (longdouble)DAT_1000cb04 +
+            lVar6 / (longdouble)DAT_1000cb00 +
+            lVar5 / (longdouble)DAT_1000cafc +
+            lVar4 / (longdouble)DAT_1000caf8 +
+            lVar3 / (longdouble)DAT_1000caf4 +
+            (lVar10 * lVar2) / (longdouble)DAT_1000caf0 + (longdouble)0 + lVar10;
+    lVar2 = lVar2 + lVar2 + (longdouble)iVar1 * (longdouble)DAT_1000cb38;
   }
   return lVar2;
 }
 
-#undef DAT_1000a4c0
-#undef DAT_1000a4c4
-#undef DAT_1000a4c8
-#undef DAT_1000a4cc
-#undef DAT_1000a4d0
-#undef DAT_1000a4d4
-#undef DAT_1000a4d8
-#undef DAT_1000a4dc
-#undef DAT_1000a4e0
-#undef DAT_1000a4e4
-#undef DAT_1000a4e8
-#undef DAT_1000a4ec
-#undef DAT_1000a4f0
-#undef DAT_1000a518
-#undef _DAT_1000a4c0
-#undef _DAT_1000a4c4
-#undef _DAT_1000a4c8
-#undef _DAT_1000a4cc
-#undef _DAT_1000a4d0
-#undef _DAT_1000a4d4
-#undef _DAT_1000a4d8
-#undef _DAT_1000a4dc
-#undef _DAT_1000a4e0
-#undef _DAT_1000a4e4
-#undef _DAT_1000a4e8
-#undef _DAT_1000a4ec
-#undef _DAT_1000a4f0
-#undef _DAT_1000a518
+#undef DAT_1000cae0
+#undef DAT_1000cae4
+#undef DAT_1000cae8
+#undef DAT_1000caec
+#undef DAT_1000caf0
+#undef DAT_1000caf4
+#undef DAT_1000caf8
+#undef DAT_1000cafc
+#undef DAT_1000cb00
+#undef DAT_1000cb04
+#undef DAT_1000cb08
+#undef DAT_1000cb0c
+#undef DAT_1000cb10
+#undef DAT_1000cb38
 
-#undef DAT_1000a540
-#define DAT_1000a540 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x84U)))
+#undef DAT_1000cb60
+#define DAT_1000cb60 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x83U)))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10002590
+ * Address: 0x100032e0
  */
 
-longlong recovered_10002590(double param_1)
+longlong recovered_100032e0(double param_1)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
-  return (longlong)ROUND(param_1 + *(double *)(&DAT_1000a540 + (uint)(0.0 <= param_1) * 8));
+  return (longlong)ROUND(param_1 + *(double *)(&DAT_1000cb60 + (uint)(0.0 <= param_1) * 8));
 }
 
-#undef DAT_1000a540
+#undef DAT_1000cb60
 
-#undef DAT_1000a4f4
-#define DAT_1000a4f4 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x38U)))
-#undef DAT_1000a4f8
-#define DAT_1000a4f8 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x3cU)))
-#undef DAT_1000a4fc
-#define DAT_1000a4fc (*(uint8_t *)(((uintptr_t)pf_module_state + 0x40U)))
-#undef DAT_1000a520
-#define DAT_1000a520 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x64U)))
-#undef DAT_1000a528
-#define DAT_1000a528 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x6cU)))
-#undef DAT_1000a530
-#define DAT_1000a530 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x74U)))
-#undef DAT_1000a538
-#define DAT_1000a538 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x7cU)))
-#undef _DAT_1000a4f4
-#define _DAT_1000a4f4 (*(float *)(((uintptr_t)pf_module_state + 0x38U)))
-#undef _DAT_1000a4f8
-#define _DAT_1000a4f8 (*(float *)(((uintptr_t)pf_module_state + 0x3cU)))
-#undef _DAT_1000a4fc
-#define _DAT_1000a4fc (*(float *)(((uintptr_t)pf_module_state + 0x40U)))
-#undef _DAT_1000a520
-#define _DAT_1000a520 (*(double *)(((uintptr_t)pf_module_state + 0x64U)))
-#undef _DAT_1000a528
-#define _DAT_1000a528 (*(double *)(((uintptr_t)pf_module_state + 0x6cU)))
-#undef _DAT_1000a530
-#define _DAT_1000a530 (*(double *)(((uintptr_t)pf_module_state + 0x74U)))
-#undef _DAT_1000a538
-#define _DAT_1000a538 (*(double *)(((uintptr_t)pf_module_state + 0x7cU)))
+#undef DAT_1000cb14
+#define DAT_1000cb14 (*(float *)(((uintptr_t)pf_module_state + 0x37U)))
+#undef DAT_1000cb18
+#define DAT_1000cb18 (*(float *)(((uintptr_t)pf_module_state + 0x3bU)))
+#undef DAT_1000cb1c
+#define DAT_1000cb1c (*(float *)(((uintptr_t)pf_module_state + 0x3fU)))
+#undef DAT_1000cb40
+#define DAT_1000cb40 (*(double *)(((uintptr_t)pf_module_state + 0x63U)))
+#undef DAT_1000cb48
+#define DAT_1000cb48 (*(double *)(((uintptr_t)pf_module_state + 0x6bU)))
+#undef DAT_1000cb50
+#define DAT_1000cb50 (*(double *)(((uintptr_t)pf_module_state + 0x73U)))
+#undef DAT_1000cb58
+#define DAT_1000cb58 (*(double *)(((uintptr_t)pf_module_state + 0x7bU)))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x100025e0
+ * Address: 0x10003340
  */
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-longdouble recovered_100025e0(double param_1)
+longdouble recovered_10003340(double param_1)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   longdouble lVar1;
   longdouble lVar2;
 
   lVar1 = (longdouble)param_1;
-  if ((longdouble)_DAT_1000a520 < lVar1) {
+  if ((longdouble)DAT_1000cb40 < lVar1) {
     do {
-      lVar1 = lVar1 + (longdouble)_DAT_1000a528;
-    } while ((longdouble)_DAT_1000a520 < lVar1);
+      lVar1 = lVar1 + (longdouble)DAT_1000cb48;
+    } while ((longdouble)DAT_1000cb40 < lVar1);
   }
-  if (lVar1 < (longdouble)_DAT_1000a530) {
+  if (lVar1 < (longdouble)DAT_1000cb50) {
     do {
-      lVar1 = lVar1 + (longdouble)_DAT_1000a538;
-    } while (lVar1 < (longdouble)_DAT_1000a530);
+      lVar1 = lVar1 + (longdouble)DAT_1000cb58;
+    } while (lVar1 < (longdouble)DAT_1000cb50);
   }
   lVar2 = lVar1 * lVar1;
-  return ((lVar2 * lVar2 * lVar2) / (longdouble)_DAT_1000a4fc +
-         (lVar2 * lVar2) / (longdouble)_DAT_1000a4f8 +
-         (longdouble)1 + lVar2 / (longdouble)_DAT_1000a4f4) * lVar1;
+  return ((lVar2 * lVar2 * lVar2) / (longdouble)DAT_1000cb1c +
+         (lVar2 * lVar2) / (longdouble)DAT_1000cb18 +
+         (longdouble)1 + lVar2 / (longdouble)DAT_1000cb14) * lVar1;
 }
 
-#undef DAT_1000a4f4
-#undef DAT_1000a4f8
-#undef DAT_1000a4fc
-#undef DAT_1000a520
-#undef DAT_1000a528
-#undef DAT_1000a530
-#undef DAT_1000a538
-#undef _DAT_1000a4f4
-#undef _DAT_1000a4f8
-#undef _DAT_1000a4fc
-#undef _DAT_1000a520
-#undef _DAT_1000a528
-#undef _DAT_1000a530
-#undef _DAT_1000a538
+#undef DAT_1000cb14
+#undef DAT_1000cb18
+#undef DAT_1000cb1c
+#undef DAT_1000cb40
+#undef DAT_1000cb48
+#undef DAT_1000cb50
+#undef DAT_1000cb58
 
-#undef DAT_1000a500
-#define DAT_1000a500 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x44U)))
-#undef DAT_1000a504
-#define DAT_1000a504 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x48U)))
-#undef DAT_1000a508
-#define DAT_1000a508 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x4cU)))
-#undef DAT_1000a520
-#define DAT_1000a520 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x64U)))
-#undef DAT_1000a528
-#define DAT_1000a528 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x6cU)))
-#undef DAT_1000a530
-#define DAT_1000a530 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x74U)))
-#undef DAT_1000a538
-#define DAT_1000a538 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x7cU)))
-#undef _DAT_1000a500
-#define _DAT_1000a500 (*(float *)(((uintptr_t)pf_module_state + 0x44U)))
-#undef _DAT_1000a504
-#define _DAT_1000a504 (*(float *)(((uintptr_t)pf_module_state + 0x48U)))
-#undef _DAT_1000a508
-#define _DAT_1000a508 (*(float *)(((uintptr_t)pf_module_state + 0x4cU)))
-#undef _DAT_1000a520
-#define _DAT_1000a520 (*(double *)(((uintptr_t)pf_module_state + 0x64U)))
-#undef _DAT_1000a528
-#define _DAT_1000a528 (*(double *)(((uintptr_t)pf_module_state + 0x6cU)))
-#undef _DAT_1000a530
-#define _DAT_1000a530 (*(double *)(((uintptr_t)pf_module_state + 0x74U)))
-#undef _DAT_1000a538
-#define _DAT_1000a538 (*(double *)(((uintptr_t)pf_module_state + 0x7cU)))
+#undef DAT_1000cb20
+#define DAT_1000cb20 (*(float *)(((uintptr_t)pf_module_state + 0x43U)))
+#undef DAT_1000cb24
+#define DAT_1000cb24 (*(float *)(((uintptr_t)pf_module_state + 0x47U)))
+#undef DAT_1000cb28
+#define DAT_1000cb28 (*(float *)(((uintptr_t)pf_module_state + 0x4bU)))
+#undef DAT_1000cb40
+#define DAT_1000cb40 (*(double *)(((uintptr_t)pf_module_state + 0x63U)))
+#undef DAT_1000cb48
+#define DAT_1000cb48 (*(double *)(((uintptr_t)pf_module_state + 0x6bU)))
+#undef DAT_1000cb50
+#define DAT_1000cb50 (*(double *)(((uintptr_t)pf_module_state + 0x73U)))
+#undef DAT_1000cb58
+#define DAT_1000cb58 (*(double *)(((uintptr_t)pf_module_state + 0x7bU)))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10002680
+ * Address: 0x100033d0
  */
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-longdouble recovered_10002680(double param_1)
+longdouble recovered_100033d0(double param_1)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   longdouble lVar1;
 
   lVar1 = (longdouble)param_1;
-  if ((longdouble)_DAT_1000a520 < lVar1) {
+  if ((longdouble)DAT_1000cb40 < lVar1) {
     do {
-      lVar1 = lVar1 + (longdouble)_DAT_1000a528;
-    } while ((longdouble)_DAT_1000a520 < lVar1);
+      lVar1 = lVar1 + (longdouble)DAT_1000cb48;
+    } while ((longdouble)DAT_1000cb40 < lVar1);
   }
-  if (lVar1 < (longdouble)_DAT_1000a530) {
+  if (lVar1 < (longdouble)DAT_1000cb50) {
     do {
-      lVar1 = lVar1 + (longdouble)_DAT_1000a538;
-    } while (lVar1 < (longdouble)_DAT_1000a530);
+      lVar1 = lVar1 + (longdouble)DAT_1000cb58;
+    } while (lVar1 < (longdouble)DAT_1000cb50);
   }
   lVar1 = lVar1 * lVar1;
-  return (lVar1 * lVar1 * lVar1) / (longdouble)_DAT_1000a508 +
-         (lVar1 * lVar1) / (longdouble)_DAT_1000a504 +
-         (longdouble)1 + lVar1 * (longdouble)_DAT_1000a500;
+  return (lVar1 * lVar1 * lVar1) / (longdouble)DAT_1000cb28 +
+         (lVar1 * lVar1) / (longdouble)DAT_1000cb24 +
+         (longdouble)1 + lVar1 * (longdouble)DAT_1000cb20;
 }
 
-#undef DAT_1000a500
-#undef DAT_1000a504
-#undef DAT_1000a508
-#undef DAT_1000a520
-#undef DAT_1000a528
-#undef DAT_1000a530
-#undef DAT_1000a538
-#undef _DAT_1000a500
-#undef _DAT_1000a504
-#undef _DAT_1000a508
-#undef _DAT_1000a520
-#undef _DAT_1000a528
-#undef _DAT_1000a530
-#undef _DAT_1000a538
+#undef DAT_1000cb20
+#undef DAT_1000cb24
+#undef DAT_1000cb28
+#undef DAT_1000cb40
+#undef DAT_1000cb48
+#undef DAT_1000cb50
+#undef DAT_1000cb58
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10002720
+ * Address: 0x10003460
  */
 
-void recovered_10002720(void)
+longdouble recovered_10003460(double param_1)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
+
+  longdouble lVar1;
+
+  lVar1 = (longdouble)param_1;
+  if (lVar1 < -lVar1) {
+    lVar1 = -lVar1;
+  }
+  return lVar1;
+}
+
+
+#undef DAT_1000cae0
+#define DAT_1000cae0 (*(float *)(((uintptr_t)pf_module_state + 0x3U)))
+#undef DAT_1000cb2c
+#define DAT_1000cb2c (*(float *)(((uintptr_t)pf_module_state + 0x4fU)))
+/* Recovered working notes; Pooka's Free Software License.
+ * Address: 0x10003480
+ */
+
+longlong recovered_10003480(double value)
+
+{
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
+
+  byte bVar1;
+  double dVar2;
+  double dVar3;
+  double dVar4;
+  uint uVar5;
+  uint uVar6;
+  uint uVar7;
+  uint uVar8;
+  uint uVar9;
+  uint uVar10;
+  bool bVar11;
+
+  if ((value != 0.0) || (uVar7 = 0, uVar8 = 0, NAN(value))) {
+    dVar2 = value;
+    if (value < -value) {
+      dVar2 = -value;
+    }
+    dVar3 = (double)DAT_1000cb2c;
+    uVar7 = 0x3f;
+    uVar9 = 0;
+    uVar10 = 0;
+    do {
+      bVar1 = (byte)uVar7 & 0x1f;
+      uVar5 = 1 << ((byte)uVar7 & 0x1f);
+      uVar6 = uVar5;
+      uVar8 = 0 << bVar1 | 1U >> 0x20 - bVar1;
+      if ((uVar7 & 0x20) != 0) {
+        uVar6 = 0;
+        uVar8 = uVar5;
+      }
+      dVar4 = dVar2 - dVar3;
+      if (dVar2 < dVar3) {
+        uVar6 = 0;
+        uVar8 = 0;
+        dVar4 = dVar2;
+      }
+      dVar2 = dVar4;
+      uVar10 = uVar10 | uVar8;
+      uVar9 = uVar9 | uVar6;
+      dVar3 = dVar3 * (double)DAT_1000cae0;
+      bVar11 = uVar7 != 0;
+      uVar7 = uVar7 - 1;
+    } while (bVar11);
+    uVar7 = -uVar9;
+    uVar8 = -(uint)(uVar9 != 0) - uVar10;
+    if (0.0 <= value) {
+      uVar7 = uVar9;
+      uVar8 = uVar10;
+    }
+  }
+  return CONCAT44(uVar8,uVar7);
+}
+
+#undef DAT_1000cae0
+#undef DAT_1000cb2c
+
+#undef DAT_1000cae0
+#define DAT_1000cae0 (*(float *)(((uintptr_t)pf_module_state + 0x3U)))
+#undef DAT_1000cb2c
+#define DAT_1000cb2c (*(float *)(((uintptr_t)pf_module_state + 0x4fU)))
+/* Recovered working notes; Pooka's Free Software License.
+ * Address: 0x10003540
+ */
+
+ulonglong recovered_10003540(double value)
+
+{
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
+
+  byte bVar1;
+  double dVar2;
+  double dVar3;
+  uint uVar4;
+  uint uVar5;
+  uint uVar6;
+  uint uVar7;
+  uint uVar8;
+  uint uVar9;
+  bool bVar10;
+
+  uVar4 = 0;
+  uVar6 = 0;
+  if (0.0 < value) {
+    dVar2 = (double)DAT_1000cb2c;
+    uVar5 = 0x3f;
+    uVar4 = 0;
+    uVar6 = 0;
+    do {
+      bVar1 = (byte)uVar5 & 0x1f;
+      uVar8 = 1 << ((byte)uVar5 & 0x1f);
+      uVar9 = uVar8;
+      uVar7 = 0 << bVar1 | 1U >> 0x20 - bVar1;
+      if ((uVar5 & 0x20) != 0) {
+        uVar9 = 0;
+        uVar7 = uVar8;
+      }
+      dVar3 = value - dVar2;
+      if (value < dVar2) {
+        uVar9 = 0;
+        uVar7 = 0;
+        dVar3 = value;
+      }
+      value = dVar3;
+      uVar6 = uVar6 | uVar7;
+      uVar4 = uVar4 | uVar9;
+      dVar2 = dVar2 * (double)DAT_1000cae0;
+      bVar10 = uVar5 != 0;
+      uVar5 = uVar5 - 1;
+    } while (bVar10);
+  }
+  return CONCAT44(uVar6,uVar4);
+}
+
+#undef DAT_1000cae0
+#undef DAT_1000cb2c
+
+/* Recovered working notes; Pooka's Free Software License.
+ * Address: 0x100035d0
+ */
+
+double recovered_100035d0(ulonglong value)
+
+{
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
+
+  double dVar1;
+  double dVar2;
+  double dVar3;
+  uint uVar4;
+  int iVar5;
+
+  dVar1 = 0.0;
+  if (value != 0) {
+    dVar3 = 1.0;
+    dVar2 = 0.0;
+    do {
+      iVar5 = (int)(value >> 0x20);
+      uVar4 = (uint)value;
+      dVar1 = dVar2 + dVar3;
+      if ((value & 1) == 0) {
+        dVar1 = dVar2;
+      }
+      value = value >> 1;
+      dVar3 = dVar3 + dVar3;
+      dVar2 = dVar1;
+    } while (iVar5 != 0 || (uint)-iVar5 < (uint)(1 < uVar4));
+  }
+  return dVar1;
+}
+
+
+/* Recovered working notes; Pooka's Free Software License.
+ * Address: 0x10003640
+ */
+
+double recovered_10003640(longlong value)
+
+{
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
+
+  uint uVar1;
+  double dVar2;
+  double dVar3;
+  double dVar4;
+  uint uVar5;
+  int iVar6;
+  uint uVar7;
+  bool bVar8;
+  bool bVar9;
+
+  if (value < 0) {
+    dVar4 = 1.0;
+    uVar5 = -(int)value;
+    uVar7 = -(uint)((int)value != 0) - PF_PART4(value, 4);
+    dVar3 = 0.0;
+    do {
+      dVar2 = dVar3 + dVar4;
+      if ((uVar5 & 1) == 0) {
+        dVar2 = dVar3;
+      }
+      dVar4 = dVar4 + dVar4;
+      bVar8 = 1 < uVar5;
+      bVar9 = uVar7 != 0;
+      uVar1 = -uVar7;
+      uVar5 = uVar7 << 0x1f | uVar5 >> 1;
+      uVar7 = uVar7 >> 1;
+      dVar3 = dVar2;
+    } while (bVar9 || uVar1 < bVar8);
+    dVar2 = -dVar2;
+  }
+  else {
+    dVar2 = 0.0;
+    if (value != 0) {
+      dVar4 = 1.0;
+      dVar3 = 0.0;
+      do {
+        iVar6 = (int)((ulonglong)value >> 0x20);
+        uVar5 = (uint)value;
+        dVar2 = dVar4 + dVar3;
+        if ((value & 1U) == 0) {
+          dVar2 = dVar3;
+        }
+        value = (ulonglong)value >> 1;
+        dVar4 = dVar4 + dVar4;
+        dVar3 = dVar2;
+      } while (iVar6 != 0 || (uint)-iVar6 < (uint)(1 < uVar5));
+    }
+  }
+  return dVar2;
+}
+
+
+/* Recovered working notes; Pooka's Free Software License.
+ * Address: 0x10003700
+ */
+
+void recovered_10003700(void)
+
+{
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   return;
 }
 
 
-/* Verified native compiler-helper semantics; Pooka's Free Software License. */
-extern long long pf_numeric_fallback___fixdfdi(double);
-long long recovered_10002740(double value){return pf_numeric_fallback___fixdfdi(value);}
-
-
-/* Verified native compiler-helper semantics; Pooka's Free Software License. */
-extern unsigned long long pf_numeric_fallback___fixunsdfdi(double);
-unsigned long long recovered_10002820(double value){return pf_numeric_fallback___fixunsdfdi(value);}
-
-
-/* Verified native compiler-helper semantics; Pooka's Free Software License. */
-extern double pf_numeric_fallback___floatundidf(unsigned long long);
-double recovered_100028d0(unsigned long long value){return pf_numeric_fallback___floatundidf(value);}
-
-
-/* Verified native compiler-helper semantics; Pooka's Free Software License. */
-extern double pf_numeric_fallback___floatdidf(long long);
-double recovered_10002940(long long value){return pf_numeric_fallback___floatdidf(value);}
-
-
+#undef DAT_1000cae0
+#define DAT_1000cae0 (*(float *)(((uintptr_t)pf_module_state + 0x3U)))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x100029f0
+ * Address: 0x10003770
  */
 
-void recovered_100029f0(void)
+void recovered_10003770(float param_1,int *param_2)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
-
-  return;
-}
-
-
-#undef DAT_1000a4c0
-#define DAT_1000a4c0 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x4U)))
-#undef _DAT_1000a4c0
-#define _DAT_1000a4c0 (*(float *)(((uintptr_t)pf_module_state + 0x4U)))
-/* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10002a50
- */
-
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-longdouble recovered_10002a50(float param_1,int *param_2)
-
-{
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   int iVar1;
-  longdouble lVar2;
-  longdouble lVar3;
-  longdouble lVar4;
 
-  lVar2 = (longdouble)param_1;
   if (param_2 != (int *)0x0) {
     *param_2 = 0;
   }
-  lVar3 = (longdouble)0;
-  if ((lVar2 != lVar3) || (NAN(lVar2) || NAN(lVar3))) {
-    lVar3 = -lVar2;
-    if ((longdouble)0 <= lVar2) {
-      lVar3 = lVar2;
+  if ((param_1 != 0.0) || (NAN(param_1))) {
+    if (param_1 < 0.0) {
+      param_1 = -param_1;
     }
     iVar1 = 0;
-    if ((longdouble)1 <= lVar3) {
+    if (1.0 <= param_1) {
       iVar1 = 0;
       do {
-        lVar3 = lVar3 * (longdouble)_DAT_1000a4c0;
+        param_1 = param_1 * DAT_1000cae0;
         iVar1 = iVar1 + 1;
-      } while ((longdouble)1 <= lVar3);
+      } while (1.0 <= param_1);
     }
-    if (!((longdouble)_DAT_1000a4c0 <= lVar3 || lVar3 <= (longdouble)0)) {
+    if (param_1 < DAT_1000cae0 && 0.0 < param_1) {
       do {
-        lVar3 = lVar3 + lVar3;
+        param_1 = param_1 + param_1;
         iVar1 = iVar1 + -1;
-        if (lVar3 <= (longdouble)0) break;
-      } while (lVar3 < (longdouble)_DAT_1000a4c0);
+        if (param_1 <= 0.0) break;
+      } while (param_1 < DAT_1000cae0);
     }
     if (param_2 != (int *)0x0) {
       *param_2 = iVar1;
     }
-    lVar4 = -lVar3;
-    if ((longdouble)0 <= lVar2) {
-      lVar4 = lVar3;
-    }
-    lVar3 = (longdouble)(float)lVar4;
   }
-  return lVar3;
+  return;
 }
 
-#undef DAT_1000a4c0
-#undef _DAT_1000a4c0
+#undef DAT_1000cae0
 
-#undef DAT_1000a4c0
-#define DAT_1000a4c0 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x4U)))
-#undef _DAT_1000a4c0
-#define _DAT_1000a4c0 (*(float *)(((uintptr_t)pf_module_state + 0x4U)))
+#undef DAT_1000cae0
+#define DAT_1000cae0 (*(float *)(((uintptr_t)pf_module_state + 0x3U)))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10002b40
+ * Address: 0x10003860
  */
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-longdouble recovered_10002b40(float param_1,int param_2)
+longdouble recovered_10003860(float param_1,int param_2)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   uint uVar1;
 
   if (param_2 < 1) {
     if (param_2 < 0) {
       do {
-        param_1 = param_1 * _DAT_1000a4c0;
+        param_1 = param_1 * DAT_1000cae0;
         param_2 = param_2 + 1;
       } while (param_2 != 0);
     }
@@ -2514,101 +3458,101 @@ longdouble recovered_10002b40(float param_1,int param_2)
   return (longdouble)param_1;
 }
 
-#undef DAT_1000a4c0
-#undef _DAT_1000a4c0
+#undef DAT_1000cae0
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10002b80
+ * Address: 0x100038c0
  */
 
-longdouble recovered_10002b80(float param_1,float param_2)
+longdouble recovered_100038c0(float param_1,float param_2)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   uint uVar1;
   bool bVar2;
   float fVar3;
-  uint uVar4;
-  longdouble lVar5;
+  float fVar4;
+  uint uVar5;
+  longdouble lVar6;
 
   uVar1 = (uint)ROUND(param_2);
-  lVar5 = (longdouble)0;
+  lVar6 = (longdouble)0;
   if ((((float)(int)uVar1 == param_2) && (!NAN((float)(int)uVar1) && !NAN(param_2))) &&
-     (lVar5 = (longdouble)1, uVar1 != 0)) {
-    fVar3 = 1.0;
-    uVar4 = (uVar1 ^ (int)uVar1 >> 0x1f) - ((int)uVar1 >> 0x1f);
+     (lVar6 = (longdouble)1, uVar1 != 0)) {
+    uVar5 = -uVar1;
+    if ((int)-uVar1 < 0) {
+      uVar5 = uVar1;
+    }
+    fVar4 = 1.0;
     do {
-      if ((uVar4 & 1) != 0) {
-        fVar3 = fVar3 * param_1;
+      fVar3 = fVar4 * param_1;
+      if ((uVar5 & 1) == 0) {
+        fVar3 = fVar4;
       }
       param_1 = param_1 * param_1;
-      bVar2 = 1 < uVar4;
-      uVar4 = uVar4 >> 1;
+      bVar2 = 1 < uVar5;
+      uVar5 = uVar5 >> 1;
+      fVar4 = fVar3;
     } while (bVar2);
     if ((int)uVar1 < 0) {
       fVar3 = 1.0 / fVar3;
     }
-    lVar5 = (longdouble)fVar3;
+    lVar6 = (longdouble)fVar3;
   }
-  return lVar5;
+  return lVar6;
 }
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10002c20
+ * Address: 0x10003960
  */
 
-longdouble recovered_10002c20(float param_1)
+longdouble recovered_10003960(float param_1)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   float fVar1;
-  float fVar2;
 
   fVar1 = (float)(int)ROUND(param_1);
-  fVar2 = (float)((int)ROUND(param_1) + -1);
-  if (fVar1 <= param_1) {
-    fVar2 = fVar1;
-  }
-  return (longdouble)fVar2;
-}
-
-
-/* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10002c70
- */
-
-longdouble recovered_10002c70(float param_1)
-
-{
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
-
-  float fVar1;
-  float fVar2;
-
-  fVar1 = (float)(int)ROUND(param_1);
-  fVar2 = (float)((int)ROUND(param_1) + -1);
-  if (fVar1 <= param_1) {
-    fVar2 = fVar1;
-  }
-  fVar1 = fVar2 + 1.0;
-  if (param_1 <= fVar2) {
-    fVar1 = fVar2;
+  if (param_1 < fVar1) {
+    fVar1 = (float)((int)ROUND(param_1) + -1);
   }
   return (longdouble)fVar1;
 }
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10002ce0
+ * Address: 0x100039c0
  */
 
-longdouble recovered_10002ce0(double param_1)
+longdouble recovered_100039c0(float param_1)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
+
+  float fVar1;
+
+  fVar1 = (float)(int)ROUND(param_1);
+  if (param_1 < fVar1) {
+    fVar1 = (float)((int)ROUND(param_1) + -1);
+  }
+  if (fVar1 < param_1) {
+    fVar1 = fVar1 + 1.0;
+  }
+  return (longdouble)fVar1;
+}
+
+
+/* Recovered working notes; Pooka's Free Software License.
+ * Address: 0x10003a30
+ */
+
+longdouble recovered_10003a30(double param_1)
+
+{
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   longdouble lVar1;
   longdouble lVar2;
@@ -2616,15 +3560,14 @@ longdouble recovered_10002ce0(double param_1)
 
   lVar1 = (longdouble)param_1;
   lVar2 = (longdouble)(int)ROUND(lVar1);
-  lVar3 = (longdouble)((int)ROUND(lVar1) + -1);
-  if (lVar2 <= lVar1) {
-    lVar3 = lVar2;
+  if (lVar1 < lVar2) {
+    lVar2 = (longdouble)((int)ROUND(lVar1) + -1);
   }
-  lVar2 = (longdouble)1 + lVar3;
-  if (lVar1 <= lVar3) {
-    lVar2 = lVar3;
+  lVar3 = lVar2;
+  if (lVar2 < lVar1) {
+    lVar3 = (longdouble)1 + lVar2;
   }
-  if ((longdouble)0 <= lVar1) {
+  if (lVar1 < (longdouble)0) {
     lVar2 = lVar3;
   }
   return lVar2;
@@ -2632,27 +3575,26 @@ longdouble recovered_10002ce0(double param_1)
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10002d50
+ * Address: 0x10003aa0
  */
 
-longdouble recovered_10002d50(float param_1)
+longdouble recovered_10003aa0(float param_1)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   float fVar1;
   float fVar2;
 
   fVar1 = (float)(int)ROUND(param_1);
-  fVar2 = (float)((int)ROUND(param_1) + -1);
-  if (fVar1 <= param_1) {
-    fVar2 = fVar1;
+  if (param_1 < fVar1) {
+    fVar1 = (float)((int)ROUND(param_1) + -1);
   }
-  fVar1 = fVar2 + 1.0;
-  if (param_1 <= fVar2) {
-    fVar1 = fVar2;
+  fVar2 = fVar1;
+  if (fVar1 < param_1) {
+    fVar2 = fVar1 + 1.0;
   }
-  if (0.0 <= param_1) {
+  if (param_1 < 0.0) {
     fVar1 = fVar2;
   }
   return (longdouble)fVar1;
@@ -2660,365 +3602,227 @@ longdouble recovered_10002d50(float param_1)
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10002dd0
+ * Address: 0x10003b10
  */
 
-longdouble recovered_10002dd0(float param_1)
+longdouble recovered_10003b10(void)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   longdouble extraout_ST0;
 
-  recovered_10002370();
+  recovered_100030d0();
   return (longdouble)(float)extraout_ST0;
 }
 
 
-#undef DAT_1000a4c0
-#define DAT_1000a4c0 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x4U)))
-#undef DAT_1000a4c4
-#define DAT_1000a4c4 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x8U)))
-#undef DAT_1000a4c8
-#define DAT_1000a4c8 (*(uint8_t *)(((uintptr_t)pf_module_state + 0xcU)))
-#undef DAT_1000a4cc
-#define DAT_1000a4cc (*(uint8_t *)(((uintptr_t)pf_module_state + 0x10U)))
-#undef DAT_1000a4d0
-#define DAT_1000a4d0 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x14U)))
-#undef DAT_1000a4d4
-#define DAT_1000a4d4 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x18U)))
-#undef DAT_1000a4d8
-#define DAT_1000a4d8 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x1cU)))
-#undef DAT_1000a4dc
-#define DAT_1000a4dc (*(uint8_t *)(((uintptr_t)pf_module_state + 0x20U)))
-#undef DAT_1000a4e0
-#define DAT_1000a4e0 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x24U)))
-#undef DAT_1000a4e4
-#define DAT_1000a4e4 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x28U)))
-#undef DAT_1000a4e8
-#define DAT_1000a4e8 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x2cU)))
-#undef DAT_1000a4ec
-#define DAT_1000a4ec (*(uint8_t *)(((uintptr_t)pf_module_state + 0x30U)))
-#undef DAT_1000a4f0
-#define DAT_1000a4f0 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x34U)))
-#undef DAT_1000a518
-#define DAT_1000a518 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x5cU)))
-#undef _DAT_1000a4c0
-#define _DAT_1000a4c0 (*(float *)(((uintptr_t)pf_module_state + 0x4U)))
-#undef _DAT_1000a4c4
-#define _DAT_1000a4c4 (*(float *)(((uintptr_t)pf_module_state + 0x8U)))
-#undef _DAT_1000a4c8
-#define _DAT_1000a4c8 (*(float *)(((uintptr_t)pf_module_state + 0xcU)))
-#undef _DAT_1000a4cc
-#define _DAT_1000a4cc (*(float *)(((uintptr_t)pf_module_state + 0x10U)))
-#undef _DAT_1000a4d0
-#define _DAT_1000a4d0 (*(float *)(((uintptr_t)pf_module_state + 0x14U)))
-#undef _DAT_1000a4d4
-#define _DAT_1000a4d4 (*(float *)(((uintptr_t)pf_module_state + 0x18U)))
-#undef _DAT_1000a4d8
-#define _DAT_1000a4d8 (*(float *)(((uintptr_t)pf_module_state + 0x1cU)))
-#undef _DAT_1000a4dc
-#define _DAT_1000a4dc (*(float *)(((uintptr_t)pf_module_state + 0x20U)))
-#undef _DAT_1000a4e0
-#define _DAT_1000a4e0 (*(float *)(((uintptr_t)pf_module_state + 0x24U)))
-#undef _DAT_1000a4e4
-#define _DAT_1000a4e4 (*(float *)(((uintptr_t)pf_module_state + 0x28U)))
-#undef _DAT_1000a4e8
-#define _DAT_1000a4e8 (*(float *)(((uintptr_t)pf_module_state + 0x2cU)))
-#undef _DAT_1000a4ec
-#define _DAT_1000a4ec (*(float *)(((uintptr_t)pf_module_state + 0x30U)))
-#undef _DAT_1000a4f0
-#define _DAT_1000a4f0 (*(float *)(((uintptr_t)pf_module_state + 0x34U)))
-#undef _DAT_1000a518
-#define _DAT_1000a518 (*(double *)(((uintptr_t)pf_module_state + 0x5cU)))
+#undef DAT_1000cae0
+#define DAT_1000cae0 (*(float *)(((uintptr_t)pf_module_state + 0x3U)))
+#undef DAT_1000cae8
+#define DAT_1000cae8 (*(float *)(((uintptr_t)pf_module_state + 0xbU)))
+#undef DAT_1000caec
+#define DAT_1000caec (*(float *)(((uintptr_t)pf_module_state + 0xfU)))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10002df0
+ * Address: 0x10003b30
  */
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-longdouble recovered_10002df0(float param_1)
+void recovered_10003b30(float param_1)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
-  float fVar1;
-  float fVar2;
-  float fVar3;
-  float fVar4;
-  float fVar5;
-  float fVar6;
-  float fVar7;
-  float fVar8;
-  float fVar9;
-  int iVar10;
-
-  fVar1 = _DAT_1000a4c4;
   if (0.0 < param_1) {
-    iVar10 = 0;
-    if (_DAT_1000a4c8 < param_1) {
-      iVar10 = 0;
+    if (DAT_1000cae8 < param_1) {
       do {
-        param_1 = param_1 * _DAT_1000a4c0;
-        iVar10 = iVar10 + 1;
-      } while (_DAT_1000a4c8 < param_1);
+        param_1 = param_1 * DAT_1000cae0;
+      } while (DAT_1000cae8 < param_1);
     }
-    for (; param_1 < _DAT_1000a4cc; param_1 = param_1 + param_1) {
-      iVar10 = iVar10 + -1;
+    for (; param_1 < DAT_1000caec; param_1 = param_1 + param_1) {
     }
-    fVar1 = (param_1 + -1.0) / (param_1 + 1.0);
-    fVar2 = fVar1 * fVar1;
-    fVar3 = fVar1 * fVar2 * fVar2;
-    fVar4 = fVar3 * fVar2;
-    fVar5 = fVar4 * fVar2;
-    fVar6 = fVar5 * fVar2;
-    fVar7 = fVar6 * fVar2;
-    fVar8 = fVar7 * fVar2;
-    fVar9 = fVar8 * fVar2;
-    fVar1 = (fVar9 * fVar2) / _DAT_1000a4f0 +
-            fVar9 / _DAT_1000a4ec +
-            fVar8 / _DAT_1000a4e8 +
-            fVar7 / _DAT_1000a4e4 +
-            fVar6 / _DAT_1000a4e0 +
-            fVar5 / _DAT_1000a4dc +
-            fVar4 / _DAT_1000a4d8 +
-            fVar3 / _DAT_1000a4d4 + (fVar1 * fVar2) / _DAT_1000a4d0 + fVar1 + 0.0;
-    fVar1 = fVar1 + fVar1 + (float)iVar10 * (float)_DAT_1000a518;
   }
-  return (longdouble)fVar1;
-}
-
-#undef DAT_1000a4c0
-#undef DAT_1000a4c4
-#undef DAT_1000a4c8
-#undef DAT_1000a4cc
-#undef DAT_1000a4d0
-#undef DAT_1000a4d4
-#undef DAT_1000a4d8
-#undef DAT_1000a4dc
-#undef DAT_1000a4e0
-#undef DAT_1000a4e4
-#undef DAT_1000a4e8
-#undef DAT_1000a4ec
-#undef DAT_1000a4f0
-#undef DAT_1000a518
-#undef _DAT_1000a4c0
-#undef _DAT_1000a4c4
-#undef _DAT_1000a4c8
-#undef _DAT_1000a4cc
-#undef _DAT_1000a4d0
-#undef _DAT_1000a4d4
-#undef _DAT_1000a4d8
-#undef _DAT_1000a4dc
-#undef _DAT_1000a4e0
-#undef _DAT_1000a4e4
-#undef _DAT_1000a4e8
-#undef _DAT_1000a4ec
-#undef _DAT_1000a4f0
-#undef _DAT_1000a518
-
-#undef DAT_1000a540
-#define DAT_1000a540 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x84U)))
-#define local_14 (*(undefined4 *)(frame + 28))
-/* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10002f20
- */
-
-undefined4 recovered_10002f20(double param_1)
-
-{
-  unsigned char frame[80] __attribute__((aligned(16))) = {0};
-
-
-  local_14 = (undefined4)
-             (longlong)ROUND(param_1 + *(double *)(&DAT_1000a540 + (uint)(0.0 <= param_1) * 8));
-  return local_14;
-}
-
-#undef DAT_1000a540
-#undef local_14
-
-#undef DAT_1000a4f4
-#define DAT_1000a4f4 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x38U)))
-#undef DAT_1000a4f8
-#define DAT_1000a4f8 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x3cU)))
-#undef DAT_1000a4fc
-#define DAT_1000a4fc (*(uint8_t *)(((uintptr_t)pf_module_state + 0x40U)))
-#undef DAT_1000a520
-#define DAT_1000a520 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x64U)))
-#undef DAT_1000a528
-#define DAT_1000a528 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x6cU)))
-#undef DAT_1000a530
-#define DAT_1000a530 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x74U)))
-#undef DAT_1000a538
-#define DAT_1000a538 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x7cU)))
-#undef _DAT_1000a4f4
-#define _DAT_1000a4f4 (*(float *)(((uintptr_t)pf_module_state + 0x38U)))
-#undef _DAT_1000a4f8
-#define _DAT_1000a4f8 (*(float *)(((uintptr_t)pf_module_state + 0x3cU)))
-#undef _DAT_1000a4fc
-#define _DAT_1000a4fc (*(float *)(((uintptr_t)pf_module_state + 0x40U)))
-#undef _DAT_1000a520
-#define _DAT_1000a520 (*(double *)(((uintptr_t)pf_module_state + 0x64U)))
-#undef _DAT_1000a528
-#define _DAT_1000a528 (*(double *)(((uintptr_t)pf_module_state + 0x6cU)))
-#undef _DAT_1000a530
-#define _DAT_1000a530 (*(double *)(((uintptr_t)pf_module_state + 0x74U)))
-#undef _DAT_1000a538
-#define _DAT_1000a538 (*(double *)(((uintptr_t)pf_module_state + 0x7cU)))
-/* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10002f70
- */
-
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-longdouble recovered_10002f70(float param_1)
-
-{
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
-
-  float fVar1;
-
-  for (; (float)_DAT_1000a520 < param_1; param_1 = param_1 + (float)_DAT_1000a528) {
-  }
-  for (; param_1 < (float)_DAT_1000a530; param_1 = param_1 + (float)_DAT_1000a538) {
-  }
-  fVar1 = param_1 * param_1;
-  return (longdouble)
-         (((fVar1 * fVar1 * fVar1) / _DAT_1000a4fc +
-          (fVar1 * fVar1) / _DAT_1000a4f8 + fVar1 / _DAT_1000a4f4 + 1.0) * param_1);
-}
-
-#undef DAT_1000a4f4
-#undef DAT_1000a4f8
-#undef DAT_1000a4fc
-#undef DAT_1000a520
-#undef DAT_1000a528
-#undef DAT_1000a530
-#undef DAT_1000a538
-#undef _DAT_1000a4f4
-#undef _DAT_1000a4f8
-#undef _DAT_1000a4fc
-#undef _DAT_1000a520
-#undef _DAT_1000a528
-#undef _DAT_1000a530
-#undef _DAT_1000a538
-
-#undef DAT_1000a500
-#define DAT_1000a500 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x44U)))
-#undef DAT_1000a504
-#define DAT_1000a504 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x48U)))
-#undef DAT_1000a508
-#define DAT_1000a508 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x4cU)))
-#undef DAT_1000a520
-#define DAT_1000a520 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x64U)))
-#undef DAT_1000a528
-#define DAT_1000a528 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x6cU)))
-#undef DAT_1000a530
-#define DAT_1000a530 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x74U)))
-#undef DAT_1000a538
-#define DAT_1000a538 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x7cU)))
-#undef _DAT_1000a500
-#define _DAT_1000a500 (*(float *)(((uintptr_t)pf_module_state + 0x44U)))
-#undef _DAT_1000a504
-#define _DAT_1000a504 (*(float *)(((uintptr_t)pf_module_state + 0x48U)))
-#undef _DAT_1000a508
-#define _DAT_1000a508 (*(float *)(((uintptr_t)pf_module_state + 0x4cU)))
-#undef _DAT_1000a520
-#define _DAT_1000a520 (*(double *)(((uintptr_t)pf_module_state + 0x64U)))
-#undef _DAT_1000a528
-#define _DAT_1000a528 (*(double *)(((uintptr_t)pf_module_state + 0x6cU)))
-#undef _DAT_1000a530
-#define _DAT_1000a530 (*(double *)(((uintptr_t)pf_module_state + 0x74U)))
-#undef _DAT_1000a538
-#define _DAT_1000a538 (*(double *)(((uintptr_t)pf_module_state + 0x7cU)))
-/* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10003010
- */
-
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-longdouble recovered_10003010(float param_1)
-
-{
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
-
-  float fVar1;
-
-  for (; (float)_DAT_1000a520 < param_1; param_1 = param_1 + (float)_DAT_1000a528) {
-  }
-  for (; param_1 < (float)_DAT_1000a530; param_1 = param_1 + (float)_DAT_1000a538) {
-  }
-  fVar1 = param_1 * param_1;
-  return (longdouble)
-         ((fVar1 * fVar1 * fVar1) / _DAT_1000a508 +
-         (fVar1 * fVar1) / _DAT_1000a504 + fVar1 * _DAT_1000a500 + 1.0);
-}
-
-#undef DAT_1000a500
-#undef DAT_1000a504
-#undef DAT_1000a508
-#undef DAT_1000a520
-#undef DAT_1000a528
-#undef DAT_1000a530
-#undef DAT_1000a538
-#undef _DAT_1000a500
-#undef _DAT_1000a504
-#undef _DAT_1000a508
-#undef _DAT_1000a520
-#undef _DAT_1000a528
-#undef _DAT_1000a530
-#undef _DAT_1000a538
-
-/* Recovered working notes; Pooka's Free Software License.
- * Address: 0x100030b0
- */
-
-void recovered_100030b0(void)
-
-{
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
-
   return;
 }
 
+#undef DAT_1000cae0
+#undef DAT_1000cae8
+#undef DAT_1000caec
 
+#undef DAT_1000cb60
+#define DAT_1000cb60 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x83U)))
+#define local_10 (*(undefined4 *)(pf_stack_frame + 16))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x100030d0
+ * Address: 0x10003c50
  */
 
-int recovered_100030d0(byte *param_1,undefined4 *param_2,uint param_3)
+undefined4 recovered_10003c50(double param_1)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
+
+
+  local_10 = (undefined4)
+             (longlong)ROUND(param_1 + *(double *)(&DAT_1000cb60 + (uint)(0.0 <= param_1) * 8));
+  return local_10;
+}
+
+#undef DAT_1000cb60
+#undef local_10
+
+#undef DAT_1000cb14
+#define DAT_1000cb14 (*(float *)(((uintptr_t)pf_module_state + 0x37U)))
+#undef DAT_1000cb18
+#define DAT_1000cb18 (*(float *)(((uintptr_t)pf_module_state + 0x3bU)))
+#undef DAT_1000cb1c
+#define DAT_1000cb1c (*(float *)(((uintptr_t)pf_module_state + 0x3fU)))
+#undef DAT_1000cb40
+#define DAT_1000cb40 (*(double *)(((uintptr_t)pf_module_state + 0x63U)))
+#undef DAT_1000cb48
+#define DAT_1000cb48 (*(double *)(((uintptr_t)pf_module_state + 0x6bU)))
+#undef DAT_1000cb50
+#define DAT_1000cb50 (*(double *)(((uintptr_t)pf_module_state + 0x73U)))
+#undef DAT_1000cb58
+#define DAT_1000cb58 (*(double *)(((uintptr_t)pf_module_state + 0x7bU)))
+/* Recovered working notes; Pooka's Free Software License.
+ * Address: 0x10003ca0
+ */
+
+longdouble recovered_10003ca0(float param_1)
+
+{
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
+
+  float fVar1;
+
+  if ((float)DAT_1000cb40 < param_1) {
+    do {
+      param_1 = param_1 + (float)DAT_1000cb48;
+    } while ((float)DAT_1000cb40 < param_1);
+  }
+  if (param_1 < (float)DAT_1000cb50) {
+    do {
+      param_1 = param_1 + (float)DAT_1000cb58;
+    } while (param_1 < (float)DAT_1000cb50);
+  }
+  fVar1 = param_1 * param_1;
+  return (longdouble)
+         (((fVar1 * fVar1 * fVar1) / DAT_1000cb1c +
+          (fVar1 * fVar1) / DAT_1000cb18 + fVar1 / DAT_1000cb14 + 1.0) * param_1);
+}
+
+#undef DAT_1000cb14
+#undef DAT_1000cb18
+#undef DAT_1000cb1c
+#undef DAT_1000cb40
+#undef DAT_1000cb48
+#undef DAT_1000cb50
+#undef DAT_1000cb58
+
+#undef DAT_1000cb20
+#define DAT_1000cb20 (*(float *)(((uintptr_t)pf_module_state + 0x43U)))
+#undef DAT_1000cb24
+#define DAT_1000cb24 (*(float *)(((uintptr_t)pf_module_state + 0x47U)))
+#undef DAT_1000cb28
+#define DAT_1000cb28 (*(float *)(((uintptr_t)pf_module_state + 0x4bU)))
+#undef DAT_1000cb40
+#define DAT_1000cb40 (*(double *)(((uintptr_t)pf_module_state + 0x63U)))
+#undef DAT_1000cb48
+#define DAT_1000cb48 (*(double *)(((uintptr_t)pf_module_state + 0x6bU)))
+#undef DAT_1000cb50
+#define DAT_1000cb50 (*(double *)(((uintptr_t)pf_module_state + 0x73U)))
+#undef DAT_1000cb58
+#define DAT_1000cb58 (*(double *)(((uintptr_t)pf_module_state + 0x7bU)))
+/* Recovered working notes; Pooka's Free Software License.
+ * Address: 0x10003d30
+ */
+
+longdouble recovered_10003d30(float param_1)
+
+{
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
+
+  float fVar1;
+
+  if ((float)DAT_1000cb40 < param_1) {
+    do {
+      param_1 = param_1 + (float)DAT_1000cb48;
+    } while ((float)DAT_1000cb40 < param_1);
+  }
+  if (param_1 < (float)DAT_1000cb50) {
+    do {
+      param_1 = param_1 + (float)DAT_1000cb58;
+    } while (param_1 < (float)DAT_1000cb50);
+  }
+  fVar1 = param_1 * param_1;
+  return (longdouble)
+         ((fVar1 * fVar1 * fVar1) / DAT_1000cb28 +
+         (fVar1 * fVar1) / DAT_1000cb24 + fVar1 * DAT_1000cb20 + 1.0);
+}
+
+#undef DAT_1000cb20
+#undef DAT_1000cb24
+#undef DAT_1000cb28
+#undef DAT_1000cb40
+#undef DAT_1000cb48
+#undef DAT_1000cb50
+#undef DAT_1000cb58
+
+/* Recovered working notes; Pooka's Free Software License.
+ * Address: 0x10003dc0
+ */
+
+longdouble recovered_10003dc0(float param_1)
+
+{
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
+
+  longdouble lVar1;
+
+  lVar1 = (longdouble)param_1;
+  if (lVar1 < -lVar1) {
+    lVar1 = -lVar1;
+  }
+  return lVar1;
+}
+
+
+#define local_14 (*(byte * *)(pf_stack_frame + 28))
+/* Recovered working notes; Pooka's Free Software License.
+ * Address: 0x10003de0
+ */
+
+int recovered_10003de0(byte *param_1,undefined4 *param_2,uint param_3)
+
+{
+  unsigned char pf_stack_frame[80] __attribute__((aligned(16))) = {0};
 
   byte bVar1;
   byte bVar2;
   byte *pbVar3;
-  int iVar4;
-  byte *pbVar5;
-  int iVar6;
-  uint uVar7;
+  byte *pbVar4;
+  int iVar5;
+  uint uVar6;
+  int iVar7;
 
-  pbVar3 = param_1;
+  pbVar4 = param_1;
   while( true ) {
-    bVar1 = *pbVar3;
+    bVar1 = *pbVar4;
     if ((4 < bVar1 - 9) && (bVar1 != 0x20)) break;
-    pbVar3 = pbVar3 + 1;
+    pbVar4 = pbVar4 + 1;
   }
-  uVar7 = (uint)((bVar1 - 0x2b & 0xfd) == 0);
-  pbVar5 = pbVar3 + uVar7;
+  uVar6 = (uint)((bVar1 - 0x2b & 0xfd) == 0);
+  pbVar3 = pbVar4 + uVar6;
   if (param_3 == 0x10) {
     param_3 = 0x10;
-    if ((*pbVar5 == 0x30) && ((pbVar3[uVar7 + 1] | 0x20) == 0x78)) {
-      pbVar5 = pbVar3 + uVar7 + 2;
+    if ((*pbVar3 == 0x30) && ((pbVar4[uVar6 + 1] | 0x20) == 0x78)) {
+      pbVar3 = pbVar4 + uVar6 + 2;
     }
   }
   else if (param_3 == 0) {
     param_3 = 10;
-    if (*pbVar5 == 0x30) {
-      if ((pbVar3[uVar7 + 1] | 0x20) == 0x78) {
-        pbVar5 = pbVar3 + uVar7 + 2;
+    if (*pbVar3 == 0x30) {
+      if ((pbVar4[uVar6 + 1] | 0x20) == 0x78) {
+        pbVar3 = pbVar4 + uVar6 + 2;
         param_3 = 0x10;
       }
       else {
@@ -3033,73 +3837,78 @@ int recovered_100030d0(byte *param_1,undefined4 *param_2,uint param_3)
     *param_2 = param_1;
     return 0;
   }
-  iVar4 = 0;
-  do {
-    bVar2 = *pbVar5;
-    iVar6 = (int)(char)bVar2;
+  iVar7 = 0;
+  local_14 = param_1;
+  while( true ) {
+    pbVar4 = pbVar3 + 1;
+    bVar2 = *pbVar3;
+    iVar5 = (int)(char)bVar2;
     if ((byte)(bVar2 - 0x30U) < 10) {
-      uVar7 = iVar6 - 0x30;
+      uVar6 = iVar5 - 0x30;
     }
     else if ((byte)(bVar2 + 0x9f) < 0x1a) {
-      uVar7 = iVar6 - 0x57;
+      uVar6 = iVar5 - 0x57;
     }
     else {
+      uVar6 = iVar5 - 0x37;
       if (0x19 < (byte)(bVar2 + 0xbf)) {
-LAB_100031fc:
-        if (param_2 != (undefined4 *)0x0) {
-          *param_2 = param_1;
-        }
-        if (bVar1 == 0x2d) {
-          iVar4 = -iVar4;
-        }
-        return iVar4;
+        uVar6 = 0xffffffff;
       }
-      uVar7 = iVar6 - 0x37;
     }
-    if (param_3 <= uVar7) goto LAB_100031fc;
-    iVar4 = iVar4 * param_3 + uVar7;
-    param_1 = pbVar5 + 1;
-    pbVar5 = pbVar5 + 1;
-  } while( true );
+    if (param_3 <= uVar6) break;
+    iVar7 = iVar7 * param_3 + uVar6;
+    pbVar3 = pbVar4;
+    local_14 = pbVar4;
+  }
+  if (param_2 != (undefined4 *)0x0) {
+    *param_2 = local_14;
+  }
+  iVar5 = -iVar7;
+  if (bVar1 != 0x2d) {
+    iVar5 = iVar7;
+  }
+  return iVar5;
 }
 
+#undef local_14
 
+#define local_14 (*(byte * *)(pf_stack_frame + 28))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10003220
+ * Address: 0x10003f30
  */
 
-int recovered_10003220(byte *param_1,undefined4 *param_2,uint param_3)
+int recovered_10003f30(byte *param_1,undefined4 *param_2,uint param_3)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[80] __attribute__((aligned(16))) = {0};
 
   byte bVar1;
   byte bVar2;
   byte *pbVar3;
-  int iVar4;
-  byte *pbVar5;
-  int iVar6;
-  uint uVar7;
+  byte *pbVar4;
+  int iVar5;
+  uint uVar6;
+  int iVar7;
 
-  pbVar3 = param_1;
+  pbVar4 = param_1;
   while( true ) {
-    bVar1 = *pbVar3;
+    bVar1 = *pbVar4;
     if ((4 < bVar1 - 9) && (bVar1 != 0x20)) break;
-    pbVar3 = pbVar3 + 1;
+    pbVar4 = pbVar4 + 1;
   }
-  uVar7 = (uint)((bVar1 - 0x2b & 0xfd) == 0);
-  pbVar5 = pbVar3 + uVar7;
+  uVar6 = (uint)((bVar1 - 0x2b & 0xfd) == 0);
+  pbVar3 = pbVar4 + uVar6;
   if (param_3 == 0x10) {
     param_3 = 0x10;
-    if ((*pbVar5 == 0x30) && ((pbVar3[uVar7 + 1] | 0x20) == 0x78)) {
-      pbVar5 = pbVar3 + uVar7 + 2;
+    if ((*pbVar3 == 0x30) && ((pbVar4[uVar6 + 1] | 0x20) == 0x78)) {
+      pbVar3 = pbVar4 + uVar6 + 2;
     }
   }
   else if (param_3 == 0) {
     param_3 = 10;
-    if (*pbVar5 == 0x30) {
-      if ((pbVar3[uVar7 + 1] | 0x20) == 0x78) {
-        pbVar5 = pbVar3 + uVar7 + 2;
+    if (*pbVar3 == 0x30) {
+      if ((pbVar4[uVar6 + 1] | 0x20) == 0x78) {
+        pbVar3 = pbVar4 + uVar6 + 2;
         param_3 = 0x10;
       }
       else {
@@ -3114,64 +3923,62 @@ int recovered_10003220(byte *param_1,undefined4 *param_2,uint param_3)
     *param_2 = param_1;
     return 0;
   }
-  iVar4 = 0;
-  do {
-    bVar2 = *pbVar5;
-    iVar6 = (int)(char)bVar2;
+  iVar7 = 0;
+  local_14 = param_1;
+  while( true ) {
+    pbVar4 = pbVar3 + 1;
+    bVar2 = *pbVar3;
+    iVar5 = (int)(char)bVar2;
     if ((byte)(bVar2 - 0x30U) < 10) {
-      uVar7 = iVar6 - 0x30;
+      uVar6 = iVar5 - 0x30;
     }
     else if ((byte)(bVar2 + 0x9f) < 0x1a) {
-      uVar7 = iVar6 - 0x57;
+      uVar6 = iVar5 - 0x57;
     }
     else {
+      uVar6 = iVar5 - 0x37;
       if (0x19 < (byte)(bVar2 + 0xbf)) {
-LAB_1000334c:
-        if (param_2 != (undefined4 *)0x0) {
-          *param_2 = param_1;
-        }
-        if (bVar1 == 0x2d) {
-          iVar4 = -iVar4;
-        }
-        return iVar4;
+        uVar6 = 0xffffffff;
       }
-      uVar7 = iVar6 - 0x37;
     }
-    if (param_3 <= uVar7) goto LAB_1000334c;
-    iVar4 = iVar4 * param_3 + uVar7;
-    param_1 = pbVar5 + 1;
-    pbVar5 = pbVar5 + 1;
-  } while( true );
+    if (param_3 <= uVar6) break;
+    iVar7 = iVar7 * param_3 + uVar6;
+    pbVar3 = pbVar4;
+    local_14 = pbVar4;
+  }
+  if (param_2 != (undefined4 *)0x0) {
+    *param_2 = local_14;
+  }
+  iVar5 = -iVar7;
+  if (bVar1 != 0x2d) {
+    iVar5 = iVar7;
+  }
+  return iVar5;
 }
 
+#undef local_14
 
-#undef DAT_1000a4c0
-#define DAT_1000a4c0 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x4U)))
-#undef DAT_1000a510
-#define DAT_1000a510 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x54U)))
-#undef _DAT_1000a4c0
-#define _DAT_1000a4c0 (*(float *)(((uintptr_t)pf_module_state + 0x4U)))
-#undef _DAT_1000a510
-#define _DAT_1000a510 (*(float *)(((uintptr_t)pf_module_state + 0x54U)))
+#undef DAT_1000cae0
+#define DAT_1000cae0 (*(float *)(((uintptr_t)pf_module_state + 0x3U)))
+#undef DAT_1000cb30
+#define DAT_1000cb30 (*(float *)(((uintptr_t)pf_module_state + 0x53U)))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10003370
+ * Address: 0x10004080
  */
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-longdouble recovered_10003370(byte *param_1,undefined4 *param_2)
+longdouble recovered_10004080(byte *param_1,undefined4 *param_2)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   byte *pbVar1;
   uint uVar2;
   byte *pbVar3;
   byte bVar4;
-  byte *pbVar5;
+  int iVar5;
   int iVar6;
-  int iVar7;
-  uint uVar8;
+  uint uVar7;
+  byte *pbVar8;
   longdouble lVar9;
   longdouble lVar10;
   longdouble lVar11;
@@ -3189,28 +3996,28 @@ longdouble recovered_10003370(byte *param_1,undefined4 *param_2)
   if (bVar4 < 10) {
     lVar9 = (longdouble)0;
     do {
-      lVar9 = lVar9 * (longdouble)_DAT_1000a510 + (longdouble)(int)((uVar2 >> 8) - 0x30);
-      pbVar5 = pbVar3 + 1;
-      uVar2 = (uint)CONCAT11(*pbVar5,(char)uVar2);
+      lVar9 = lVar9 * (longdouble)DAT_1000cb30 + (longdouble)(int)((uVar2 >> 8) - 0x30);
+      pbVar8 = pbVar3 + 1;
+      uVar2 = (uint)CONCAT11(*pbVar8,(char)uVar2);
       pbVar3 = pbVar3 + 1;
-    } while ((byte)(*pbVar5 - 0x30U) < 10);
+    } while ((byte)(*pbVar8 - 0x30U) < 10);
   }
   if ((char)(uVar2 >> 8) == '.') {
-    pbVar5 = pbVar3 + 1;
-    uVar2 = (uint)CONCAT11(*pbVar5,(char)uVar2);
+    pbVar8 = pbVar3 + 1;
+    uVar2 = (uint)CONCAT11(*pbVar8,(char)uVar2);
     pbVar3 = pbVar3 + 1;
-    if ((byte)(*pbVar5 - 0x30U) < 10) {
+    if ((byte)(*pbVar8 - 0x30U) < 10) {
       lVar10 = (longdouble)0;
       lVar11 = (longdouble)1;
       do {
-        lVar10 = lVar10 * (longdouble)_DAT_1000a510 + (longdouble)(int)((uVar2 >> 8) - 0x30);
-        lVar11 = lVar11 * (longdouble)_DAT_1000a510;
-        pbVar5 = pbVar3 + 1;
-        uVar2 = (uint)CONCAT11(*pbVar5,(char)uVar2);
+        lVar10 = lVar10 * (longdouble)DAT_1000cb30 + (longdouble)(int)((uVar2 >> 8) - 0x30);
+        lVar11 = lVar11 * (longdouble)DAT_1000cb30;
+        pbVar8 = pbVar3 + 1;
+        uVar2 = (uint)CONCAT11(*pbVar8,(char)uVar2);
         pbVar3 = pbVar3 + 1;
-      } while ((byte)(*pbVar5 - 0x30U) < 10);
+      } while ((byte)(*pbVar8 - 0x30U) < 10);
       lVar10 = lVar10 / lVar11;
-      goto LAB_10003431;
+      goto LAB_10004153;
     }
   }
   lVar10 = (longdouble)0;
@@ -3221,47 +4028,47 @@ longdouble recovered_10003370(byte *param_1,undefined4 *param_2)
     *param_2 = param_1;
     return (longdouble)0;
   }
-LAB_10003431:
+LAB_10004153:
   lVar10 = lVar10 + lVar9;
   if ((uVar2 >> 8 | 0x20) == 0x65) {
-    iVar6 = 1;
+    iVar5 = 1;
     if (pbVar3[1] == 0x2b) {
-      pbVar5 = pbVar3 + 2;
+      pbVar8 = pbVar3 + 2;
     }
     else if (pbVar3[1] == 0x2d) {
-      pbVar5 = pbVar3 + 2;
-      iVar6 = -1;
+      pbVar8 = pbVar3 + 2;
+      iVar5 = -1;
     }
     else {
-      pbVar5 = pbVar3 + 1;
+      pbVar8 = pbVar3 + 1;
     }
-    uVar2 = (uint)CONCAT11(*pbVar5,(char)uVar2);
-    bVar4 = *pbVar5 - 0x30U;
+    uVar2 = (uint)CONCAT11(*pbVar8,(char)uVar2);
+    bVar4 = *pbVar8 - 0x30U;
     if (bVar4 < 10) {
-      iVar7 = 0;
+      iVar6 = 0;
       do {
-        iVar7 = ((uVar2 >> 8) - 0x30) + iVar7 * 10;
-        pbVar1 = pbVar5 + 1;
+        iVar6 = ((uVar2 >> 8) - 0x30) + iVar6 * 10;
+        pbVar1 = pbVar8 + 1;
         uVar2 = (uint)CONCAT11(*pbVar1,(char)uVar2);
-        pbVar5 = pbVar5 + 1;
+        pbVar8 = pbVar8 + 1;
       } while ((byte)(*pbVar1 - 0x30U) < 10);
       if (bVar4 < 10) {
-        iVar7 = iVar7 * iVar6;
-        pbVar3 = pbVar5;
-        if (iVar7 < 1) {
-          if (iVar7 < 0) {
+        iVar6 = iVar6 * iVar5;
+        pbVar3 = pbVar8;
+        if (iVar6 < 1) {
+          if (iVar6 < 0) {
             do {
-              lVar10 = lVar10 * (longdouble)_DAT_1000a4c0;
-              iVar7 = iVar7 + 1;
-            } while (iVar7 != 0);
+              lVar10 = lVar10 * (longdouble)DAT_1000cae0;
+              iVar6 = iVar6 + 1;
+            } while (iVar6 != 0);
           }
         }
         else {
-          uVar8 = iVar7 + 1;
+          uVar7 = iVar6 + 1;
           do {
             lVar10 = lVar10 + lVar10;
-            uVar8 = uVar8 - 1;
-          } while (1 < uVar8);
+            uVar7 = uVar7 - 1;
+          } while (1 < uVar7);
         }
       }
     }
@@ -3269,844 +4076,885 @@ LAB_10003431:
   if (param_2 != (undefined4 *)0x0) {
     *param_2 = pbVar3;
   }
-  lVar9 = -lVar10;
-  if ((char)uVar2 != '-') {
-    lVar9 = lVar10;
+  if ((char)uVar2 == '-') {
+    lVar10 = -lVar10;
   }
-  return lVar9;
+  return lVar10;
 }
 
-#undef DAT_1000a4c0
-#undef DAT_1000a510
-#undef _DAT_1000a4c0
-#undef _DAT_1000a510
+#undef DAT_1000cae0
+#undef DAT_1000cb30
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10003510
+ * Address: 0x10004240
  */
 
-longdouble recovered_10003510(byte *param_1,undefined4 *param_2)
+longdouble recovered_10004240(byte *param_1,undefined4 *param_2)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   longdouble lVar1;
 
-  lVar1 = recovered_10003370(param_1,param_2);
+  lVar1 = recovered_10004080(param_1,param_2);
   return (longdouble)(float)lVar1;
 }
 
 
-#undef DAT_1000a510
-#define DAT_1000a510 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x54U)))
-#undef _DAT_1000a510
-#define _DAT_1000a510 (*(float *)(((uintptr_t)pf_module_state + 0x54U)))
-#undef str_1000abb1
-#define str_1000abb1 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x6f5U)))
-#undef str_1000abb8
-#define str_1000abb8 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x6fcU)))
-#undef str_1000abc9
-#define str_1000abc9 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x70dU)))
-#define local_84 (*(uint *)(frame + 92))
-#define local_80 (*(int *)(frame + 96))
-#define local_7c (*(uint *)(frame + 100))
-#define local_78 (*(int *)(frame + 104))
-#define local_74 (*(int *)(frame + 108))
-#define local_70 (*(int *)(frame + 112))
-#define local_6c (*(int *)(frame + 116))
-#define local_68 (*(int *)(frame + 120))
-#define local_64 (*(int *)(frame + 124))
-#define local_60 (*(int *)(frame + 128))
-#define local_5c (*(int *)(frame + 132))
-#define local_58 (*(int *)(frame + 136))
-#define local_54 (*(int *)(frame + 140))
-#define local_50 (*(uint *)(frame + 144))
-#define local_4a (*(ushort *)(frame + 150))
-#define local_48 (*(ushort *)(frame + 152))
-#define local_46 (*(ushort *)(frame + 154))
-#define local_44 (*(ushort *)(frame + 156))
-#define local_42 (*(ushort *)(frame + 158))
-#define local_40 (*(ushort *)(frame + 160))
-#define local_3e (*(ushort *)(frame + 162))
-#define local_3c (*(byte * *)(frame + 164))
-#define local_28 (*(uint *)(frame + 184))
-#define local_24 (*(uint *)(frame + 188))
-#define local_20 (*(byte * *)(frame + 192))
-#define local_1c (*(uint *)(frame + 196))
-#define local_18 (*(double * *)(frame + 200))
-#define local_14 (*(int *)(frame + 204))
-#define abStack_c5 (*(byte (*)[65])(frame + 27))
+#undef DAT_1000cb30
+#define DAT_1000cb30 (*(float *)(((uintptr_t)pf_module_state + 0x53U)))
+#undef str_1000cbc2
+#define str_1000cbc2 (*(char (*)[1])(((uintptr_t)pf_module_state + 0xe5U)))
+#undef str_1000cbcc
+#define str_1000cbcc (*(char (*)[1])(((uintptr_t)pf_module_state + 0xefU)))
+#undef str_1000cbdd
+#define str_1000cbdd (*(char (*)[1])(((uintptr_t)pf_module_state + 0x100U)))
+#define local_80 (*(char *)(pf_stack_frame + 96))
+#define local_c4 (*(double * *)(pf_stack_frame + 28))
+#define local_c0 (*(int *)(pf_stack_frame + 32))
+#define local_bc (*(uint *)(pf_stack_frame + 36))
+#define local_b8 (*(byte * *)(pf_stack_frame + 40))
+#define abStack_51 (*(byte (*)[81])(pf_stack_frame + 143))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10003540
+ * Address: 0x10004270
  */
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-int recovered_10003540(byte *param_1,uint param_2,byte *param_3,double *param_4)
+int recovered_10004270(byte *param_1,uint param_2,byte *param_3,double *param_4)
 
 {
-  unsigned char frame[256] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[256] __attribute__((aligned(16))) = {0};
 
-  byte *pbVar1;
+  double *pdVar1;
   double dVar2;
   longlong lVar3;
   double dVar4;
-  byte *pbVar5;
-  uint uVar6;
-  byte bVar7;
-  char cVar8;
+  uint uVar5;
+  byte bVar6;
+  char cVar7;
+  uint uVar8;
   uint uVar9;
-  uint uVar10;
-  int iVar11;
-  char *pcVar12;
-  uint uVar13;
-  uint uVar14;
+  byte *pbVar10;
+  uint uVar11;
+  int iVar12;
+  int iVar13;
+  char *pcVar14;
   uint uVar15;
-  bool bVar16;
-  ushort in_FPUControlWord = pf_fpu_control();
+  uint uVar16;
+  uint uVar17;
+  uint uVar18;
+  bool bVar19;
+  bool bVar20;
 
   if (param_2 != 0) {
     *param_1 = 0;
   }
-  local_18 = param_4;
-  local_14 = 0;
-  local_1c = param_2;
-  local_20 = param_1;
+  local_c4 = param_4;
+  local_c0 = 0;
+  local_bc = param_2;
   do {
-    bVar7 = *param_3;
-    if (bVar7 != 0x25) {
-      if (bVar7 == 0) {
+    bVar6 = *param_3;
+    if (bVar6 != 0x25) {
+      if (bVar6 == 0) {
         if (param_2 != 0) {
-          *local_20 = 0;
+          *param_1 = 0;
         }
-        return local_14;
+        return local_c0;
       }
-      if (1 < local_1c) {
-        *local_20 = bVar7;
-        local_20 = local_20 + 1;
-        local_1c = local_1c - 1;
+      if (1 < local_bc) {
+        *param_1 = bVar6;
+        param_1 = param_1 + 1;
+        local_bc = local_bc - 1;
       }
-      local_3c = param_3;
-      goto LAB_10003573;
+      goto LAB_10004303;
     }
-    bVar7 = param_3[1];
-    if (bVar7 == 0x25) {
-      if (1 < local_1c) {
-        *local_20 = 0x25;
-        local_20 = local_20 + 1;
-        local_1c = local_1c - 1;
+    bVar6 = param_3[1];
+    if (bVar6 == 0x25) {
+      if (1 < local_bc) {
+        *param_1 = 0x25;
+        param_1 = param_1 + 1;
+        local_bc = local_bc - 1;
       }
-      local_3c = param_3 + 1;
-      goto LAB_10003573;
+      param_3 = param_3 + 1;
+      goto LAB_10004303;
     }
-    local_3c = param_3 + 2;
+    pbVar10 = param_3 + 2;
     while( true ) {
-      uVar9 = bVar7 - 0x20;
-      if (0x10 < uVar9) break;
-      if ((0x12809U >> (uVar9 & 0x1f) & 1) == 0) {
-        if (uVar9 == 10) {
-          local_18 = (double *)((int)local_18 + 4);
-          bVar7 = *local_3c;
-          if (bVar7 != 0x2e) goto LAB_10003652;
-          goto LAB_10003627;
+      uVar8 = bVar6 - 0x20;
+      if (0x10 < uVar8) break;
+      if ((0x12809U >> (uVar8 & 0x1f) & 1) == 0) {
+        if (uVar8 == 10) {
+          local_c4 = (double *)((int)local_c4 + 4);
+          bVar6 = *pbVar10;
+          goto LAB_10004365;
         }
         break;
       }
       param_3 = param_3 + 1;
-      bVar7 = *local_3c;
-      local_3c = local_3c + 1;
+      bVar6 = *pbVar10;
+      pbVar10 = pbVar10 + 1;
     }
     do {
-      bVar7 = param_3[1];
-      local_3c = param_3 + 1;
-      param_3 = local_3c;
-    } while ((byte)(bVar7 - 0x30U) < 10);
-    if (bVar7 == 0x2e) {
-LAB_10003627:
-      if (local_3c[1] == 0x2a) {
-        local_18 = (double *)((int)local_18 + 4);
-        bVar7 = local_3c[2];
-        local_3c = local_3c + 2;
+      bVar6 = param_3[1];
+      pbVar10 = param_3 + 1;
+      param_3 = pbVar10;
+    } while ((byte)(bVar6 - 0x30U) < 10);
+LAB_10004365:
+    iVar12 = -1;
+    if (bVar6 == 0x2e) {
+      bVar6 = pbVar10[1];
+      if (bVar6 == 0x2a) {
+        iVar12 = *(int *)local_c4;
+        local_c4 = (double *)((int)local_c4 + 4);
+        bVar6 = pbVar10[2];
+        pbVar10 = pbVar10 + 2;
       }
       else {
-        do {
-          bVar7 = local_3c[1];
-          local_3c = local_3c + 1;
-        } while ((byte)(bVar7 - 0x30U) < 10);
+        pbVar10 = pbVar10 + 1;
+        iVar12 = 0;
+        if ((byte)(bVar6 - 0x30U) < 10) {
+          iVar13 = 0;
+          do {
+            iVar12 = (uint)(byte)(bVar6 - 0x30U) + iVar13 * 10;
+            if ((int)(((byte)(bVar6 - 0x30U) ^ 0x7ffffffe) / 10) < iVar13) {
+              iVar12 = 0x7fffffff;
+            }
+            bVar6 = pbVar10[1];
+            pbVar10 = pbVar10 + 1;
+            iVar13 = iVar12;
+          } while ((byte)(bVar6 - 0x30U) < 10);
+        }
       }
     }
-LAB_10003652:
-    bVar16 = false;
-    switch((uintptr_t)(bVar7)) {
+    cVar7 = '\0';
+    bVar19 = false;
+    param_3 = pbVar10;
+    switch((uintptr_t)(bVar6)) {
     case 0x4c:
-      local_3c = local_3c + 1;
-      cVar8 = '\b';
-      bVar16 = true;
-      goto LAB_100036c1;
-    default:
-      cVar8 = '\0';
-      goto LAB_100036c1;
-    case 0x68:
-      pbVar5 = local_3c + 1;
-      pbVar1 = local_3c + 1;
-      local_3c = local_3c + 2;
-      if (*pbVar1 != 0x68) {
-        local_3c = pbVar5;
-      }
-      cVar8 = (*pbVar1 != 0x68) + '\x01';
-      bVar16 = false;
-      goto LAB_100036c1;
-    case 0x6a:
-      local_3c = local_3c + 1;
-      cVar8 = '\a';
+      param_3 = pbVar10 + 1;
+      cVar7 = '\b';
+      bVar19 = true;
       break;
+    case 0x68:
+      param_3 = pbVar10 + 1;
+      if (pbVar10[1] == 0x68) {
+        param_3 = pbVar10 + 2;
+      }
+      cVar7 = (pbVar10[1] != 0x68) + '\x01';
+      goto LAB_1000444c;
+    case 0x6a:
+      cVar7 = '\a';
+      goto LAB_10004458;
     case 0x6c:
-      pbVar5 = local_3c + 1;
-      if (*pbVar5 == 0x6c) {
-        local_3c = local_3c + 2;
+      param_3 = pbVar10 + 1;
+      if (pbVar10[1] == 0x6c) {
+        param_3 = pbVar10 + 2;
       }
-      else {
-        local_3c = local_3c + 1;
-      }
-      cVar8 = (*pbVar5 == 0x6c) + '\x03';
+      cVar7 = (pbVar10[1] == 0x6c) + '\x03';
+LAB_1000444c:
+      bVar19 = false;
       break;
     case 0x74:
-      local_3c = local_3c + 1;
-      cVar8 = '\x06';
-      break;
+      cVar7 = '\x06';
+      goto LAB_10004458;
     case 0x7a:
-      local_3c = local_3c + 1;
-      cVar8 = '\x05';
+      cVar7 = '\x05';
+LAB_10004458:
+      param_3 = pbVar10 + 1;
+      bVar19 = false;
     }
-    bVar16 = false;
-LAB_100036c1:
-    switch((uintptr_t)(*local_3c)) {
+    local_b8 = param_1;
+    switch((uintptr_t)(*param_3)) {
     case 0x49:
     case 100:
     case 0x69:
-      switch((uintptr_t)(cVar8)) {
+      switch((uintptr_t)(cVar7)) {
       case '\x01':
-        uVar10 = (uint)*(char *)local_18;
+        uVar15 = (uint)*(char *)local_c4;
         break;
       case '\x02':
-        uVar10 = (uint)*(short *)local_18;
+        uVar15 = (uint)*(short *)local_c4;
         break;
       default:
-        uVar10 = *(uint *)local_18;
+        uVar15 = *(uint *)local_c4;
         break;
       case '\x04':
       case '\a':
-        uVar10 = *(uint *)local_18;
-        uVar9 = *(uint *)((int)local_18 + 4);
-        local_18 = local_18 + 1;
-        goto LAB_100038c8;
+        uVar15 = *(uint *)local_c4;
+        uVar8 = *(uint *)((int)local_c4 + 4);
+        local_c4 = local_c4 + 1;
+        goto LAB_10004769;
       }
-      local_18 = (double *)((int)local_18 + 4);
-      uVar9 = (int)uVar10 >> 0x1f;
-LAB_100038c8:
-      if ((int)uVar9 < 0) {
-        if (1 < local_1c) {
-          *local_20 = 0x2d;
-          local_20 = local_20 + 1;
-          local_1c = local_1c - 1;
+      local_c4 = (double *)((int)local_c4 + 4);
+      uVar8 = (int)uVar15 >> 0x1f;
+LAB_10004769:
+      if ((int)uVar8 < 0) {
+        if (1 < local_bc) {
+          *param_1 = 0x2d;
+          param_1 = param_1 + 1;
+          local_bc = local_bc - 1;
         }
-        local_14 = local_14 + 1;
-        bVar16 = uVar10 != 0;
-        uVar10 = -uVar10;
-        uVar9 = -(uint)bVar16 - uVar9;
+        local_c0 = local_c0 + 1;
+        bVar19 = uVar15 != 0;
+        uVar15 = -uVar15;
+        uVar8 = -(uint)bVar19 - uVar8;
+        local_b8 = param_1;
       }
-      else {
+      iVar12 = 0;
+      do {
+        uVar16 = uVar8 << 0x1f | uVar15 >> 1;
+        uVar11 = uVar8 >> 1;
+        uVar18 = (uVar16 + uVar11 + (uint)CARRY4(uVar16,uVar11)) % 5;
+        uVar17 = uVar16 - uVar18;
+        lVar3 = (ulonglong)uVar17 * 0xcccccccd;
+        uVar9 = (uint)lVar3;
+        abStack_51[iVar12 + 1] = str_1000cbdd[uVar15 + uVar9 * -10];
+        iVar12 = iVar12 + 1;
+        bVar19 = 9 < uVar15;
+        bVar20 = uVar8 != 0;
+        uVar5 = -uVar8;
+        uVar8 = (uVar11 - (uVar16 < uVar18)) * -0x33333333 +
+                uVar17 * -0x33333334 + (int)((ulonglong)lVar3 >> 0x20);
+        uVar15 = uVar9;
+      } while (bVar20 || uVar5 < bVar19);
+      if (iVar12 != 0) {
+        local_c0 = local_c0 + iVar12;
+        do {
+          if (1 < local_bc) {
+            *local_b8 = abStack_51[iVar12];
+            local_b8 = local_b8 + 1;
+            local_bc = local_bc - 1;
+          }
+          iVar12 = iVar12 + -1;
+        } while (iVar12 != 0);
       }
-      iVar11 = 0;
-      do {
-        local_28 = uVar10;
-        uVar13 = uVar9 << 0x1f | uVar10 >> 1;
-        local_24 = uVar9;
-        uVar9 = uVar9 >> 1;
-        uVar15 = (uVar13 + uVar9 + (uint)CARRY4(uVar13,uVar9)) % 5;
-        uVar14 = uVar13 - uVar15;
-        lVar3 = (ulonglong)uVar14 * 0xcccccccd;
-        uVar6 = (uint)lVar3;
-        uVar9 = (uVar9 - (uVar13 < uVar15)) * -0x33333333 +
-                uVar14 * -0x33333334 + (int)((ulonglong)lVar3 >> 0x20);
-        abStack_c5[iVar11 + 1] = str_1000abc9[uVar6 * -10 + uVar10];
-        iVar11 = iVar11 + 1;
-        bVar16 = 9 < uVar10;
-        uVar10 = uVar6;
-      } while (local_24 != 0 || -local_24 < (uint)bVar16);
-      if (iVar11 == 0) goto LAB_10003cb0;
-      local_14 = local_14 + iVar11;
-      do {
-        if (1 < local_1c) {
-          *local_20 = abStack_c5[iVar11];
-          local_20 = local_20 + 1;
-          local_1c = local_1c - 1;
-        }
-        iVar11 = iVar11 + -1;
-      } while (iVar11 != 0);
-      goto LAB_10003ca6;
+      goto LAB_100042b8;
     default:
-      if (1 < local_1c) {
-        *local_20 = 0x3f;
-        local_20 = local_20 + 1;
-        local_1c = local_1c - 1;
+      if (1 < local_bc) {
+        *param_1 = 0x3f;
+        param_1 = param_1 + 1;
+        local_bc = local_bc - 1;
       }
-      goto LAB_10003573;
+      goto LAB_10004303;
     case 0x58:
     case 0x78:
-      switch((uintptr_t)(cVar8)) {
+      switch((uintptr_t)(cVar7)) {
       case '\x01':
-        uVar9 = (uint)*(byte *)local_18;
-        break;
+        uVar15 = (uint)*(byte *)local_c4;
+        goto LAB_10004897;
       case '\x02':
-        uVar9 = (uint)*(ushort *)local_18;
-        break;
-      default:
-        uVar9 = *(uint *)local_18;
+        uVar15 = (uint)*(ushort *)local_c4;
+        goto LAB_10004897;
+      case '\x03':
+      case '\x05':
+        uVar15 = *(uint *)local_c4;
+LAB_10004897:
+        local_c4 = (double *)((int)local_c4 + 4);
+        uVar8 = 0;
         break;
       case '\x04':
       case '\a':
-        uVar9 = *(uint *)local_18;
-        uVar10 = *(uint *)((int)local_18 + 4);
-        local_18 = local_18 + 1;
-        goto LAB_10003ae7;
+        uVar15 = *(uint *)local_c4;
+        uVar8 = *(uint *)((int)local_c4 + 4);
+        local_c4 = local_c4 + 1;
+        break;
       case '\x06':
-        uVar9 = *(uint *)local_18;
-        local_18 = (double *)((int)local_18 + 4);
-        uVar10 = (int)uVar9 >> 0x1f;
-        goto LAB_10003ae7;
+        uVar15 = *(uint *)local_c4;
+        local_c4 = (double *)((int)local_c4 + 4);
+        uVar8 = (int)uVar15 >> 0x1f;
+        break;
+      default:
+        uVar15 = *(uint *)local_c4;
+        local_c4 = (double *)((int)local_c4 + 4);
+        uVar8 = 0;
       }
-      local_18 = (double *)((int)local_18 + 4);
-      uVar10 = 0;
-LAB_10003ae7:
-      pcVar12 = str_1000abb8;
-      if (*local_3c != 0x58) {
-        pcVar12 = str_1000abc9;
+      pcVar14 = str_1000cbdd;
+      if (*param_3 == 0x58) {
+        pcVar14 = str_1000cbcc;
       }
-      iVar11 = 0;
+      iVar12 = 0;
       do {
-        local_24 = uVar10;
-        abStack_c5[iVar11 + 1] = pcVar12[uVar9 & 0xf];
-        iVar11 = iVar11 + 1;
-        uVar6 = uVar10 << 0x1c;
-        uVar10 = uVar10 >> 4;
-        bVar16 = 0xf < uVar9;
-        uVar9 = uVar6 | uVar9 >> 4;
-      } while (local_24 != 0 || -local_24 < (uint)bVar16);
-      local_14 = local_14 + iVar11;
+        abStack_51[iVar12 + 1] = pcVar14[uVar15 & 0xf];
+        iVar12 = iVar12 + 1;
+        bVar19 = 0xf < uVar15;
+        bVar20 = uVar8 != 0;
+        uVar5 = -uVar8;
+        uVar15 = uVar8 << 0x1c | uVar15 >> 4;
+        uVar8 = uVar8 >> 4;
+      } while (bVar20 || uVar5 < bVar19);
+      local_c0 = local_c0 + iVar12;
       do {
-        if (1 < local_1c) {
-          *local_20 = abStack_c5[iVar11];
-          local_20 = local_20 + 1;
-          local_1c = local_1c - 1;
+        if (1 < local_bc) {
+          *param_1 = abStack_51[iVar12];
+          param_1 = param_1 + 1;
+          local_bc = local_bc - 1;
         }
-        iVar11 = iVar11 + -1;
-      } while (iVar11 != 0);
+        iVar12 = iVar12 + -1;
+        pdVar1 = local_c4;
+      } while (iVar12 != 0);
+LAB_1000486c:
+      local_c4 = pdVar1;
+      param_3 = param_3 + 1;
       break;
     case 99:
-      if (1 < local_1c) {
-        *local_20 = *(byte *)local_18;
-        local_20 = local_20 + 1;
-        local_1c = local_1c - 1;
+      if (1 < local_bc) {
+        *param_1 = *(byte *)local_c4;
+        param_1 = param_1 + 1;
+        local_bc = local_bc - 1;
       }
-      local_18 = (double *)((int)local_18 + 4);
-LAB_10003573:
-      local_14 = local_14 + 1;
+      local_c4 = (double *)((int)local_c4 + 4);
+LAB_10004303:
+      local_c0 = local_c0 + 1;
+LAB_10004304:
+      param_3 = param_3 + 1;
       break;
     case 0x66:
-      if (bVar16) {
-        uVar9 = local_1c;
-        if (1 < local_1c) {
-          *local_20 = 0x30;
-          uVar9 = 1;
-          if (local_1c - 3 < 0xfffffffe) {
-            local_20[1] = 0x2e;
-            uVar10 = local_1c & 0xfffffffe;
-            if (uVar10 == 2) {
-              local_20 = local_20 + 2;
+      if (bVar19) {
+        if (1 < local_bc) {
+          *param_1 = 0x30;
+          if (local_bc - 3 < 0xfffffffe) {
+            param_1[1] = 0x2e;
+            uVar8 = local_bc & 0xfffffffe;
+            if (uVar8 == 2) {
+              param_1 = param_1 + 2;
             }
             else {
-              local_20[2] = 0x30;
-              if (local_1c - 5 < 0xfffffffe) {
-                local_20[3] = 0x30;
-                if (uVar10 == 4) {
-                  local_20 = local_20 + 4;
+              param_1[2] = 0x30;
+              if (local_bc - 5 < 0xfffffffe) {
+                param_1[3] = 0x30;
+                if (uVar8 == 4) {
+                  param_1 = param_1 + 4;
                 }
                 else {
-                  local_20[4] = 0x30;
-                  if (local_1c - 7 < 0xfffffffe) {
-                    local_20[5] = 0x30;
-                    if (uVar10 == 6) {
-                      local_20 = local_20 + 6;
+                  param_1[4] = 0x30;
+                  if (local_bc - 7 < 0xfffffffe) {
+                    param_1[5] = 0x30;
+                    if (uVar8 == 6) {
+                      param_1 = param_1 + 6;
                     }
                     else {
-                      local_20[6] = 0x30;
-                      if (local_1c - 9 < 0xfffffffe) {
-                        local_20[7] = 0x30;
-                        local_20 = local_20 + 8;
-                        uVar9 = local_1c - 8;
+                      param_1[6] = 0x30;
+                      if (local_bc - 9 < 0xfffffffe) {
+                        param_1[7] = 0x30;
+                        param_1 = param_1 + 8;
+                        local_bc = local_bc - 8;
+                        goto LAB_100049a5;
                       }
-                      else {
-                        local_20 = local_20 + 7;
-                      }
+                      param_1 = param_1 + 7;
                     }
                   }
                   else {
-                    local_20 = local_20 + 5;
+                    param_1 = param_1 + 5;
                   }
                 }
               }
               else {
-                local_20 = local_20 + 3;
+                param_1 = param_1 + 3;
               }
             }
           }
           else {
-            local_20 = local_20 + 1;
+            param_1 = param_1 + 1;
           }
+          local_bc = 1;
         }
-        local_18 = local_18 + 2;
-        local_14 = local_14 + 8;
-        local_1c = uVar9;
+LAB_100049a5:
+        local_c4 = local_c4 + 2;
+        local_c0 = local_c0 + 8;
+        param_3 = param_3 + 1;
       }
       else {
-        dVar2 = *local_18;
-        if (0.0 <= dVar2) {
-        }
-        else {
-          if (1 < local_1c) {
-            *local_20 = 0x2d;
-            local_20 = local_20 + 1;
-            local_1c = local_1c - 1;
+        dVar2 = *local_c4;
+        if (dVar2 < 0.0) {
+          if (1 < local_bc) {
+            *param_1 = 0x2d;
+            param_1 = param_1 + 1;
+            local_bc = local_bc - 1;
           }
-          local_14 = local_14 + 1;
+          local_c0 = local_c0 + 1;
           dVar2 = -dVar2;
+          local_b8 = param_1;
         }
-        local_18 = local_18 + 1;
-        local_4a = in_FPUControlWord | 0xc00;
-        local_84 = (uint)ROUND(dVar2);
-        iVar11 = 0;
-        local_50 = local_84;
-        uVar10 = 0;
-        uVar9 = local_84;
+        local_c4 = local_c4 + 1;
+        iVar12 = 0;
+        uVar8 = (int)ROUND(dVar2);
+        uVar15 = 0;
         do {
-          local_28 = uVar9;
-          uVar13 = uVar10 << 0x1f | uVar9 >> 1;
-          local_24 = uVar10;
-          uVar10 = uVar10 >> 1;
-          uVar15 = (uVar13 + uVar10 + (uint)CARRY4(uVar13,uVar10)) % 5;
-          uVar14 = uVar13 - uVar15;
-          lVar3 = (ulonglong)uVar14 * 0xcccccccd;
-          uVar6 = (uint)lVar3;
-          uVar10 = (uVar10 - (uVar13 < uVar15)) * -0x33333333 +
-                   uVar14 * -0x33333334 + (int)((ulonglong)lVar3 >> 0x20);
-          abStack_c5[iVar11 + 1] = str_1000abc9[uVar6 * -10 + uVar9];
-          iVar11 = iVar11 + 1;
-          bVar16 = 9 < uVar9;
-          uVar9 = uVar6;
-        } while (local_24 != 0 || -local_24 < (uint)bVar16);
-        if (iVar11 == 0) {
-          uVar9 = local_1c;
-          if (1 < local_1c) goto LAB_10003ac1;
-        }
-        else {
-          local_14 = local_14 + iVar11;
+          uVar16 = uVar15 << 0x1f | uVar8 >> 1;
+          uVar11 = uVar15 >> 1;
+          uVar18 = (uVar16 + uVar11 + (uint)CARRY4(uVar16,uVar11)) % 5;
+          uVar17 = uVar16 - uVar18;
+          lVar3 = (ulonglong)uVar17 * 0xcccccccd;
+          uVar9 = (uint)lVar3;
+          abStack_51[iVar12 + 1] = str_1000cbdd[uVar8 + uVar9 * -10];
+          iVar12 = iVar12 + 1;
+          bVar19 = 9 < uVar8;
+          bVar20 = uVar15 != 0;
+          uVar5 = -uVar15;
+          uVar8 = uVar9;
+          uVar15 = (uVar11 - (uVar16 < uVar18)) * -0x33333333 +
+                   uVar17 * -0x33333334 + (int)((ulonglong)lVar3 >> 0x20);
+        } while (bVar20 || uVar5 < bVar19);
+        if (iVar12 != 0) {
+          local_c0 = local_c0 + iVar12;
           do {
-            if (1 < local_1c) {
-              *local_20 = abStack_c5[iVar11];
-              local_20 = local_20 + 1;
-              local_1c = local_1c - 1;
+            if (1 < local_bc) {
+              *local_b8 = abStack_51[iVar12];
+              local_b8 = local_b8 + 1;
+              local_bc = local_bc - 1;
             }
-            iVar11 = iVar11 + -1;
-          } while (iVar11 != 0);
-          uVar9 = local_1c;
-          if (1 < local_1c) {
-LAB_10003ac1:
-            *local_20 = 0x2e;
-            local_1c = uVar9 - 1;
-            if (local_1c < 2) {
-              local_20 = local_20 + 1;
+            iVar12 = iVar12 + -1;
+          } while (iVar12 != 0);
+        }
+        if (1 < local_bc) {
+          *local_b8 = 0x2e;
+          if (local_bc - 1 < 2) {
+            local_b8 = local_b8 + 1;
+            local_bc = local_bc - 1;
+          }
+          else {
+            dVar2 = (dVar2 - (double)(int)ROUND(dVar2)) * (double)DAT_1000cb30;
+            iVar12 = (int)ROUND(dVar2);
+            local_b8[1] = (char)iVar12 + 0x30;
+            uVar15 = local_bc & 0xfffffffe;
+            uVar8 = 1;
+            if (uVar15 == 2) {
+              local_b8 = local_b8 + 2;
+              local_bc = uVar8;
             }
             else {
-              local_7c = local_50;
-              dVar2 = (dVar2 - (double)(int)local_50) * (double)_DAT_1000a510;
-              local_48 = in_FPUControlWord | 0xc00;
-              local_80 = (int)ROUND(dVar2);
-              local_20[1] = (char)local_80 + 0x30;
-              uVar10 = uVar9 & 0xfffffffe;
-              local_1c = 1;
-              if (uVar10 == 2) {
-                local_20 = local_20 + 2;
-              }
-              else {
-                local_74 = local_80;
-                dVar2 = (dVar2 - (double)local_80) * (double)_DAT_1000a510;
-                local_46 = in_FPUControlWord | 0xc00;
-                local_78 = (int)ROUND(dVar2);
-                local_20[2] = (char)local_78 + 0x30;
-                if (uVar9 - 5 < 0xfffffffe) {
-                  local_6c = local_78;
-                  dVar2 = (dVar2 - (double)local_78) * (double)_DAT_1000a510;
-                  local_44 = in_FPUControlWord | 0xc00;
-                  local_70 = (int)ROUND(dVar2);
-                  local_20[3] = (char)local_70 + 0x30;
-                  if (uVar10 == 4) {
-                    local_20 = local_20 + 4;
-                  }
-                  else {
-                    local_5c = local_70;
-                    dVar4 = (double)_DAT_1000a510;
-                    dVar2 = (dVar2 - (double)local_70) * dVar4;
-                    local_42 = in_FPUControlWord | 0xc00;
-                    local_60 = (int)ROUND(dVar2);
-                    local_20[4] = (char)local_60 + 0x30;
-                    local_64 = local_60;
-                    dVar4 = (dVar2 - (double)local_60) * dVar4;
-                    local_40 = in_FPUControlWord | 0xc00;
-                    local_68 = (int)ROUND(dVar4);
-                    if (uVar9 - 7 < 0xfffffffe) {
-                      local_20[5] = (char)local_68 + 0x30;
-                      if (uVar10 == 6) {
-                        local_20 = local_20 + 6;
-                      }
-                      else {
-                        local_54 = local_68;
-                        local_3e = in_FPUControlWord | 0xc00;
-                        local_58 = (int)ROUND((dVar4 - (double)local_68) * (double)_DAT_1000a510);
-                        local_20[6] = (char)local_58 + 0x30;
-                        local_20 = local_20 + 7;
-                        local_1c = uVar9 - 7;
-                      }
-                    }
-                    else {
-                      local_20 = local_20 + 5;
-                    }
-                  }
+              dVar2 = (dVar2 - (double)iVar12) * (double)DAT_1000cb30;
+              iVar12 = (int)ROUND(dVar2);
+              local_b8[2] = (char)iVar12 + 0x30;
+              if (local_bc - 5 < 0xfffffffe) {
+                dVar2 = (dVar2 - (double)iVar12) * (double)DAT_1000cb30;
+                iVar12 = (int)ROUND(dVar2);
+                local_b8[3] = (char)iVar12 + 0x30;
+                if (uVar15 == 4) {
+                  local_b8 = local_b8 + 4;
                 }
                 else {
-                  local_20 = local_20 + 3;
+                  dVar4 = (double)DAT_1000cb30;
+                  dVar2 = (dVar2 - (double)iVar12) * dVar4;
+                  iVar12 = (int)ROUND(dVar2);
+                  local_b8[4] = (char)iVar12 + 0x30;
+                  dVar4 = (dVar2 - (double)iVar12) * dVar4;
+                  iVar12 = (int)ROUND(dVar4);
+                  if (local_bc - 7 < 0xfffffffe) {
+                    local_b8[5] = (char)iVar12 + 0x30;
+                    if (uVar15 == 6) {
+                      local_b8 = local_b8 + 6;
+                    }
+                    else {
+                      local_80 = (char)(int)ROUND((dVar4 - (double)iVar12) * (double)DAT_1000cb30);
+                      local_b8[6] = local_80 + 0x30;
+                      local_b8 = local_b8 + 7;
+                      uVar8 = local_bc - 7;
+                    }
+                  }
+                  else {
+                    local_b8 = local_b8 + 5;
+                  }
                 }
               }
+              else {
+                local_b8 = local_b8 + 3;
+              }
+              local_bc = uVar8;
             }
           }
         }
-        local_14 = local_14 + 7;
+        local_c0 = local_c0 + 7;
+        param_3 = param_3 + 1;
+        param_1 = local_b8;
       }
       break;
     case 0x70:
-      uVar9 = *(uint *)local_18;
-      if (local_1c < 2) {
-      }
-      else {
-        *local_20 = 0x30;
-        if (local_1c - 3 < 0xfffffffe) {
-          local_20[1] = 0x78;
-          local_20 = local_20 + 2;
-          local_1c = local_1c - 2;
+      uVar8 = *(uint *)local_c4;
+      if (1 < local_bc) {
+        *param_1 = 0x30;
+        if (local_bc - 3 < 0xfffffffe) {
+          param_1[1] = 0x78;
+          local_b8 = param_1 + 2;
+          local_bc = local_bc - 2;
         }
         else {
-          local_20 = local_20 + 1;
-          local_1c = 1;
+          local_b8 = param_1 + 1;
+          local_bc = 1;
         }
       }
-      local_18 = (double *)((int)local_18 + 4);
-      iVar11 = 0;
+      local_c4 = (double *)((int)local_c4 + 4);
+      iVar12 = 0;
       do {
-        abStack_c5[iVar11 + 1] = str_1000abc9[uVar9 & 0xf];
-        iVar11 = iVar11 + 1;
-        bVar16 = 0xf < uVar9;
-        uVar9 = uVar9 >> 4;
-      } while (bVar16);
-      local_14 = local_14 + 2 + iVar11;
+        abStack_51[iVar12 + 1] = str_1000cbdd[uVar8 & 0xf];
+        iVar12 = iVar12 + 1;
+        bVar19 = 0xf < uVar8;
+        uVar8 = uVar8 >> 4;
+      } while (bVar19);
+      local_c0 = local_c0 + 2 + iVar12;
+      param_1 = local_b8;
       do {
-        if (1 < local_1c) {
-          *local_20 = abStack_c5[iVar11];
-          local_20 = local_20 + 1;
-          local_1c = local_1c - 1;
+        if (1 < local_bc) {
+          *param_1 = abStack_51[iVar12];
+          param_1 = param_1 + 1;
+          local_bc = local_bc - 1;
         }
-        iVar11 = iVar11 + -1;
-      } while (iVar11 != 0);
-LAB_10003854:
-      break;
+        iVar12 = iVar12 + -1;
+      } while (iVar12 != 0);
+      goto LAB_10004304;
     case 0x73:
-      pbVar5 = (byte *)str_1000abb1;
-      if (*(byte **)local_18 != (byte *)0x0) {
-        pbVar5 = *(byte **)local_18;
-      }
-      local_18 = (double *)((int)local_18 + 4);
-      bVar7 = *pbVar5;
-      if (bVar7 != 0) {
+      pdVar1 = (double *)((int)local_c4 + 4);
+      if (iVar12 != 0) {
+        pbVar10 = (byte *)str_1000cbc2;
+        if (*(byte **)local_c4 != (byte *)0x0) {
+          pbVar10 = *(byte **)local_c4;
+        }
         do {
-          pbVar5 = pbVar5 + 1;
-          if (1 < local_1c) {
-            *local_20 = bVar7;
-            local_20 = local_20 + 1;
-            local_1c = local_1c - 1;
+          if (*pbVar10 == 0) break;
+          if (1 < local_bc) {
+            *param_1 = *pbVar10;
+            param_1 = param_1 + 1;
+            local_bc = local_bc - 1;
           }
-          local_14 = local_14 + 1;
-          bVar7 = *pbVar5;
-        } while (bVar7 != 0);
-        goto LAB_10003854;
+          pbVar10 = pbVar10 + 1;
+          local_c0 = local_c0 + 1;
+          iVar12 = iVar12 - (uint)(0 < iVar12);
+        } while (iVar12 != 0);
       }
-      break;
+      goto LAB_1000486c;
     case 0x75:
-      switch((uintptr_t)(cVar8)) {
+      switch((uintptr_t)(cVar7)) {
       case '\x01':
-        uVar9 = (uint)*(byte *)local_18;
+        uVar8 = (uint)*(byte *)local_c4;
         break;
       case '\x02':
-        uVar9 = (uint)*(ushort *)local_18;
+        uVar8 = (uint)*(ushort *)local_c4;
         break;
-      default:
-        uVar9 = *(uint *)local_18;
+      case '\x03':
+      case '\x05':
+        uVar8 = *(uint *)local_c4;
         break;
       case '\x04':
       case '\a':
-        uVar9 = *(uint *)local_18;
-        uVar10 = *(uint *)((int)local_18 + 4);
-        local_18 = local_18 + 1;
-        goto LAB_10003bf3;
+        uVar8 = *(uint *)local_c4;
+        uVar15 = *(uint *)((int)local_c4 + 4);
+        local_c4 = local_c4 + 1;
+        goto LAB_10004a7f;
       case '\x06':
-        uVar9 = *(uint *)local_18;
-        local_18 = (double *)((int)local_18 + 4);
-        uVar10 = (int)uVar9 >> 0x1f;
-        goto LAB_10003bf3;
+        uVar8 = *(uint *)local_c4;
+        local_c4 = (double *)((int)local_c4 + 4);
+        uVar15 = (int)uVar8 >> 0x1f;
+        goto LAB_10004a7f;
+      default:
+        uVar8 = *(uint *)local_c4;
       }
-      local_18 = (double *)((int)local_18 + 4);
-      uVar10 = 0;
-LAB_10003bf3:
-      iVar11 = 0;
+      local_c4 = (double *)((int)local_c4 + 4);
+      uVar15 = 0;
+LAB_10004a7f:
+      iVar12 = 0;
       do {
-        local_28 = uVar9;
-        uVar13 = uVar10 << 0x1f | uVar9 >> 1;
-        local_24 = uVar10;
-        uVar10 = uVar10 >> 1;
-        uVar15 = (uVar13 + uVar10 + (uint)CARRY4(uVar13,uVar10)) % 5;
-        uVar14 = uVar13 - uVar15;
-        lVar3 = (ulonglong)uVar14 * 0xcccccccd;
-        uVar6 = (uint)lVar3;
-        uVar10 = (uVar10 - (uVar13 < uVar15)) * -0x33333333 +
-                 uVar14 * -0x33333334 + (int)((ulonglong)lVar3 >> 0x20);
-        abStack_c5[iVar11 + 1] = str_1000abc9[uVar6 * -10 + uVar9];
-        iVar11 = iVar11 + 1;
-        bVar16 = 9 < uVar9;
-        uVar9 = uVar6;
-      } while (local_24 != 0 || -local_24 < (uint)bVar16);
-      if (iVar11 == 0) {
-LAB_10003cb0:
-      }
-      else {
-        local_14 = local_14 + iVar11;
+        uVar16 = uVar15 << 0x1f | uVar8 >> 1;
+        uVar11 = uVar15 >> 1;
+        uVar18 = (uVar16 + uVar11 + (uint)CARRY4(uVar16,uVar11)) % 5;
+        uVar17 = uVar16 - uVar18;
+        lVar3 = (ulonglong)uVar17 * 0xcccccccd;
+        uVar9 = (uint)lVar3;
+        abStack_51[iVar12 + 1] = str_1000cbdd[uVar8 + uVar9 * -10];
+        iVar12 = iVar12 + 1;
+        bVar19 = 9 < uVar8;
+        bVar20 = uVar15 != 0;
+        uVar5 = -uVar15;
+        uVar8 = uVar9;
+        uVar15 = (uVar11 - (uVar16 < uVar18)) * -0x33333333 +
+                 uVar17 * -0x33333334 + (int)((ulonglong)lVar3 >> 0x20);
+      } while (bVar20 || uVar5 < bVar19);
+      if (iVar12 != 0) {
+        local_c0 = local_c0 + iVar12;
         do {
-          if (1 < local_1c) {
-            *local_20 = abStack_c5[iVar11];
-            local_20 = local_20 + 1;
-            local_1c = local_1c - 1;
+          if (1 < local_bc) {
+            *local_b8 = abStack_51[iVar12];
+            local_b8 = local_b8 + 1;
+            local_bc = local_bc - 1;
           }
-          iVar11 = iVar11 + -1;
-        } while (iVar11 != 0);
-LAB_10003ca6:
+          iVar12 = iVar12 + -1;
+        } while (iVar12 != 0);
       }
+LAB_100042b8:
+      param_3 = param_3 + 1;
+      param_1 = local_b8;
     }
-    param_3 = local_3c + 1;
   } while( true );
 }
 
-#undef DAT_1000a510
-#undef _DAT_1000a510
-#undef str_1000abb1
-#undef str_1000abb8
-#undef str_1000abc9
-#undef local_84
+#undef DAT_1000cb30
+#undef str_1000cbc2
+#undef str_1000cbcc
+#undef str_1000cbdd
 #undef local_80
-#undef local_7c
-#undef local_78
-#undef local_74
-#undef local_70
-#undef local_6c
-#undef local_68
-#undef local_64
-#undef local_60
-#undef local_5c
-#undef local_58
-#undef local_54
-#undef local_50
-#undef local_4a
-#undef local_48
-#undef local_46
-#undef local_44
-#undef local_42
-#undef local_40
-#undef local_3e
-#undef local_3c
-#undef local_28
-#undef local_24
-#undef local_20
-#undef local_1c
-#undef local_18
-#undef local_14
-#undef abStack_c5
+#undef local_c4
+#undef local_c0
+#undef local_bc
+#undef local_b8
+#undef abStack_51
 
-/* Native formatted-output ABI; Pooka's Free Software License. */
-int recovered_10003f40(char *buffer,uintptr_t capacity,char *format,...) {
- __builtin_va_list args;__builtin_va_start(args,format);
- int result=recovered_10003540(buffer,capacity,format,(void *)args);
- __builtin_va_end(args);return result;
+#define dStack00000010 (*(double *)(pf_stack_frame + 48))
+/* Recovered working notes; Pooka's Free Software License.
+ * Address: 0x10004fd0
+ */
+
+int recovered_10004fd0(char *buffer,ulong capacity,char *format,...)
+
+{
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
+
+  int iVar1;
+
+  iVar1 = recovered_10004270((byte *)buffer,capacity,(byte *)format,&dStack00000010);
+  return iVar1;
 }
 
+#undef dStack00000010
 
-#undef DAT_02000000
-#define DAT_02000000 (*(uint8_t *)(0x2000000U))
-#undef DAT_02000004
-#define DAT_02000004 (*(uint8_t *)(0x2000004U))
-#undef DAT_02000008
-#define DAT_02000008 (*(uint8_t *)(0x2000008U))
-#undef DAT_0200000c
-#define DAT_0200000c (*(uint8_t *)(0x200000cU))
-#undef DAT_1000c078
-#define DAT_1000c078 (*(uint32_t *)(((uintptr_t)pf_module_state + 0x1bbcU)))
-#undef DAT_1000c07c
-#define DAT_1000c07c (*(int * *)(((uintptr_t)pf_module_state + 0x1bc0U)))
-#undef _DAT_02000000
-#define _DAT_02000000 (*(int *)(0x2000000U))
-#undef _DAT_02000004
-#define _DAT_02000004 (*(uint32_t *)(0x2000004U))
-#undef _DAT_02000008
-#define _DAT_02000008 (*(uint *)(0x2000008U))
+#undef DAT_10000000
+#define DAT_10000000 (*(uint8_t *)(0x10000000U))
+#undef DAT_10000001
+#define DAT_10000001 (*(uint8_t *)(0x10000001U))
+#undef DAT_10000004
+#define DAT_10000004 (*(uint8_t *)(0x10000004U))
+#undef DAT_10000008
+#define DAT_10000008 (*(uint8_t *)(0x10000008U))
+#undef DAT_1000000c
+#define DAT_1000000c (*(uint8_t *)(0x1000000cU))
+#undef DAT_1000d094
+#define DAT_1000d094 (*(uint32_t *)(((uintptr_t)pf_module_state + 0x5b7U)))
+#undef DAT_1000d09c
+#define DAT_1000d09c (*(int * *)(((uintptr_t)pf_module_state + 0x5bfU)))
+#undef _DAT_10000000
+#define _DAT_10000000 (*(int *)(0x10000000U))
+#undef _DAT_10000004
+#define _DAT_10000004 (*(uint32_t *)(0x10000004U))
+#undef _DAT_10000008
+#define _DAT_10000008 (*(int *)(0x10000008U))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10003f70
+ * Address: 0x10005000
  */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void recovered_10003f70(uint in_ECX,uint in_EDX,uint *param_3)
+void recovered_10005000(ulong address,ulong size,void *tail)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
-  int *piVar1;
+  int iVar1;
   undefined4 *puVar2;
   uint uVar3;
-  uint uVar4;
-  uint *puVar5;
+  int *piVar4;
+  undefined *puVar5;
 
-  uVar3 = 0xffffffff;
-  if (!CARRY4(in_ECX,in_EDX)) {
-    uVar3 = in_ECX + in_EDX;
+  puVar5 = (undefined *)0xffffffff;
+  if (!CARRY4(address,size)) {
+    puVar5 = (undefined *)(address + size);
   }
-  if (((in_ECX < 0x2000000) && (in_ECX < uVar3)) && (0x1800000 < uVar3)) {
-    if (in_ECX < 0x1800000) {
-      piVar1 = (int *)(in_ECX + 0xf & 0x3fffff0);
-      uVar4 = (0x1800000 - in_ECX) - ((int)piVar1 - in_ECX);
-      if ((((int)piVar1 - in_ECX <= 0x1800000 - in_ECX && uVar4 != 0) && param_3 != (uint *)0x0) &&
-         (uVar4 = uVar4 & 0xfffffff0, 0x20 < uVar4)) {
-        *piVar1 = uVar4 - 0x10;
-        piVar1[1] = 0;
-        uVar4 = *param_3;
-        piVar1[2] = uVar4;
-        *(undefined1 *)(piVar1 + 3) = 1;
-        puVar5 = (uint *)&DAT_1000c078;
-        if (DAT_1000c078 != 0) {
-          puVar5 = (uint *)(uVar4 + 4);
+  if (((address < 0x10000000) && (address < puVar5)) && ((undefined *)0x8000000 < puVar5)) {
+    if (address < 0x8000000) {
+      if (tail == (void *)0x0) {
+        return;
+      }
+      piVar4 = (int *)(address + 0xf & 0xffffff0);
+      uVar3 = (0x8000000 - address) - ((int)piVar4 - address);
+      if (((int)piVar4 - address <= 0x8000000 - address && uVar3 != 0) &&
+         (uVar3 = uVar3 & 0xfffffff0, 0x20 < uVar3)) {
+        *piVar4 = uVar3 - 0x10;
+        piVar4[1] = 0;
+        iVar1 = *(int *)tail;
+        piVar4[2] = iVar1;
+        *(undefined1 *)(piVar4 + 3) = 1;
+        puVar2 = (undefined4 *)(iVar1 + 4);
+        if (DAT_1000d094 == 0) {
+          puVar2 = &DAT_1000d094;
         }
-        *puVar5 = (uint)piVar1;
-        *param_3 = (uint)piVar1;
-        if (DAT_1000c07c == (int *)0x0) {
-          DAT_1000c07c = piVar1;
+        *puVar2 = piVar4;
+        *(int **)tail = piVar4;
+        if (DAT_1000d09c == (int *)0x0) {
+          DAT_1000d09c = piVar4;
         }
       }
     }
-    if (param_3 == (uint *)0x0 || uVar3 < 0x2000001) {
+    if (tail == (void *)0x0 || puVar5 < &DAT_10000001) {
       return;
     }
-    if ((uVar3 & 0xfffffff0) + 0xfe000000 < 0x21) {
+    if (((uint)puVar5 & 0xfffffff0) + 0xf0000000 < 0x21) {
       return;
     }
-    _DAT_02000000 = (uVar3 & 0xfffffff0) + 0xfdfffff0;
-    _DAT_02000004 = 0;
-    _DAT_02000008 = *param_3;
-    DAT_0200000c = 1;
-    puVar2 = &DAT_1000c078;
-    if (DAT_1000c078 != 0) {
-      puVar2 = (undefined4 *)(_DAT_02000008 + 4);
+    _DAT_10000000 = ((uint)puVar5 & 0xfffffff0) + 0xeffffff0;
+    _DAT_10000004 = 0;
+    _DAT_10000008 = *(int *)tail;
+    DAT_1000000c = 1;
+    puVar2 = (undefined4 *)(_DAT_10000008 + 4);
+    if (DAT_1000d094 == 0) {
+      puVar2 = &DAT_1000d094;
     }
-    *puVar2 = 0x2000000;
-    *param_3 = 0x2000000;
-    if (DAT_1000c07c != (int *)0x0) {
+    *puVar2 = 0x10000000;
+    *(undefined4 *)tail = 0x10000000;
+    if (DAT_1000d09c != (int *)0x0) {
       return;
     }
-    piVar1 = (int *)&DAT_02000000;
+    piVar4 = (int *)&DAT_10000000;
   }
   else {
-    piVar1 = (int *)(in_ECX + 0xf & 0xfffffff0);
-    uVar3 = in_EDX - ((int)piVar1 - in_ECX);
-    if ((in_EDX < (int)piVar1 - in_ECX || uVar3 == 0) || param_3 == (uint *)0x0) {
+    if (CARRY4(address,size)) {
+      return;
+    }
+    if (0xfffffff0 < address) {
+      return;
+    }
+    if (tail == (void *)0x0) {
+      return;
+    }
+    piVar4 = (int *)(address + 0xf & 0xfffffff0);
+    uVar3 = size - ((int)piVar4 - address);
+    if (size < (int)piVar4 - address || uVar3 == 0) {
       return;
     }
     uVar3 = uVar3 & 0xfffffff0;
     if (uVar3 < 0x21) {
       return;
     }
-    *piVar1 = uVar3 - 0x10;
-    piVar1[1] = 0;
-    uVar3 = *param_3;
-    piVar1[2] = uVar3;
-    *(undefined1 *)(piVar1 + 3) = 1;
-    puVar2 = &DAT_1000c078;
-    if (DAT_1000c078 != 0) {
-      puVar2 = (undefined4 *)(uVar3 + 4);
+    *piVar4 = uVar3 - 0x10;
+    piVar4[1] = 0;
+    iVar1 = *(int *)tail;
+    piVar4[2] = iVar1;
+    *(undefined1 *)(piVar4 + 3) = 1;
+    puVar2 = (undefined4 *)(iVar1 + 4);
+    if (DAT_1000d094 == 0) {
+      puVar2 = &DAT_1000d094;
     }
-    *puVar2 = piVar1;
-    *param_3 = (uint)piVar1;
-    if (DAT_1000c07c != (int *)0x0) {
+    *puVar2 = piVar4;
+    *(int **)tail = piVar4;
+    if (DAT_1000d09c != (int *)0x0) {
       return;
     }
   }
-  DAT_1000c07c = piVar1;
+  DAT_1000d09c = piVar4;
   return;
 }
 
-#undef DAT_02000000
-#undef DAT_02000004
-#undef DAT_02000008
-#undef DAT_0200000c
-#undef DAT_1000c078
-#undef DAT_1000c07c
-#undef _DAT_02000000
-#undef _DAT_02000004
-#undef _DAT_02000008
+#undef DAT_10000000
+#undef DAT_10000001
+#undef DAT_10000004
+#undef DAT_10000008
+#undef DAT_1000000c
+#undef DAT_1000d094
+#undef DAT_1000d09c
+#undef _DAT_10000000
+#undef _DAT_10000004
+#undef _DAT_10000008
 
-#undef DAT_00006800
-#define DAT_00006800 (*(uint8_t *)(0x6800U))
-#undef DAT_00006804
-#define DAT_00006804 (*(uint8_t *)(0x6804U))
-#undef DAT_00006808
-#define DAT_00006808 (*(uint8_t *)(0x6808U))
-#undef DAT_00006840
-#define DAT_00006840 (*(uint8_t *)(0x6840U))
-#undef DAT_1000c080
-#define DAT_1000c080 (*(uint *)(((uintptr_t)pf_module_state + 0x1bc4U)))
-#undef DAT_1000c084
-#define DAT_1000c084 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x1bc8U)))
-#undef _DAT_00006800
-#define _DAT_00006800 (*(int *)(0x6800U))
-#undef _DAT_00006804
-#define _DAT_00006804 (*(int *)(0x6804U))
-#undef _DAT_00006808
-#define _DAT_00006808 (*(uint *)(0x6808U))
-#undef _DAT_00006840
-#define _DAT_00006840 (*(code * *)(0x6840U))
-#define local_210 (*(undefined4 (*)[128])(frame + 16))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x100040f0
+ * Address: 0x100051a0
+ */
+
+void * recovered_100051a0(void *chunk,ulong first)
+
+{
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
+
+  int iVar1;
+  void *pvVar2;
+  uint uVar3;
+
+  pvVar2 = (void *)0x0;
+  if ((((chunk != (void *)0x0) && ((first & 0xf) == 0)) && (*(char *)((int)chunk + 0xc) != '\0')) &&
+     ((((int)chunk + 0x10U < first && (uVar3 = first - ((int)chunk + 0x10U), 0x1f < uVar3)) &&
+      (uVar3 <= *(uint *)chunk)))) {
+    pvVar2 = (void *)(first - 0x10);
+    *(uint *)(first - 0x10) = *(uint *)chunk - uVar3;
+    iVar1 = *(int *)((int)chunk + 4);
+    *(int *)(first - 0xc) = iVar1;
+    *(void **)(first - 8) = chunk;
+    *(undefined1 *)(first - 4) = 1;
+    if (iVar1 != 0) {
+      *(void **)(iVar1 + 8) = pvVar2;
+    }
+    *(uint *)chunk = uVar3 - 0x10;
+    *(void **)((int)chunk + 4) = pvVar2;
+  }
+  return pvVar2;
+}
+
+
+/* Recovered working notes; Pooka's Free Software License.
+ * Address: 0x10005200
+ */
+
+bool recovered_10005200(void *chunk,ulong size)
+
+{
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
+
+  int iVar1;
+  int iVar2;
+  bool bVar3;
+  uint uVar4;
+  uint uVar5;
+
+  if (chunk == (void *)0x0) {
+    return false;
+  }
+  uVar4 = size + 0xf & 0xfffffff0;
+  uVar5 = *(uint *)chunk - uVar4;
+  if (uVar5 < 0x20 || *(uint *)chunk < uVar4) {
+    bVar3 = false;
+  }
+  else {
+    iVar1 = (int)chunk + uVar4 + 0x10;
+    *(uint *)((int)chunk + uVar4 + 0x10) = uVar5 - 0x10;
+    iVar2 = *(int *)((int)chunk + 4);
+    *(int *)((int)chunk + uVar4 + 0x14) = iVar2;
+    *(void **)((int)chunk + uVar4 + 0x18) = chunk;
+    *(undefined1 *)((int)chunk + uVar4 + 0x1c) = 1;
+    if (iVar2 != 0) {
+      *(int *)(iVar2 + 8) = iVar1;
+    }
+    *(uint *)chunk = uVar4;
+    *(int *)((int)chunk + 4) = iVar1;
+    bVar3 = true;
+  }
+  return bVar3;
+}
+
+
+#undef DAT_00280800
+#define DAT_00280800 (*(uint8_t *)(0x280800U))
+#undef DAT_00280804
+#define DAT_00280804 (*(uint8_t *)(0x280804U))
+#undef DAT_00280808
+#define DAT_00280808 (*(uint8_t *)(0x280808U))
+#undef DAT_00280840
+#define DAT_00280840 (*(uint8_t *)(0x280840U))
+#undef DAT_1000d0a0
+#define DAT_1000d0a0 (*(uint *)(((uintptr_t)pf_module_state + 0x5c3U)))
+#undef DAT_1000d0a4
+#define DAT_1000d0a4 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x5c7U)))
+#undef _DAT_00280800
+#define _DAT_00280800 (*(int *)(0x280800U))
+#undef _DAT_00280804
+#define _DAT_00280804 (*(int *)(0x280804U))
+#undef _DAT_00280808
+#define _DAT_00280808 (*(uint *)(0x280808U))
+#undef _DAT_00280840
+#define _DAT_00280840 (*(code * *)(0x280840U))
+#define local_214 (*(undefined4 (*)[133])(pf_stack_frame + 28))
+/* Recovered working notes; Pooka's Free Software License.
+ * Address: 0x10005260
  */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void recovered_100040f0(char *param_1,int param_2)
+void recovered_10005260(char *param_1,int param_2)
 
 {
-  unsigned char frame[576] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[592] __attribute__((aligned(16))) = {0};
 
   char *pcVar1;
   char cVar2;
@@ -4116,39 +4964,39 @@ void recovered_100040f0(char *param_1,int param_2)
     do {
       cVar2 = *param_1;
       if (cVar2 == '\b') {
-        if (DAT_1000c080 != 0) {
-          DAT_1000c080 = DAT_1000c080 - 1;
+        if (DAT_1000d0a0 != 0) {
+          DAT_1000d0a0 = DAT_1000d0a0 - 1;
         }
       }
       else if (cVar2 != '\r') {
         if (cVar2 == '\n') {
-          if (DAT_1000c080 == 0) {
+          if (DAT_1000d0a0 == 0) {
             uVar3 = 0;
           }
           else {
-            recovered_100015c0(local_210,(undefined4 *)&DAT_1000c084,DAT_1000c080);
-            uVar3 = DAT_1000c080;
+            recovered_10002220(local_214,(undefined4 *)&DAT_1000d0a4,DAT_1000d0a0);
+            uVar3 = DAT_1000d0a0;
           }
-          *(undefined1 *)((int)local_210 + uVar3) = 0;
-          if (((_DAT_00006800 == 0x50414d57) && (_DAT_00006804 != 0)) &&
-             ((0xb < _DAT_00006808 && ((0x43 < _DAT_00006808 && (_DAT_00006840 != (code *)0x0))))))
+          *(undefined1 *)((int)local_214 + uVar3) = 0;
+          if (((_DAT_00280800 == 0x50414d57) && (_DAT_00280804 != 0)) &&
+             ((0xb < _DAT_00280808 && ((0x43 < _DAT_00280808 && (_DAT_00280840 != (code *)0x0))))))
           {
-            (*_DAT_00006840)(local_210);
+            (*_DAT_00280840)(local_214);
           }
-          DAT_1000c080 = 0;
+          DAT_1000d0a0 = 0;
         }
         else {
-          if (DAT_1000c080 - 0x1ff < 0xfffffe00) {
-            recovered_100015c0(local_210,(undefined4 *)&DAT_1000c084,DAT_1000c080);
-            *(undefined1 *)((int)local_210 + DAT_1000c080) = 0;
-            if ((((_DAT_00006800 == 0x50414d57) && (_DAT_00006804 != 0)) && (0xb < _DAT_00006808))
-               && ((0x43 < _DAT_00006808 && (_DAT_00006840 != (code *)0x0)))) {
-              (*_DAT_00006840)(local_210);
+          if (DAT_1000d0a0 - 0x1ff < 0xfffffe00) {
+            recovered_10002220(local_214,(undefined4 *)&DAT_1000d0a4,DAT_1000d0a0);
+            *(undefined1 *)((int)local_214 + DAT_1000d0a0) = 0;
+            if ((((_DAT_00280800 == 0x50414d57) && (_DAT_00280804 != 0)) && (0xb < _DAT_00280808))
+               && ((0x43 < _DAT_00280808 && (_DAT_00280840 != (code *)0x0)))) {
+              (*_DAT_00280840)(local_214);
             }
-            DAT_1000c080 = 0;
+            DAT_1000d0a0 = 0;
           }
-          pcVar1 = &DAT_1000c084 + DAT_1000c080;
-          DAT_1000c080 = DAT_1000c080 + 1;
+          pcVar1 = &DAT_1000d0a4 + DAT_1000d0a0;
+          DAT_1000d0a0 = DAT_1000d0a0 + 1;
           *pcVar1 = cVar2;
         }
       }
@@ -4159,372 +5007,373 @@ void recovered_100040f0(char *param_1,int param_2)
   return;
 }
 
-#undef DAT_00006800
-#undef DAT_00006804
-#undef DAT_00006808
-#undef DAT_00006840
-#undef DAT_1000c080
-#undef DAT_1000c084
-#undef _DAT_00006800
-#undef _DAT_00006804
-#undef _DAT_00006808
-#undef _DAT_00006840
-#undef local_210
+#undef DAT_00280800
+#undef DAT_00280804
+#undef DAT_00280808
+#undef DAT_00280840
+#undef DAT_1000d0a0
+#undef DAT_1000d0a4
+#undef _DAT_00280800
+#undef _DAT_00280804
+#undef _DAT_00280808
+#undef _DAT_00280840
+#undef local_214
 
-#undef DAT_00006800
-#define DAT_00006800 (*(uint8_t *)(0x6800U))
-#undef DAT_00006804
-#define DAT_00006804 (*(uint8_t *)(0x6804U))
-#undef DAT_00006808
-#define DAT_00006808 (*(uint8_t *)(0x6808U))
-#undef DAT_00006840
-#define DAT_00006840 (*(uint8_t *)(0x6840U))
-#undef DAT_1000c080
-#define DAT_1000c080 (*(uint *)(((uintptr_t)pf_module_state + 0x1bc4U)))
-#undef DAT_1000c084
-#define DAT_1000c084 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x1bc8U)))
-#undef _DAT_00006800
-#define _DAT_00006800 (*(int *)(0x6800U))
-#undef _DAT_00006804
-#define _DAT_00006804 (*(int *)(0x6804U))
-#undef _DAT_00006808
-#define _DAT_00006808 (*(uint *)(0x6808U))
-#undef _DAT_00006840
-#define _DAT_00006840 (*(code * *)(0x6840U))
-#define local_204 (*(undefined4 (*)[128])(frame + 28))
+#undef DAT_00280800
+#define DAT_00280800 (*(uint8_t *)(0x280800U))
+#undef DAT_00280804
+#define DAT_00280804 (*(uint8_t *)(0x280804U))
+#undef DAT_00280808
+#define DAT_00280808 (*(uint8_t *)(0x280808U))
+#undef DAT_00280840
+#define DAT_00280840 (*(uint8_t *)(0x280840U))
+#undef DAT_1000d0a0
+#define DAT_1000d0a0 (*(uint *)(((uintptr_t)pf_module_state + 0x5c3U)))
+#undef DAT_1000d0a4
+#define DAT_1000d0a4 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x5c7U)))
+#undef _DAT_00280800
+#define _DAT_00280800 (*(int *)(0x280800U))
+#undef _DAT_00280804
+#define _DAT_00280804 (*(int *)(0x280804U))
+#undef _DAT_00280808
+#define _DAT_00280808 (*(uint *)(0x280808U))
+#undef _DAT_00280840
+#define _DAT_00280840 (*(code * *)(0x280840U))
+#define local_21c (*(undefined4 (*)[135])(pf_stack_frame + 20))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10004290
+ * Address: 0x10005420
  */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void recovered_10004290(void)
+void recovered_10005420(void)
 
 {
-  unsigned char frame[576] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[592] __attribute__((aligned(16))) = {0};
 
   uint uVar1;
 
-  if (DAT_1000c080 == 0) {
+  if (DAT_1000d0a0 == 0) {
     uVar1 = 0;
   }
   else {
-    recovered_100015c0(local_204,(undefined4 *)&DAT_1000c084,DAT_1000c080);
-    uVar1 = DAT_1000c080;
+    recovered_10002220(local_21c,(undefined4 *)&DAT_1000d0a4,DAT_1000d0a0);
+    uVar1 = DAT_1000d0a0;
   }
-  *(undefined1 *)((int)local_204 + uVar1) = 0;
-  if ((((_DAT_00006800 == 0x50414d57) && (_DAT_00006804 != 0)) && (0xb < _DAT_00006808)) &&
-     ((0x43 < _DAT_00006808 && (_DAT_00006840 != (code *)0x0)))) {
-    (*_DAT_00006840)(local_204);
+  *(undefined1 *)((int)local_21c + uVar1) = 0;
+  if ((((_DAT_00280800 == 0x50414d57) && (_DAT_00280804 != 0)) && (0xb < _DAT_00280808)) &&
+     ((0x43 < _DAT_00280808 && (_DAT_00280840 != (code *)0x0)))) {
+    (*_DAT_00280840)(local_21c);
   }
-  DAT_1000c080 = 0;
+  DAT_1000d0a0 = 0;
   return;
 }
 
-#undef DAT_00006800
-#undef DAT_00006804
-#undef DAT_00006808
-#undef DAT_00006840
-#undef DAT_1000c080
-#undef DAT_1000c084
-#undef _DAT_00006800
-#undef _DAT_00006804
-#undef _DAT_00006808
-#undef _DAT_00006840
-#undef local_204
+#undef DAT_00280800
+#undef DAT_00280804
+#undef DAT_00280808
+#undef DAT_00280840
+#undef DAT_1000d0a0
+#undef DAT_1000d0a4
+#undef _DAT_00280800
+#undef _DAT_00280804
+#undef _DAT_00280808
+#undef _DAT_00280840
+#undef local_21c
 
-#undef DAT_00006800
-#define DAT_00006800 (*(uint8_t *)(0x6800U))
-#undef DAT_00006804
-#define DAT_00006804 (*(uint8_t *)(0x6804U))
-#undef DAT_00006808
-#define DAT_00006808 (*(uint8_t *)(0x6808U))
-#undef DAT_00006840
-#define DAT_00006840 (*(uint8_t *)(0x6840U))
-#undef DAT_1000c080
-#define DAT_1000c080 (*(uint *)(((uintptr_t)pf_module_state + 0x1bc4U)))
-#undef DAT_1000c084
-#define DAT_1000c084 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x1bc8U)))
-#undef _DAT_00006800
-#define _DAT_00006800 (*(int *)(0x6800U))
-#undef _DAT_00006804
-#define _DAT_00006804 (*(int *)(0x6804U))
-#undef _DAT_00006808
-#define _DAT_00006808 (*(uint *)(0x6808U))
-#undef _DAT_00006840
-#define _DAT_00006840 (*(code * *)(0x6840U))
-#define local_208 (*(undefined4 (*)[128])(frame + 24))
+#undef DAT_00280800
+#define DAT_00280800 (*(uint8_t *)(0x280800U))
+#undef DAT_00280804
+#define DAT_00280804 (*(uint8_t *)(0x280804U))
+#undef DAT_00280808
+#define DAT_00280808 (*(uint8_t *)(0x280808U))
+#undef DAT_00280840
+#define DAT_00280840 (*(uint8_t *)(0x280840U))
+#undef DAT_1000d0a0
+#define DAT_1000d0a0 (*(uint *)(((uintptr_t)pf_module_state + 0x5c3U)))
+#undef DAT_1000d0a4
+#define DAT_1000d0a4 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x5c7U)))
+#undef _DAT_00280800
+#define _DAT_00280800 (*(int *)(0x280800U))
+#undef _DAT_00280804
+#define _DAT_00280804 (*(int *)(0x280804U))
+#undef _DAT_00280808
+#define _DAT_00280808 (*(uint *)(0x280808U))
+#undef _DAT_00280840
+#define _DAT_00280840 (*(code * *)(0x280840U))
+#define local_210 (*(undefined4 (*)[132])(pf_stack_frame + 16))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10004320
+ * Address: 0x100054c0
  */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void recovered_10004320(void)
+void recovered_100054c0(void)
 
 {
-  unsigned char frame[576] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[576] __attribute__((aligned(16))) = {0};
 
 
-  if (DAT_1000c080 != 0) {
-    recovered_100015c0(local_208,(undefined4 *)&DAT_1000c084,DAT_1000c080);
-    *(undefined1 *)((int)local_208 + DAT_1000c080) = 0;
-    if ((((_DAT_00006800 == 0x50414d57) && (_DAT_00006804 != 0)) && (0xb < _DAT_00006808)) &&
-       ((0x43 < _DAT_00006808 && (_DAT_00006840 != (code *)0x0)))) {
-      (*_DAT_00006840)(local_208);
+  if (DAT_1000d0a0 != 0) {
+    recovered_10002220(local_210,(undefined4 *)&DAT_1000d0a4,DAT_1000d0a0);
+    *(undefined1 *)((int)local_210 + DAT_1000d0a0) = 0;
+    if ((((_DAT_00280800 == 0x50414d57) && (_DAT_00280804 != 0)) && (0xb < _DAT_00280808)) &&
+       ((0x43 < _DAT_00280808 && (_DAT_00280840 != (code *)0x0)))) {
+      (*_DAT_00280840)(local_210);
     }
-    DAT_1000c080 = 0;
+    DAT_1000d0a0 = 0;
   }
   return;
 }
 
-#undef DAT_00006800
-#undef DAT_00006804
-#undef DAT_00006808
-#undef DAT_00006840
-#undef DAT_1000c080
-#undef DAT_1000c084
-#undef _DAT_00006800
-#undef _DAT_00006804
-#undef _DAT_00006808
-#undef _DAT_00006840
-#undef local_208
+#undef DAT_00280800
+#undef DAT_00280804
+#undef DAT_00280808
+#undef DAT_00280840
+#undef DAT_1000d0a0
+#undef DAT_1000d0a4
+#undef _DAT_00280800
+#undef _DAT_00280804
+#undef _DAT_00280808
+#undef _DAT_00280840
+#undef local_210
 
-#undef DAT_1000abb0
-#define DAT_1000abb0 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x6f4U)))
-#undef DAT_1000abda
-#define DAT_1000abda (*(uint8_t *)(((uintptr_t)pf_module_state + 0x71eU)))
-#define local_148 (*(char (*)[320])(frame + 24))
+#undef DAT_1000cbcb
+#define DAT_1000cbcb (*(uint8_t *)(((uintptr_t)pf_module_state + 0xeeU)))
+#undef DAT_1000cbee
+#define DAT_1000cbee (*(uint8_t *)(((uintptr_t)pf_module_state + 0x111U)))
+#define acStack_150 (*(char (*)[336])(pf_stack_frame + 16))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x100043b0
+ * Address: 0x10005550
  */
 
-void recovered_100043b0(char *param_1,undefined *param_2)
+void recovered_10005550(char *param_1,undefined *param_2)
 
 {
-  unsigned char frame[384] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[384] __attribute__((aligned(16))) = {0};
 
+  undefined *puVar1;
+  int iVar2;
   char *format;
-  int iVar1;
-  undefined *puVar2;
 
-  format = &DAT_1000abda;
+  format = &DAT_1000cbee;
   if (param_1 != (char *)0x0) {
     format = param_1;
   }
-  puVar2 = &DAT_1000abb0;
+  puVar1 = &DAT_1000cbcb;
   if (param_2 != (undefined *)0x0) {
-    puVar2 = param_2;
+    puVar1 = param_2;
   }
-  iVar1 = recovered_10003f40(local_148,0x140,format,puVar2);
-  if (0 < iVar1) {
-    recovered_100040f0(local_148,iVar1);
+  iVar2 = recovered_10004fd0(acStack_150,0x140,format,puVar1);
+  if (0 < iVar2) {
+    recovered_10005260(acStack_150,iVar2);
   }
   return;
 }
 
-#undef DAT_1000abb0
-#undef DAT_1000abda
-#undef local_148
+#undef DAT_1000cbcb
+#undef DAT_1000cbee
+#undef acStack_150
 
-#undef DAT_1000abf8
-#define DAT_1000abf8 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x73cU)))
-#undef str_1000abdd
-#define str_1000abdd (*(char (*)[1])(((uintptr_t)pf_module_state + 0x721U)))
+#undef DAT_1000cc0c
+#define DAT_1000cc0c (*(uint8_t *)(((uintptr_t)pf_module_state + 0x12fU)))
+#undef str_1000cbf1
+#define str_1000cbf1 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x114U)))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10004410
+ * Address: 0x100055b0
  */
 
-void recovered_10004410(void)
+void recovered_100055b0(void)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   int iVar1;
 
-  iVar1 = recovered_10001cc0(((uintptr_t)pf_module_state + 0x721U));
-  recovered_100040f0(str_1000abdd,iVar1);
-  iVar1 = recovered_10001cc0(((uintptr_t)pf_module_state + 0x73cU));
-  recovered_100040f0(&DAT_1000abf8,iVar1);
+  iVar1 = recovered_10002970(((uintptr_t)pf_module_state+0x114U));
+  recovered_10005260(str_1000cbf1,iVar1);
+  iVar1 = recovered_10002970(((uintptr_t)pf_module_state+0x12fU));
+  recovered_10005260(&DAT_1000cc0c,iVar1);
   return;
 }
 
-#undef DAT_1000abf8
-#undef str_1000abdd
+#undef DAT_1000cc0c
+#undef str_1000cbf1
 
-#undef DAT_1000abf8
-#define DAT_1000abf8 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x73cU)))
-#undef str_1000abfb
-#define str_1000abfb (*(char (*)[1])(((uintptr_t)pf_module_state + 0x73fU)))
+#undef DAT_1000cc0c
+#define DAT_1000cc0c (*(uint8_t *)(((uintptr_t)pf_module_state + 0x12fU)))
+#undef str_1000cc0f
+#define str_1000cc0f (*(char (*)[1])(((uintptr_t)pf_module_state + 0x132U)))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10004460
+ * Address: 0x10005600
  */
 
-void recovered_10004460(void)
+void recovered_10005600(void)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   int iVar1;
 
-  iVar1 = recovered_10001cc0(((uintptr_t)pf_module_state + 0x73fU));
-  recovered_100040f0(str_1000abfb,iVar1);
-  iVar1 = recovered_10001cc0(((uintptr_t)pf_module_state + 0x73cU));
-  recovered_100040f0(&DAT_1000abf8,iVar1);
+  iVar1 = recovered_10002970(((uintptr_t)pf_module_state+0x132U));
+  recovered_10005260(str_1000cc0f,iVar1);
+  iVar1 = recovered_10002970(((uintptr_t)pf_module_state+0x12fU));
+  recovered_10005260(&DAT_1000cc0c,iVar1);
   return;
 }
 
-#undef DAT_1000abf8
-#undef str_1000abfb
+#undef DAT_1000cc0c
+#undef str_1000cc0f
 
-#undef DAT_00006800
-#define DAT_00006800 (*(uint8_t *)(0x6800U))
-#undef DAT_00006804
-#define DAT_00006804 (*(uint8_t *)(0x6804U))
-#undef DAT_00006808
-#define DAT_00006808 (*(uint8_t *)(0x6808U))
-#undef DAT_00006840
-#define DAT_00006840 (*(uint8_t *)(0x6840U))
-#undef DAT_00006844
-#define DAT_00006844 (*(uint8_t *)(0x6844U))
-#undef DAT_1000c080
-#define DAT_1000c080 (*(uint *)(((uintptr_t)pf_module_state + 0x1bc4U)))
-#undef DAT_1000c084
-#define DAT_1000c084 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x1bc8U)))
-#undef _DAT_00006800
-#define _DAT_00006800 (*(int *)(0x6800U))
-#undef _DAT_00006804
-#define _DAT_00006804 (*(int *)(0x6804U))
-#undef _DAT_00006808
-#define _DAT_00006808 (*(uint *)(0x6808U))
-#undef _DAT_00006840
-#define _DAT_00006840 (*(code * *)(0x6840U))
-#undef _DAT_00006844
-#define _DAT_00006844 (*(code * *)(0x6844U))
-#define local_210 (*(undefined4 (*)[128])(frame + 16))
+#undef DAT_00280800
+#define DAT_00280800 (*(uint8_t *)(0x280800U))
+#undef DAT_00280804
+#define DAT_00280804 (*(uint8_t *)(0x280804U))
+#undef DAT_00280808
+#define DAT_00280808 (*(uint8_t *)(0x280808U))
+#undef DAT_00280840
+#define DAT_00280840 (*(uint8_t *)(0x280840U))
+#undef DAT_00280844
+#define DAT_00280844 (*(uint8_t *)(0x280844U))
+#undef DAT_1000d0a0
+#define DAT_1000d0a0 (*(uint *)(((uintptr_t)pf_module_state + 0x5c3U)))
+#undef DAT_1000d0a4
+#define DAT_1000d0a4 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x5c7U)))
+#undef _DAT_00280800
+#define _DAT_00280800 (*(int *)(0x280800U))
+#undef _DAT_00280804
+#define _DAT_00280804 (*(int *)(0x280804U))
+#undef _DAT_00280808
+#define _DAT_00280808 (*(uint *)(0x280808U))
+#undef _DAT_00280840
+#define _DAT_00280840 (*(code * *)(0x280840U))
+#undef _DAT_00280844
+#define _DAT_00280844 (*(code * *)(0x280844U))
+#define local_214 (*(undefined4 (*)[133])(pf_stack_frame + 28))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x100044b0
+ * Address: 0x10005650
  */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-bool recovered_100044b0(int param_1,int param_2,undefined4 param_3,undefined1 param_4)
+bool recovered_10005650(int param_1,int param_2,undefined4 param_3,undefined1 param_4)
 
 {
-  unsigned char frame[576] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[592] __attribute__((aligned(16))) = {0};
 
   int iVar1;
 
   if (param_2 != 0 && param_1 != 0) {
-    if (DAT_1000c080 != 0) {
-      recovered_100015c0(local_210,(undefined4 *)&DAT_1000c084,DAT_1000c080);
-      *(undefined1 *)((int)local_210 + DAT_1000c080) = 0;
-      if ((((_DAT_00006800 == 0x50414d57) && (_DAT_00006804 != 0)) && (0xb < _DAT_00006808)) &&
-         ((0x43 < _DAT_00006808 && (_DAT_00006840 != (code *)0x0)))) {
-        (*_DAT_00006840)(local_210);
+    if (DAT_1000d0a0 != 0) {
+      recovered_10002220(local_214,(undefined4 *)&DAT_1000d0a4,DAT_1000d0a0);
+      *(undefined1 *)((int)local_214 + DAT_1000d0a0) = 0;
+      if ((((_DAT_00280800 == 0x50414d57) && (_DAT_00280804 != 0)) && (0xb < _DAT_00280808)) &&
+         ((0x43 < _DAT_00280808 && (_DAT_00280840 != (code *)0x0)))) {
+        (*_DAT_00280840)(local_214);
       }
-      DAT_1000c080 = 0;
+      DAT_1000d0a0 = 0;
     }
-    if (((_DAT_00006800 == 0x50414d57) && (_DAT_00006804 != 0)) &&
-       ((0xb < _DAT_00006808 && ((0x47 < _DAT_00006808 && (_DAT_00006844 != (code *)0x0)))))) {
-      iVar1 = (*_DAT_00006844)(param_1,param_2,param_3,param_4);
+    if (((_DAT_00280800 == 0x50414d57) && (_DAT_00280804 != 0)) &&
+       ((0xb < _DAT_00280808 && ((0x47 < _DAT_00280808 && (_DAT_00280844 != (code *)0x0)))))) {
+      iVar1 = (*_DAT_00280844)(param_1,param_2,param_3,param_4);
       return iVar1 != 0;
     }
   }
   return false;
 }
 
-#undef DAT_00006800
-#undef DAT_00006804
-#undef DAT_00006808
-#undef DAT_00006840
-#undef DAT_00006844
-#undef DAT_1000c080
-#undef DAT_1000c084
-#undef _DAT_00006800
-#undef _DAT_00006804
-#undef _DAT_00006808
-#undef _DAT_00006840
-#undef _DAT_00006844
-#undef local_210
+#undef DAT_00280800
+#undef DAT_00280804
+#undef DAT_00280808
+#undef DAT_00280840
+#undef DAT_00280844
+#undef DAT_1000d0a0
+#undef DAT_1000d0a4
+#undef _DAT_00280800
+#undef _DAT_00280804
+#undef _DAT_00280808
+#undef _DAT_00280840
+#undef _DAT_00280844
+#undef local_214
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x100045a0
+ * Address: 0x10005750
  */
 
-undefined4 recovered_100045a0(void)
+undefined4 recovered_10005750(void)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   return 0;
 }
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x100045b0
+ * Address: 0x10005760
  */
 
-void recovered_100045b0(void)
+void recovered_10005760(void)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   return;
 }
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x100045c0
+ * Address: 0x10005770
  */
 
-undefined1 recovered_100045c0(void)
+undefined1 recovered_10005770(void)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   return 1;
 }
 
 
-#undef DAT_00006800
-#define DAT_00006800 (*(uint8_t *)(0x6800U))
-#undef DAT_00006804
-#define DAT_00006804 (*(uint8_t *)(0x6804U))
-#undef DAT_00006808
-#define DAT_00006808 (*(uint8_t *)(0x6808U))
-#undef DAT_00006834
-#define DAT_00006834 (*(uint8_t *)(0x6834U))
-#undef DAT_1000abda
-#define DAT_1000abda (*(uint8_t *)(((uintptr_t)pf_module_state + 0x71eU)))
-#undef PTR_DAT_1000c000
-#define PTR_DAT_1000c000 (*(uint8_t * *)(((uintptr_t)pf_module_state + 0x1b44U)))
-#undef _DAT_00006800
-#define _DAT_00006800 (*(int *)(0x6800U))
-#undef _DAT_00006804
-#define _DAT_00006804 (*(int *)(0x6804U))
-#undef _DAT_00006808
-#define _DAT_00006808 (*(uint *)(0x6808U))
-#undef _DAT_00006834
-#define _DAT_00006834 (*(code * *)(0x6834U))
-#undef str_1000ac8f
-#define str_1000ac8f (*(char (*)[1])(((uintptr_t)pf_module_state + 0x7d3U)))
-#undef str_1000ac9c
-#define str_1000ac9c (*(char (*)[1])(((uintptr_t)pf_module_state + 0x7e0U)))
-#undef str_1000acaa
-#define str_1000acaa (*(char (*)[1])(((uintptr_t)pf_module_state + 0x7eeU)))
-#define local_1c (*(undefined4 * *)(frame + 20))
-#define local_18 (*(uint *)(frame + 24))
+#undef DAT_00280800
+#define DAT_00280800 (*(uint8_t *)(0x280800U))
+#undef DAT_00280804
+#define DAT_00280804 (*(uint8_t *)(0x280804U))
+#undef DAT_00280808
+#define DAT_00280808 (*(uint8_t *)(0x280808U))
+#undef DAT_00280834
+#define DAT_00280834 (*(uint8_t *)(0x280834U))
+#undef DAT_1000cbee
+#define DAT_1000cbee (*(uint8_t *)(((uintptr_t)pf_module_state + 0x111U)))
+#undef PTR_DAT_1000d000
+#define PTR_DAT_1000d000 (*(uint8_t * *)(((uintptr_t)pf_module_state + 0x523U)))
+#undef _DAT_00280800
+#define _DAT_00280800 (*(int *)(0x280800U))
+#undef _DAT_00280804
+#define _DAT_00280804 (*(int *)(0x280804U))
+#undef _DAT_00280808
+#define _DAT_00280808 (*(uint *)(0x280808U))
+#undef _DAT_00280834
+#define _DAT_00280834 (*(code * *)(0x280834U))
+#undef str_1000cc90
+#define str_1000cc90 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x1b3U)))
+#undef str_1000cc9d
+#define str_1000cc9d (*(char (*)[1])(((uintptr_t)pf_module_state + 0x1c0U)))
+#undef str_1000ccab
+#define str_1000ccab (*(char (*)[1])(((uintptr_t)pf_module_state + 0x1ceU)))
+#define local_24 (*(undefined4 *)(pf_stack_frame + 28))
+#define local_20 (*(undefined4 * *)(pf_stack_frame + 32))
+#define local_1c (*(uint *)(pf_stack_frame + 36))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x100045d0
+ * Address: 0x10005780
  */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined4 * recovered_100045d0(int param_1,int param_2)
+byte * recovered_10005780(byte *param_1,char *param_2)
 
 {
-  unsigned char frame[80] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[96] __attribute__((aligned(16))) = {0};
 
   byte bVar1;
   uint uVar2;
@@ -4534,72 +5383,71 @@ undefined4 * recovered_100045d0(int param_1,int param_2)
   char *pcVar6;
   uint uVar7;
   undefined4 *puVar8;
-  undefined4 uVar9;
-  bool bVar10;
+  bool bVar9;
 
-  if (param_1 == 0 || param_2 == 0) {
-    *(undefined4 *)PTR_DAT_1000c000 = 0x16;
-    return (undefined4 *)0x0;
+  if (param_1 == (byte *)0x0 || param_2 == (char *)0x0) {
+    *(undefined4 *)PTR_DAT_1000d000 = 0x16;
+    return (byte *)0x0;
   }
-  iVar3 = recovered_10001cf0((byte *)param_1,(byte *)str_1000ac8f);
+  iVar3 = recovered_100029b0(param_1,(byte *)str_1000cc90);
   if (iVar3 == 0) {
-    uVar9 = 1;
+    local_24 = 1;
   }
   else {
-    iVar4 = recovered_10001cf0((byte *)param_1,(byte *)str_1000ac9c);
+    iVar4 = recovered_100029b0(param_1,(byte *)str_1000cc9d);
     if (iVar4 == 0) {
-      uVar9 = 2;
+      local_24 = 2;
     }
     else {
-      iVar4 = recovered_10001cf0((byte *)param_1,(byte *)str_1000acaa);
+      iVar4 = recovered_100029b0(param_1,(byte *)str_1000ccab);
       if (iVar4 != 0) {
-        pbVar5 = recovered_10001500(800);
+        pbVar5 = recovered_10002130(800);
         if (pbVar5 != (byte *)0x0) {
-          recovered_10001850(pbVar5,0,800);
+          recovered_100024b0(pbVar5,0,800);
           pbVar5[0] = 0;
           pbVar5[1] = 0;
           pbVar5[2] = 0;
           pbVar5[3] = 0;
-          pcVar6 = recovered_10001ed0((char *)param_2,'r');
-          bVar10 = true;
+          pcVar6 = recovered_10002ba0(param_2,'r');
+          bVar9 = true;
           if (pcVar6 == (char *)0x0) {
-            pcVar6 = recovered_10001ed0((char *)param_2,'+');
-            bVar10 = true;
+            pcVar6 = recovered_10002ba0(param_2,'+');
+            bVar9 = true;
             if (pcVar6 == (char *)0x0) {
-              pcVar6 = recovered_10001ed0((char *)param_2,'a');
-              bVar10 = pcVar6 != (char *)0x0;
+              pcVar6 = recovered_10002ba0(param_2,'a');
+              bVar9 = pcVar6 != (char *)0x0;
             }
           }
-          pbVar5[0x110] = bVar10;
-          pcVar6 = recovered_10001ed0((char *)param_2,'w');
+          pbVar5[0x110] = bVar9;
+          pcVar6 = recovered_10002ba0(param_2,'w');
           if (pcVar6 == (char *)0x0) {
-            pcVar6 = recovered_10001ed0((char *)param_2,'a');
-            bVar10 = true;
+            pcVar6 = recovered_10002ba0(param_2,'a');
+            bVar9 = true;
             if (pcVar6 == (char *)0x0) {
-              pcVar6 = recovered_10001ed0((char *)param_2,'+');
-              bVar10 = pcVar6 != (char *)0x0;
+              pcVar6 = recovered_10002ba0(param_2,'+');
+              bVar9 = pcVar6 != (char *)0x0;
             }
           }
           else {
-            bVar10 = true;
+            bVar9 = true;
           }
-          pbVar5[0x111] = bVar10;
-          pcVar6 = recovered_10001ed0((char *)param_2,'a');
+          pbVar5[0x111] = bVar9;
+          pcVar6 = recovered_10002ba0(param_2,'a');
           pbVar5[0x112] = pcVar6 != (char *)0x0;
           pbVar5[0x10c] = 0xff;
           pbVar5[0x10d] = 0xff;
           pbVar5[0x10e] = 0xff;
           pbVar5[0x10f] = 0xff;
-          pf_varargs_10003f40__4_((char *)(pbVar5 + 4),0xf1,&DAT_1000abda,param_1);
-          recovered_10001850((byte *)&local_1c,0,0xc);
-          if ((((_DAT_00006800 == 0x50414d57) && (_DAT_00006804 != 0)) && (0xb < _DAT_00006808)) &&
-             (((0x37 < _DAT_00006808 && (_DAT_00006834 != (code *)0x0)) &&
-              (iVar3 = (*_DAT_00006834)(param_1,&local_1c), iVar3 != 0)))) {
-            pcVar6 = recovered_10001ed0((char *)param_2,'w');
-            if (local_18 != 0 && pcVar6 == (char *)0x0) {
+          recovered_10004fd0((char *)(pbVar5 + 4),0xf1,&DAT_1000cbee,param_1);
+          recovered_100024b0((byte *)&local_20,0,0xc);
+          if ((((_DAT_00280800 == 0x50414d57) && (_DAT_00280804 != 0)) && (0xb < _DAT_00280808)) &&
+             (((0x37 < _DAT_00280808 && (_DAT_00280834 != (code *)0x0)) &&
+              (iVar3 = (*_DAT_00280834)(param_1,&local_20), iVar3 != 0)))) {
+            pcVar6 = recovered_10002ba0(param_2,'w');
+            if (local_1c != 0 && pcVar6 == (char *)0x0) {
               if (pbVar5[0x111] == 1) {
                 uVar7 = *(uint *)(pbVar5 + 0x104);
-                if (uVar7 < local_18) {
+                if (uVar7 < local_1c) {
                   uVar2 = 0x100;
                   if (uVar7 != 0) {
                     uVar2 = uVar7;
@@ -4607,12 +5455,12 @@ undefined4 * recovered_100045d0(int param_1,int param_2)
                   do {
                     uVar7 = uVar2;
                     uVar2 = uVar7 * 2;
-                  } while (uVar7 < local_18);
-                  puVar8 = recovered_10001580(*(void **)(pbVar5 + 0xfc),uVar7);
+                  } while (uVar7 < local_1c);
+                  puVar8 = recovered_100021d0(*(void **)(pbVar5 + 0xfc),uVar7);
                   if (puVar8 == (undefined4 *)0x0) {
-                    *(undefined4 *)PTR_DAT_1000c000 = 0xc;
+                    *(undefined4 *)PTR_DAT_1000d000 = 0xc;
                     pbVar5[0x115] = 1;
-                    goto LAB_100048ee;
+                    goto LAB_10005ac7;
                   }
                   *(undefined4 **)(pbVar5 + 0xfc) = puVar8;
                   *(uint *)(pbVar5 + 0x104) = uVar7;
@@ -4621,162 +5469,163 @@ undefined4 * recovered_100045d0(int param_1,int param_2)
                 else {
                   puVar8 = *(undefined4 **)(pbVar5 + 0xfc);
                 }
-                recovered_100015c0(puVar8,local_1c,local_18);
+                recovered_10002220(puVar8,local_20,local_1c);
               }
               else {
-                *(undefined4 **)(pbVar5 + 0xf8) = local_1c;
+                *(undefined4 **)(pbVar5 + 0xf8) = local_20;
               }
-              *(uint *)(pbVar5 + 0x100) = local_18;
+              *(uint *)(pbVar5 + 0x100) = local_1c;
               bVar1 = pbVar5[0x112];
-              goto joined_r0x100048cc;
+              goto joined_r0x10005aa4;
             }
           }
           else if (pbVar5[0x111] == 0) {
-            *(undefined4 *)PTR_DAT_1000c000 = 2;
-LAB_100048ee:
-            recovered_10001540(pbVar5);
-            return (undefined4 *)0x0;
+            *(undefined4 *)PTR_DAT_1000d000 = 2;
+LAB_10005ac7:
+            recovered_10002180(pbVar5);
+            return (byte *)0x0;
           }
           bVar1 = pbVar5[0x112];
-joined_r0x100048cc:
+joined_r0x10005aa4:
           if (bVar1 == 1) {
             *(undefined4 *)(pbVar5 + 0x108) = *(undefined4 *)(pbVar5 + 0x100);
-            return (undefined4 *)pbVar5;
+            return pbVar5;
           }
-          return (undefined4 *)pbVar5;
+          return pbVar5;
         }
-        goto LAB_10004756;
+        goto LAB_10005925;
       }
-      uVar9 = 3;
+      local_24 = 3;
     }
   }
-  pbVar5 = recovered_10001500(800);
+  pbVar5 = recovered_10002130(800);
   if (pbVar5 != (byte *)0x0) {
-    recovered_10001850(pbVar5,0,800);
-    *(undefined4 *)pbVar5 = uVar9;
+    recovered_100024b0(pbVar5,0,800);
+    *(undefined4 *)pbVar5 = local_24;
     pbVar5[0x110] = iVar3 == 0;
     pbVar5[0x111] = iVar3 != 0;
     pbVar5[0x10c] = 0xff;
     pbVar5[0x10d] = 0xff;
     pbVar5[0x10e] = 0xff;
     pbVar5[0x10f] = 0xff;
-    pf_varargs_10003f40__4_((char *)(pbVar5 + 4),0xf1,&DAT_1000abda,param_1);
-    return (undefined4 *)pbVar5;
+    recovered_10004fd0((char *)(pbVar5 + 4),0xf1,&DAT_1000cbee,param_1);
+    return pbVar5;
   }
-LAB_10004756:
-  *(undefined4 *)PTR_DAT_1000c000 = 0xc;
-  return (undefined4 *)0x0;
+LAB_10005925:
+  *(undefined4 *)PTR_DAT_1000d000 = 0xc;
+  return (byte *)0x0;
 }
 
-#undef DAT_00006800
-#undef DAT_00006804
-#undef DAT_00006808
-#undef DAT_00006834
-#undef DAT_1000abda
-#undef PTR_DAT_1000c000
-#undef _DAT_00006800
-#undef _DAT_00006804
-#undef _DAT_00006808
-#undef _DAT_00006834
-#undef str_1000ac8f
-#undef str_1000ac9c
-#undef str_1000acaa
+#undef DAT_00280800
+#undef DAT_00280804
+#undef DAT_00280808
+#undef DAT_00280834
+#undef DAT_1000cbee
+#undef PTR_DAT_1000d000
+#undef _DAT_00280800
+#undef _DAT_00280804
+#undef _DAT_00280808
+#undef _DAT_00280834
+#undef str_1000cc90
+#undef str_1000cc9d
+#undef str_1000ccab
+#undef local_24
+#undef local_20
 #undef local_1c
-#undef local_18
 
-#undef DAT_00006800
-#define DAT_00006800 (*(uint8_t *)(0x6800U))
-#undef DAT_00006804
-#define DAT_00006804 (*(uint8_t *)(0x6804U))
-#undef DAT_00006808
-#define DAT_00006808 (*(uint8_t *)(0x6808U))
-#undef DAT_00006838
-#define DAT_00006838 (*(uint8_t *)(0x6838U))
-#undef PTR_DAT_1000c000
-#define PTR_DAT_1000c000 (*(uint8_t * *)(((uintptr_t)pf_module_state + 0x1b44U)))
-#undef _DAT_00006800
-#define _DAT_00006800 (*(int *)(0x6800U))
-#undef _DAT_00006804
-#define _DAT_00006804 (*(int *)(0x6804U))
-#undef _DAT_00006808
-#define _DAT_00006808 (*(uint *)(0x6808U))
-#undef _DAT_00006838
-#define _DAT_00006838 (*(code * *)(0x6838U))
+#undef DAT_00280800
+#define DAT_00280800 (*(uint8_t *)(0x280800U))
+#undef DAT_00280804
+#define DAT_00280804 (*(uint8_t *)(0x280804U))
+#undef DAT_00280808
+#define DAT_00280808 (*(uint8_t *)(0x280808U))
+#undef DAT_00280838
+#define DAT_00280838 (*(uint8_t *)(0x280838U))
+#undef PTR_DAT_1000d000
+#define PTR_DAT_1000d000 (*(uint8_t * *)(((uintptr_t)pf_module_state + 0x523U)))
+#undef _DAT_00280800
+#define _DAT_00280800 (*(int *)(0x280800U))
+#undef _DAT_00280804
+#define _DAT_00280804 (*(int *)(0x280804U))
+#undef _DAT_00280808
+#define _DAT_00280808 (*(uint *)(0x280808U))
+#undef _DAT_00280838
+#define _DAT_00280838 (*(code * *)(0x280838U))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10004950
+ * Address: 0x10005b30
  */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void recovered_10004950(int param_1,int param_2,int *param_3)
+void recovered_10005b30(byte *param_1,char *param_2,int *param_3)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   int iVar1;
 
-  if (param_3 == (int *)0x0) goto LAB_100049fd;
+  if (param_3 == (int *)0x0) goto LAB_10005c07;
   if ((*param_3 == 0) && (*(char *)((int)param_3 + 0x113) == '\x01')) {
-    if (((_DAT_00006800 == 0x50414d57) &&
-        (((_DAT_00006804 != 0 && (0xb < _DAT_00006808)) && (0x3b < _DAT_00006808)))) &&
-       (_DAT_00006838 != (code *)0x0)) {
-      iVar1 = (*_DAT_00006838)(param_3 + 1,param_3[0x3e],param_3[0x40]);
+    if (((_DAT_00280800 == 0x50414d57) &&
+        (((_DAT_00280804 != 0 && (0xb < _DAT_00280808)) && (0x3b < _DAT_00280808)))) &&
+       (_DAT_00280838 != (code *)0x0)) {
+      iVar1 = (*_DAT_00280838)(param_3 + 1,param_3[0x3e],param_3[0x40]);
       if (iVar1 != 0) {
         *(undefined1 *)((int)param_3 + 0x113) = 0;
-        goto LAB_100049e3;
+        goto LAB_10005bea;
       }
     }
-    *(undefined4 *)PTR_DAT_1000c000 = 5;
+    *(undefined4 *)PTR_DAT_1000d000 = 5;
     *(undefined1 *)((int)param_3 + 0x115) = 1;
   }
-LAB_100049e3:
+LAB_10005bea:
   if ((void *)param_3[0x3f] != (void *)0x0) {
-    recovered_10001540((void *)param_3[0x3f]);
+    recovered_10002180((void *)param_3[0x3f]);
   }
-  recovered_10001540(param_3);
-LAB_100049fd:
-  recovered_100045d0(param_1,param_2);
+  recovered_10002180(param_3);
+LAB_10005c07:
+  recovered_10005780(param_1,param_2);
   return;
 }
 
-#undef DAT_00006800
-#undef DAT_00006804
-#undef DAT_00006808
-#undef DAT_00006838
-#undef PTR_DAT_1000c000
-#undef _DAT_00006800
-#undef _DAT_00006804
-#undef _DAT_00006808
-#undef _DAT_00006838
+#undef DAT_00280800
+#undef DAT_00280804
+#undef DAT_00280808
+#undef DAT_00280838
+#undef PTR_DAT_1000d000
+#undef _DAT_00280800
+#undef _DAT_00280804
+#undef _DAT_00280808
+#undef _DAT_00280838
 
-#undef DAT_00006800
-#define DAT_00006800 (*(uint8_t *)(0x6800U))
-#undef DAT_00006804
-#define DAT_00006804 (*(uint8_t *)(0x6804U))
-#undef DAT_00006808
-#define DAT_00006808 (*(uint8_t *)(0x6808U))
-#undef DAT_00006838
-#define DAT_00006838 (*(uint8_t *)(0x6838U))
-#undef PTR_DAT_1000c000
-#define PTR_DAT_1000c000 (*(uint8_t * *)(((uintptr_t)pf_module_state + 0x1b44U)))
-#undef _DAT_00006800
-#define _DAT_00006800 (*(int *)(0x6800U))
-#undef _DAT_00006804
-#define _DAT_00006804 (*(int *)(0x6804U))
-#undef _DAT_00006808
-#define _DAT_00006808 (*(uint *)(0x6808U))
-#undef _DAT_00006838
-#define _DAT_00006838 (*(code * *)(0x6838U))
+#undef DAT_00280800
+#define DAT_00280800 (*(uint8_t *)(0x280800U))
+#undef DAT_00280804
+#define DAT_00280804 (*(uint8_t *)(0x280804U))
+#undef DAT_00280808
+#define DAT_00280808 (*(uint8_t *)(0x280808U))
+#undef DAT_00280838
+#define DAT_00280838 (*(uint8_t *)(0x280838U))
+#undef PTR_DAT_1000d000
+#define PTR_DAT_1000d000 (*(uint8_t * *)(((uintptr_t)pf_module_state + 0x523U)))
+#undef _DAT_00280800
+#define _DAT_00280800 (*(int *)(0x280800U))
+#undef _DAT_00280804
+#define _DAT_00280804 (*(int *)(0x280804U))
+#undef _DAT_00280808
+#define _DAT_00280808 (*(uint *)(0x280808U))
+#undef _DAT_00280838
+#define _DAT_00280838 (*(code * *)(0x280838U))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10004a10
+ * Address: 0x10005c20
  */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined4 recovered_10004a10(int *param_1)
+undefined4 recovered_10005c20(int *param_1)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   int iVar1;
   undefined4 uVar2;
@@ -4786,95 +5635,93 @@ undefined4 recovered_10004a10(int *param_1)
     return 0;
   }
   if ((*param_1 == 0) && (*(char *)((int)param_1 + 0x113) == '\x01')) {
-    if (((_DAT_00006800 == 0x50414d57) &&
-        (((_DAT_00006804 != 0 && (0xb < _DAT_00006808)) && (0x3b < _DAT_00006808)))) &&
-       ((_DAT_00006838 != (code *)0x0 &&
-        (iVar1 = (*_DAT_00006838)(param_1 + 1,param_1[0x3e],param_1[0x40]), iVar1 != 0)))) {
+    if (((_DAT_00280800 == 0x50414d57) &&
+        (((_DAT_00280804 != 0 && (0xb < _DAT_00280808)) && (0x3b < _DAT_00280808)))) &&
+       ((_DAT_00280838 != (code *)0x0 &&
+        (iVar1 = (*_DAT_00280838)(param_1 + 1,param_1[0x3e],param_1[0x40]), iVar1 != 0)))) {
       *(undefined1 *)((int)param_1 + 0x113) = 0;
     }
     else {
-      *(undefined4 *)PTR_DAT_1000c000 = 5;
+      *(undefined4 *)PTR_DAT_1000d000 = 5;
       *(undefined1 *)((int)param_1 + 0x115) = 1;
       uVar2 = 0xffffffff;
     }
   }
   if ((void *)param_1[0x3f] != (void *)0x0) {
-    recovered_10001540((void *)param_1[0x3f]);
+    recovered_10002180((void *)param_1[0x3f]);
   }
-  recovered_10001540(param_1);
+  recovered_10002180(param_1);
   return uVar2;
 }
 
-#undef DAT_00006800
-#undef DAT_00006804
-#undef DAT_00006808
-#undef DAT_00006838
-#undef PTR_DAT_1000c000
-#undef _DAT_00006800
-#undef _DAT_00006804
-#undef _DAT_00006808
-#undef _DAT_00006838
+#undef DAT_00280800
+#undef DAT_00280804
+#undef DAT_00280808
+#undef DAT_00280838
+#undef PTR_DAT_1000d000
+#undef _DAT_00280800
+#undef _DAT_00280804
+#undef _DAT_00280808
+#undef _DAT_00280838
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10004ae0
+ * Address: 0x10005d00
  */
 
-uint recovered_10004ae0(undefined1 *param_1,uint param_2,uint param_3,int *param_4)
+uint recovered_10005d00(undefined4 *param_1,uint param_2,uint param_3,int *param_4)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   uint uVar1;
   uint uVar2;
   uint uVar3;
-  uint uVar4;
-  undefined1 *puVar5;
+  undefined4 *puVar4;
+  uint uVar5;
 
   uVar1 = 0;
-  if ((((param_3 != 0) && (param_2 != 0)) && (param_1 != (undefined1 *)0x0)) &&
+  if ((((param_3 != 0) && (param_2 != 0)) && (param_1 != (undefined4 *)0x0)) &&
      ((param_4 != (int *)0x0 && ((char)param_4[0x44] == '\x01')))) {
     if ((*param_4 == 0) && (param_4[0x43] == -1)) {
-      uVar2 = param_4[0x42];
-      uVar3 = param_4[0x40] - uVar2;
-      if ((uint)param_4[0x40] < uVar2 || uVar3 == 0) {
+      uVar3 = param_4[0x42];
+      uVar2 = param_4[0x40] - uVar3;
+      if ((uint)param_4[0x40] < uVar3 || uVar2 == 0) {
         *(undefined1 *)(param_4 + 0x45) = 1;
       }
       else {
-        uVar4 = 0xffffffff;
+        uVar5 = 0xffffffff;
         if ((int)((ulonglong)param_2 * (ulonglong)param_3 >> 0x20) == 0) {
-          uVar4 = param_3 * param_2;
+          uVar5 = param_3 * param_2;
         }
-        uVar1 = uVar3;
-        if (uVar4 <= uVar3) {
-          uVar1 = uVar4;
+        uVar1 = uVar5;
+        if (uVar2 < uVar5) {
+          uVar1 = uVar2;
         }
-        recovered_100015c0((undefined4 *)param_1,(undefined4 *)(uVar2 + param_4[0x3e]),uVar1);
+        recovered_10002220(param_1,(undefined4 *)(uVar3 + param_4[0x3e]),uVar1);
         param_4[0x42] = param_4[0x42] + uVar1;
-        if (uVar3 < uVar4) {
+        if (uVar2 < uVar5) {
           *(undefined1 *)(param_4 + 0x45) = 1;
         }
         uVar1 = uVar1 / param_2;
       }
     }
     else {
-      uVar2 = 0;
-      uVar1 = param_2;
-      puVar5 = param_1;
+      uVar1 = 0;
       do {
+        uVar3 = param_2;
+        puVar4 = param_1;
         do {
-          uVar3 = recovered_10004be0(param_4);
-          if (uVar3 == 0xffffffff) {
-            return uVar2;
+          uVar2 = recovered_10005e10(param_4);
+          if (uVar2 == 0xffffffff) {
+            return uVar1;
           }
-          *param_1 = (char)uVar3;
-          param_1 = param_1 + 1;
-          uVar1 = uVar1 - 1;
-        } while (uVar1 != 0);
-        uVar2 = uVar2 + 1;
-        param_1 = puVar5 + param_2;
-        uVar1 = param_2;
-        puVar5 = param_1;
-      } while (uVar2 != param_3);
+          *(char *)puVar4 = (char)uVar2;
+          puVar4 = (undefined4 *)((int)puVar4 + 1);
+          uVar3 = uVar3 - 1;
+        } while (uVar3 != 0);
+        uVar1 = uVar1 + 1;
+        param_1 = (undefined4 *)((int)param_1 + param_2);
+      } while (uVar1 != param_3);
       uVar1 = param_3;
     }
   }
@@ -4882,43 +5729,43 @@ uint recovered_10004ae0(undefined1 *param_1,uint param_2,uint param_3,int *param
 }
 
 
-#undef DAT_00006800
-#define DAT_00006800 (*(uint8_t *)(0x6800U))
-#undef DAT_00006804
-#define DAT_00006804 (*(uint8_t *)(0x6804U))
-#undef DAT_00006808
-#define DAT_00006808 (*(uint8_t *)(0x6808U))
-#undef DAT_00006840
-#define DAT_00006840 (*(uint8_t *)(0x6840U))
-#undef DAT_00006844
-#define DAT_00006844 (*(uint8_t *)(0x6844U))
-#undef DAT_1000abb0
-#define DAT_1000abb0 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x6f4U)))
-#undef DAT_1000c080
-#define DAT_1000c080 (*(uint *)(((uintptr_t)pf_module_state + 0x1bc4U)))
-#undef DAT_1000c084
-#define DAT_1000c084 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x1bc8U)))
-#undef _DAT_00006800
-#define _DAT_00006800 (*(int *)(0x6800U))
-#undef _DAT_00006804
-#define _DAT_00006804 (*(int *)(0x6804U))
-#undef _DAT_00006808
-#define _DAT_00006808 (*(uint *)(0x6808U))
-#undef _DAT_00006840
-#define _DAT_00006840 (*(code * *)(0x6840U))
-#undef _DAT_00006844
-#define _DAT_00006844 (*(code * *)(0x6844U))
-#define local_20c (*(undefined4 (*)[128])(frame + 20))
+#undef DAT_00280800
+#define DAT_00280800 (*(uint8_t *)(0x280800U))
+#undef DAT_00280804
+#define DAT_00280804 (*(uint8_t *)(0x280804U))
+#undef DAT_00280808
+#define DAT_00280808 (*(uint8_t *)(0x280808U))
+#undef DAT_00280840
+#define DAT_00280840 (*(uint8_t *)(0x280840U))
+#undef DAT_00280844
+#define DAT_00280844 (*(uint8_t *)(0x280844U))
+#undef DAT_1000cbcb
+#define DAT_1000cbcb (*(uint8_t *)(((uintptr_t)pf_module_state + 0xeeU)))
+#undef DAT_1000d0a0
+#define DAT_1000d0a0 (*(uint *)(((uintptr_t)pf_module_state + 0x5c3U)))
+#undef DAT_1000d0a4
+#define DAT_1000d0a4 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x5c7U)))
+#undef _DAT_00280800
+#define _DAT_00280800 (*(int *)(0x280800U))
+#undef _DAT_00280804
+#define _DAT_00280804 (*(int *)(0x280804U))
+#undef _DAT_00280808
+#define _DAT_00280808 (*(uint *)(0x280808U))
+#undef _DAT_00280840
+#define _DAT_00280840 (*(code * *)(0x280840U))
+#undef _DAT_00280844
+#define _DAT_00280844 (*(code * *)(0x280844U))
+#define local_214 (*(undefined4 (*)[133])(pf_stack_frame + 28))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10004be0
+ * Address: 0x10005e10
  */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-uint recovered_10004be0(int *param_1)
+uint recovered_10005e10(int *param_1)
 
 {
-  unsigned char frame[576] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[592] __attribute__((aligned(16))) = {0};
 
   int iVar1;
   uint uVar2;
@@ -4937,29 +5784,29 @@ uint recovered_10004be0(int *param_1)
   if (*param_1 == 1) {
     uVar2 = param_1[199];
     if (uVar2 < (uint)param_1[0xc6]) {
-LAB_10004c37:
+LAB_10005e71:
       param_1[199] = uVar2 + 1;
       return (uint)*(byte *)((int)param_1 + uVar2 + 0x116);
     }
-    if (DAT_1000c080 != 0) {
-      recovered_100015c0(local_20c,(undefined4 *)&DAT_1000c084,DAT_1000c080);
-      *(undefined1 *)((int)local_20c + DAT_1000c080) = 0;
-      if ((((_DAT_00006800 == 0x50414d57) && (_DAT_00006804 != 0)) && (0xb < _DAT_00006808)) &&
-         ((0x43 < _DAT_00006808 && (_DAT_00006840 != (code *)0x0)))) {
-        (*_DAT_00006840)(local_20c);
+    if (DAT_1000d0a0 != 0) {
+      recovered_10002220(local_214,(undefined4 *)&DAT_1000d0a4,DAT_1000d0a0);
+      *(undefined1 *)((int)local_214 + DAT_1000d0a0) = 0;
+      if ((((_DAT_00280800 == 0x50414d57) && (_DAT_00280804 != 0)) && (0xb < _DAT_00280808)) &&
+         ((0x43 < _DAT_00280808 && (_DAT_00280840 != (code *)0x0)))) {
+        (*_DAT_00280840)(local_214);
       }
-      DAT_1000c080 = 0;
+      DAT_1000d0a0 = 0;
     }
-    if (((_DAT_00006800 == 0x50414d57) && (_DAT_00006804 != 0)) &&
-       ((0xb < _DAT_00006808 && ((0x47 < _DAT_00006808 && (_DAT_00006844 != (code *)0x0)))))) {
-      iVar1 = (*_DAT_00006844)((int)param_1 + 0x116,0x1fe,&DAT_1000abb0,0);
+    if (((_DAT_00280800 == 0x50414d57) && (_DAT_00280804 != 0)) &&
+       ((0xb < _DAT_00280808 && ((0x47 < _DAT_00280808 && (_DAT_00280844 != (code *)0x0)))))) {
+      iVar1 = (*_DAT_00280844)((int)param_1 + 0x116,0x1fe,&DAT_1000cbcb,0);
       if (iVar1 != 0) {
-        iVar1 = recovered_10001cc0((int)param_1 + 0x116);
+        iVar1 = recovered_10002970((int)param_1 + 0x116);
         param_1[0xc6] = iVar1 + 1;
         *(undefined1 *)((int)param_1 + iVar1 + 0x116) = 10;
         *(undefined1 *)((int)param_1 + param_1[0xc6] + 0x116) = 0;
         uVar2 = 0;
-        goto LAB_10004c37;
+        goto LAB_10005e71;
       }
     }
   }
@@ -4974,31 +5821,31 @@ LAB_10004c37:
   return 0xffffffff;
 }
 
-#undef DAT_00006800
-#undef DAT_00006804
-#undef DAT_00006808
-#undef DAT_00006840
-#undef DAT_00006844
-#undef DAT_1000abb0
-#undef DAT_1000c080
-#undef DAT_1000c084
-#undef _DAT_00006800
-#undef _DAT_00006804
-#undef _DAT_00006808
-#undef _DAT_00006840
-#undef _DAT_00006844
-#undef local_20c
+#undef DAT_00280800
+#undef DAT_00280804
+#undef DAT_00280808
+#undef DAT_00280840
+#undef DAT_00280844
+#undef DAT_1000cbcb
+#undef DAT_1000d0a0
+#undef DAT_1000d0a4
+#undef _DAT_00280800
+#undef _DAT_00280804
+#undef _DAT_00280808
+#undef _DAT_00280840
+#undef _DAT_00280844
+#undef local_214
 
-#undef PTR_DAT_1000c000
-#define PTR_DAT_1000c000 (*(uint8_t * *)(((uintptr_t)pf_module_state + 0x1b44U)))
+#undef PTR_DAT_1000d000
+#define PTR_DAT_1000d000 (*(uint8_t * *)(((uintptr_t)pf_module_state + 0x523U)))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10004d90
+ * Address: 0x10005fd0
  */
 
-int recovered_10004d90(int param_1,int param_2,int param_3,uint *param_4)
+int recovered_10005fd0(char *param_1,int param_2,int param_3,uint *param_4)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   uint uVar1;
   uint uVar2;
@@ -5006,15 +5853,15 @@ int recovered_10004d90(int param_1,int param_2,int param_3,uint *param_4)
   uint uVar4;
   uint uVar5;
 
-  if ((((param_3 == 0) || (param_2 == 0)) || (param_1 == 0)) ||
+  if ((((param_3 == 0) || (param_2 == 0)) || (param_1 == (char *)0x0)) ||
      ((param_4 == (uint *)0x0 || (*(char *)((int)param_4 + 0x111) != '\x01')))) {
-LAB_10004ede:
+LAB_1000613a:
     param_3 = 0;
   }
   else {
     uVar5 = param_2 * param_3;
     if ((*param_4 & 0xfffffffe) == 2) {
-      recovered_100040f0((char *)param_1,uVar5);
+      recovered_10005260(param_1,uVar5);
       param_4[0x42] = param_4[0x42] + uVar5;
       return param_3;
     }
@@ -5035,11 +5882,11 @@ LAB_10004ede:
         uVar2 = uVar1;
         uVar1 = uVar2 * 2;
       } while (uVar2 < uVar4 + uVar5);
-      pvVar3 = recovered_10001580((void *)param_4[0x3f],uVar2);
+      pvVar3 = recovered_100021d0((void *)param_4[0x3f],uVar2);
       if (pvVar3 == (void *)0x0) {
-        *(undefined4 *)PTR_DAT_1000c000 = 0xc;
+        *(undefined4 *)PTR_DAT_1000d000 = 0xc;
         *(undefined1 *)((int)param_4 + 0x115) = 1;
-        goto LAB_10004ede;
+        goto LAB_1000613a;
       }
       param_4[0x3f] = (uint)pvVar3;
       param_4[0x41] = uVar2;
@@ -5048,10 +5895,10 @@ LAB_10004ede:
     }
     uVar2 = param_4[0x40];
     if (uVar2 <= uVar4 && uVar4 - uVar2 != 0) {
-      recovered_10001850((byte *)(uVar2 + param_4[0x3f]),0,uVar4 - uVar2);
+      recovered_100024b0((byte *)(uVar2 + param_4[0x3f]),0,uVar4 - uVar2);
       uVar4 = param_4[0x42];
     }
-    recovered_100015c0((undefined4 *)(uVar4 + param_4[0x3f]),(undefined4 *)param_1,uVar5);
+    recovered_10002220((undefined4 *)(uVar4 + param_4[0x3f]),(undefined4 *)param_1,uVar5);
     uVar5 = uVar5 + param_4[0x42];
     param_4[0x42] = uVar5;
     if (param_4[0x40] < uVar5) {
@@ -5062,23 +5909,23 @@ LAB_10004ede:
   return param_3;
 }
 
-#undef PTR_DAT_1000c000
+#undef PTR_DAT_1000d000
 
-#undef PTR_DAT_1000c000
-#define PTR_DAT_1000c000 (*(uint8_t * *)(((uintptr_t)pf_module_state + 0x1b44U)))
+#undef PTR_DAT_1000d000
+#define PTR_DAT_1000d000 (*(uint8_t * *)(((uintptr_t)pf_module_state + 0x523U)))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10004ef0
+ * Address: 0x10006150
  */
 
-undefined4 recovered_10004ef0(int *param_1,uint param_2,int param_3)
+undefined4 recovered_10006150(int *param_1,uint param_2,int param_3)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   int iVar1;
 
   if (param_1 == (int *)0x0) {
-    *(undefined4 *)PTR_DAT_1000c000 = 0x16;
+    *(undefined4 *)PTR_DAT_1000d000 = 0x16;
     return 0xffffffff;
   }
   if (*param_1 == 0) {
@@ -5087,7 +5934,7 @@ undefined4 recovered_10004ef0(int *param_1,uint param_2,int param_3)
         iVar1 = 0x108;
       }
       else {
-        if (param_3 != 2) goto LAB_10004eff;
+        if (param_3 != 2) goto LAB_10006169;
         iVar1 = 0x100;
       }
       param_2 = param_2 + *(int *)((int)param_1 + iVar1);
@@ -5099,131 +5946,146 @@ undefined4 recovered_10004ef0(int *param_1,uint param_2,int param_3)
       return 0;
     }
   }
-LAB_10004eff:
-  *(undefined4 *)PTR_DAT_1000c000 = 0x16;
+LAB_10006169:
+  *(undefined4 *)PTR_DAT_1000d000 = 0x16;
   *(undefined1 *)((int)param_1 + 0x115) = 1;
   return 0xffffffff;
 }
 
-#undef PTR_DAT_1000c000
+#undef PTR_DAT_1000d000
 
-#undef PTR_DAT_1000c000
-#define PTR_DAT_1000c000 (*(uint8_t * *)(((uintptr_t)pf_module_state + 0x1b44U)))
+#undef PTR_DAT_1000d000
+#define PTR_DAT_1000d000 (*(uint8_t * *)(((uintptr_t)pf_module_state + 0x523U)))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10004f70
+ * Address: 0x100061f0
  */
 
-undefined4 recovered_10004f70(int param_1)
+undefined4 recovered_100061f0(int param_1)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
+
+  undefined4 uVar1;
 
   if (param_1 == 0) {
-    *(undefined4 *)PTR_DAT_1000c000 = 0x16;
-    return 0xffffffff;
+    *(undefined4 *)PTR_DAT_1000d000 = 0x16;
+    uVar1 = 0xffffffff;
   }
-  return *(undefined4 *)(param_1 + 0x108);
+  else {
+    uVar1 = *(undefined4 *)(param_1 + 0x108);
+  }
+  return uVar1;
 }
 
-#undef PTR_DAT_1000c000
+#undef PTR_DAT_1000d000
 
-#undef DAT_00006800
-#define DAT_00006800 (*(uint8_t *)(0x6800U))
-#undef DAT_00006804
-#define DAT_00006804 (*(uint8_t *)(0x6804U))
-#undef DAT_00006808
-#define DAT_00006808 (*(uint8_t *)(0x6808U))
-#undef DAT_00006838
-#define DAT_00006838 (*(uint8_t *)(0x6838U))
-#undef PTR_DAT_1000c000
-#define PTR_DAT_1000c000 (*(uint8_t * *)(((uintptr_t)pf_module_state + 0x1b44U)))
-#undef _DAT_00006800
-#define _DAT_00006800 (*(int *)(0x6800U))
-#undef _DAT_00006804
-#define _DAT_00006804 (*(int *)(0x6804U))
-#undef _DAT_00006808
-#define _DAT_00006808 (*(uint *)(0x6808U))
-#undef _DAT_00006838
-#define _DAT_00006838 (*(code * *)(0x6838U))
+#undef DAT_00280800
+#define DAT_00280800 (*(uint8_t *)(0x280800U))
+#undef DAT_00280804
+#define DAT_00280804 (*(uint8_t *)(0x280804U))
+#undef DAT_00280808
+#define DAT_00280808 (*(uint8_t *)(0x280808U))
+#undef DAT_00280838
+#define DAT_00280838 (*(uint8_t *)(0x280838U))
+#undef PTR_DAT_1000d000
+#define PTR_DAT_1000d000 (*(uint8_t * *)(((uintptr_t)pf_module_state + 0x523U)))
+#undef _DAT_00280800
+#define _DAT_00280800 (*(int *)(0x280800U))
+#undef _DAT_00280804
+#define _DAT_00280804 (*(int *)(0x280804U))
+#undef _DAT_00280808
+#define _DAT_00280808 (*(uint *)(0x280808U))
+#undef _DAT_00280838
+#define _DAT_00280838 (*(code * *)(0x280838U))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10004fa0
+ * Address: 0x10006220
  */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined4 recovered_10004fa0(int *param_1)
+undefined4 recovered_10006220(int *param_1)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   undefined4 uVar1;
   int iVar2;
 
   uVar1 = 0;
   if (((param_1 != (int *)0x0) && (*param_1 == 0)) && (*(char *)((int)param_1 + 0x113) == '\x01')) {
-    if ((((_DAT_00006800 == 0x50414d57) && (_DAT_00006804 != 0)) &&
-        ((0xb < _DAT_00006808 && ((0x3b < _DAT_00006808 && (_DAT_00006838 != (code *)0x0)))))) &&
-       (iVar2 = (*_DAT_00006838)(param_1 + 1,param_1[0x3e],param_1[0x40]), iVar2 != 0)) {
+    if ((((_DAT_00280800 == 0x50414d57) && (_DAT_00280804 != 0)) &&
+        ((0xb < _DAT_00280808 && ((0x3b < _DAT_00280808 && (_DAT_00280838 != (code *)0x0)))))) &&
+       (iVar2 = (*_DAT_00280838)(param_1 + 1,param_1[0x3e],param_1[0x40]), iVar2 != 0)) {
       *(undefined1 *)((int)param_1 + 0x113) = 0;
       return 0;
     }
-    *(undefined4 *)PTR_DAT_1000c000 = 5;
+    *(undefined4 *)PTR_DAT_1000d000 = 5;
     *(undefined1 *)((int)param_1 + 0x115) = 1;
     uVar1 = 0xffffffff;
   }
   return uVar1;
 }
 
-#undef DAT_00006800
-#undef DAT_00006804
-#undef DAT_00006808
-#undef DAT_00006838
-#undef PTR_DAT_1000c000
-#undef _DAT_00006800
-#undef _DAT_00006804
-#undef _DAT_00006808
-#undef _DAT_00006838
+#undef DAT_00280800
+#undef DAT_00280804
+#undef DAT_00280808
+#undef DAT_00280838
+#undef PTR_DAT_1000d000
+#undef _DAT_00280800
+#undef _DAT_00280804
+#undef _DAT_00280808
+#undef _DAT_00280838
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10005050
+ * Address: 0x100062e0
  */
 
-undefined1 recovered_10005050(int param_1)
+undefined1 recovered_100062e0(int param_1)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
+
+  undefined1 uVar1;
 
   if (param_1 == 0) {
-    return 0;
+    uVar1 = 0;
   }
-  return *(undefined1 *)(param_1 + 0x114);
+  else {
+    uVar1 = *(undefined1 *)(param_1 + 0x114);
+  }
+  return uVar1;
 }
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10005070
+ * Address: 0x10006300
  */
 
-undefined1 recovered_10005070(int param_1)
+undefined1 recovered_10006300(int param_1)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
+
+  undefined1 uVar1;
 
   if (param_1 == 0) {
-    return 0;
+    uVar1 = 0;
   }
-  return *(undefined1 *)(param_1 + 0x115);
+  else {
+    uVar1 = *(undefined1 *)(param_1 + 0x115);
+  }
+  return uVar1;
 }
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10005090
+ * Address: 0x10006320
  */
 
-void recovered_10005090(int param_1)
+void recovered_10006320(int param_1)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   if (param_1 != 0) {
     *(undefined2 *)(param_1 + 0x114) = 0;
@@ -5234,13 +6096,13 @@ void recovered_10005090(int param_1)
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x100050b0
+ * Address: 0x10006350
  */
 
-uint recovered_100050b0(uint param_1,int param_2)
+uint recovered_10006350(uint param_1,int param_2)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   uint uVar1;
 
@@ -5254,34 +6116,34 @@ uint recovered_100050b0(uint param_1,int param_2)
 }
 
 
-#undef DAT_00006800
-#define DAT_00006800 (*(uint8_t *)(0x6800U))
-#undef DAT_00006804
-#define DAT_00006804 (*(uint8_t *)(0x6804U))
-#undef DAT_00006808
-#define DAT_00006808 (*(uint8_t *)(0x6808U))
-#undef DAT_0000683c
-#define DAT_0000683c (*(uint8_t *)(0x683cU))
-#undef PTR_DAT_1000c000
-#define PTR_DAT_1000c000 (*(uint8_t * *)(((uintptr_t)pf_module_state + 0x1b44U)))
-#undef _DAT_00006800
-#define _DAT_00006800 (*(int *)(0x6800U))
-#undef _DAT_00006804
-#define _DAT_00006804 (*(int *)(0x6804U))
-#undef _DAT_00006808
-#define _DAT_00006808 (*(uint *)(0x6808U))
-#undef _DAT_0000683c
-#define _DAT_0000683c (*(code * *)(0x683cU))
+#undef DAT_00280800
+#define DAT_00280800 (*(uint8_t *)(0x280800U))
+#undef DAT_00280804
+#define DAT_00280804 (*(uint8_t *)(0x280804U))
+#undef DAT_00280808
+#define DAT_00280808 (*(uint8_t *)(0x280808U))
+#undef DAT_0028083c
+#define DAT_0028083c (*(uint8_t *)(0x28083cU))
+#undef PTR_DAT_1000d000
+#define PTR_DAT_1000d000 (*(uint8_t * *)(((uintptr_t)pf_module_state + 0x523U)))
+#undef _DAT_00280800
+#define _DAT_00280800 (*(int *)(0x280800U))
+#undef _DAT_00280804
+#define _DAT_00280804 (*(int *)(0x280804U))
+#undef _DAT_00280808
+#define _DAT_00280808 (*(uint *)(0x280808U))
+#undef _DAT_0028083c
+#define _DAT_0028083c (*(code * *)(0x28083cU))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x100050e0
+ * Address: 0x10006390
  */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined4 recovered_100050e0(int param_1)
+undefined4 recovered_10006390(int param_1)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   int iVar1;
   undefined4 uVar2;
@@ -5291,88 +6153,88 @@ undefined4 recovered_100050e0(int param_1)
   }
   else {
     uVar2 = 5;
-    if ((((_DAT_00006800 == 0x50414d57) && (_DAT_00006804 != 0)) && (0xb < _DAT_00006808)) &&
-       (((0x3f < _DAT_00006808 && (_DAT_0000683c != (code *)0x0)) &&
-        (iVar1 = (*_DAT_0000683c)(param_1), iVar1 != 0)))) {
+    if ((((_DAT_00280800 == 0x50414d57) && (_DAT_00280804 != 0)) && (0xb < _DAT_00280808)) &&
+       (((0x3f < _DAT_00280808 && (_DAT_0028083c != (code *)0x0)) &&
+        (iVar1 = (*_DAT_0028083c)(param_1), iVar1 != 0)))) {
       return 0;
     }
   }
-  *(undefined4 *)PTR_DAT_1000c000 = uVar2;
+  *(undefined4 *)PTR_DAT_1000d000 = uVar2;
   return 0xffffffff;
 }
 
-#undef DAT_00006800
-#undef DAT_00006804
-#undef DAT_00006808
-#undef DAT_0000683c
-#undef PTR_DAT_1000c000
-#undef _DAT_00006800
-#undef _DAT_00006804
-#undef _DAT_00006808
-#undef _DAT_0000683c
+#undef DAT_00280800
+#undef DAT_00280804
+#undef DAT_00280808
+#undef DAT_0028083c
+#undef PTR_DAT_1000d000
+#undef _DAT_00280800
+#undef _DAT_00280804
+#undef _DAT_00280808
+#undef _DAT_0028083c
 
-#undef DAT_00006800
-#define DAT_00006800 (*(uint8_t *)(0x6800U))
-#undef DAT_00006804
-#define DAT_00006804 (*(uint8_t *)(0x6804U))
-#undef DAT_00006808
-#define DAT_00006808 (*(uint8_t *)(0x6808U))
-#undef DAT_00006834
-#define DAT_00006834 (*(uint8_t *)(0x6834U))
-#undef DAT_00006838
-#define DAT_00006838 (*(uint8_t *)(0x6838U))
-#undef DAT_0000683c
-#define DAT_0000683c (*(uint8_t *)(0x683cU))
-#undef PTR_DAT_1000c000
-#define PTR_DAT_1000c000 (*(uint8_t * *)(((uintptr_t)pf_module_state + 0x1b44U)))
-#undef _DAT_00006800
-#define _DAT_00006800 (*(int *)(0x6800U))
-#undef _DAT_00006804
-#define _DAT_00006804 (*(int *)(0x6804U))
-#undef _DAT_00006808
-#define _DAT_00006808 (*(uint *)(0x6808U))
-#undef _DAT_00006834
-#define _DAT_00006834 (*(code * *)(0x6834U))
-#undef _DAT_00006838
-#define _DAT_00006838 (*(code * *)(0x6838U))
-#undef _DAT_0000683c
-#define _DAT_0000683c (*(code * *)(0x683cU))
-#define local_1c (*(undefined4 *)(frame + 20))
-#define local_18 (*(undefined4 *)(frame + 24))
+#undef DAT_00280800
+#define DAT_00280800 (*(uint8_t *)(0x280800U))
+#undef DAT_00280804
+#define DAT_00280804 (*(uint8_t *)(0x280804U))
+#undef DAT_00280808
+#define DAT_00280808 (*(uint8_t *)(0x280808U))
+#undef DAT_00280834
+#define DAT_00280834 (*(uint8_t *)(0x280834U))
+#undef DAT_00280838
+#define DAT_00280838 (*(uint8_t *)(0x280838U))
+#undef DAT_0028083c
+#define DAT_0028083c (*(uint8_t *)(0x28083cU))
+#undef PTR_DAT_1000d000
+#define PTR_DAT_1000d000 (*(uint8_t * *)(((uintptr_t)pf_module_state + 0x523U)))
+#undef _DAT_00280800
+#define _DAT_00280800 (*(int *)(0x280800U))
+#undef _DAT_00280804
+#define _DAT_00280804 (*(int *)(0x280804U))
+#undef _DAT_00280808
+#define _DAT_00280808 (*(uint *)(0x280808U))
+#undef _DAT_00280834
+#define _DAT_00280834 (*(code * *)(0x280834U))
+#undef _DAT_00280838
+#define _DAT_00280838 (*(code * *)(0x280838U))
+#undef _DAT_0028083c
+#define _DAT_0028083c (*(code * *)(0x28083cU))
+#define local_20 (*(undefined4 *)(pf_stack_frame + 16))
+#define local_1c (*(undefined4 *)(pf_stack_frame + 20))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10005150
+ * Address: 0x10006410
  */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined4 recovered_10005150(int param_1,int param_2)
+undefined4 recovered_10006410(int param_1,int param_2)
 
 {
-  unsigned char frame[80] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[80] __attribute__((aligned(16))) = {0};
 
   int iVar1;
   undefined4 uVar2;
 
   if (param_1 == 0 || param_2 == 0) {
-    *(undefined4 *)PTR_DAT_1000c000 = 0x16;
+    *(undefined4 *)PTR_DAT_1000d000 = 0x16;
   }
   else {
-    recovered_10001850((byte *)&local_1c,0,0xc);
+    recovered_100024b0((byte *)&local_20,0,0xc);
     uVar2 = 2;
-    if ((((_DAT_00006800 == 0x50414d57) && (_DAT_00006804 != 0)) && (0xb < _DAT_00006808)) &&
-       ((0x37 < _DAT_00006808 && (_DAT_00006834 != (code *)0x0)))) {
-      iVar1 = (*_DAT_00006834)(param_1,&local_1c);
+    if ((((_DAT_00280800 == 0x50414d57) && (_DAT_00280804 != 0)) && (0xb < _DAT_00280808)) &&
+       ((0x37 < _DAT_00280808 && (_DAT_00280834 != (code *)0x0)))) {
+      iVar1 = (*_DAT_00280834)(param_1,&local_20);
       uVar2 = 2;
       if (iVar1 != 0) {
-        if (((_DAT_00006800 == 0x50414d57) && (_DAT_00006804 != 0)) &&
-           ((0xb < _DAT_00006808 &&
-            (((0x3b < _DAT_00006808 && (_DAT_00006838 != (code *)0x0)) &&
-             (iVar1 = (*_DAT_00006838)(param_2,local_1c,local_18), iVar1 != 0)))))) {
+        if (((_DAT_00280800 == 0x50414d57) && (_DAT_00280804 != 0)) &&
+           ((0xb < _DAT_00280808 &&
+            (((0x3b < _DAT_00280808 && (_DAT_00280838 != (code *)0x0)) &&
+             (iVar1 = (*_DAT_00280838)(param_2,local_20,local_1c), iVar1 != 0)))))) {
           uVar2 = 5;
-          if (((_DAT_00006800 == 0x50414d57) && (_DAT_00006804 != 0)) &&
-             ((0xb < _DAT_00006808 && ((0x3f < _DAT_00006808 && (_DAT_0000683c != (code *)0x0))))))
+          if (((_DAT_00280800 == 0x50414d57) && (_DAT_00280804 != 0)) &&
+             ((0xb < _DAT_00280808 && ((0x3f < _DAT_00280808 && (_DAT_0028083c != (code *)0x0))))))
           {
-            iVar1 = (*_DAT_0000683c)(param_1);
+            iVar1 = (*_DAT_0028083c)(param_1);
             uVar2 = 5;
             if (iVar1 != 0) {
               return 0;
@@ -5384,235 +6246,213 @@ undefined4 recovered_10005150(int param_1,int param_2)
         }
       }
     }
-    *(undefined4 *)PTR_DAT_1000c000 = uVar2;
+    *(undefined4 *)PTR_DAT_1000d000 = uVar2;
   }
   return 0xffffffff;
 }
 
-#undef DAT_00006800
-#undef DAT_00006804
-#undef DAT_00006808
-#undef DAT_00006834
-#undef DAT_00006838
-#undef DAT_0000683c
-#undef PTR_DAT_1000c000
-#undef _DAT_00006800
-#undef _DAT_00006804
-#undef _DAT_00006808
-#undef _DAT_00006834
-#undef _DAT_00006838
-#undef _DAT_0000683c
+#undef DAT_00280800
+#undef DAT_00280804
+#undef DAT_00280808
+#undef DAT_00280834
+#undef DAT_00280838
+#undef DAT_0028083c
+#undef PTR_DAT_1000d000
+#undef _DAT_00280800
+#undef _DAT_00280804
+#undef _DAT_00280808
+#undef _DAT_00280834
+#undef _DAT_00280838
+#undef _DAT_0028083c
+#undef local_20
 #undef local_1c
-#undef local_18
 
-#undef DAT_00006800
-#define DAT_00006800 (*(uint8_t *)(0x6800U))
-#undef DAT_00006804
-#define DAT_00006804 (*(uint8_t *)(0x6804U))
-#undef DAT_00006808
-#define DAT_00006808 (*(uint8_t *)(0x6808U))
-#undef DAT_00006834
-#define DAT_00006834 (*(uint8_t *)(0x6834U))
-#undef _DAT_00006800
-#define _DAT_00006800 (*(int *)(0x6800U))
-#undef _DAT_00006804
-#define _DAT_00006804 (*(int *)(0x6804U))
-#undef _DAT_00006808
-#define _DAT_00006808 (*(uint *)(0x6808U))
-#undef _DAT_00006834
-#define _DAT_00006834 (*(code * *)(0x6834U))
-#define local_1c (*(undefined4 * *)(frame + 20))
-#define local_18 (*(uint *)(frame + 24))
+#undef DAT_00280800
+#define DAT_00280800 (*(uint8_t *)(0x280800U))
+#undef DAT_00280804
+#define DAT_00280804 (*(uint8_t *)(0x280804U))
+#undef DAT_00280808
+#define DAT_00280808 (*(uint8_t *)(0x280808U))
+#undef DAT_00280834
+#define DAT_00280834 (*(uint8_t *)(0x280834U))
+#undef _DAT_00280800
+#define _DAT_00280800 (*(int *)(0x280800U))
+#undef _DAT_00280804
+#define _DAT_00280804 (*(int *)(0x280804U))
+#undef _DAT_00280808
+#define _DAT_00280808 (*(uint *)(0x280808U))
+#undef _DAT_00280834
+#define _DAT_00280834 (*(code * *)(0x280834U))
+#define local_20 (*(undefined4 * *)(pf_stack_frame + 16))
+#define local_1c (*(uint *)(pf_stack_frame + 20))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x100052c0
+ * Address: 0x10006590
  */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined4 recovered_100052c0(int param_1,undefined4 *param_2,int *param_3)
+undefined4 recovered_10006590(int param_1,undefined4 *param_2,uint *param_3)
 
 {
-  unsigned char frame[80] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[80] __attribute__((aligned(16))) = {0};
 
   int iVar1;
   undefined4 *puVar2;
   uint uVar3;
 
-  if (param_3 != (int *)0x0 && (param_2 != (undefined4 *)0x0 && param_1 != 0)) {
-    recovered_10001850((byte *)&local_1c,0,0xc);
-    if ((((_DAT_00006800 == 0x50414d57) && (_DAT_00006804 != 0)) && (0xb < _DAT_00006808)) &&
-       (((0x37 < _DAT_00006808 && (_DAT_00006834 != (code *)0x0)) &&
-        (iVar1 = (*_DAT_00006834)(param_1,&local_1c), iVar1 != 0)))) {
-      puVar2 = recovered_10001500(local_18 + (local_18 == 0));
-      if (puVar2 == (undefined4 *)0x0) {
-        return 0;
-      }
-      uVar3 = 0;
-      if (local_18 != 0) {
-        recovered_100015c0(puVar2,local_1c,local_18);
-        uVar3 = local_18;
-      }
-      *param_2 = puVar2;
-      *param_3 = uVar3;
-      return CONCAT31((int3)(uVar3 >> 8),1);
-    }
+  if ((((param_3 == (uint *)0x0 || (param_2 == (undefined4 *)0x0 || param_1 == 0)) ||
+       (recovered_100024b0((byte *)&local_20,0,0xc), _DAT_00280800 != 0x50414d57)) ||
+      (_DAT_00280804 == 0)) ||
+     (((_DAT_00280808 < 0xc || (_DAT_00280808 < 0x38)) ||
+      ((_DAT_00280834 == (code *)0x0 || (iVar1 = (*_DAT_00280834)(param_1,&local_20), iVar1 == 0))))
+     )) {
+    return 0;
   }
-  return 0;
+  puVar2 = recovered_10002130(local_1c + (local_1c == 0));
+  if (puVar2 == (undefined4 *)0x0) {
+    return 0;
+  }
+  uVar3 = 0;
+  if (local_1c != 0) {
+    recovered_10002220(puVar2,local_20,local_1c);
+    uVar3 = local_1c;
+  }
+  *param_2 = puVar2;
+  *param_3 = uVar3;
+  return CONCAT31((int3)(uVar3 >> 8),1);
 }
 
-#undef DAT_00006800
-#undef DAT_00006804
-#undef DAT_00006808
-#undef DAT_00006834
-#undef _DAT_00006800
-#undef _DAT_00006804
-#undef _DAT_00006808
-#undef _DAT_00006834
+#undef DAT_00280800
+#undef DAT_00280804
+#undef DAT_00280808
+#undef DAT_00280834
+#undef _DAT_00280800
+#undef _DAT_00280804
+#undef _DAT_00280808
+#undef _DAT_00280834
+#undef local_20
 #undef local_1c
-#undef local_18
 
-#undef DAT_00006800
-#define DAT_00006800 (*(uint8_t *)(0x6800U))
-#undef DAT_00006804
-#define DAT_00006804 (*(uint8_t *)(0x6804U))
-#undef DAT_00006808
-#define DAT_00006808 (*(uint8_t *)(0x6808U))
-#undef DAT_00006838
-#define DAT_00006838 (*(uint8_t *)(0x6838U))
-#undef _DAT_00006800
-#define _DAT_00006800 (*(int *)(0x6800U))
-#undef _DAT_00006804
-#define _DAT_00006804 (*(int *)(0x6804U))
-#undef _DAT_00006808
-#define _DAT_00006808 (*(uint *)(0x6808U))
-#undef _DAT_00006838
-#define _DAT_00006838 (*(code * *)(0x6838U))
+#undef DAT_00280800
+#define DAT_00280800 (*(uint8_t *)(0x280800U))
+#undef DAT_00280804
+#define DAT_00280804 (*(uint8_t *)(0x280804U))
+#undef DAT_00280808
+#define DAT_00280808 (*(uint8_t *)(0x280808U))
+#undef DAT_00280838
+#define DAT_00280838 (*(uint8_t *)(0x280838U))
+#undef _DAT_00280800
+#define _DAT_00280800 (*(int *)(0x280800U))
+#undef _DAT_00280804
+#define _DAT_00280804 (*(int *)(0x280804U))
+#undef _DAT_00280808
+#define _DAT_00280808 (*(uint *)(0x280808U))
+#undef _DAT_00280838
+#define _DAT_00280838 (*(code * *)(0x280838U))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10005390
+ * Address: 0x10006670
  */
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-bool recovered_10005390(int param_1,int param_2,int param_3)
+bool recovered_10006670(int param_1,int param_2,int param_3)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   int iVar1;
 
-  if ((((param_1 == 0) || (param_2 == 0 && param_3 != 0)) || (_DAT_00006800 != 0x50414d57)) ||
-     (((_DAT_00006804 == 0 || (_DAT_00006808 < 0xc)) ||
-      ((_DAT_00006808 < 0x3c || (_DAT_00006838 == (code *)0x0)))))) {
+  if ((((param_1 == 0) || (param_2 == 0 && param_3 != 0)) || (_DAT_00280800 != 0x50414d57)) ||
+     (((_DAT_00280804 == 0 || (_DAT_00280808 < 0xc)) ||
+      ((_DAT_00280808 < 0x3c || (_DAT_00280838 == (code *)0x0)))))) {
     return false;
   }
-  iVar1 = (*_DAT_00006838)(param_1,param_2,param_3);
+  iVar1 = (*_DAT_00280838)(param_1,param_2,param_3);
   return iVar1 != 0;
 }
 
-#undef DAT_00006800
-#undef DAT_00006804
-#undef DAT_00006808
-#undef DAT_00006838
-#undef _DAT_00006800
-#undef _DAT_00006804
-#undef _DAT_00006808
-#undef _DAT_00006838
+#undef DAT_00280800
+#undef DAT_00280804
+#undef DAT_00280808
+#undef DAT_00280838
+#undef _DAT_00280800
+#undef _DAT_00280804
+#undef _DAT_00280808
+#undef _DAT_00280838
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10005400
+ * Address: 0x100066f0
  */
 
-undefined4 recovered_10005400(void)
+undefined4 recovered_100066f0(void)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   return 0;
 }
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10005410
+ * Address: 0x10006700
  */
 
-void recovered_10005410(void)
+void recovered_10006700(void)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   return;
 }
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10005420
+ * Address: 0x10006710
  */
 
-undefined4 recovered_10005420(void)
+undefined4 recovered_10006710(void)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   return 0;
 }
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10005430
+ * Address: 0x10006720
  */
 
-undefined4 recovered_10005430(void)
+undefined4 recovered_10006720(void)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   return 0;
 }
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10005440
+ * Address: 0x10006730
  */
 
-undefined4 recovered_10005440(void)
+undefined4 recovered_10006730(void)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   return 0;
 }
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10005450
+ * Address: 0x10006740
  */
 
-char * recovered_10005450(char *param_1,char param_2,int param_3)
+int recovered_10006740(int param_1,int param_2,int param_3)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
-
-  if (param_3 != 0) {
-    do {
-      if (*param_1 == param_2) {
-        return param_1;
-      }
-      param_1 = param_1 + 1;
-      param_3 = param_3 + -1;
-    } while (param_3 != 0);
-  }
-  return (char *)0x0;
-}
-
-
-/* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10005480
- */
-
-int recovered_10005480(int param_1,int param_2,int param_3)
-
-{
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   byte bVar1;
   int iVar2;
@@ -5641,482 +6481,551 @@ int recovered_10005480(int param_1,int param_2,int param_3)
 }
 
 
-#undef DAT_1000ac1e
-#define DAT_1000ac1e (*(uint8_t *)(((uintptr_t)pf_module_state + 0x762U)))
-#undef str_1000ac21
-#define str_1000ac21 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x765U)))
-#undef str_1000ac2e
-#define str_1000ac2e (*(char (*)[1])(((uintptr_t)pf_module_state + 0x772U)))
-#undef str_1000ac38
-#define str_1000ac38 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x77cU)))
-#undef str_1000ac4c
-#define str_1000ac4c (*(char (*)[1])(((uintptr_t)pf_module_state + 0x790U)))
-#undef str_1000ac5a
-#define str_1000ac5a (*(char (*)[1])(((uintptr_t)pf_module_state + 0x79eU)))
-#undef str_1000ac6c
-#define str_1000ac6c (*(char (*)[1])(((uintptr_t)pf_module_state + 0x7b0U)))
-#undef str_1000ac78
-#define str_1000ac78 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x7bcU)))
-#undef str_1000ac89
-#define str_1000ac89 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x7cdU)))
+#undef DAT_1000cc1f
+#define DAT_1000cc1f (*(uint8_t *)(((uintptr_t)pf_module_state + 0x142U)))
+#undef str_1000cc22
+#define str_1000cc22 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x145U)))
+#undef str_1000cc2f
+#define str_1000cc2f (*(char (*)[1])(((uintptr_t)pf_module_state + 0x152U)))
+#undef str_1000cc39
+#define str_1000cc39 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x15cU)))
+#undef str_1000cc4d
+#define str_1000cc4d (*(char (*)[1])(((uintptr_t)pf_module_state + 0x170U)))
+#undef str_1000cc5b
+#define str_1000cc5b (*(char (*)[1])(((uintptr_t)pf_module_state + 0x17eU)))
+#undef str_1000cc6d
+#define str_1000cc6d (*(char (*)[1])(((uintptr_t)pf_module_state + 0x190U)))
+#undef str_1000cc79
+#define str_1000cc79 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x19cU)))
+#undef str_1000cc8a
+#define str_1000cc8a (*(char (*)[1])(((uintptr_t)pf_module_state + 0x1adU)))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x100054d0
+ * Address: 0x10006790
  */
 
-char * recovered_100054d0(undefined4 param_1)
+char * recovered_10006790(undefined4 param_1)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
+  char *pcVar1;
+
+  pcVar1 = &DAT_1000cc1f;
   switch((uintptr_t)(param_1)) {
   case 0:
-    return &DAT_1000ac1e;
+    break;
   default:
-    return str_1000ac89;
+    pcVar1 = str_1000cc8a;
+    break;
   case 2:
-    return str_1000ac21;
+    pcVar1 = str_1000cc22;
+    break;
   case 5:
-    return str_1000ac2e;
+    pcVar1 = str_1000cc2f;
+    break;
   case 9:
-    return str_1000ac38;
+    pcVar1 = str_1000cc39;
+    break;
   case 0xc:
-    return str_1000ac4c;
+    pcVar1 = str_1000cc4d;
+    break;
   case 0xd:
-    return str_1000ac5a;
+    pcVar1 = str_1000cc5b;
+    break;
   case 0x11:
-    return str_1000ac6c;
+    pcVar1 = str_1000cc6d;
+    break;
   case 0x16:
-    return str_1000ac78;
+    pcVar1 = str_1000cc79;
   }
+  return pcVar1;
 }
 
-#undef DAT_1000ac1e
-#undef str_1000ac21
-#undef str_1000ac2e
-#undef str_1000ac38
-#undef str_1000ac4c
-#undef str_1000ac5a
-#undef str_1000ac6c
-#undef str_1000ac78
-#undef str_1000ac89
+#undef DAT_1000cc1f
+#undef str_1000cc22
+#undef str_1000cc2f
+#undef str_1000cc39
+#undef str_1000cc4d
+#undef str_1000cc5b
+#undef str_1000cc6d
+#undef str_1000cc79
+#undef str_1000cc8a
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10005530
+ * Address: 0x10006860
  */
 
-undefined4 recovered_10005530(void)
+undefined4 recovered_10006860(void)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   return 0;
 }
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10005540
+ * Address: 0x10006870
  */
 
-undefined4 recovered_10005540(void)
+undefined4 recovered_10006870(void)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   return 0xffffffff;
 }
 
 
-#undef DAT_1000c284
-#define DAT_1000c284 (*(int *)(((uintptr_t)pf_module_state + 0x1dc8U)))
+#undef DAT_1000d2a4
+#define DAT_1000d2a4 (*(int *)(((uintptr_t)pf_module_state + 0x7c7U)))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10005550
+ * Address: 0x10006880
  */
 
-void recovered_10005550(void)
+void recovered_10006880(void)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
-  DAT_1000c284 = DAT_1000c284 + 1;
+  DAT_1000d2a4 = DAT_1000d2a4 + 1;
   return;
 }
 
-#undef DAT_1000c284
+#undef DAT_1000d2a4
 
-/* Native scope-unwind register ABI; Pooka's Free Software License. */
-__attribute__((naked,noreturn)) void recovered_10005570(void *context){__asm__ volatile("movl 4(%esp),%eax\nmovl 40(%eax),%esp\nmovl 32(%eax),%ebp\nmovl 36(%eax),%edx\njmpl *%edx");}
-
-
-/* Native context ABI; Pooka's Free Software License. */
-__attribute__((naked,returns_twice)) int recovered_10005580(void *context) { __asm__ volatile("movl 4(%esp),%eax\nmovl %ebx,0(%eax)\nmovl %esi,4(%eax)\nmovl %edi,8(%eax)\nmovl %ebp,12(%eax)\nleal 4(%esp),%edx\nmovl %edx,16(%eax)\nmovl (%esp),%edx\nmovl %edx,20(%eax)\nxorl %eax,%eax\nretl"); }
-
-
-/* Native context ABI; Pooka's Free Software License. */
-__attribute__((naked,noreturn)) void recovered_100055b0(void *context,int value) { __asm__ volatile("movl 4(%esp),%ecx\nmovl 8(%esp),%eax\ntestl %eax,%eax\njnz 1f\nincl %eax\n1:\nmovl 0(%ecx),%ebx\nmovl 4(%ecx),%esi\nmovl 8(%ecx),%edi\nmovl 12(%ecx),%ebp\nmovl 16(%ecx),%esp\nmovl 20(%ecx),%edx\njmpl *%edx"); }
-
-
-#undef DAT_1000561d
-#define DAT_1000561d (*(uint8_t *)(0x1000561dU))
-#undef DAT_1000af68
-#define DAT_1000af68 (*(uint8_t *)(((uintptr_t)pf_module_state + 0xaacU)))
-#define auStack_18 (*(undefined1 (*)[8])(frame + 200))
-#define local_44 (*(undefined4 *)(frame + 156))
-#define local_40 (*(undefined4 *)(frame + 160))
-#define local_2c (*(code * *)(frame + 180))
-#define local_28 (*(undefined * *)(frame + 184))
-#define local_24 (*(undefined1 * *)(frame + 188))
-#define local_20 (*(undefined * *)(frame + 192))
-#define local_1c (*(undefined1 * *)(frame + 196))
-#define auStackY_cc (*(undefined1 (*)[128])(frame + 20))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x100055e0
+ * Address: 0x100068a0
  */
 
-void recovered_100055e0(void)
+longlong recovered_100068a0(longdouble param_1)
 
 {
-  unsigned char frame[256] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
+
+  longlong lVar1;
+
+  lVar1 = recovered_100032e0((double)param_1);
+  return lVar1;
+}
+
+
+#define local_21c (*(byte (*)[540])(pf_stack_frame + 20))
+/* Recovered working notes; Pooka's Free Software License.
+ * Address: 0x100068c0
+ */
+
+uint recovered_100068c0(byte *param_1,double *param_2)
+
+{
+  unsigned char pf_stack_frame[592] __attribute__((aligned(16))) = {0};
+
+  uint uVar1;
+  uint uVar2;
+
+  uVar1 = recovered_10004270(local_21c,0x200,param_1,param_2);
+  if (0 < (int)uVar1) {
+    uVar2 = 0x1ff;
+    if (uVar1 < 0x1ff) {
+      uVar2 = uVar1;
+    }
+    recovered_10005260((char *)local_21c,uVar2);
+  }
+  return uVar1;
+}
+
+#undef local_21c
+
+#define local_21c (*(byte (*)[540])(pf_stack_frame + 20))
+/* Recovered working notes; Pooka's Free Software License.
+ * Address: 0x10006910
+ */
+
+uint recovered_10006910(byte *param_1,double param_2)
+
+{
+  unsigned char pf_stack_frame[592] __attribute__((aligned(16))) = {0};
+
+  uint uVar1;
+  uint uVar2;
+
+  uVar1 = recovered_10004270(local_21c,0x200,param_1,&param_2);
+  if (0 < (int)uVar1) {
+    uVar2 = 0x1ff;
+    if (uVar1 < 0x1ff) {
+      uVar2 = uVar1;
+    }
+    recovered_10005260((char *)local_21c,uVar2);
+  }
+  return uVar1;
+}
+
+#undef local_21c
+
+/* Native IA32 exception-scope stack, frame and program-counter transfer.
+ * Pooka's Free Software License. */
+__attribute__((naked,noreturn)) void recovered_10006970(void *context,...){
+ __asm__ volatile("movl 4(%esp),%eax\nmovl 40(%eax),%esp\nmovl 32(%eax),%ebp\njmpl *36(%eax)");
+}
+
+
+/* Native context boundary; Pooka's Free Software License. */
+__attribute__((naked,returns_twice)) int recovered_10006980(void *context){__asm__ volatile("movl 4(%esp), %eax\nmovl %ebx, (%eax)\nmovl %esi, 4(%eax)\nmovl %edi, 8(%eax)\nmovl %ebp, 0xc(%eax)\nleal 4(%esp), %edx\nmovl %edx, 0x10(%eax)\nmovl (%esp), %edx\nmovl %edx, 0x14(%eax)\nmovl $0xffffffff, 0x18(%eax)\nmovl %eax, %esi\nmovl $1, %eax\ncpuid \nandl $0x3000000, %edx\ncmpl $0x3000000, %edx\njne Lpf_context_100069be\nstmxcsr 0x18(%esi)\nLpf_context_100069be:\nfnstcw 0x1c(%esi)\nxorl %eax, %eax\nmovl (%esi), %ebx\nmovl 4(%esi), %esi\nretl \nud2 \nnop \nnop \nnop \nnop \nnop ");}
+
+
+/* Native context boundary; Pooka's Free Software License. */
+__attribute__((naked,noreturn)) void recovered_100069d0(void *context,int value){__asm__ volatile("movl 4(%esp), %edx\nmovl 8(%esp), %eax\ntestl %eax, %eax\njne Lpf_context_100069e1\nmovl $1, %eax\nLpf_context_100069e1:\ncmpl $-1, 0x18(%edx)\nje Lpf_context_100069eb\nldmxcsr 0x18(%edx)\nLpf_context_100069eb:\nfldcw 0x1c(%edx)\nmovl (%edx), %ebx\nmovl 4(%edx), %esi\nmovl 8(%edx), %edi\nmovl 0xc(%edx), %ebp\nmovl 0x10(%edx), %esp\njmpl *0x14(%edx)\nud2 \nnop \nnop \nnop \nnop \nnop \nnop \nnop \nnop \nnop \nnop \nnop \nnop \nnop \nnop \nnop ");}
+
+
+#undef DAT_1000cf68
+#define DAT_1000cf68 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x48bU)))
+#define local_44 (*(undefined4 *)(pf_stack_frame + 156))
+#define auStackY_d0 (*(undefined1 (*)[208])(pf_stack_frame + 16))
+#define local_30 (*(code * *)(pf_stack_frame + 176))
+#define local_2c (*(undefined * *)(pf_stack_frame + 180))
+#define local_28 (*(undefined1 * *)(pf_stack_frame + 184))
+#define local_24 (*(undefined4 *)(pf_stack_frame + 188))
+#define local_20 (*(undefined1 * *)(pf_stack_frame + 192))
+#define auStack_1c (*(undefined1 (*)[28])(pf_stack_frame + 196))
+#define local_48 (*(undefined4 *)(pf_stack_frame + 152))
+/* Recovered working notes; Pooka's Free Software License.
+ * Address: 0x10006a10
+ */
+
+void recovered_10006a10(void)
+
+{
+  unsigned char pf_stack_frame[256] __attribute__((aligned(16))) = {0};
 
   code *pcVar1;
 
-  local_24 = auStack_18 + 0x14;
-  local_1c = auStackY_cc + 0x80;
-  local_2c = recovered_10005640;
-  local_28 = &DAT_1000af68;
-  local_20 = &DAT_1000561d;
-  local_40 = 1;
-  recovered_10005b00(&local_44);
-  recovered_100014c0();
+  local_28 = auStack_1c + 0x18;
+  local_20 = auStackY_d0 + 0x80;
+  local_30 = recovered_10006a90;
+  local_2c = &DAT_1000cf68;
+  local_24 = 0x40;
+  local_44 = 1;
+  recovered_10007100(&local_48);
+  recovered_100020f0();
                     /* WARNING: Does not return */
   pcVar1 = (code *)invalidInstructionException();
   (*pcVar1)();
 }
 
-#undef DAT_1000561d
-#undef DAT_1000af68
-#undef auStack_18
+#undef DAT_1000cf68
 #undef local_44
-#undef local_40
+#undef auStackY_d0
+#undef local_30
 #undef local_2c
 #undef local_28
 #undef local_24
 #undef local_20
-#undef local_1c
-#undef auStackY_cc
+#undef auStack_1c
+#undef local_48
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10005640
+ * Address: 0x10006a90
  */
 
-undefined4 recovered_10005640(void)
+undefined4 recovered_10006a90(void)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   return 0;
 }
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10005650
+ * Address: 0x10006aa0
  */
 
-void recovered_10005650(int param_1)
+void recovered_10006aa0(void)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
-  recovered_10005670(param_1);
+  recovered_10006ac0();
                     /* WARNING: Subroutine does not return */
-  recovered_100055e0();
+  recovered_10006a10();
 }
 
 
-#undef DAT_1000c288
-#define DAT_1000c288 (*(int *)(((uintptr_t)pf_module_state + 0x1dccU)))
+#undef DAT_1000d2a8
+#define DAT_1000d2a8 (*(int *)(((uintptr_t)pf_module_state + 0x7cbU)))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10005670
+ * Address: 0x10006ac0
  */
 
-int recovered_10005670(int param_1)
+void recovered_10006ac0(void)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
-  int iVar1;
+  int extraout_EAX = 0;
 
-  if (param_1 == 0) {
-    return 0;
+  recovered_10006f00();
+  if (extraout_EAX == 0) {
+                    /* WARNING: Subroutine does not return */
+    recovered_10006a10();
   }
-  *(int *)(param_1 + 8) = DAT_1000c288;
-  *(undefined1 *)(param_1 + 0x18) = 0;
-  DAT_1000c288 = param_1;
-  iVar1 = recovered_100059a0(param_1);
-  return iVar1;
+  *(int *)(extraout_EAX + 8) = DAT_1000d2a8;
+  *(undefined1 *)(extraout_EAX + 0x20) = 0;
+  DAT_1000d2a8 = extraout_EAX;
+  recovered_10006f50();
+  return;
 }
 
-#undef DAT_1000c288
+#undef DAT_1000d2a8
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x100056a0
+ * Address: 0x10006b00
  */
 
-void * recovered_100056a0(int param_1)
+void * recovered_10006b00(int param_1)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   void *pvVar1;
 
-  pvVar1 = recovered_10001500(param_1 + (uint)(param_1 == 0));
+  pvVar1 = recovered_10002130(param_1 + (uint)(param_1 == 0));
   if (pvVar1 == (void *)0x0) {
-    recovered_100014c0();
+    recovered_100020f0();
   }
   return pvVar1;
 }
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x100056d0
+ * Address: 0x10006b30
  */
 
-void * recovered_100056d0(int param_1)
+void * recovered_10006b30(int param_1)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   void *pvVar1;
 
-  pvVar1 = recovered_10001500(param_1 + (uint)(param_1 == 0));
+  pvVar1 = recovered_10002130(param_1 + (uint)(param_1 == 0));
   if (pvVar1 == (void *)0x0) {
-    recovered_100014c0();
+    recovered_100020f0();
   }
   return pvVar1;
 }
 
 
-#undef DAT_1000af78
-#define DAT_1000af78 (*(uint8_t *)(((uintptr_t)pf_module_state + 0xabcU)))
-#undef LAB_10005754
-#define LAB_10005754 (*(uint8_t *)(0x10005754U))
-#define auStack_18 (*(undefined1 (*)[8])(frame + 200))
-#define local_44 (*(undefined4 *)(frame + 156))
-#define local_40 (*(undefined4 *)(frame + 160))
-#define local_2c (*(code * *)(frame + 180))
-#define local_28 (*(undefined * *)(frame + 184))
-#define local_24 (*(undefined1 * *)(frame + 188))
-#define local_20 (*(undefined1 * *)(frame + 192))
-#define local_1c (*(undefined1 * *)(frame + 196))
-#define auStackY_cc (*(undefined1 (*)[128])(frame + 20))
+#undef DAT_1000cf78
+#define DAT_1000cf78 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x49bU)))
+#define local_24 (*(undefined4 *)(pf_stack_frame + 188))
+#define auStackY_d0 (*(undefined1 (*)[208])(pf_stack_frame + 16))
+#define local_20 (*(undefined1 * *)(pf_stack_frame + 192))
+#define auStack_1c (*(undefined1 (*)[28])(pf_stack_frame + 196))
+#define local_48 (*(undefined4 *)(pf_stack_frame + 152))
+#define local_44 (*(undefined4 *)(pf_stack_frame + 156))
+#define local_30 (*(code * *)(pf_stack_frame + 176))
+#define local_2c (*(undefined * *)(pf_stack_frame + 180))
+#define local_28 (*(undefined1 * *)(pf_stack_frame + 184))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10005700
+ * Address: 0x10006b60
  */
 
-void recovered_10005700(void *param_1)
+void recovered_10006b60(void *param_1)
 
 {
-  unsigned char frame[256] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[256] __attribute__((aligned(16))) = {0};
 
 
-  local_24 = auStack_18 + 0x14;
-  local_1c = auStackY_cc + 0x80;
-  local_2c = recovered_10005640;
-  local_28 = &DAT_1000af78;
-  local_20 = &LAB_10005754;
-  local_40 = 1;
-  recovered_10005b00(&local_44);
-  recovered_10001540(param_1);
-  recovered_10005b20(&local_44);
+  local_28 = auStack_1c + 0x18;
+  local_20 = auStackY_d0 + 0x80;
+  local_30 = recovered_10006a90;
+  local_2c = &DAT_1000cf78;
+  local_24 = 0x58;
+  local_44 = 1;
+  recovered_10007100(&local_48);
+  recovered_10002180(param_1);
+  recovered_10007130(&local_48);
   return;
 }
 
-#undef DAT_1000af78
-#undef LAB_10005754
-#undef auStack_18
+#undef DAT_1000cf78
+#undef local_24
+#undef auStackY_d0
+#undef local_20
+#undef auStack_1c
+#undef local_48
 #undef local_44
-#undef local_40
+#undef local_30
+#undef local_2c
+#undef local_28
+
+#undef DAT_1000cf88
+#define DAT_1000cf88 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x4abU)))
+#define auStackY_d0 (*(undefined1 (*)[208])(pf_stack_frame + 16))
+#define local_48 (*(undefined4 *)(pf_stack_frame + 152))
+#define local_44 (*(undefined4 *)(pf_stack_frame + 156))
+#define local_30 (*(code * *)(pf_stack_frame + 176))
+#define local_2c (*(undefined * *)(pf_stack_frame + 180))
+#define local_28 (*(undefined1 * *)(pf_stack_frame + 184))
+#define auStack_1c (*(undefined1 (*)[28])(pf_stack_frame + 196))
+#define local_24 (*(undefined4 *)(pf_stack_frame + 188))
+#define local_20 (*(undefined1 * *)(pf_stack_frame + 192))
+/* Recovered working notes; Pooka's Free Software License.
+ * Address: 0x10006bf0
+ */
+
+void recovered_10006bf0(void *param_1)
+
+{
+  unsigned char pf_stack_frame[256] __attribute__((aligned(16))) = {0};
+
+
+  local_28 = auStack_1c + 0x18;
+  local_20 = auStackY_d0 + 0x80;
+  local_30 = recovered_10006a90;
+  local_2c = &DAT_1000cf88;
+  local_24 = 0x58;
+  local_44 = 1;
+  recovered_10007100(&local_48);
+  recovered_10002180(param_1);
+  recovered_10007130(&local_48);
+  return;
+}
+
+#undef DAT_1000cf88
+#undef auStackY_d0
+#undef local_48
+#undef local_44
+#undef local_30
+#undef local_2c
+#undef local_28
+#undef auStack_1c
+#undef local_24
+#undef local_20
+
+#undef DAT_1000cf98
+#define DAT_1000cf98 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x4bbU)))
+#define auStackY_d0 (*(undefined1 (*)[208])(pf_stack_frame + 16))
+#define local_48 (*(undefined4 *)(pf_stack_frame + 152))
+#define local_44 (*(undefined4 *)(pf_stack_frame + 156))
+#define local_30 (*(code * *)(pf_stack_frame + 176))
+#define local_2c (*(undefined * *)(pf_stack_frame + 180))
+#define local_28 (*(undefined1 * *)(pf_stack_frame + 184))
+#define local_24 (*(undefined4 *)(pf_stack_frame + 188))
+#define local_20 (*(undefined1 * *)(pf_stack_frame + 192))
+#define auStack_1c (*(undefined1 (*)[28])(pf_stack_frame + 196))
+/* Recovered working notes; Pooka's Free Software License.
+ * Address: 0x10006c80
+ */
+
+void recovered_10006c80(void *param_1)
+
+{
+  unsigned char pf_stack_frame[256] __attribute__((aligned(16))) = {0};
+
+
+  local_28 = auStack_1c + 0x18;
+  local_20 = auStackY_d0 + 0x80;
+  local_30 = recovered_10006a90;
+  local_2c = &DAT_1000cf98;
+  local_24 = 0x58;
+  local_44 = 1;
+  recovered_10007100(&local_48);
+  recovered_10002180(param_1);
+  recovered_10007130(&local_48);
+  return;
+}
+
+#undef DAT_1000cf98
+#undef auStackY_d0
+#undef local_48
+#undef local_44
+#undef local_30
 #undef local_2c
 #undef local_28
 #undef local_24
 #undef local_20
-#undef local_1c
-#undef auStackY_cc
+#undef auStack_1c
 
-#undef DAT_1000af88
-#define DAT_1000af88 (*(uint8_t *)(((uintptr_t)pf_module_state + 0xaccU)))
-#undef LAB_100057d4
-#define LAB_100057d4 (*(uint8_t *)(0x100057d4U))
-#define auStack_18 (*(undefined1 (*)[8])(frame + 200))
-#define local_44 (*(undefined4 *)(frame + 156))
-#define local_40 (*(undefined4 *)(frame + 160))
-#define local_2c (*(code * *)(frame + 180))
-#define local_28 (*(undefined * *)(frame + 184))
-#define local_24 (*(undefined1 * *)(frame + 188))
-#define auStackY_cc (*(undefined1 (*)[128])(frame + 20))
-#define local_20 (*(undefined1 * *)(frame + 192))
-#define local_1c (*(undefined1 * *)(frame + 196))
+#undef DAT_1000cfa8
+#define DAT_1000cfa8 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x4cbU)))
+#define local_2c (*(undefined * *)(pf_stack_frame + 180))
+#define auStackY_d0 (*(undefined1 (*)[208])(pf_stack_frame + 16))
+#define local_28 (*(undefined1 * *)(pf_stack_frame + 184))
+#define local_24 (*(undefined4 *)(pf_stack_frame + 188))
+#define local_20 (*(undefined1 * *)(pf_stack_frame + 192))
+#define auStack_1c (*(undefined1 (*)[28])(pf_stack_frame + 196))
+#define local_48 (*(undefined4 *)(pf_stack_frame + 152))
+#define local_44 (*(undefined4 *)(pf_stack_frame + 156))
+#define local_30 (*(code * *)(pf_stack_frame + 176))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10005780
+ * Address: 0x10006d10
  */
 
-void recovered_10005780(void *param_1)
+void recovered_10006d10(void *param_1)
 
 {
-  unsigned char frame[256] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[256] __attribute__((aligned(16))) = {0};
 
 
-  local_24 = auStack_18 + 0x14;
-  local_1c = auStackY_cc + 0x80;
-  local_2c = recovered_10005640;
-  local_28 = &DAT_1000af88;
-  local_20 = &LAB_100057d4;
-  local_40 = 1;
-  recovered_10005b00(&local_44);
-  recovered_10001540(param_1);
-  recovered_10005b20(&local_44);
+  local_28 = auStack_1c + 0x18;
+  local_20 = auStackY_d0 + 0x80;
+  local_30 = recovered_10006a90;
+  local_2c = &DAT_1000cfa8;
+  local_24 = 0x58;
+  local_44 = 1;
+  recovered_10007100(&local_48);
+  recovered_10002180(param_1);
+  recovered_10007130(&local_48);
   return;
 }
 
-#undef DAT_1000af88
-#undef LAB_100057d4
-#undef auStack_18
-#undef local_44
-#undef local_40
+#undef DAT_1000cfa8
 #undef local_2c
-#undef local_28
-#undef local_24
-#undef auStackY_cc
-#undef local_20
-#undef local_1c
-
-#undef DAT_1000af98
-#define DAT_1000af98 (*(uint8_t *)(((uintptr_t)pf_module_state + 0xadcU)))
-#undef LAB_10005854
-#define LAB_10005854 (*(uint8_t *)(0x10005854U))
-#define local_40 (*(undefined4 *)(frame + 160))
-#define local_2c (*(code * *)(frame + 180))
-#define auStack_18 (*(undefined1 (*)[8])(frame + 200))
-#define local_28 (*(undefined * *)(frame + 184))
-#define local_24 (*(undefined1 * *)(frame + 188))
-#define local_20 (*(undefined1 * *)(frame + 192))
-#define local_1c (*(undefined1 * *)(frame + 196))
-#define auStackY_cc (*(undefined1 (*)[128])(frame + 20))
-#define local_44 (*(undefined4 *)(frame + 156))
-/* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10005800
- */
-
-void recovered_10005800(void *param_1)
-
-{
-  unsigned char frame[256] __attribute__((aligned(16))) = {0};
-
-
-  local_24 = auStack_18 + 0x14;
-  local_1c = auStackY_cc + 0x80;
-  local_2c = recovered_10005640;
-  local_28 = &DAT_1000af98;
-  local_20 = &LAB_10005854;
-  local_40 = 1;
-  recovered_10005b00(&local_44);
-  recovered_10001540(param_1);
-  recovered_10005b20(&local_44);
-  return;
-}
-
-#undef DAT_1000af98
-#undef LAB_10005854
-#undef local_40
-#undef local_2c
-#undef auStack_18
+#undef auStackY_d0
 #undef local_28
 #undef local_24
 #undef local_20
-#undef local_1c
-#undef auStackY_cc
+#undef auStack_1c
+#undef local_48
 #undef local_44
-
-#undef DAT_1000afa8
-#define DAT_1000afa8 (*(uint8_t *)(((uintptr_t)pf_module_state + 0xaecU)))
-#undef LAB_100058d4
-#define LAB_100058d4 (*(uint8_t *)(0x100058d4U))
-#define auStack_18 (*(undefined1 (*)[8])(frame + 200))
-#define local_44 (*(undefined4 *)(frame + 156))
-#define local_40 (*(undefined4 *)(frame + 160))
-#define local_2c (*(code * *)(frame + 180))
-#define local_28 (*(undefined * *)(frame + 184))
-#define local_24 (*(undefined1 * *)(frame + 188))
-#define local_20 (*(undefined1 * *)(frame + 192))
-#define auStackY_cc (*(undefined1 (*)[128])(frame + 20))
-#define local_1c (*(undefined1 * *)(frame + 196))
-/* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10005880
- */
-
-void recovered_10005880(void *param_1)
-
-{
-  unsigned char frame[256] __attribute__((aligned(16))) = {0};
-
-
-  local_24 = auStack_18 + 0x14;
-  local_1c = auStackY_cc + 0x80;
-  local_2c = recovered_10005640;
-  local_28 = &DAT_1000afa8;
-  local_20 = &LAB_100058d4;
-  local_40 = 1;
-  recovered_10005b00(&local_44);
-  recovered_10001540(param_1);
-  recovered_10005b20(&local_44);
-  return;
-}
-
-#undef DAT_1000afa8
-#undef LAB_100058d4
-#undef auStack_18
-#undef local_44
-#undef local_40
-#undef local_2c
-#undef local_28
-#undef local_24
-#undef local_20
-#undef auStackY_cc
-#undef local_1c
+#undef local_30
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10005900
+ * Address: 0x10006da0
  */
 
-undefined4 recovered_10005900(void)
+undefined4 recovered_10006da0(void)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   return 0;
 }
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10005910
+ * Address: 0x10006db0
  */
 
-uint recovered_10005910(uint *param_1)
+uint recovered_10006db0(uint *param_1)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   return ~*param_1 & 1;
 }
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10005920
+ * Address: 0x10006dd0
  */
 
-void recovered_10005920(byte *param_1)
+void recovered_10006dd0(byte *param_1)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   *param_1 = *param_1 | 1;
   return;
@@ -6124,36 +7033,41 @@ void recovered_10005920(byte *param_1)
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10005930
+ * Address: 0x10006de0
  */
 
-void recovered_10005930(void)
+void recovered_10006de0(void)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   return;
 }
 
 
+#undef DAT_1000d2b0
+#define DAT_1000d2b0 (*(int *)(((uintptr_t)pf_module_state + 0x7d3U)))
+#undef DAT_1000d2b4
+#define DAT_1000d2b4 (*(uint8_t * *)(((uintptr_t)pf_module_state + 0x7d7U)))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10005940
+ * Address: 0x10006df0
  */
 
-undefined1 * recovered_10005940(int param_1)
+undefined1 * recovered_10006df0(int param_1)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   undefined1 *puVar1;
   undefined1 *puVar2;
   ulong size;
+  int iVar3;
 
-  size = param_1 + 0x1c + (uint)(param_1 == 0);
-  puVar1 = recovered_10001500(size);
+  size = param_1 + 0x24 + (uint)(param_1 == 0);
+  puVar1 = recovered_10002130(size);
   if (puVar1 == (undefined1 *)0x0) {
                     /* WARNING: Subroutine does not return */
-    recovered_100055e0();
+    recovered_10006a10();
   }
   if (size != 0) {
     puVar2 = puVar1;
@@ -6163,215 +7077,305 @@ undefined1 * recovered_10005940(int param_1)
       size = size - 1;
     } while (size != 0);
   }
-  return puVar1 + 0x1c;
+  DAT_1000d2b0 = DAT_1000d2b0 + 1 + (uint)(DAT_1000d2b0 == -1);
+  if (DAT_1000d2b4 == (undefined1 *)0x0) {
+LAB_10006e6c:
+    *(int *)(puVar1 + 0x1c) = DAT_1000d2b0;
+    *(undefined1 **)(puVar1 + 0xc) = DAT_1000d2b4;
+    DAT_1000d2b4 = puVar1;
+    return puVar1 + 0x24;
+  }
+  do {
+    iVar3 = (int)DAT_1000d2b4;
+    while (*(int *)(iVar3 + 0x1c) != DAT_1000d2b0) {
+      iVar3 = *(int *)(iVar3 + 0xc);
+      if (iVar3 == 0) goto LAB_10006e6c;
+    }
+    DAT_1000d2b0 = DAT_1000d2b0 + 1 + (uint)(DAT_1000d2b0 == -1);
+  } while( true );
 }
 
+#undef DAT_1000d2b0
+#undef DAT_1000d2b4
 
+#undef DAT_1000d2b4
+#define DAT_1000d2b4 (*(uint32_t *)(((uintptr_t)pf_module_state + 0x7d7U)))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10005980
+ * Address: 0x10006e90
  */
 
-void recovered_10005980(int param_1)
+void recovered_10006e90(int param_1)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
+
+  void *pointer;
+  void *pvVar1;
+  undefined4 *puVar2;
+  void *pvVar3;
 
   if (param_1 != 0) {
-    recovered_10001540((void *)(param_1 + -0x1c));
+    pointer = (void *)(param_1 + -0x24);
+    pvVar1 = DAT_1000d2b4;
+    if (DAT_1000d2b4 == pointer) {
+      puVar2 = &DAT_1000d2b4;
+    }
+    else {
+      do {
+        pvVar3 = pvVar1;
+        if (pvVar3 == (void *)0x0) goto LAB_10006ee4;
+        pvVar1 = *(void **)((int)pvVar3 + 0xc);
+      } while (*(void **)((int)pvVar3 + 0xc) != pointer);
+      puVar2 = (undefined4 *)((int)pvVar3 + 0xc);
+    }
+    *puVar2 = *(undefined4 *)(param_1 + -0x18);
+    *(undefined4 *)(param_1 + -0x18) = 0;
+LAB_10006ee4:
+    recovered_10002180(pointer);
   }
   return;
 }
 
+#undef DAT_1000d2b4
 
+#undef DAT_1000d2b4
+#define DAT_1000d2b4 (*(int *)(((uintptr_t)pf_module_state + 0x7d7U)))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x100059a0
+ * Address: 0x10006f00
  */
 
-int recovered_100059a0(int in_ECX)
+void recovered_10006f00(void)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
-  return in_ECX + 0x1c;
+  int iVar1;
+  int in_ECX;
+
+  iVar1 = DAT_1000d2b4;
+  if (DAT_1000d2b4 != in_ECX && DAT_1000d2b4 != 0) {
+    do {
+      if (*(int *)(iVar1 + 0x1c) == in_ECX) {
+        return;
+      }
+      iVar1 = *(int *)(iVar1 + 0xc);
+      if (iVar1 == 0) {
+        return;
+      }
+    } while (iVar1 != in_ECX);
+  }
+  return;
+}
+
+#undef DAT_1000d2b4
+
+/* Recovered working notes; Pooka's Free Software License.
+ * Address: 0x10006f50
+ */
+
+int recovered_10006f50(void)
+
+{
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
+
+  int in_ECX;
+
+  return in_ECX + 0x24;
 }
 
 
-#undef DAT_1000c288
-#define DAT_1000c288 (*(void * *)(((uintptr_t)pf_module_state + 0x1dccU)))
+#undef DAT_1000d2a8
+#define DAT_1000d2a8 (*(void * *)(((uintptr_t)pf_module_state + 0x7cbU)))
+#undef DAT_1000d2b4
+#define DAT_1000d2b4 (*(uint32_t *)(((uintptr_t)pf_module_state + 0x7d7U)))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x100059b0
+ * Address: 0x10006f60
  */
 
-void recovered_100059b0(void)
+void recovered_10006f60(void)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
-  undefined4 *puVar1;
   void *pointer;
+  void *pvVar1;
+  undefined4 *puVar2;
+  void *pvVar3;
 
-  pointer = DAT_1000c288;
-  if (DAT_1000c288 != (void *)0x0) {
-    puVar1 = (undefined4 *)((int)DAT_1000c288 + 8);
-    DAT_1000c288 = *(void **)((int)DAT_1000c288 + 8);
-    *puVar1 = 0;
-    if (*(char *)((int)pointer + 0x18) == '\0') {
+  pointer = DAT_1000d2a8;
+  if (DAT_1000d2a8 != (void *)0x0) {
+    puVar2 = (undefined4 *)((int)DAT_1000d2a8 + 8);
+    DAT_1000d2a8 = *(void **)((int)DAT_1000d2a8 + 8);
+    *puVar2 = 0;
+    if (*(char *)((int)pointer + 0x20) == '\0') {
       if (*(code **)((int)pointer + 4) != (code *)0x0) {
-        (**(code **)((int)pointer + 4))((int)pointer + 0x1c);
+        (**(code **)((int)pointer + 4))((int)pointer + 0x24);
       }
-      recovered_10001540(pointer);
+      pvVar1 = DAT_1000d2b4;
+      if (DAT_1000d2b4 == pointer) {
+        puVar2 = &DAT_1000d2b4;
+      }
+      else {
+        do {
+          pvVar3 = pvVar1;
+          if (pvVar3 == (void *)0x0) goto LAB_10006fd4;
+          pvVar1 = *(void **)((int)pvVar3 + 0xc);
+        } while (*(void **)((int)pvVar3 + 0xc) != pointer);
+        puVar2 = (undefined4 *)((int)pvVar3 + 0xc);
+      }
+      *puVar2 = *(undefined4 *)((int)pointer + 0xc);
+      *(undefined4 *)((int)pointer + 0xc) = 0;
+LAB_10006fd4:
+      recovered_10002180(pointer);
     }
   }
   return;
 }
 
-#undef DAT_1000c288
+#undef DAT_1000d2a8
+#undef DAT_1000d2b4
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10005a00
+ * Address: 0x10006ff0
  */
 
-void recovered_10005a00(int param_1,undefined4 param_2,undefined4 param_3)
+void recovered_10006ff0(int param_1,undefined4 param_2,undefined4 param_3)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
-  *(undefined4 *)(param_1 + -0x1c) = param_2;
-  *(undefined4 *)(param_1 + -0x18) = param_3;
+  *(undefined4 *)(param_1 + -0x24) = param_2;
+  *(undefined4 *)(param_1 + -0x20) = param_3;
+  *(undefined4 *)(param_1 + -0x14) = 0;
   *(undefined4 *)(param_1 + -0x10) = 0;
   *(undefined4 *)(param_1 + -0xc) = 0;
-  *(undefined4 *)(param_1 + -8) = 0;
   *(undefined1 *)(param_1 + -4) = 0;
                     /* WARNING: Subroutine does not return */
-  recovered_10005a40(param_1 + -0x1c);
+  recovered_10007030();
 }
 
 
-#undef DAT_1000c288
-#define DAT_1000c288 (*(int *)(((uintptr_t)pf_module_state + 0x1dccU)))
-#undef DAT_1000c28c
-#define DAT_1000c28c (*(int * *)(((uintptr_t)pf_module_state + 0x1dd0U)))
-#define local_20 (*(undefined4 *)(frame + 16))
-#define local_1c (*(undefined4 *)(frame + 20))
-#define local_18 (*(undefined4 *)(frame + 24))
-#define local_14 (*(int *)(frame + 28))
+#undef DAT_1000d2a8
+#define DAT_1000d2a8 (*(int *)(((uintptr_t)pf_module_state + 0x7cbU)))
+#undef DAT_1000d2ac
+#define DAT_1000d2ac (*(int * *)(((uintptr_t)pf_module_state + 0x7cfU)))
+#define local_18 (*(undefined4 *)(pf_stack_frame + 24))
+#define local_20 (*(undefined4 *)(pf_stack_frame + 16))
+#define local_1c (*(undefined4 *)(pf_stack_frame + 20))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10005a40
+ * Address: 0x10007030
  */
 
-void recovered_10005a40(int in_ECX)
+void recovered_10007030(void)
 
 {
-  unsigned char frame[80] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[80] __attribute__((aligned(16))) = {0};
 
-  byte *in_EDX;
-  int in_ECX_00;
-  undefined4 uVar1;
-  int *in_ECX_01;
+  int iVar1;
+  undefined4 uVar2;
+  int in_ECX;
+  int *piVar3;
 
-  local_14 = in_ECX;
-  if (DAT_1000c28c != (int *)0x0) {
-    in_EDX = *(byte **)in_ECX;
-    in_ECX_01 = DAT_1000c28c;
+  if (DAT_1000d2ac != (int *)0x0) {
+    piVar3 = DAT_1000d2ac;
     do {
       local_18 = 0;
       local_1c = 0;
       local_20 = 0;
-      uVar1 = recovered_100063d0((int)in_ECX_01,in_EDX,(undefined2 *)&local_20);
-      if (((char)uVar1 != '\0') && (PF_PART1(local_20, 2) == '\x01')) {
-        *(int **)(local_14 + 0xc) = in_ECX_01;
-        *(undefined4 *)(local_14 + 0x10) = local_1c;
-        *(undefined4 *)(local_14 + 0x14) = local_18;
-        recovered_10005b90(local_14);
-        in_ECX_00 = DAT_1000c288;
-        if (DAT_1000c288 == 0) {
+      uVar2 = recovered_10007a00((undefined2 *)&local_20);
+      if (((char)uVar2 != '\0') && (PF_PART1(local_20, 2) == '\x01')) {
+        *(int **)(in_ECX + 0x10) = piVar3;
+        *(undefined4 *)(in_ECX + 0x14) = local_1c;
+        *(undefined4 *)(in_ECX + 0x18) = local_18;
+        recovered_10007200();
+        iVar1 = DAT_1000d2a8;
+        if (DAT_1000d2a8 == 0) {
                     /* WARNING: Subroutine does not return */
-          recovered_100055e0();
+          recovered_10006a10();
         }
-        *(undefined1 *)(DAT_1000c288 + 0x18) = 1;
-        *(undefined4 *)(in_ECX_00 + 0xc) = 0;
-        *(undefined4 *)(in_ECX_00 + 0x10) = 0;
-        *(undefined4 *)(in_ECX_00 + 0x14) = 0;
+        *(undefined1 *)(DAT_1000d2a8 + 0x20) = 1;
+        *(undefined4 *)(iVar1 + 0x10) = 0;
+        *(undefined4 *)(iVar1 + 0x14) = 0;
+        *(undefined4 *)(iVar1 + 0x18) = 0;
                     /* WARNING: Subroutine does not return */
-        recovered_10005a40(in_ECX_00);
+        recovered_10007030();
       }
-      in_ECX_01 = (int *)*in_ECX_01;
-    } while (in_ECX_01 != (int *)0x0);
+      piVar3 = (int *)*piVar3;
+    } while (piVar3 != (int *)0x0);
   }
                     /* WARNING: Subroutine does not return */
-  recovered_100055e0();
+  recovered_10006a10();
 }
 
-#undef DAT_1000c288
-#undef DAT_1000c28c
+#undef DAT_1000d2a8
+#undef DAT_1000d2ac
+#undef local_18
 #undef local_20
 #undef local_1c
-#undef local_18
-#undef local_14
 
-#undef DAT_1000c288
-#define DAT_1000c288 (*(int *)(((uintptr_t)pf_module_state + 0x1dccU)))
+#undef DAT_1000d2a8
+#define DAT_1000d2a8 (*(int *)(((uintptr_t)pf_module_state + 0x7cbU)))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10005ac0
+ * Address: 0x100070c0
  */
 
-void recovered_10005ac0(void)
+void recovered_100070c0(void)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
-  int in_ECX;
+  int iVar1;
 
-  in_ECX = DAT_1000c288;
-  if (DAT_1000c288 == 0) {
+  iVar1 = DAT_1000d2a8;
+  if (DAT_1000d2a8 == 0) {
                     /* WARNING: Subroutine does not return */
-    recovered_100055e0();
+    recovered_10006a10();
   }
-  *(undefined1 *)(DAT_1000c288 + 0x18) = 1;
-  *(undefined4 *)(in_ECX + 0xc) = 0;
-  *(undefined4 *)(in_ECX + 0x10) = 0;
-  *(undefined4 *)(in_ECX + 0x14) = 0;
+  *(undefined1 *)(DAT_1000d2a8 + 0x20) = 1;
+  *(undefined4 *)(iVar1 + 0x10) = 0;
+  *(undefined4 *)(iVar1 + 0x14) = 0;
+  *(undefined4 *)(iVar1 + 0x18) = 0;
                     /* WARNING: Subroutine does not return */
-  recovered_10005a40(in_ECX);
+  recovered_10007030();
 }
 
-#undef DAT_1000c288
+#undef DAT_1000d2a8
 
-#undef DAT_1000c28c
-#define DAT_1000c28c (*(uint32_t * *)(((uintptr_t)pf_module_state + 0x1dd0U)))
+#undef DAT_1000d2ac
+#define DAT_1000d2ac (*(uint32_t * *)(((uintptr_t)pf_module_state + 0x7cfU)))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10005b00
+ * Address: 0x10007100
  */
 
-void recovered_10005b00(undefined4 *param_1)
+void recovered_10007100(undefined4 *param_1)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
-  *param_1 = DAT_1000c28c;
-  DAT_1000c28c = param_1;
+  *param_1 = DAT_1000d2ac;
+  DAT_1000d2ac = param_1;
   return;
 }
 
-#undef DAT_1000c28c
+#undef DAT_1000d2ac
 
-#undef DAT_1000c28c
-#define DAT_1000c28c (*(uint32_t *)(((uintptr_t)pf_module_state + 0x1dd0U)))
+#undef DAT_1000d2ac
+#define DAT_1000d2ac (*(uint32_t *)(((uintptr_t)pf_module_state + 0x7cfU)))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10005b20
+ * Address: 0x10007130
  */
 
-void recovered_10005b20(undefined4 *param_1)
+void recovered_10007130(undefined4 *param_1)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   undefined4 *puVar1;
   undefined4 *puVar2;
 
-  puVar1 = DAT_1000c28c;
-  if (DAT_1000c28c == param_1) {
-    puVar2 = &DAT_1000c28c;
+  puVar1 = DAT_1000d2ac;
+  if (DAT_1000d2ac == param_1) {
+    puVar2 = &DAT_1000d2ac;
   }
   else {
     do {
@@ -6386,205 +7390,222 @@ void recovered_10005b20(undefined4 *param_1)
   return;
 }
 
-#undef DAT_1000c28c
+#undef DAT_1000d2ac
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10005b50
+ * Address: 0x10007170
  */
 
-void recovered_10005b50(int in_stack_00000004)
+void recovered_10007170(void)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
                     /* WARNING: Subroutine does not return */
-  recovered_10005a40(in_stack_00000004);
+  recovered_10007030();
 }
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10005b60
+ * Address: 0x10007190
  */
 
-void recovered_10005b60(void)
+void recovered_10007190(void)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
                     /* WARNING: Subroutine does not return */
-  recovered_100055e0();
+  recovered_10006a10();
 }
 
 
-#undef DAT_1000c28c
-#define DAT_1000c28c (*(uint32_t * *)(((uintptr_t)pf_module_state + 0x1dd0U)))
-#define iStack_34 (*(int *)(frame + 28))
-#define uStack_28 (*(undefined4 *)(frame + 40))
-#define uStack_24 (*(undefined4 *)(frame + 44))
-#define uStack_20 (*(undefined4 *)(frame + 48))
+#undef DAT_1000d2ac
+#define DAT_1000d2ac (*(uint32_t * *)(((uintptr_t)pf_module_state + 0x7cfU)))
+#undef DAT_1000d2b4
+#define DAT_1000d2b4 (*(int *)(((uintptr_t)pf_module_state + 0x7d7U)))
+#define iStack_4c (*(int *)(pf_stack_frame + 20))
+#define uStack_40 (*(undefined4 *)(pf_stack_frame + 32))
+#define uStack_3c (*(undefined4 *)(pf_stack_frame + 36))
+#define uStack_38 (*(undefined4 *)(pf_stack_frame + 40))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10005b70
+ * Address: 0x100071a0
  */
 
-undefined4 recovered_10005b70(int in_stack_00000004)
+undefined4 recovered_100071a0(int param_1)
 
 {
-  unsigned char frame[112] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[128] __attribute__((aligned(16))) = {0};
 
   undefined4 *puVar1;
   undefined4 *puVar2;
   undefined4 uVar3;
-  undefined4 *extraout_ECX = 0;
+  int iVar4;
+  int extraout_ECX = 0;
 
-  if (DAT_1000c28c != (undefined4 *)0x0) {
-    DAT_1000c28c = (undefined4 *)*DAT_1000c28c;
-  }
-  recovered_10005b90(in_stack_00000004);
-  if (DAT_1000c28c != (undefined4 *)0x0) {
-    puVar1 = (undefined4 *)extraout_ECX[3];
+  iVar4 = DAT_1000d2b4;
+  if (DAT_1000d2b4 != param_1 && DAT_1000d2b4 != 0) {
     do {
-      puVar2 = DAT_1000c28c;
-      if (DAT_1000c28c == puVar1) {
-        DAT_1000c28c[2] = extraout_ECX;
-        puVar2[3] = extraout_ECX[5];
-        uVar3 = extraout_ECX[4];
-LAB_10005c0b:
+      if (*(int *)(iVar4 + 0x1c) == param_1) goto LAB_100071e2;
+      iVar4 = *(int *)(iVar4 + 0xc);
+    } while ((iVar4 != 0) && (iVar4 != param_1));
+  }
+  if (iVar4 == 0) {
+                    /* WARNING: Subroutine does not return */
+    recovered_10006a10();
+  }
+LAB_100071e2:
+  if (DAT_1000d2ac != (undefined4 *)0x0) {
+    DAT_1000d2ac = (undefined4 *)*DAT_1000d2ac;
+  }
+  recovered_10007200();
+  if (DAT_1000d2ac != (undefined4 *)0x0) {
+    puVar1 = *(undefined4 **)(extraout_ECX + 0x10);
+    do {
+      puVar2 = DAT_1000d2ac;
+      if (DAT_1000d2ac == puVar1) {
+        DAT_1000d2ac[2] = extraout_ECX;
+        puVar2[3] = *(undefined4 *)(extraout_ECX + 0x18);
+        uVar3 = *(undefined4 *)(extraout_ECX + 0x14);
+LAB_1000729e:
         puVar2[1] = uVar3;
-        recovered_10005570((int)puVar2);
-        recovered_10005b70(iStack_34);
+        recovered_10006970((int)puVar2);
+        recovered_100071a0(iStack_4c);
         return 0;
       }
-      uStack_20 = 0;
-      uStack_24 = 0;
-      uStack_28 = 0;
-      recovered_100063d0((int)DAT_1000c28c,(byte *)*extraout_ECX,(undefined2 *)&uStack_28);
-      if (((char)uStack_28 == '\x01') && (PF_PART1(uStack_28, 1) == '\x01')) {
+      uStack_38 = 0;
+      uStack_3c = 0;
+      uStack_40 = 0;
+      recovered_10007a00((undefined2 *)&uStack_40);
+      if (((char)uStack_40 == '\x01') && (PF_PART1(uStack_40, 1) == '\x01')) {
         puVar2[2] = extraout_ECX;
         puVar2[3] = 0;
-        uVar3 = uStack_24;
-        goto LAB_10005c0b;
+        uVar3 = uStack_3c;
+        goto LAB_1000729e;
       }
-      DAT_1000c28c = (undefined4 *)*puVar2;
-    } while (DAT_1000c28c != (undefined4 *)0x0);
+      DAT_1000d2ac = (undefined4 *)*puVar2;
+    } while (DAT_1000d2ac != (undefined4 *)0x0);
   }
                     /* WARNING: Subroutine does not return */
-  recovered_100055e0();
+  recovered_10006a10();
 }
 
-#undef DAT_1000c28c
-#undef iStack_34
-#undef uStack_28
-#undef uStack_24
-#undef uStack_20
+#undef DAT_1000d2ac
+#undef DAT_1000d2b4
+#undef iStack_4c
+#undef uStack_40
+#undef uStack_3c
+#undef uStack_38
 
-#undef DAT_1000c28c
-#define DAT_1000c28c (*(int * *)(((uintptr_t)pf_module_state + 0x1dd0U)))
-#define local_1c (*(undefined4 *)(frame + 36))
-#define iStack_28 (*(int *)(frame + 24))
-#define local_18 (*(int *)(frame + 40))
-#define local_14 (*(undefined4 *)(frame + 44))
+#undef DAT_1000d2ac
+#define DAT_1000d2ac (*(int * *)(((uintptr_t)pf_module_state + 0x7cfU)))
+#define local_20 (*(undefined4 *)(pf_stack_frame + 32))
+#define local_1c (*(int *)(pf_stack_frame + 36))
+#define local_18 (*(undefined4 *)(pf_stack_frame + 40))
+#define iStack_2c (*(int *)(pf_stack_frame + 20))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10005b90
+ * Address: 0x10007200
  */
 
-undefined4 recovered_10005b90(int in_ECX)
+undefined4 recovered_10007200(void)
 
 {
-  unsigned char frame[96] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[96] __attribute__((aligned(16))) = {0};
 
   int *piVar1;
   int *piVar2;
   int iVar3;
+  int in_ECX;
 
-  if (DAT_1000c28c != (int *)0x0) {
-    piVar1 = *(int **)(in_ECX + 0xc);
+  if (DAT_1000d2ac != (int *)0x0) {
+    piVar1 = *(int **)(in_ECX + 0x10);
     do {
-      piVar2 = DAT_1000c28c;
-      if (DAT_1000c28c == piVar1) {
-        DAT_1000c28c[2] = in_ECX;
-        piVar2[3] = *(int *)(in_ECX + 0x14);
-        iVar3 = *(int *)(in_ECX + 0x10);
-LAB_10005c0b:
+      piVar2 = DAT_1000d2ac;
+      if (DAT_1000d2ac == piVar1) {
+        DAT_1000d2ac[2] = in_ECX;
+        piVar2[3] = *(int *)(in_ECX + 0x18);
+        iVar3 = *(int *)(in_ECX + 0x14);
+LAB_1000729e:
         piVar2[1] = iVar3;
-        recovered_10005570((int)piVar2);
-        recovered_10005b70(iStack_28);
+        recovered_10006970((int)piVar2);
+        recovered_100071a0(iStack_2c);
         return 0;
       }
-      local_14 = 0;
       local_18 = 0;
       local_1c = 0;
-      recovered_100063d0((int)DAT_1000c28c,*(byte **)in_ECX,(undefined2 *)&local_1c);
-      if (((char)local_1c == '\x01') && (PF_PART1(local_1c, 1) == '\x01')) {
+      local_20 = 0;
+      recovered_10007a00((undefined2 *)&local_20);
+      if (((char)local_20 == '\x01') && (PF_PART1(local_20, 1) == '\x01')) {
         piVar2[2] = in_ECX;
         piVar2[3] = 0;
-        iVar3 = local_18;
-        goto LAB_10005c0b;
+        iVar3 = local_1c;
+        goto LAB_1000729e;
       }
-      DAT_1000c28c = (int *)*piVar2;
-    } while (DAT_1000c28c != (int *)0x0);
+      DAT_1000d2ac = (int *)*piVar2;
+    } while (DAT_1000d2ac != (int *)0x0);
   }
                     /* WARNING: Subroutine does not return */
-  recovered_100055e0();
+  recovered_10006a10();
 }
 
-#undef DAT_1000c28c
+#undef DAT_1000d2ac
+#undef local_20
 #undef local_1c
-#undef iStack_28
 #undef local_18
-#undef local_14
+#undef iStack_2c
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10005c20
+ * Address: 0x100072b0
  */
 
-undefined4 recovered_10005c20(int param_1)
+undefined4 recovered_100072b0(int param_1)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
-  recovered_10005b70(param_1);
+  recovered_100071a0(param_1);
   return 0;
 }
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10005c40
+ * Address: 0x100072d0
  */
 
-undefined4 recovered_10005c40(void)
+undefined4 recovered_100072d0(void)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   return 0;
 }
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10005c50
+ * Address: 0x100072e0
  */
 
-void recovered_10005c50(void)
+void recovered_100072e0(void)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
                     /* WARNING: Subroutine does not return */
-  recovered_100055e0();
+  recovered_10006a10();
 }
 
 
-#undef DAT_1000c05c
-#define DAT_1000c05c (*(uint8_t *)(((uintptr_t)pf_module_state + 0x1ba0U)))
-#define local_14 (*(int *)(frame + 28))
+#undef DAT_1000d078
+#define DAT_1000d078 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x59bU)))
+#define local_1c (*(int *)(pf_stack_frame + 20))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10005c60
+ * Address: 0x100072f0
  */
 
-int recovered_10005c60(int *param_1,undefined4 param_2,undefined4 *param_3)
+int recovered_100072f0(int *param_1,undefined4 param_2,undefined4 *param_3)
 
 {
-  unsigned char frame[80] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[80] __attribute__((aligned(16))) = {0};
 
   char cVar1;
   char cVar2;
@@ -6594,7 +7615,7 @@ int recovered_10005c60(int *param_1,undefined4 param_2,undefined4 *param_3)
   undefined4 *puVar6;
   bool bVar7;
 
-  local_14 = 0;
+  local_1c = 0;
   if (param_3 != (undefined4 *)0x0 && param_1 != (int *)0x0) {
     puVar6 = *(undefined4 **)(*param_1 + -4);
     bVar7 = puVar6 != (undefined4 *)0x0;
@@ -6603,7 +7624,7 @@ int recovered_10005c60(int *param_1,undefined4 param_2,undefined4 *param_3)
       do {
         iVar4 = puVar6[1];
         if ((iVar3 == 0) || (iVar4 == 0)) {
-          if (iVar4 == iVar3) goto LAB_10005d10;
+          if (iVar4 == iVar3) goto LAB_100073b0;
         }
         else {
           iVar5 = 0;
@@ -6611,13 +7632,13 @@ int recovered_10005c60(int *param_1,undefined4 param_2,undefined4 *param_3)
             cVar1 = *(char *)(iVar4 + iVar5);
             cVar2 = *(char *)(iVar3 + iVar5);
             if ((cVar1 == '\0') || (cVar2 == '\0')) {
-              if (cVar1 == cVar2) goto LAB_10005d10;
+              if (cVar1 == cVar2) goto LAB_100073b0;
               break;
             }
             iVar5 = iVar5 + 1;
           } while (cVar1 == cVar2);
         }
-        if ((undefined *)*puVar6 != &DAT_1000c05c) {
+        if ((undefined *)*puVar6 != &DAT_1000d078) {
           return 0;
         }
         puVar6 = (undefined4 *)puVar6[2];
@@ -6625,64 +7646,64 @@ int recovered_10005c60(int *param_1,undefined4 param_2,undefined4 *param_3)
       } while ((puVar6 != param_3) && (puVar6 != (undefined4 *)0x0));
     }
     if (bVar7) {
-LAB_10005d10:
-      local_14 = (int)param_1 + *(int *)(*param_1 + -8);
+LAB_100073b0:
+      local_1c = (int)param_1 + *(int *)(*param_1 + -8);
     }
   }
-  return local_14;
+  return local_1c;
 }
 
-#undef DAT_1000c05c
-#undef local_14
+#undef DAT_1000d078
+#undef local_1c
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10005d30
+ * Address: 0x100073d0
  */
 
-void recovered_10005d30(void)
+void recovered_100073d0(void)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
-  recovered_100014c0();
+  recovered_100020f0();
   return;
 }
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10005d40
+ * Address: 0x100073f0
  */
 
-undefined4 recovered_10005d40(void)
+undefined4 recovered_100073f0(void)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   return 0;
 }
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10005d50
+ * Address: 0x10007400
  */
 
-bool recovered_10005d50(int param_1)
+bool recovered_10007400(int param_1)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   return param_1 - 0x30U < 10;
 }
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10005d70
+ * Address: 0x10007420
  */
 
-bool recovered_10005d70(int param_1)
+bool recovered_10007420(int param_1)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   bool bVar1;
 
@@ -6694,52 +7715,52 @@ bool recovered_10005d70(int param_1)
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10005da0
+ * Address: 0x10007460
  */
 
-bool recovered_10005da0(uint param_1)
+bool recovered_10007460(uint param_1)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   return (param_1 & 0xffffffdf) - 0x41 < 6 || param_1 - 0x30 < 10;
 }
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10005dd0
+ * Address: 0x10007490
  */
 
-bool recovered_10005dd0(undefined4 param_1,uint param_2)
+bool recovered_10007490(undefined4 param_1,uint param_2)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
-  return (~param_2 & 0x7ff00000) != 0;
+  return (param_2 & 0x7fffffff) < 0x7ff00000;
 }
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10005df0
+ * Address: 0x100074b0
  */
 
-bool recovered_10005df0(uint param_1)
+bool recovered_100074b0(uint param_1)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
-  return (~param_1 & 0x7f800000) != 0;
+  return (param_1 & 0x7fffffff) < 0x7f800000;
 }
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10005e10
+ * Address: 0x100074d0
  */
 
-byte recovered_10005e10(undefined4 param_1,undefined4 param_2,ushort param_3)
+byte recovered_100074d0(undefined4 param_1,undefined4 param_2,ushort param_3)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   return (param_3 & 0x7fff) == 0 |
          (byte)((uint)param_2 >> 0x1f) & (ushort)((param_3 & 0x7fff) - 1) < 0x7ffe;
@@ -6747,74 +7768,287 @@ byte recovered_10005e10(undefined4 param_1,undefined4 param_2,ushort param_3)
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10005e50
+ * Address: 0x10007510
  */
 
-bool recovered_10005e50(undefined4 param_1,uint param_2)
+bool recovered_10007510(undefined4 param_1,uint param_2)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
-  return (~param_2 & 0x7ff00000) != 0;
+  return (param_2 & 0x7fffffff) < 0x7ff00000;
 }
 
 
-/* r232 exponential series and time arithmetic; Pooka's Free Software License. */
-#pragma STDC FP_CONTRACT OFF
-double recovered_10005e70(double value) {
- if(value!=value)return value;
- if(value>709.782712893384)return pf_bits_double(0x7ff0000000000000ULL);
- if(value< -745.1332191019411)return 0.0;
- unsigned halves=0;
- while(value>0.5){value*=0.5;++halves;}
- while(value< -0.5){value*=0.5;++halves;}
- double sum=1.0,term=1.0;
- for(int n=1;n<=32;++n){term=(value/(double)n)*term;sum=sum+term;}
- while(halves--){sum=sum*sum;}
- return sum;
-}
-
-
-/* Native exponential ABI; Pooka's Free Software License. */
-float recovered_10005fa0(float value){return (float)recovered_10005e70((double)value);}
-
-
-/* Native exponential ABI; Pooka's Free Software License. */
-long double recovered_100060e0(long double value){return (long double)recovered_10005e70((double)value);}
-
-
-/* Native time difference; Pooka's Free Software License. */
-double recovered_10006210(long end,long start){return (double)end-(double)start;}
-
-
-#undef DAT_1000a4c0
-#define DAT_1000a4c0 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x4U)))
-#undef DAT_1000a500
-#define DAT_1000a500 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x44U)))
-#undef _DAT_1000a4c0
-#define _DAT_1000a4c0 (*(float *)(((uintptr_t)pf_module_state + 0x4U)))
-#undef _DAT_1000a500
-#define _DAT_1000a500 (*(float *)(((uintptr_t)pf_module_state + 0x44U)))
+#undef DAT_1000cae0
+#define DAT_1000cae0 (*(float *)(((uintptr_t)pf_module_state + 0x3U)))
+#undef DAT_1000cb20
+#define DAT_1000cb20 (*(float *)(((uintptr_t)pf_module_state + 0x43U)))
+#undef DAT_1000cb70
+#define DAT_1000cb70 (*(float *)(((uintptr_t)pf_module_state + 0x93U)))
+#undef DAT_1000cb78
+#define DAT_1000cb78 (*(double *)(((uintptr_t)pf_module_state + 0x9bU)))
+#undef DAT_1000cb80
+#define DAT_1000cb80 (*(double *)(((uintptr_t)pf_module_state + 0xa3U)))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10006230
+ * Address: 0x10007530
  */
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-longdouble recovered_10006230(double param_1)
+double recovered_10007530(double value)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
+
+  double dVar1;
+  double dVar2;
+  double dVar3;
+  int iVar4;
+  int iVar5;
+
+  if (!NAN(value)) {
+    if (DAT_1000cb78 < value) {
+      return (double)DAT_1000cb70;
+    }
+    if (value < DAT_1000cb80) {
+      return 0.0;
+    }
+    iVar4 = 0;
+    dVar1 = (double)DAT_1000cae0;
+    if (dVar1 < value) {
+      iVar4 = 0;
+      do {
+        value = value * dVar1;
+        iVar4 = iVar4 + 1;
+      } while (dVar1 < value);
+    }
+    if ((double)DAT_1000cb20 <= value) {
+      dVar1 = value;
+    }
+    else {
+      do {
+        value = value * (double)DAT_1000cae0;
+        iVar4 = iVar4 + 1;
+        dVar1 = value;
+      } while (value < (double)DAT_1000cb20);
+    }
+    iVar5 = 0x20;
+    dVar2 = 1.0;
+    dVar3 = 1.0;
+    value = 1.0;
+    do {
+      dVar2 = (dVar1 / dVar3) * dVar2;
+      value = value + dVar2;
+      dVar3 = dVar3 + 1.0;
+      iVar5 = iVar5 + -1;
+    } while (iVar5 != 0);
+    if (iVar4 != 0) {
+      do {
+        value = value * value;
+        iVar4 = iVar4 + -1;
+      } while (iVar4 != 0);
+      return value;
+    }
+  }
+  return value;
+}
+
+#undef DAT_1000cae0
+#undef DAT_1000cb20
+#undef DAT_1000cb70
+#undef DAT_1000cb78
+#undef DAT_1000cb80
+
+#undef DAT_1000cae0
+#define DAT_1000cae0 (*(float *)(((uintptr_t)pf_module_state + 0x3U)))
+#undef DAT_1000cb20
+#define DAT_1000cb20 (*(float *)(((uintptr_t)pf_module_state + 0x43U)))
+#undef DAT_1000cb70
+#define DAT_1000cb70 (*(float *)(((uintptr_t)pf_module_state + 0x93U)))
+#undef DAT_1000cb78
+#define DAT_1000cb78 (*(double *)(((uintptr_t)pf_module_state + 0x9bU)))
+#undef DAT_1000cb80
+#define DAT_1000cb80 (*(double *)(((uintptr_t)pf_module_state + 0xa3U)))
+/* Recovered working notes; Pooka's Free Software License.
+ * Address: 0x10007620
+ */
+
+float recovered_10007620(float value)
+
+{
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
+
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  int iVar4;
+  int iVar5;
+
+  if (!NAN(value)) {
+    if ((float)DAT_1000cb78 < value) {
+      return DAT_1000cb70;
+    }
+    if (value < (float)DAT_1000cb80) {
+      return 0.0;
+    }
+    iVar4 = 0;
+    if (DAT_1000cae0 < value) {
+      iVar4 = 0;
+      do {
+        value = value * DAT_1000cae0;
+        iVar4 = iVar4 + 1;
+      } while (DAT_1000cae0 < value);
+    }
+    if (DAT_1000cb20 <= value) {
+      fVar1 = value;
+    }
+    else {
+      do {
+        value = value * DAT_1000cae0;
+        iVar4 = iVar4 + 1;
+        fVar1 = value;
+      } while (value < DAT_1000cb20);
+    }
+    iVar5 = 0x20;
+    fVar2 = 1.0;
+    fVar3 = 1.0;
+    value = 1.0;
+    do {
+      fVar2 = (fVar1 / fVar3) * fVar2;
+      value = value + fVar2;
+      fVar3 = fVar3 + 1.0;
+      iVar5 = iVar5 + -1;
+    } while (iVar5 != 0);
+    if (iVar4 != 0) {
+      do {
+        value = value * value;
+        iVar4 = iVar4 + -1;
+      } while (iVar4 != 0);
+      return value;
+    }
+  }
+  return value;
+}
+
+#undef DAT_1000cae0
+#undef DAT_1000cb20
+#undef DAT_1000cb70
+#undef DAT_1000cb78
+#undef DAT_1000cb80
+
+#undef DAT_1000cae0
+#define DAT_1000cae0 (*(float *)(((uintptr_t)pf_module_state + 0x3U)))
+#undef DAT_1000cb20
+#define DAT_1000cb20 (*(float *)(((uintptr_t)pf_module_state + 0x43U)))
+#undef DAT_1000cb70
+#define DAT_1000cb70 (*(float *)(((uintptr_t)pf_module_state + 0x93U)))
+#undef DAT_1000cb78
+#define DAT_1000cb78 (*(double *)(((uintptr_t)pf_module_state + 0x9bU)))
+#undef DAT_1000cb80
+#define DAT_1000cb80 (*(double *)(((uintptr_t)pf_module_state + 0xa3U)))
+/* Recovered working notes; Pooka's Free Software License.
+ * Address: 0x10007720
+ */
+
+float10 recovered_10007720(float10 value)
+
+{
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
+
+  longdouble lVar1;
+  int iVar2;
+  int iVar3;
+  longdouble lVar4;
+  longdouble lVar5;
+  longdouble lVar6;
+  longdouble lVar7;
+
+  lVar4 = (longdouble)(double)(longdouble)value;
+  if (!NAN(lVar4)) {
+    if ((longdouble)DAT_1000cb78 < lVar4) {
+      return (float10)(longdouble)DAT_1000cb70;
+    }
+    if (lVar4 < (longdouble)DAT_1000cb80) {
+      return (float10)(longdouble)0;
+    }
+    iVar2 = 0;
+    lVar5 = (longdouble)DAT_1000cae0;
+    if (lVar5 < lVar4) {
+      iVar2 = 0;
+      do {
+        lVar4 = lVar4 * lVar5;
+        iVar2 = iVar2 + 1;
+      } while (lVar5 < lVar4);
+    }
+    lVar5 = lVar4;
+    if (lVar4 < (longdouble)DAT_1000cb20) {
+      do {
+        lVar5 = lVar5 * (longdouble)DAT_1000cae0;
+        iVar2 = iVar2 + 1;
+      } while (lVar5 < (longdouble)DAT_1000cb20);
+    }
+    lVar1 = (longdouble)1;
+    iVar3 = 0x20;
+    lVar7 = lVar1;
+    lVar4 = lVar1;
+    lVar6 = lVar1;
+    do {
+      lVar7 = (lVar5 / lVar6) * lVar7;
+      lVar4 = lVar4 + lVar7;
+      lVar6 = lVar6 + lVar1;
+      iVar3 = iVar3 + -1;
+    } while (iVar3 != 0);
+    if (iVar2 != 0) {
+      do {
+        lVar4 = lVar4 * lVar4;
+        iVar2 = iVar2 + -1;
+      } while (iVar2 != 0);
+      return (float10)lVar4;
+    }
+  }
+  return (float10)lVar4;
+}
+
+#undef DAT_1000cae0
+#undef DAT_1000cb20
+#undef DAT_1000cb70
+#undef DAT_1000cb78
+#undef DAT_1000cb80
+
+/* Recovered working notes; Pooka's Free Software License.
+ * Address: 0x10007810
+ */
+
+double recovered_10007810(long end,long start)
+
+{
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
+
+  return (double)end - (double)start;
+}
+
+
+#undef DAT_1000cae0
+#define DAT_1000cae0 (*(float *)(((uintptr_t)pf_module_state + 0x3U)))
+#undef DAT_1000cb20
+#define DAT_1000cb20 (*(float *)(((uintptr_t)pf_module_state + 0x43U)))
+/* Recovered working notes; Pooka's Free Software License.
+ * Address: 0x10007840
+ */
+
+longdouble recovered_10007840(double param_1)
+
+{
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   longdouble lVar1;
   longdouble lVar2;
 
-  lVar1 = recovered_100022c0(param_1);
-  if ((longdouble)_DAT_1000a4c0 <= (longdouble)param_1 - lVar1) {
+  lVar1 = recovered_10003020(param_1);
+  if ((longdouble)DAT_1000cae0 <= (longdouble)param_1 - lVar1) {
     lVar2 = (longdouble)1;
   }
   else {
-    if ((longdouble)_DAT_1000a500 < (longdouble)param_1 - lVar1) {
+    if ((longdouble)DAT_1000cb20 < (longdouble)param_1 - lVar1) {
       return lVar1;
     }
     lVar2 = -(longdouble)1;
@@ -6822,20 +8056,18 @@ longdouble recovered_10006230(double param_1)
   return lVar2 + lVar1;
 }
 
-#undef DAT_1000a4c0
-#undef DAT_1000a500
-#undef _DAT_1000a4c0
-#undef _DAT_1000a500
+#undef DAT_1000cae0
+#undef DAT_1000cb20
 
-#define local_14 (*(uint *)(frame + 28))
+#define local_18 (*(uint *)(pf_stack_frame + 24))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10006280
+ * Address: 0x100078a0
  */
 
-ulonglong recovered_10006280(byte *param_1,undefined4 *param_2,uint param_3)
+ulonglong recovered_100078a0(byte *param_1,undefined4 *param_2,uint param_3)
 
 {
-  unsigned char frame[80] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[80] __attribute__((aligned(16))) = {0};
 
   ulonglong uVar1;
   ulonglong uVar2;
@@ -6867,28 +8099,28 @@ ulonglong recovered_10006280(byte *param_1,undefined4 *param_2,uint param_3)
   }
   if (param_3 == 0x10) {
     if ((*pbVar7 == 0x30) && ((pbVar7[1] | 0x20) == 0x78)) {
-      local_14 = 0x10;
+      local_18 = 0x10;
       pbVar7 = pbVar7 + 2;
-      goto LAB_1000632d;
+      goto LAB_10007953;
     }
   }
   else {
     if (param_3 != 0) {
-      local_14 = param_3;
-      goto LAB_1000632d;
+      local_18 = param_3;
+      goto LAB_10007953;
     }
     if (*pbVar7 != 0x30) {
-      local_14 = 10;
-      goto LAB_1000632d;
+      local_18 = 10;
+      goto LAB_10007953;
     }
     if ((pbVar7[1] | 0x20) != 0x78) {
-      local_14 = 8;
-      goto LAB_1000632d;
+      local_18 = 8;
+      goto LAB_10007953;
     }
     pbVar7 = pbVar7 + 2;
   }
-  local_14 = 0x10;
-LAB_1000632d:
+  local_18 = 0x10;
+LAB_10007953:
   iVar4 = 0;
   uVar1 = 0;
   while( true ) {
@@ -6899,22 +8131,23 @@ LAB_1000632d:
       if (uVar5 - 0x61 < 0x1a) {
         uVar3 = uVar5 - 0x57;
       }
-      else if (uVar5 - 0x41 < 0x1a) {
-        uVar3 = uVar5 - 0x37;
-      }
       else {
-        uVar3 = 0xffffffff;
+        uVar3 = uVar5 - 0x37;
+        if (0x19 < uVar5 - 0x41) {
+          uVar3 = 0xffffffff;
+        }
       }
     }
-    if (((int)uVar3 < 0) || ((int)local_14 <= (int)uVar3)) break;
-    uVar1 = (uVar1 & 0xffffffff) * (ulonglong)local_14 + CONCAT44(iVar6 * local_14,uVar3);
+    if (((int)uVar3 < 0) || ((int)local_18 <= (int)uVar3)) break;
+    uVar1 = (uVar1 & 0xffffffff) * (ulonglong)local_18 + CONCAT44(iVar6 * local_18,uVar3);
     iVar4 = iVar4 + 1;
   }
   if (param_2 != (undefined4 *)0x0) {
-    if (iVar4 != 0) {
-      param_1 = pbVar7 + iVar4;
+    pbVar7 = pbVar7 + iVar4;
+    if (iVar4 == 0) {
+      pbVar7 = param_1;
     }
-    *param_2 = param_1;
+    *param_2 = pbVar7;
   }
   uVar2 = CONCAT44(-(uint)((int)uVar1 != 0) - iVar6,-(int)uVar1);
   if (!bVar8) {
@@ -6923,1325 +8156,1293 @@ LAB_1000632d:
   return uVar2;
 }
 
-#undef local_14
+#undef local_18
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x100063c0
+ * Address: 0x100079e0
  */
 
-void recovered_100063c0(byte *in_stack_00000004,undefined4 *in_stack_00000008,uint in_stack_0000000c
-                       )
+ulonglong recovered_100079e0(byte *param_1,undefined4 *param_2,uint param_3)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
-  recovered_10006280(in_stack_00000004,in_stack_00000008,in_stack_0000000c);
-  return;
+  ulonglong uVar1;
+
+  uVar1 = recovered_100078a0(param_1,param_2,param_3);
+  return uVar1;
 }
 
 
-#undef DAT_1000a7c8
-#define DAT_1000a7c8 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x30cU)))
-#undef DAT_1000c05c
-#define DAT_1000c05c (*(uint8_t *)(((uintptr_t)pf_module_state + 0x1ba0U)))
-#define local_4c (*(byte * *)(frame + 20))
-#define local_48 (*(byte * *)(frame + 24))
-#define local_44 (*(uint *)(frame + 28))
-#define local_40 (*(uint *)(frame + 32))
-#define local_3c (*(uint *)(frame + 36))
-#define local_38 (*(uint *)(frame + 40))
-#define local_34 (*(uint *)(frame + 44))
-#define local_30 (*(byte * *)(frame + 48))
-#define local_2c (*(byte * *)(frame + 52))
-#define local_28 (*(byte * *)(frame + 56))
-#define local_24 (*(uint *)(frame + 60))
-#define local_20 (*(uint *)(frame + 64))
-#define local_19 (*(char *)(frame + 71))
-#define local_18 (*(uint *)(frame + 72))
-#define local_11 (*(char *)(frame + 79))
+#undef DAT_1000d078
+#define DAT_1000d078 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x59bU)))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x100063d0
+ * Address: 0x10007a00
  */
 
-undefined4 recovered_100063d0(int in_ECX,byte *in_EDX,undefined2 *param_3)
+undefined4 recovered_10007a00(undefined2 *param_1)
 
 {
-  unsigned char frame[128] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   byte bVar1;
   char cVar2;
-  int iVar3;
-  uint uVar4;
-  uint uVar5;
-  uint uVar6;
-  byte bVar7;
-  int iVar8;
-  byte *pbVar9;
-  byte *pbVar10;
+  char cVar3;
+  char *pcVar4;
+  int iVar5;
+  byte *pbVar6;
+  uint uVar7;
+  uint uVar8;
+  byte bVar9;
+  byte bVar10;
+  int in_ECX;
   int iVar11;
   uint uVar12;
-  uint uVar13;
-  bool bVar14;
-  char cVar15;
+  byte *in_EDX;
+  byte *pbVar13;
+  uint uVar14;
+  uint uVar15;
+  byte *pbVar16;
+  int iVar17;
+  byte *pbVar18;
+  uint uVar19;
+  bool bVar20;
 
-  pbVar9 = *(byte **)(in_ECX + 0x1c);
-  if (pbVar9 != (byte *)0x0) {
-    local_2c = pbVar9 + 1;
-    local_28 = in_EDX;
-    if (*pbVar9 != 0xff) {
-      recovered_10006750((uint)*pbVar9,(int *)&local_2c);
+  pcVar4 = *(char **)(in_ECX + 0x1c);
+  if (pcVar4 != (char *)0x0) {
+    pbVar13 = (byte *)(pcVar4 + 1);
+    if (*pcVar4 != -1) {
+      recovered_10007d90();
     }
-    local_34 = (uint)*local_2c;
-    local_30 = (byte *)0x0;
-    if (local_34 != 0xff) {
-      bVar7 = 0;
-      uVar4 = 0;
-      pbVar9 = local_2c + 1;
+    bVar10 = *pbVar13;
+    pbVar6 = (byte *)0x0;
+    if (bVar10 != 0xff) {
+      bVar9 = 0;
+      uVar7 = 0;
+      pbVar6 = (byte *)(pcVar4 + 2);
       do {
-        local_2c = pbVar9;
-        uVar4 = uVar4 | (*local_2c & 0x7f) << (bVar7 & 0x1f);
-        bVar7 = bVar7 + 7;
-        pbVar9 = local_2c + 1;
-      } while ((char)*local_2c < '\0');
-      local_30 = local_2c + 1 + uVar4;
+        pbVar13 = pbVar6;
+        uVar7 = uVar7 | (*pbVar13 & 0x7f) << (bVar9 & 0x1f);
+        bVar9 = bVar9 + 7;
+        pbVar6 = pbVar13 + 1;
+      } while ((char)*pbVar13 < '\0');
+      pbVar6 = pbVar13 + 1 + uVar7;
     }
-    bVar7 = 0;
-    local_2c = local_2c + 2;
-    uVar4 = 0;
-    pbVar9 = local_2c;
+    bVar9 = 0;
+    pbVar13 = pbVar13 + 2;
+    uVar7 = 0;
     do {
-      bVar1 = *pbVar9;
-      uVar4 = uVar4 | (bVar1 & 0x7f) << (bVar7 & 0x1f);
-      pbVar9 = pbVar9 + 1;
-      bVar7 = bVar7 + 7;
+      bVar1 = *pbVar13;
+      uVar7 = uVar7 | (bVar1 & 0x7f) << (bVar9 & 0x1f);
+      pbVar13 = pbVar13 + 1;
+      bVar9 = bVar9 + 7;
     } while ((char)bVar1 < '\0');
-    if ((0 < *(int *)(in_ECX + 4)) && (0 < (int)uVar4)) {
-      local_48 = pbVar9 + uVar4;
-      iVar8 = 0;
+    if ((0 < *(int *)(in_ECX + 4)) && (0 < (int)uVar7)) {
+      pbVar18 = pbVar13 + uVar7;
+      iVar11 = 0;
       do {
-        bVar7 = 0;
-        uVar4 = 0;
+        bVar9 = 0;
+        uVar7 = 0;
         do {
-          bVar1 = *pbVar9;
-          uVar4 = uVar4 | (bVar1 & 0x7f) << (bVar7 & 0x1f);
-          pbVar9 = pbVar9 + 1;
-          bVar7 = bVar7 + 7;
+          bVar1 = *pbVar13;
+          uVar7 = uVar7 | (bVar1 & 0x7f) << (bVar9 & 0x1f);
+          pbVar13 = pbVar13 + 1;
+          bVar9 = bVar9 + 7;
         } while ((char)bVar1 < '\0');
-        bVar7 = 0;
-        uVar5 = 0;
+        bVar9 = 0;
+        uVar8 = 0;
         do {
-          bVar1 = *pbVar9;
-          uVar5 = uVar5 | (bVar1 & 0x7f) << (bVar7 & 0x1f);
-          pbVar9 = pbVar9 + 1;
-          bVar7 = bVar7 + 7;
+          bVar1 = *pbVar13;
+          uVar8 = uVar8 | (bVar1 & 0x7f) << (bVar9 & 0x1f);
+          pbVar13 = pbVar13 + 1;
+          bVar9 = bVar9 + 7;
         } while ((char)bVar1 < '\0');
-        if (iVar8 == *(int *)(in_ECX + 4) + -1) {
-          *param_3 = 1;
-          *(undefined1 *)(param_3 + 1) = 0;
-          *(uint *)(param_3 + 2) = uVar4;
-          *(undefined4 *)(param_3 + 4) = 0;
-          if (uVar5 == 0) {
-            *(undefined1 *)((int)param_3 + 1) = 1;
+        if (iVar11 == *(int *)(in_ECX + 4) + -1) {
+          *param_1 = 1;
+          *(undefined1 *)(param_1 + 1) = 0;
+          *(uint *)(param_1 + 2) = uVar7;
+          *(undefined4 *)(param_1 + 4) = 0;
+          if (uVar8 == 0) {
+            *(undefined1 *)((int)param_1 + 1) = 1;
             return 0;
           }
-          local_48 = local_48 + (uVar5 - 1);
-          local_38 = local_34 & 0xf;
-          local_11 = local_28 != (byte *)0x0;
-          local_19 = (byte)local_38 < 0xd && local_30 != (byte *)0x0;
-          local_44 = 0;
-          local_3c = 0x1c1dU >> (byte)local_38 ^ 1;
-          goto LAB_10006560;
+          pbVar18 = pbVar18 + (uVar8 - 1);
+          bVar10 = bVar10 & 0xf;
+          uVar7 = 0;
+          goto LAB_10007bb0;
         }
-        iVar8 = iVar8 + 1;
-      } while (pbVar9 < local_48);
+        iVar11 = iVar11 + 1;
+      } while (pbVar13 < pbVar18);
     }
   }
-  *param_3 = 0;
-  *(undefined1 *)(param_3 + 1) = 0;
-  *(undefined4 *)(param_3 + 2) = 0;
-  *(undefined4 *)(param_3 + 4) = 0;
+  *param_1 = 0;
+  *(undefined1 *)(param_1 + 1) = 0;
+  *(undefined4 *)(param_1 + 2) = 0;
+  *(undefined4 *)(param_1 + 4) = 0;
   return 0;
-LAB_10006560:
-  local_20 = 0;
-  uVar4 = 0;
+LAB_10007bb0:
+  uVar14 = 0;
+  uVar8 = 0;
   do {
-    bVar7 = *local_48;
-    local_18 = (uint)bVar7;
-    local_20 = local_20 | (local_18 & 0x7f) << ((byte)uVar4 & 0x1f);
-    local_48 = local_48 + 1;
-    uVar4 = uVar4 + 7;
-  } while ((char)bVar7 < '\0');
-  local_40 = -1 << ((byte)uVar4 & 0x1f);
-  uVar13 = 0;
-  uVar5 = 0;
-  pbVar9 = local_48;
-  do {
-    bVar1 = *pbVar9;
-    uVar13 = uVar13 | (bVar1 & 0x7f) << ((byte)uVar5 & 0x1f);
-    pbVar9 = pbVar9 + 1;
-    uVar5 = uVar5 + 7;
-  } while ((char)bVar1 < '\0');
-  local_24 = 0;
+    bVar9 = *pbVar18;
+    uVar14 = uVar14 | (bVar9 & 0x7f) << ((byte)uVar8 & 0x1f);
+    pbVar18 = pbVar18 + 1;
+    uVar8 = uVar8 + 7;
+  } while ((char)bVar9 < '\0');
+  uVar15 = -1 << ((byte)uVar8 & 0x1f);
+  uVar19 = 0;
   uVar12 = 0;
-  if (0x3f < bVar7) {
-    uVar12 = local_40;
+  pbVar13 = pbVar18;
+  do {
+    bVar1 = *pbVar13;
+    uVar19 = uVar19 | (bVar1 & 0x7f) << ((byte)uVar12 & 0x1f);
+    pbVar13 = pbVar13 + 1;
+    uVar12 = uVar12 + 7;
+  } while ((char)bVar1 < '\0');
+  if (bVar9 < 0x40) {
+    uVar15 = 0;
   }
-  uVar6 = 0;
-  if (uVar4 < 0x20) {
-    uVar6 = uVar12;
+  if (0x1f < uVar8) {
+    uVar15 = 0;
   }
-  uVar4 = 0;
+  uVar8 = -1 << ((byte)uVar12 & 0x1f);
   if (bVar1 < 0x40) {
-    if (0x1f < uVar5) goto LAB_10006608;
-LAB_100066f9:
-    bVar14 = local_20 == 0 && uVar6 == 0;
-    local_24 = uVar4;
-    if (local_20 != 0 || uVar6 != 0) goto LAB_10006610;
-LAB_10006704:
-    *(undefined1 *)((int)param_3 + 1) = 1;
+    uVar8 = 0;
   }
-  else {
-    uVar4 = -1 << ((byte)uVar5 & 0x1f);
-    if (uVar5 < 0x20) goto LAB_100066f9;
-LAB_10006608:
-    bVar14 = local_20 == 0 && uVar6 == 0;
-    if (local_20 == 0 && uVar6 == 0) goto LAB_10006704;
-LAB_10006610:
-    local_20 = local_20 | uVar6;
-    if (!bVar14 && -1 < (int)local_20) {
-      if ((local_19 == '\0') || ((local_3c & 1) != 0)) {
-LAB_1000672f:
-        *(undefined1 *)(param_3 + 1) = 1;
-        *(uint *)(param_3 + 4) = local_20;
-        return CONCAT31((int3)((uint)param_3 >> 8),1);
-      }
-      local_4c = local_30 + *(int *)(&DAT_1000a7c8 + local_38 * 4) * local_20;
-      pbVar9 = recovered_10006750(local_34,(int *)&local_4c);
-      if (pbVar9 == (byte *)0x0) goto LAB_1000672f;
-      cVar15 = local_11;
-      if ((local_28 != (byte *)0x0) && (pbVar9 != local_28)) {
-        iVar8 = *(int *)(pbVar9 + 4);
-        pbVar10 = local_28;
-        do {
-          iVar3 = *(int *)(pbVar10 + 4);
-          if ((iVar8 == 0) || (iVar3 == 0)) {
-            if (iVar3 == iVar8) goto LAB_1000672f;
-          }
-          else {
-            iVar11 = 0;
-            do {
-              cVar15 = *(char *)(iVar3 + iVar11);
-              cVar2 = *(char *)(iVar8 + iVar11);
-              if ((cVar15 == '\0') || (cVar2 == '\0')) {
-                if (cVar15 == cVar2) goto LAB_1000672f;
-                break;
-              }
-              iVar11 = iVar11 + 1;
-            } while (cVar15 == cVar2);
-          }
-          if (*(undefined **)pbVar10 != &DAT_1000c05c) goto LAB_1000670b;
-          pbVar10 = *(byte **)(pbVar10 + 8);
-          cVar15 = pbVar10 != (byte *)0x0;
-        } while ((pbVar10 != pbVar9) && (pbVar10 != (byte *)0x0));
-      }
-      if (cVar15 != '\0') goto LAB_1000672f;
+  if (0x1f < uVar12) {
+    uVar8 = 0;
+  }
+  uVar14 = uVar14 | uVar15;
+  if (uVar14 == 0) {
+    *(undefined1 *)((int)param_1 + 1) = 1;
+  }
+  else if (0 < (int)uVar14) {
+    if (((0xc < bVar10 || pbVar6 == (byte *)0x0) || (((0x1c1dU >> bVar10 ^ 1) & 1) != 0)) ||
+       (pbVar13 = recovered_10007d90(), pbVar13 == (byte *)0x0)) {
+LAB_10007d6e:
+      *(undefined1 *)(param_1 + 1) = 1;
+      *(uint *)(param_1 + 4) = uVar14;
+      return CONCAT31((int3)((uint)param_1 >> 8),1);
     }
+    bVar20 = in_EDX != (byte *)0x0;
+    if ((in_EDX != (byte *)0x0) && (pbVar13 != in_EDX)) {
+      iVar11 = *(int *)(pbVar13 + 4);
+      pbVar16 = in_EDX;
+      do {
+        iVar5 = *(int *)(pbVar16 + 4);
+        if ((iVar11 == 0) || (iVar5 == 0)) {
+          if (iVar5 == iVar11) goto LAB_10007d6e;
+        }
+        else {
+          iVar17 = 0;
+          do {
+            cVar2 = *(char *)(iVar5 + iVar17);
+            cVar3 = *(char *)(iVar11 + iVar17);
+            if ((cVar2 == '\0') || (cVar3 == '\0')) {
+              if (cVar2 == cVar3) goto LAB_10007d6e;
+              break;
+            }
+            iVar17 = iVar17 + 1;
+          } while (cVar2 == cVar3);
+        }
+        if (*(undefined **)pbVar16 != &DAT_1000d078) goto LAB_10007d47;
+        pbVar16 = *(byte **)(pbVar16 + 8);
+        bVar20 = pbVar16 != (byte *)0x0;
+      } while ((pbVar16 != pbVar13) && (pbVar16 != (byte *)0x0));
+    }
+    if (bVar20) goto LAB_10007d6e;
   }
-LAB_1000670b:
-  if ((uVar13 | local_24) == 0) {
+LAB_10007d47:
+  if ((uVar19 | uVar8) == 0) {
     return 0;
   }
-  local_48 = local_48 + (uVar13 | local_24);
-  bVar14 = 0x3e < local_44;
-  local_44 = local_44 + 1;
-  if (bVar14) {
+  pbVar18 = pbVar18 + (uVar19 | uVar8);
+  bVar20 = 0x3e < uVar7;
+  uVar7 = uVar7 + 1;
+  if (bVar20) {
     return 0;
   }
-  goto LAB_10006560;
+  goto LAB_10007bb0;
 }
 
-#undef DAT_1000a7c8
-#undef DAT_1000c05c
-#undef local_4c
-#undef local_48
-#undef local_44
-#undef local_40
-#undef local_3c
-#undef local_38
-#undef local_34
-#undef local_30
-#undef local_2c
-#undef local_28
-#undef local_24
-#undef local_20
-#undef local_19
-#undef local_18
-#undef local_11
+#undef DAT_1000d078
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10006750
+ * Address: 0x10007d90
  */
 
-byte * recovered_10006750(uint in_ECX,int *in_EDX)
+byte * recovered_10007d90(void)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   ushort *puVar1;
   ushort uVar2;
   byte *pbVar3;
-  byte bVar4;
-  uint uVar5;
-  ushort *puVar6;
-  uint uVar7;
-  uint uVar8;
-  byte *unaff_EDI;
+  uint uVar4;
+  byte bVar5;
+  uint in_ECX;
+  uint uVar6;
+  ushort *puVar7;
+  int *in_EDX;
+  byte *pbVar8;
   uint uVar9;
 
   pbVar3 = (byte *)0x0;
   if (in_ECX == 0xff) {
     return (byte *)0x0;
   }
-  if (0xc < (in_ECX & 0xf)) {
+  pbVar8 = (byte *)(in_ECX & 0xf);
+  if ((byte *)0xc < pbVar8) {
     return (byte *)0x0;
   }
   puVar1 = (ushort *)*in_EDX;
-  switch((uintptr_t)(in_ECX & 0xf)) {
-  case 0:
-  case 3:
+  switch((uintptr_t)(pbVar8)) {
+  case 0x0:
+  case 0x3:
   case 0xb:
-    unaff_EDI = *(byte **)puVar1;
-    puVar6 = puVar1 + 2;
-    goto LAB_10006825;
-  case 1:
-    bVar4 = 0;
-    unaff_EDI = (byte *)0x0;
-    puVar6 = puVar1;
+    pbVar8 = *(byte **)puVar1;
+    puVar7 = puVar1 + 2;
+    goto LAB_10007e75;
+  case 0x1:
+    bVar5 = 0;
+    pbVar8 = (byte *)0x0;
+    puVar7 = puVar1;
     do {
-      *in_EDX = (int)puVar6 + 1;
-      uVar2 = *puVar6;
-      unaff_EDI = (byte *)((uint)unaff_EDI | ((byte)uVar2 & 0x7f) << (bVar4 & 0x1f));
-      bVar4 = bVar4 + 7;
-      puVar6 = (ushort *)((int)puVar6 + 1);
+      *in_EDX = (int)puVar7 + 1;
+      uVar2 = *puVar7;
+      pbVar8 = (byte *)((uint)pbVar8 | ((byte)uVar2 & 0x7f) << (bVar5 & 0x1f));
+      bVar5 = bVar5 + 7;
+      puVar7 = (ushort *)((int)puVar7 + 1);
     } while ((char)(byte)uVar2 < '\0');
     break;
-  case 2:
-    unaff_EDI = (byte *)(uint)*puVar1;
-    puVar6 = puVar1 + 1;
-    goto LAB_10006825;
-  case 4:
+  case 0x2:
+    pbVar8 = (byte *)(uint)*puVar1;
+    puVar7 = puVar1 + 1;
+    goto LAB_10007e75;
+  case 0x4:
   case 0xc:
     *in_EDX = (int)(puVar1 + 4);
     break;
   default:
-    goto switchD_1000677d_caseD_5;
-  case 9:
+    goto switchD_10007dcf_caseD_5;
+  case 0x9:
     uVar9 = 0;
-    uVar5 = 0;
-    puVar6 = puVar1;
+    uVar6 = 0;
+    puVar7 = puVar1;
     do {
-      *in_EDX = (int)puVar6 + 1;
-      bVar4 = (byte)*puVar6;
-      uVar9 = uVar9 | (bVar4 & 0x7f) << ((byte)uVar5 & 0x1f);
-      uVar5 = uVar5 + 7;
-      puVar6 = (ushort *)((int)puVar6 + 1);
-    } while ((char)bVar4 < '\0');
-    uVar8 = 0;
-    if (0x3f < bVar4) {
-      uVar8 = -1 << ((byte)uVar5 & 0x1f);
+      *in_EDX = (int)puVar7 + 1;
+      bVar5 = (byte)*puVar7;
+      uVar9 = uVar9 | (bVar5 & 0x7f) << ((byte)uVar6 & 0x1f);
+      uVar6 = uVar6 + 7;
+      puVar7 = (ushort *)((int)puVar7 + 1);
+    } while ((char)bVar5 < '\0');
+    uVar4 = -1 << ((byte)uVar6 & 0x1f);
+    if (bVar5 < 0x40) {
+      uVar4 = 0;
     }
-    uVar7 = 0;
-    if (uVar5 < 0x20) {
-      uVar7 = uVar8;
+    if (0x1f < uVar6) {
+      uVar4 = 0;
     }
-    unaff_EDI = (byte *)(uVar9 | uVar7);
+    pbVar8 = (byte *)(uVar9 | uVar4);
     break;
-  case 10:
-    unaff_EDI = (byte *)((uint)(-1 < (char)*(byte *)((int)puVar1 + 1)) * 0x10000 + -0x10000 +
-                        (uint)*puVar1);
-    puVar6 = puVar1 + 1;
-LAB_10006825:
-    *in_EDX = (int)puVar6;
+  case 0xa:
+    pbVar8 = (byte *)((uint)(-1 < (char)*(byte *)((int)puVar1 + 1)) * 0x10000 + -0x10000 +
+                     (uint)*puVar1);
+    puVar7 = puVar1 + 1;
+LAB_10007e75:
+    *in_EDX = (int)puVar7;
   }
-  pbVar3 = unaff_EDI;
+  pbVar3 = pbVar8;
   if ((in_ECX & 0x70) != 0) {
     if ((in_ECX & 0x70) != 0x10) {
       return (byte *)0x0;
     }
-    pbVar3 = unaff_EDI + (int)puVar1;
+    pbVar3 = pbVar8 + (int)puVar1;
   }
   if (((char)in_ECX < '\0') && (pbVar3 != (byte *)0x0)) {
     pbVar3 = *(byte **)pbVar3;
   }
-switchD_1000677d_caseD_5:
+switchD_10007dcf_caseD_5:
   return pbVar3;
 }
 
 
-#undef DAT_1000acb8
-#define DAT_1000acb8 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x7fcU)))
+#undef DAT_1000ccb9
+#define DAT_1000ccb9 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x1dcU)))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10006860
+ * Address: 0x10007ee0
  */
 
-undefined * recovered_10006860(void)
+undefined * recovered_10007ee0(void)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
-  return &DAT_1000acb8;
+  return &DAT_1000ccb9;
 }
 
-#undef DAT_1000acb8
+#undef DAT_1000ccb9
 
-#undef PTR_str_1000ade9_1000b000
-#define PTR_str_1000ade9_1000b000 (*(char * *)(((uintptr_t)pf_module_state + 0xb44U)))
-#undef str_1000acbc
-#define str_1000acbc (*(char (*)[1])(((uintptr_t)pf_module_state + 0x800U)))
-#undef str_1000accc
-#define str_1000accc (*(char (*)[1])(((uintptr_t)pf_module_state + 0x810U)))
-#undef str_1000aced
-#define str_1000aced (*(char (*)[1])(((uintptr_t)pf_module_state + 0x831U)))
-#undef str_1000ada4
-#define str_1000ada4 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x8e8U)))
-#undef str_1000adad
-#define str_1000adad (*(char (*)[1])(((uintptr_t)pf_module_state + 0x8f1U)))
-#undef str_1000adc2
-#define str_1000adc2 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x906U)))
-#undef str_1000add0
-#define str_1000add0 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x914U)))
-#undef str_1000ade0
-#define str_1000ade0 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x924U)))
-#define local_34 (*(byte * *)(frame + 4220))
-#define local_30 (*(byte * *)(frame + 4224))
-#define local_2c (*(uint *)(frame + 4228))
-#define local_28 (*(byte * *)(frame + 4232))
-#define local_24 (*(byte * *)(frame + 4236))
-#define local_20 (*(byte * *)(frame + 4240))
-#define local_19 (*(byte *)(frame + 4247))
-#define local_18 (*(byte * *)(frame + 4248))
-#define local_14 (*(byte * *)(frame + 4252))
-#define local_1094 (*(char (*)[4096])(frame + 28))
-#define local_94 (*(byte (*)[96])(frame + 4124))
+#undef PTR_str_1000cdea_1000d004
+#define PTR_str_1000cdea_1000d004 (*(char * *)(((uintptr_t)pf_module_state + 0x527U)))
+#undef str_1000ccbd
+#define str_1000ccbd (*(char (*)[1])(((uintptr_t)pf_module_state + 0x1e0U)))
+#undef str_1000cccd
+#define str_1000cccd (*(char (*)[1])(((uintptr_t)pf_module_state + 0x1f0U)))
+#undef str_1000ccee
+#define str_1000ccee (*(char (*)[1])(((uintptr_t)pf_module_state + 0x211U)))
+#undef str_1000cda5
+#define str_1000cda5 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x2c8U)))
+#undef str_1000cdae
+#define str_1000cdae (*(char (*)[1])(((uintptr_t)pf_module_state + 0x2d1U)))
+#undef str_1000cdc3
+#define str_1000cdc3 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x2e6U)))
+#undef str_1000cdd1
+#define str_1000cdd1 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x2f4U)))
+#undef str_1000cde1
+#define str_1000cde1 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x304U)))
+#define local_10b4 (*(byte * *)(pf_stack_frame + 28))
+#define local_10b0 (*(byte * *)(pf_stack_frame + 32))
+#define local_10ac (*(int *)(pf_stack_frame + 36))
+#define local_10a0 (*(byte * *)(pf_stack_frame + 48))
+#define local_1090 (*(byte * *)(pf_stack_frame + 64))
+#define local_1074 (*(byte (*)[4212])(pf_stack_frame + 92))
+#define local_1014 (*(char (*)[4116])(pf_stack_frame + 188))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10006870
+ * Address: 0x10007f00
  */
 
-byte * recovered_10006870(byte *param_1,byte *param_2,char *param_3,byte *param_4,char *param_5,
-                         int param_6,undefined1 *param_7,uint param_8,char *param_9,uint param_10,
-                         uint param_11)
+uint recovered_10007f00(char *param_1,byte *param_2,char *param_3,char *param_4,char *param_5,
+                       uint param_6,char *param_7,uint param_8,char *param_9,uint param_10,
+                       uint param_11)
 
 {
-  unsigned char frame[4304] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[4336] __attribute__((aligned(16))) = {0};
 
   undefined *puVar1;
   int iVar2;
   byte *pbVar3;
-  byte *pbVar4;
-  byte *pbVar5;
-  char *pcVar6;
+  int iVar4;
+  char *pcVar5;
+  uint uVar6;
   uint uVar7;
-  byte bVar8;
-  uint uVar9;
-  int iVar10;
-  byte bVar11;
-  uint uVar12;
-  byte *pbVar13;
-  bool bVar14;
+  uint uVar8;
+  byte bVar9;
+  uint uVar10;
+  uint uVar11;
+  byte *pbVar12;
+  byte bVar13;
+  byte bVar14;
+  byte *pbVar15;
+  byte *pbVar16;
+  byte *pbVar17;
+  byte *pbVar18;
+  bool bVar19;
+  bool bVar20;
+  bool bVar21;
 
   if (param_2 == (byte *)0x0) {
-    local_14 = (byte *)0x0;
+    local_10b4 = (byte *)0x0;
   }
   else {
-    iVar2 = recovered_10001cc0((int)param_2);
-    local_14 = param_2 + iVar2;
+    iVar2 = recovered_10002970((int)param_2);
+    local_10b4 = param_2 + iVar2;
   }
-  local_24 = param_2;
   if (param_6 != 0 && param_5 != (char *)0x0) {
     *param_5 = '\0';
   }
-  local_19 = param_10 == 0 || param_9 == (char *)0x0;
-  if (param_10 != 0 && param_9 != (char *)0x0) {
+  bVar19 = param_9 != (char *)0x0;
+  bVar20 = param_10 != 0;
+  if (bVar20 && bVar19) {
     *param_9 = '\0';
   }
-  if (param_8 != 0 && param_7 != (undefined1 *)0x0) {
-    *param_7 = 0;
+  if (param_8 != 0 && param_7 != (char *)0x0) {
+    *param_7 = '\0';
   }
   if (param_2 == (byte *)0x0) {
-    return (byte *)0x0;
+    return 0;
   }
-  local_94[0] = 0;
-  pbVar13 = param_2;
+  local_1074[0] = 0;
+  pbVar17 = param_2;
   do {
-    pbVar3 = pbVar13 + 1;
-    uVar9 = (uint)*pbVar13;
-    if (0x17 < uVar9 - 9) break;
-    pbVar13 = pbVar3;
-  } while ((0x800013U >> (uVar9 - 9 & 0x1f) & 1) != 0);
-  uVar12 = 0;
-  while ((((bVar11 = (byte)uVar9, (byte)(bVar11 - 0x30U) < 10 ||
-           ((byte)((bVar11 & 0xdf) + 0xbf) < 0x1a)) || (bVar11 == 0x5f)) || (uVar9 == 0x24))) {
-    if (uVar12 + 1 < 0x60) {
-      local_94[uVar12] = bVar11;
-      uVar12 = uVar12 + 1;
+    pbVar3 = pbVar17 + 1;
+    uVar10 = (uint)*pbVar17;
+    if (0x17 < uVar10 - 9) break;
+    pbVar17 = pbVar3;
+  } while ((0x800013U >> (uVar10 - 9 & 0x1f) & 1) != 0);
+  uVar11 = 0;
+  while ((((bVar13 = (byte)uVar10, (byte)(bVar13 - 0x30U) < 10 ||
+           ((byte)((bVar13 & 0xdf) + 0xbf) < 0x1a)) || (bVar13 == 0x5f)) || (uVar10 == 0x24))) {
+    if (uVar11 + 1 < 0x60) {
+      local_1074[uVar11] = bVar13;
+      uVar11 = uVar11 + 1;
     }
-    bVar11 = *pbVar3;
+    bVar13 = *pbVar3;
     pbVar3 = pbVar3 + 1;
-    uVar9 = (uint)bVar11;
+    uVar10 = (uint)bVar13;
   }
-  local_94[uVar12] = 0;
-  pbVar13 = local_14;
-  while ((uVar9 - 9 < 0x18 && ((0x800013U >> (uVar9 - 9 & 0x1f) & 1) != 0))) {
-    uVar9 = (uint)*pbVar3;
+  local_1074[uVar11] = 0;
+  while ((uVar10 - 9 < 0x18 && ((0x800013U >> (uVar10 - 9 & 0x1f) & 1) != 0))) {
+    uVar10 = (uint)*pbVar3;
     pbVar3 = pbVar3 + 1;
   }
-  pbVar3 = local_14;
-  if ((uVar12 == 0) || ((char)uVar9 != '(')) goto LAB_10006c0d;
-  if (param_1 == (byte *)0x0) {
-    local_30 = (byte *)0x0;
-LAB_10006be5:
-    local_20 = (byte *)0x0;
+  if ((uVar11 == 0) || ((char)uVar10 != '(')) goto LAB_100082d2;
+  if (param_1 == (char *)0x0) {
+    local_10a0 = (byte *)0x0;
+LAB_100082a9:
+    local_10b0 = (byte *)0x0;
   }
   else {
-    local_30 = (byte *)0x0;
-    if (local_94[0] == 0) goto LAB_10006be5;
-    iVar2 = recovered_10001cc0(((uintptr_t)pf_module_state + 0x8e8U));
-    local_20 = (byte *)0x0;
-    if (iVar2 != 0) {
-      local_30 = (byte *)0x0;
-LAB_10006a37:
-      if (*param_1 != 0) {
+    local_10a0 = (byte *)0x0;
+    if (local_1074[0] == 0) goto LAB_100082a9;
+    local_10ac = recovered_10002970(((uintptr_t)pf_module_state+0x2c8U));
+    local_10b0 = (byte *)0x0;
+    if (local_10ac != 0) {
+      local_10a0 = (byte *)0x0;
+LAB_100080d5:
+      if (*param_1 != '\0') {
         do {
-          iVar10 = 0;
-          while( true ) {
-            bVar11 = param_1[iVar10];
-            if (bVar11 == 0) break;
-            if ((byte)(bVar11 + 0xbf) < 0x1a) {
-              bVar11 = bVar11 | 0x20;
+          iVar2 = 0;
+          pbVar17 = (byte *)str_1000cda5;
+          while (bVar13 = param_1[iVar2], bVar13 != 0) {
+            bVar14 = bVar13 | 0x20;
+            if (0x19 < (byte)(bVar13 + 0xbf)) {
+              bVar14 = bVar13;
             }
-            bVar8 = str_1000ada4[iVar10];
-            if ((byte)(bVar8 + 0xbf) < 0x1a) {
-              bVar8 = bVar8 | 0x20;
+            bVar13 = *pbVar17;
+            bVar9 = bVar13 | 0x20;
+            if (0x19 < (byte)(bVar13 + 0xbf)) {
+              bVar9 = bVar13;
             }
-            pbVar13 = local_14;
-            if (bVar11 != bVar8) break;
-            iVar10 = iVar10 + 1;
-            if (iVar2 == iVar10) goto LAB_10006ab0;
+            if (bVar14 != bVar9) break;
+            iVar2 = iVar2 + 1;
+            pbVar17 = pbVar17 + 1;
+            if (local_10ac == iVar2) goto LAB_10008160;
           }
-          if (iVar2 == iVar10) goto LAB_10006ab0;
-          pbVar3 = param_1 + 1;
+          if (local_10ac == iVar2) goto LAB_10008160;
+          pcVar5 = param_1 + 1;
           param_1 = param_1 + 1;
-          if (*pbVar3 == 0) break;
+          if (*pcVar5 == '\0') {
+            local_10b0 = (byte *)0x0;
+            goto LAB_100082b1;
+          }
         } while( true );
       }
-      goto LAB_10006be5;
+      goto LAB_100082a9;
     }
   }
-LAB_10006bec:
-  pbVar3 = local_30;
-  local_24 = local_20;
-  if (local_20 == (byte *)0x0 || local_30 == (byte *)0x0) {
-    pbVar3 = pbVar13;
-    local_24 = param_2;
+LAB_100082b1:
+  if (local_10b0 != (byte *)0x0 && local_10a0 != (byte *)0x0) {
+    param_2 = local_10b0;
+    local_10b4 = local_10a0;
   }
-LAB_10006c0d:
-  uVar9 = 0;
-  local_14 = pbVar3;
-  if (((param_11 & 2) != 0) && (pbVar3 != (byte *)0x0)) {
-    iVar2 = recovered_10001cc0(((uintptr_t)pf_module_state + 0x800U));
-    pbVar13 = local_14;
-    uVar9 = 0;
-    if ((local_24 <= pbVar3) &&
-       (((local_24 != (byte *)0x0 && (iVar2 != 0)) && (local_24 + iVar2 <= pbVar3)))) {
-      pbVar5 = local_24;
+LAB_100082d2:
+  uVar10 = 0;
+  if (((param_11 & 2) != 0) && (local_10b4 != (byte *)0x0)) {
+    iVar2 = recovered_10002970(((uintptr_t)pf_module_state+0x1e0U));
+    if ((param_2 <= local_10b4) &&
+       (((param_2 != (byte *)0x0 && (iVar2 != 0)) && (uVar10 = 0, param_2 + iVar2 <= local_10b4))))
+    {
+      pbVar17 = param_2;
       do {
-        if (*pbVar5 == 0) {
-          uVar9 = 0;
-          break;
-        }
-        iVar10 = 0;
-        while ((pbVar5 + iVar10 < pbVar3 && (bVar11 = pbVar5[iVar10], bVar11 != 0))) {
-          if ((byte)(bVar11 + 0xbf) < 0x1a) {
-            bVar11 = bVar11 | 0x20;
+        if (*pbVar17 == 0) break;
+        pbVar3 = pbVar17;
+        pbVar15 = (byte *)str_1000ccbd;
+        iVar4 = iVar2;
+        while ((pbVar3 < local_10b4 && (bVar13 = *pbVar3, bVar13 != 0))) {
+          bVar14 = bVar13 | 0x20;
+          if (0x19 < (byte)(bVar13 + 0xbf)) {
+            bVar14 = bVar13;
           }
-          bVar8 = str_1000acbc[iVar10];
-          if ((byte)(bVar8 + 0xbf) < 0x1a) {
-            bVar8 = bVar8 | 0x20;
+          bVar13 = *pbVar15;
+          bVar9 = bVar13 | 0x20;
+          if (0x19 < (byte)(bVar13 + 0xbf)) {
+            bVar9 = bVar13;
           }
-          if (bVar11 != bVar8) break;
-          iVar10 = iVar10 + 1;
-          pbVar3 = local_14;
-          if (iVar2 == iVar10) goto joined_r0x10006d2b;
+          if (bVar14 != bVar9) break;
+          pbVar15 = pbVar15 + 1;
+          pbVar3 = pbVar3 + 1;
+          iVar4 = iVar4 + -1;
+          if (iVar4 == 0) goto joined_r0x100083f0;
         }
-        if (iVar2 == iVar10) {
-joined_r0x10006d2b:
-          uVar9 = 4;
-          pbVar3 = pbVar13;
-          if (local_19 == 0) {
-            uVar9 = 4;
-            if (*param_9 == '\0') {
-              uVar9 = recovered_10001cc0(((uintptr_t)pf_module_state + 0x810U));
-              if (param_10 <= uVar9) {
-                uVar9 = param_10 - 1;
-              }
-              if (uVar9 != 0) {
-                recovered_100015c0((undefined4 *)param_9,(undefined4 *)str_1000accc,uVar9);
-              }
-              param_9[uVar9] = '\0';
-              uVar9 = 4;
+        if (iVar4 == 0) {
+joined_r0x100083f0:
+          uVar10 = 4;
+          if ((bVar20 && bVar19) && (uVar10 = 4, *param_9 == '\0')) {
+            uVar11 = recovered_10002970(((uintptr_t)pf_module_state+0x1f0U));
+            uVar10 = param_10 - 1;
+            if (uVar11 < param_10) {
+              uVar10 = uVar11;
             }
+            if (uVar10 != 0) {
+              recovered_10002220((undefined4 *)param_9,(undefined4 *)str_1000cccd,uVar10);
+            }
+            param_9[uVar10] = '\0';
+            uVar10 = 4;
           }
-          break;
+          goto LAB_10008437;
         }
-        pbVar4 = pbVar5 + iVar2 + 1;
-        pbVar5 = pbVar5 + 1;
-        uVar9 = 0;
-        pbVar3 = pbVar13;
-      } while (pbVar4 <= local_14);
+        pbVar3 = pbVar17 + iVar2 + 1;
+        pbVar17 = pbVar17 + 1;
+      } while (pbVar3 <= local_10b4);
+      uVar10 = 0;
     }
   }
-  local_2c = uVar9;
-  if (param_5 == (char *)0x0) {
-    uVar9 = 0;
-  }
-  else {
-    uVar9 = 0;
-    if ((param_6 != 0) && (pbVar3 != (byte *)0x0)) {
-      if (local_24 < pbVar3) {
-        local_34 = pbVar3 + -1;
-        pbVar13 = local_24;
-        do {
-          local_18 = pbVar13;
-          iVar2 = recovered_10001cc0(((uintptr_t)pf_module_state + 0x8f1U));
-          local_20 = (byte *)0x0;
-          pbVar13 = (byte *)0x0;
-          if (((local_18 != (byte *)0x0) && (iVar2 != 0)) && (local_18 + iVar2 <= pbVar3)) {
-            pbVar13 = local_18;
-            do {
-              if (*pbVar13 == 0) break;
-              iVar10 = 0;
-              while( true ) {
-                if (pbVar3 <= pbVar13 + iVar10) break;
-                bVar11 = pbVar13[iVar10];
-                if (bVar11 == 0) break;
-                if ((byte)(bVar11 + 0xbf) < 0x1a) {
-                  bVar11 = bVar11 | 0x20;
-                }
-                bVar8 = str_1000adad[iVar10];
-                if ((byte)(bVar8 + 0xbf) < 0x1a) {
-                  bVar8 = bVar8 | 0x20;
-                }
-                pbVar3 = local_14;
-                if (bVar11 != bVar8) break;
-                iVar10 = iVar10 + 1;
-                if (iVar2 == iVar10) goto LAB_10006e00;
-              }
-              if (iVar2 == iVar10) goto LAB_10006e00;
-              pbVar5 = pbVar13 + iVar2 + 1;
-              pbVar13 = pbVar13 + 1;
-            } while (pbVar5 <= pbVar3);
-            pbVar13 = (byte *)0x0;
-          }
-LAB_10006e00:
-          iVar2 = recovered_10001cc0(((uintptr_t)pf_module_state + 0x906U));
-          if (local_18 != (byte *)0x0) {
-            if (iVar2 != 0) {
-              pbVar5 = local_18;
-              if (local_18 + iVar2 <= pbVar3) {
-                do {
-                  if (*pbVar5 == 0) break;
-                  iVar10 = 0;
-                  while( true ) {
-                    local_20 = pbVar5;
-                    if ((pbVar3 <= pbVar5 + iVar10) || (bVar11 = pbVar5[iVar10], bVar11 == 0))
-                    break;
-                    if ((byte)(bVar11 + 0xbf) < 0x1a) {
-                      bVar11 = bVar11 | 0x20;
-                    }
-                    bVar8 = str_1000adc2[iVar10];
-                    if ((byte)(bVar8 + 0xbf) < 0x1a) {
-                      bVar8 = bVar8 | 0x20;
-                    }
-                    if (bVar11 != bVar8) break;
-                    iVar10 = iVar10 + 1;
-                    pbVar3 = local_14;
-                    if (iVar2 == iVar10) {
-                      goto LAB_10006e93;
-                    }
-                  }
-                  if (iVar2 == iVar10) {
-                    pbVar3 = local_14;
-                    goto LAB_10006e93;
-                  }
-                  pbVar4 = pbVar5 + iVar2 + 1;
-                  pbVar5 = pbVar5 + 1;
-                  pbVar3 = local_14;
-                } while (pbVar4 <= local_14);
-                local_20 = (byte *)0x0;
-              }
-            }
-          }
-LAB_10006e93:
-          local_30 = pbVar13;
-          iVar2 = recovered_10001cc0(((uintptr_t)pf_module_state + 0x914U));
-          local_28 = (byte *)0x0;
-          pbVar13 = (byte *)0x0;
-          if (((local_18 != (byte *)0x0) && (iVar2 != 0)) && (local_18 + iVar2 <= pbVar3)) {
-            pbVar13 = local_18;
-            do {
-              if (*pbVar13 == 0) break;
-              iVar10 = 0;
-              while( true ) {
-                if (pbVar3 <= pbVar13 + iVar10) break;
-                bVar11 = pbVar13[iVar10];
-                if (bVar11 == 0) break;
-                if ((byte)(bVar11 + 0xbf) < 0x1a) {
-                  bVar11 = bVar11 | 0x20;
-                }
-                bVar8 = str_1000add0[iVar10];
-                if ((byte)(bVar8 + 0xbf) < 0x1a) {
-                  bVar8 = bVar8 | 0x20;
-                }
-                pbVar3 = local_14;
-                if (bVar11 != bVar8) break;
-                iVar10 = iVar10 + 1;
-                if (iVar2 == iVar10) goto LAB_10006f20;
-              }
-              if (iVar2 == iVar10) goto LAB_10006f20;
-              pbVar5 = pbVar13 + iVar2 + 1;
-              pbVar13 = pbVar13 + 1;
-            } while (pbVar5 <= pbVar3);
-            pbVar13 = (byte *)0x0;
-          }
-LAB_10006f20:
-          iVar2 = recovered_10001cc0(((uintptr_t)pf_module_state + 0x924U));
-          if (local_18 != (byte *)0x0) {
-            if (iVar2 != 0) {
-              pbVar5 = local_18;
-              if (local_18 + iVar2 <= pbVar3) {
-                do {
-                  if (*pbVar5 == 0) goto LAB_10006fb3;
-                  iVar10 = 0;
-                  while( true ) {
-                    if (pbVar3 <= pbVar5 + iVar10) break;
-                    bVar11 = pbVar5[iVar10];
-                    if (bVar11 == 0) break;
-                    if ((byte)(bVar11 + 0xbf) < 0x1a) {
-                      bVar11 = bVar11 | 0x20;
-                    }
-                    bVar8 = str_1000ade0[iVar10];
-                    if ((byte)(bVar8 + 0xbf) < 0x1a) {
-                      bVar8 = bVar8 | 0x20;
-                    }
-                    pbVar3 = local_14;
-                    if (bVar11 != bVar8) break;
-                    iVar10 = iVar10 + 1;
-                    if (iVar2 == iVar10) {
-                      local_28 = pbVar5;
-                      goto LAB_10006fb3;
-                    }
-                  }
-                  if (iVar2 == iVar10) {
-                    local_28 = pbVar5;
-                    goto LAB_10006fb3;
-                  }
-                  pbVar4 = pbVar5 + iVar2 + 1;
-                  pbVar5 = pbVar5 + 1;
-                } while (pbVar4 <= pbVar3);
-                local_28 = (byte *)0x0;
-              }
-            }
-          }
-LAB_10006fb3:
-          pbVar5 = local_20;
-          if (local_30 == (byte *)0x0) {
-            if (local_20 != (byte *)0x0) goto LAB_10006fe8;
-            if (pbVar13 != (byte *)0x0) goto LAB_10006ffb;
-LAB_10007003:
-            pbVar13 = local_28;
-          }
-          else {
-            if (local_30 <= local_20) {
-              pbVar5 = local_30;
-            }
-            if (local_20 == (byte *)0x0) {
-              pbVar5 = local_30;
-            }
-LAB_10006fe8:
-            pbVar4 = pbVar13;
-            if (pbVar5 <= pbVar13) {
-              pbVar4 = pbVar5;
-            }
-            bVar14 = pbVar13 == (byte *)0x0;
-            pbVar13 = pbVar4;
-            if (bVar14) {
-              pbVar13 = pbVar5;
-            }
-LAB_10006ffb:
-            if ((local_28 != (byte *)0x0) && (local_28 < pbVar13)) goto LAB_10007003;
-          }
-          if ((pbVar13 == (byte *)0x0) || (pbVar3 <= pbVar13)) break;
-          if ((((local_24 < pbVar13) &&
-               ((((bVar11 = pbVar13[-1], (byte)(bVar11 - 0x30U) < 10 ||
-                  ((byte)((bVar11 & 0xdf) + 0xbf) < 0x1a)) || (bVar11 == 0x24)) ||
-                ((bVar11 == 0x5f || (bVar11 == 0x2e)))))) ||
-              (pbVar5 = (byte *)recovered_10001ed0((char *)pbVar13,'='), pbVar5 == (byte *)0x0)) ||
-             (pbVar3 <= pbVar5)) {
-            pbVar13 = pbVar13 + 1;
-          }
-          else {
-            pbVar4 = pbVar5 + 1;
-            pbVar13 = pbVar4;
-            if (pbVar4 < pbVar3) {
-              iVar2 = (int)local_34 - (int)pbVar5;
-              do {
-                bVar11 = *pbVar13;
-                if (((bVar11 == 10) || (bVar11 == 0xd)) || (bVar11 == 0x3b)) goto LAB_100070b0;
-                pbVar13 = pbVar13 + 1;
-                iVar2 = iVar2 + -1;
-              } while (iVar2 != 0);
-              pbVar13 = pbVar3;
-            }
-LAB_100070b0:
-            *param_5 = '\0';
-            uVar9 = recovered_10008660(param_5,param_6,(char *)pbVar4,(char *)pbVar13,param_3,
-                                       (char *)param_4);
-            if (((uVar9 & 0x10) != 0) && (*param_5 != '\0')) goto LAB_1000726a;
-          }
-        } while (pbVar13 < pbVar3);
-      }
-      local_18 = (byte *)0x0;
+LAB_10008437:
+  uVar11 = 0;
+  if (((param_5 != (char *)0x0) && (param_6 != 0)) && (local_10b4 != (byte *)0x0)) {
+    if (param_2 < local_10b4) {
+      pbVar17 = param_2;
       do {
-        if (local_24 < pbVar3) {
-          puVar1 = (&PTR_str_1000ade9_1000b000)[(int)local_18];
-          pbVar13 = local_24;
-LAB_10007158:
-          iVar2 = recovered_10001cc0((int)puVar1);
-          if (((pbVar13 != (byte *)0x0) && (iVar2 != 0)) && (pbVar13 + iVar2 <= pbVar3)) {
-            do {
-              if (*pbVar13 == 0) break;
-              iVar10 = 0;
-              while( true ) {
-                if (pbVar3 <= pbVar13 + iVar10) break;
-                bVar11 = pbVar13[iVar10];
-                if (bVar11 == 0) break;
-                if ((byte)(bVar11 + 0xbf) < 0x1a) {
-                  bVar11 = bVar11 | 0x20;
-                }
-                bVar8 = puVar1[iVar10];
-                if ((byte)(bVar8 + 0xbf) < 0x1a) {
-                  bVar8 = bVar8 | 0x20;
-                }
-                pbVar3 = local_14;
-                if (bVar11 != bVar8) break;
-                iVar10 = iVar10 + 1;
-                if (iVar2 == iVar10) goto LAB_100071e0;
+        iVar2 = recovered_10002970(((uintptr_t)pf_module_state+0x2d1U));
+        pbVar3 = (byte *)0x0;
+        if (((pbVar17 != (byte *)0x0) && (iVar2 != 0)) &&
+           (pbVar3 = (byte *)0x0, pbVar17 + iVar2 <= local_10b4)) {
+          pbVar3 = pbVar17;
+          do {
+            if (*pbVar3 == 0) break;
+            pbVar15 = pbVar3;
+            pbVar16 = (byte *)str_1000cdae;
+            iVar4 = iVar2;
+            while ((pbVar15 < local_10b4 && (bVar13 = *pbVar15, bVar13 != 0))) {
+              bVar14 = bVar13 | 0x20;
+              if (0x19 < (byte)(bVar13 + 0xbf)) {
+                bVar14 = bVar13;
               }
-              if (iVar2 == iVar10) goto LAB_100071e0;
-              pbVar5 = pbVar13 + iVar2 + 1;
-              pbVar13 = pbVar13 + 1;
-              if (pbVar3 < pbVar5) break;
-            } while( true );
+              bVar13 = *pbVar16;
+              bVar9 = bVar13 | 0x20;
+              if (0x19 < (byte)(bVar13 + 0xbf)) {
+                bVar9 = bVar13;
+              }
+              if (bVar14 != bVar9) break;
+              pbVar16 = pbVar16 + 1;
+              pbVar15 = pbVar15 + 1;
+              iVar4 = iVar4 + -1;
+              if (iVar4 == 0) goto LAB_1000859a;
+            }
+            if (iVar4 == 0) goto LAB_1000859a;
+            pbVar15 = pbVar3 + iVar2 + 1;
+            pbVar3 = pbVar3 + 1;
+          } while (pbVar15 <= local_10b4);
+          pbVar3 = (byte *)0x0;
+        }
+LAB_1000859a:
+        pbVar15 = (byte *)0x0;
+        iVar2 = recovered_10002970(((uintptr_t)pf_module_state+0x2e6U));
+        if (((pbVar17 != (byte *)0x0) && (iVar2 != 0)) && (pbVar17 + iVar2 <= local_10b4)) {
+          pbVar16 = pbVar17;
+          while (pbVar15 = (byte *)0x0, *pbVar16 != 0) {
+            pbVar12 = pbVar16;
+            iVar4 = iVar2;
+            pbVar18 = (byte *)str_1000cdc3;
+            while ((pbVar15 = pbVar16, pbVar12 < local_10b4 && (bVar13 = *pbVar12, bVar13 != 0))) {
+              bVar14 = bVar13 | 0x20;
+              if (0x19 < (byte)(bVar13 + 0xbf)) {
+                bVar14 = bVar13;
+              }
+              bVar13 = *pbVar18;
+              bVar9 = bVar13 | 0x20;
+              if (0x19 < (byte)(bVar13 + 0xbf)) {
+                bVar9 = bVar13;
+              }
+              if (bVar14 != bVar9) break;
+              pbVar18 = pbVar18 + 1;
+              pbVar12 = pbVar12 + 1;
+              iVar4 = iVar4 + -1;
+              if (iVar4 == 0) goto LAB_10008668;
+            }
+            if (iVar4 == 0) break;
+            pbVar12 = pbVar16 + iVar2 + 1;
+            pbVar16 = pbVar16 + 1;
+            pbVar15 = (byte *)0x0;
+            if (local_10b4 < pbVar12) break;
           }
         }
-LAB_10007120:
-        local_18 = local_18 + 1;
-      } while (local_18 != (byte *)0x5);
-      uVar9 = 0;
-    }
-  }
-LAB_1000726a:
-  pbVar13 = (byte *)(uVar9 | local_2c);
-  if (((param_11 & 1) != 0) && (pbVar3 != (byte *)0x0)) {
-    uVar9 = (int)pbVar3 - (int)local_24;
-    if (0xffe < uVar9) {
-      uVar9 = 0xfff;
-    }
-    local_14 = pbVar13;
-    recovered_100015c0((undefined4 *)local_1094,(undefined4 *)local_24,uVar9);
-    local_1094[uVar9] = '\0';
-    local_18 = (byte *)recovered_100073f0(local_1094,param_7,param_8);
-    uVar9 = recovered_10007610(local_1094,param_7,param_8);
-    uVar12 = recovered_10007ce0(local_1094,param_7,param_8);
-    uVar7 = recovered_10007e60(local_1094,param_7,param_8);
-    pbVar13 = (byte *)((uint)local_14 | uVar7 | uVar12 | uVar9 | (uint)local_18);
-  }
-  bVar14 = pbVar13 != (byte *)0x0;
-  if (!bVar14) {
-    pbVar13 = (byte *)0x8;
-  }
-  local_19 = local_19 | bVar14;
-  if ((local_19 == 0) && (pbVar13 = (byte *)0x8, *param_9 == '\0')) {
-    uVar9 = recovered_10001cc0(((uintptr_t)pf_module_state + 0x831U));
-    if (param_10 <= uVar9) {
-      uVar9 = param_10 - 1;
-    }
-    if (uVar9 != 0) {
-      recovered_100015c0((undefined4 *)param_9,(undefined4 *)str_1000aced,uVar9);
-    }
-    param_9[uVar9] = '\0';
-    pbVar13 = (byte *)0x8;
-  }
-  return pbVar13;
-LAB_10006ab0:
-  pbVar3 = param_1 + 8;
-  while ((*pbVar3 - 9 < 0x18 && ((0x800013U >> (*pbVar3 - 9 & 0x1f) & 1) != 0))) {
-    pbVar3 = pbVar3 + 1;
-  }
-  local_18 = param_1;
-  local_28 = (byte *)recovered_10001cc0((int)local_94);
-  iVar2 = recovered_10005480((int)pbVar3,(int)local_94,(int)local_28);
-  if (iVar2 == 0) {
-    uVar9 = pbVar3[(int)local_28] - 9;
-    pbVar5 = local_30;
-    pbVar4 = local_20;
-    if ((uVar9 < 0x20) && ((0x80800013U >> (uVar9 & 0x1f) & 1) != 0)) {
-      local_2c = uVar9;
-      pcVar6 = recovered_10001ed0((char *)(pbVar3 + (int)local_28),'{');
-      local_20 = (byte *)0x0;
-      uVar9 = local_2c;
-      pbVar5 = local_30;
-      pbVar4 = local_20;
-      if (pcVar6 != (char *)0x0) {
-        local_34 = (byte *)(pcVar6 + 1);
-        local_28 = (byte *)0x1;
-        pbVar3 = local_34;
-LAB_10006b40:
-        bVar11 = *pbVar3;
-        if (bVar11 < 0x27) {
-          if (bVar11 == 0x22) goto LAB_10006b75;
-          pbVar5 = local_30;
-          pbVar4 = local_20;
-          if (bVar11 == 0) goto joined_r0x10006bc5;
+LAB_10008668:
+        iVar2 = recovered_10002970(((uintptr_t)pf_module_state+0x2f4U));
+        local_1090 = (byte *)0x0;
+        local_10b0 = (byte *)0x0;
+        if (((pbVar17 != (byte *)0x0) && (local_10b0 = (byte *)0x0, iVar2 != 0)) &&
+           (local_10b0 = (byte *)0x0, pbVar17 + iVar2 <= local_10b4)) {
+          local_10b0 = pbVar17;
+          do {
+            if (*local_10b0 == 0) break;
+            pbVar16 = local_10b0;
+            iVar4 = iVar2;
+            pbVar12 = (byte *)str_1000cdd1;
+            while ((pbVar16 < local_10b4 && (bVar13 = *pbVar16, bVar13 != 0))) {
+              bVar14 = bVar13 | 0x20;
+              if (0x19 < (byte)(bVar13 + 0xbf)) {
+                bVar14 = bVar13;
+              }
+              bVar13 = *pbVar12;
+              bVar9 = bVar13 | 0x20;
+              if (0x19 < (byte)(bVar13 + 0xbf)) {
+                bVar9 = bVar13;
+              }
+              if (bVar14 != bVar9) break;
+              pbVar12 = pbVar12 + 1;
+              pbVar16 = pbVar16 + 1;
+              iVar4 = iVar4 + -1;
+              if (iVar4 == 0) goto LAB_10008768;
+            }
+            if (iVar4 == 0) goto LAB_10008768;
+            pbVar16 = local_10b0 + iVar2 + 1;
+            local_10b0 = local_10b0 + 1;
+          } while (pbVar16 <= local_10b4);
+          local_10b0 = (byte *)0x0;
+        }
+LAB_10008768:
+        iVar2 = recovered_10002970(((uintptr_t)pf_module_state+0x304U));
+        pbVar16 = local_1090;
+        if (((pbVar17 != (byte *)0x0) && (iVar2 != 0)) && (pbVar17 + iVar2 <= local_10b4)) {
+          while (pbVar16 = local_1090, *pbVar17 != 0) {
+            pbVar12 = pbVar17;
+            iVar4 = iVar2;
+            pbVar18 = (byte *)str_1000cde1;
+            while ((pbVar16 = pbVar17, pbVar12 < local_10b4 && (bVar13 = *pbVar12, bVar13 != 0))) {
+              bVar14 = bVar13 | 0x20;
+              if (0x19 < (byte)(bVar13 + 0xbf)) {
+                bVar14 = bVar13;
+              }
+              bVar13 = *pbVar18;
+              bVar9 = bVar13 | 0x20;
+              if (0x19 < (byte)(bVar13 + 0xbf)) {
+                bVar9 = bVar13;
+              }
+              if (bVar14 != bVar9) break;
+              pbVar18 = pbVar18 + 1;
+              pbVar12 = pbVar12 + 1;
+              iVar4 = iVar4 + -1;
+              if (iVar4 == 0) goto LAB_10008850;
+            }
+            if (iVar4 == 0) break;
+            pbVar12 = pbVar17 + iVar2 + 1;
+            pbVar17 = pbVar17 + 1;
+            pbVar16 = local_1090;
+            if (local_10b4 < pbVar12) break;
+          }
+        }
+LAB_10008850:
+        local_1090 = pbVar16;
+        if (pbVar3 == (byte *)0x0) {
+          if (pbVar15 != (byte *)0x0) goto LAB_10008878;
+          if (local_10b0 != (byte *)0x0) goto LAB_1000888a;
+LAB_10008892:
+          local_10b0 = local_1090;
         }
         else {
-          if (bVar11 == 0x27) {
-LAB_10006b75:
-            pbVar3 = pbVar3 + 1;
-LAB_10006b89:
+          pbVar17 = pbVar3;
+          if (pbVar15 < pbVar3) {
+            pbVar17 = pbVar15;
+          }
+          bVar21 = pbVar15 == (byte *)0x0;
+          pbVar15 = pbVar17;
+          if (bVar21) {
+            pbVar15 = pbVar3;
+          }
+LAB_10008878:
+          pbVar17 = pbVar15;
+          if (local_10b0 < pbVar15) {
+            pbVar17 = local_10b0;
+          }
+          bVar21 = local_10b0 == (byte *)0x0;
+          local_10b0 = pbVar17;
+          if (bVar21) {
+            local_10b0 = pbVar15;
+          }
+LAB_1000888a:
+          if ((local_1090 != (byte *)0x0) && (local_1090 < local_10b0)) goto LAB_10008892;
+        }
+        if ((local_10b0 == (byte *)0x0) || (local_10b4 <= local_10b0)) break;
+        if ((((param_2 < local_10b0) &&
+             ((((bVar13 = local_10b0[-1], (byte)(bVar13 - 0x30U) < 10 ||
+                ((byte)((bVar13 & 0xdf) + 0xbf) < 0x1a)) || (bVar13 == 0x24)) ||
+              ((bVar13 == 0x5f || (bVar13 == 0x2e)))))) ||
+            (pbVar3 = (byte *)recovered_10002ba0((char *)local_10b0,'='), pbVar3 == (byte *)0x0)) ||
+           (local_10b4 <= pbVar3)) {
+          pbVar17 = local_10b0 + 1;
+        }
+        else {
+          pbVar15 = pbVar3 + 1;
+          pbVar17 = pbVar15;
+          if (pbVar15 < local_10b4) {
+            pbVar3 = local_10b4 + (-1 - (int)pbVar3);
             do {
-              bVar8 = *pbVar3;
-              if (bVar8 == 0x5c) {
-                if (pbVar3[1] != 0) {
-                  pbVar3 = pbVar3 + 2;
-                  goto LAB_10006b89;
+              bVar13 = *pbVar17;
+              if (((bVar13 == 10) || (bVar13 == 0xd)) || (bVar13 == 0x3b)) goto LAB_10008950;
+              pbVar17 = pbVar17 + 1;
+              pbVar3 = pbVar3 + -1;
+            } while (pbVar3 != (byte *)0x0);
+            pbVar17 = local_10b4;
+          }
+LAB_10008950:
+          *param_5 = '\0';
+          uVar11 = recovered_1000a2e0(param_5,param_6,(char *)pbVar15,(char *)pbVar17,param_3,
+                                      param_4);
+          if (((uVar11 & 0x10) != 0) && (*param_5 != '\0')) goto LAB_10008b59;
+        }
+      } while (pbVar17 < local_10b4);
+    }
+    local_10b0 = (byte *)0x0;
+    do {
+      if (param_2 < local_10b4) {
+        puVar1 = (&PTR_str_1000cdea_1000d004)[(int)local_10b0];
+        pbVar17 = param_2;
+LAB_10008a39:
+        iVar2 = recovered_10002970((int)puVar1);
+        if (((pbVar17 != (byte *)0x0) && (iVar2 != 0)) && (pbVar17 + iVar2 <= local_10b4)) {
+          do {
+            if (*pbVar17 == 0) break;
+            iVar4 = 0;
+            while ((pbVar17 + iVar4 < local_10b4 && (bVar13 = pbVar17[iVar4], bVar13 != 0))) {
+              bVar14 = bVar13 | 0x20;
+              if (0x19 < (byte)(bVar13 + 0xbf)) {
+                bVar14 = bVar13;
+              }
+              bVar13 = puVar1[iVar4];
+              bVar9 = bVar13 | 0x20;
+              if (0x19 < (byte)(bVar13 + 0xbf)) {
+                bVar9 = bVar13;
+              }
+              if (bVar14 != bVar9) break;
+              iVar4 = iVar4 + 1;
+              if (iVar2 == iVar4) goto LAB_10008ad0;
+            }
+            if (iVar2 == iVar4) goto LAB_10008ad0;
+            pbVar3 = pbVar17 + iVar2 + 1;
+            pbVar17 = pbVar17 + 1;
+            if (local_10b4 < pbVar3) break;
+          } while( true );
+        }
+      }
+LAB_100089f0:
+      local_10b0 = (byte *)((int)local_10b0 + 1);
+    } while (local_10b0 != (byte *)0x5);
+    uVar11 = 0;
+  }
+LAB_10008b59:
+  uVar11 = uVar11 | uVar10;
+  if (((param_11 & 1) != 0) && (local_10b4 != (byte *)0x0)) {
+    uVar10 = 0xfff;
+    if ((uint)((int)local_10b4 - (int)param_2) < 0xfff) {
+      uVar10 = (int)local_10b4 - (int)param_2;
+    }
+    recovered_10002220((undefined4 *)local_1014,(undefined4 *)param_2,uVar10);
+    local_1014[uVar10] = '\0';
+    uVar10 = recovered_10008d00(local_1014,param_7,param_8);
+    uVar6 = recovered_10008fd0(local_1014,param_7,param_8);
+    uVar7 = recovered_10009720(local_1014,param_7,param_8);
+    uVar8 = recovered_100098d0(local_1014,param_7,param_8);
+    uVar11 = uVar11 | uVar8 | uVar7 | uVar6 | uVar10;
+  }
+  bVar21 = uVar11 == 0;
+  if (bVar21) {
+    uVar11 = 8;
+  }
+  if ((bVar20 && bVar19) && bVar21) {
+    if (*param_9 == '\0') {
+      uVar11 = recovered_10002970(((uintptr_t)pf_module_state+0x211U));
+      uVar10 = param_10 - 1;
+      if (uVar11 < param_10) {
+        uVar10 = uVar11;
+      }
+      if (uVar10 != 0) {
+        recovered_10002220((undefined4 *)param_9,(undefined4 *)str_1000ccee,uVar10);
+      }
+      param_9[uVar10] = '\0';
+    }
+    uVar11 = 8;
+  }
+  return uVar11;
+LAB_10008160:
+  pbVar17 = (byte *)(param_1 + 8);
+  while ((*pbVar17 - 9 < 0x18 && ((0x800013U >> (*pbVar17 - 9 & 0x1f) & 1) != 0))) {
+    pbVar17 = pbVar17 + 1;
+  }
+  iVar2 = recovered_10002970((int)local_1074);
+  iVar4 = recovered_10006740((int)pbVar17,(int)local_1074,iVar2);
+  if (iVar4 == 0) {
+    uVar10 = pbVar17[iVar2] - 9;
+    pbVar3 = local_10b0;
+    pbVar15 = local_10a0;
+    if ((uVar10 < 0x20) && ((0x80800013U >> (uVar10 & 0x1f) & 1) != 0)) {
+      pcVar5 = recovered_10002ba0((char *)(pbVar17 + iVar2),'{');
+      local_10b0 = (byte *)0x0;
+      pbVar3 = local_10b0;
+      if (pcVar5 != (char *)0x0) {
+        iVar2 = 1;
+        pbVar17 = (byte *)(pcVar5 + 1);
+LAB_100081f0:
+        bVar13 = *pbVar17;
+        if (bVar13 < 0x27) {
+          if (bVar13 == 0x22) goto LAB_10008225;
+          pbVar3 = local_10b0;
+          pbVar15 = local_10a0;
+          if (bVar13 == 0) goto joined_r0x10008271;
+        }
+        else {
+          if (bVar13 == 0x27) {
+LAB_10008225:
+            pbVar17 = pbVar17 + 1;
+LAB_10008239:
+            do {
+              bVar14 = *pbVar17;
+              if (bVar14 == 0x5c) {
+                if (pbVar17[1] != 0) {
+                  pbVar17 = pbVar17 + 2;
+                  goto LAB_10008239;
                 }
               }
-              else if (bVar8 == 0) break;
-              pbVar3 = pbVar3 + 1;
-            } while (bVar8 != bVar11);
-            goto LAB_10006b40;
+              else if (bVar14 == 0) break;
+              pbVar17 = pbVar17 + 1;
+            } while (bVar14 != bVar13);
+            goto LAB_100081f0;
           }
-          if (bVar11 == 0x7b) {
-            local_28 = local_28 + 1;
+          if (bVar13 == 0x7b) {
+            iVar2 = iVar2 + 1;
           }
           else {
-            if (bVar11 != 0x7d) goto LAB_10006b33;
-            local_28 = local_28 + -1;
-            pbVar5 = pbVar3;
-            pbVar4 = local_34;
-            if (local_28 == (byte *)0x0) goto joined_r0x10006bc5;
+            if (bVar13 != 0x7d) goto LAB_100081e7;
+            iVar2 = iVar2 + -1;
+            pbVar3 = (byte *)(pcVar5 + 1);
+            pbVar15 = pbVar17;
+            if (iVar2 == 0) goto joined_r0x10008271;
           }
         }
-LAB_10006b33:
-        pbVar3 = pbVar3 + 1;
-        goto LAB_10006b40;
+LAB_100081e7:
+        pbVar17 = pbVar17 + 1;
+        goto LAB_100081f0;
       }
     }
-joined_r0x10006bc5:
-    local_20 = pbVar4;
-    local_30 = pbVar5;
-    if ((uVar9 < 0x20) && ((0x80800013U >> (uVar9 & 0x1f) & 1) != 0)) goto LAB_10006bec;
+joined_r0x10008271:
+    local_10a0 = pbVar15;
+    local_10b0 = pbVar3;
+    if ((uVar10 < 0x20) && ((0x80800013U >> (uVar10 & 0x1f) & 1) != 0)) goto LAB_100082b1;
   }
-  param_1 = local_18 + 1;
-  iVar2 = recovered_10001cc0(((uintptr_t)pf_module_state + 0x8e8U));
-  if (iVar2 == 0) goto LAB_10006be5;
-  goto LAB_10006a37;
-LAB_100071e0:
-  if (pbVar3 <= pbVar13) goto LAB_10007120;
-  pcVar6 = recovered_10001ed0((char *)pbVar13,'(');
-  if (pcVar6 != (char *)0x0) {
-    pbVar3 = (byte *)recovered_10009370(pcVar6);
-    if ((pbVar3 != (byte *)0x0) && (pbVar3 <= local_14)) {
+  param_1 = param_1 + 1;
+  local_10ac = recovered_10002970(((uintptr_t)pf_module_state+0x2c8U));
+  if (local_10ac == 0) goto LAB_100082a9;
+  goto LAB_100080d5;
+LAB_10008ad0:
+  if (local_10b4 <= pbVar17) goto LAB_100089f0;
+  pcVar5 = recovered_10002ba0((char *)pbVar17,'(');
+  if (pcVar5 != (char *)0x0) {
+    pbVar3 = (byte *)recovered_1000b510(pcVar5);
+    if ((pbVar3 != (byte *)0x0) && (pbVar3 <= local_10b4)) {
       *param_5 = '\0';
-      uVar9 = recovered_10008660(param_5,param_6,pcVar6 + 1,(char *)pbVar3,param_3,(char *)param_4);
-      pbVar13 = pbVar3;
-      if (((uVar9 & 0x10) != 0) && (pbVar3 = local_14, *param_5 != '\0')) goto LAB_1000726a;
+      uVar11 = recovered_1000a2e0(param_5,param_6,pcVar5 + 1,(char *)pbVar3,param_3,param_4);
+      pbVar17 = pbVar3;
+      if (((uVar11 & 0x10) != 0) && (*param_5 != '\0')) goto LAB_10008b59;
     }
   }
-  pbVar13 = pbVar13 + 1;
-  pbVar3 = local_14;
-  if (local_14 <= pbVar13) goto LAB_10007120;
-  goto LAB_10007158;
+  pbVar17 = pbVar17 + 1;
+  if (local_10b4 <= pbVar17) goto LAB_100089f0;
+  goto LAB_10008a39;
 }
 
-#undef PTR_str_1000ade9_1000b000
-#undef str_1000acbc
-#undef str_1000accc
-#undef str_1000aced
-#undef str_1000ada4
-#undef str_1000adad
-#undef str_1000adc2
-#undef str_1000add0
-#undef str_1000ade0
-#undef local_34
-#undef local_30
-#undef local_2c
-#undef local_28
-#undef local_24
-#undef local_20
-#undef local_19
-#undef local_18
-#undef local_14
-#undef local_1094
-#undef local_94
+#undef PTR_str_1000cdea_1000d004
+#undef str_1000ccbd
+#undef str_1000cccd
+#undef str_1000ccee
+#undef str_1000cda5
+#undef str_1000cdae
+#undef str_1000cdc3
+#undef str_1000cdd1
+#undef str_1000cde1
+#undef local_10b4
+#undef local_10b0
+#undef local_10ac
+#undef local_10a0
+#undef local_1090
+#undef local_1074
+#undef local_1014
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10007380
+ * Address: 0x10008c90
  */
 
-void recovered_10007380(char *buffer,uint capacity,char *text)
+void recovered_10008c90(char *buffer,uint capacity,char *text)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   uint uVar1;
+  uint uVar2;
 
   if ((text != (char *)0x0 && (capacity != 0 && buffer != (char *)0x0)) && (*buffer == '\0')) {
-    uVar1 = recovered_10001cc0((int)text);
-    if (capacity <= uVar1) {
-      uVar1 = capacity - 1;
+    uVar1 = recovered_10002970((int)text);
+    uVar2 = capacity - 1;
+    if (uVar1 < capacity) {
+      uVar2 = uVar1;
     }
-    if (uVar1 != 0) {
-      recovered_100015c0((undefined4 *)buffer,(undefined4 *)text,uVar1);
+    if (uVar2 != 0) {
+      recovered_10002220((undefined4 *)buffer,(undefined4 *)text,uVar2);
     }
-    buffer[uVar1] = '\0';
+    buffer[uVar2] = '\0';
   }
   return;
 }
 
 
-#undef str_1000ad49
-#define str_1000ad49 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x88dU)))
-#undef str_1000af00
-#define str_1000af00 (*(char (*)[1])(((uintptr_t)pf_module_state + 0xa44U)))
-#define local_1c (*(uint *)(frame + 20))
-#define local_18 (*(byte * *)(frame + 24))
+#undef str_1000cd4a
+#define str_1000cd4a (*(char (*)[1])(((uintptr_t)pf_module_state + 0x26dU)))
+#undef str_1000cf01
+#define str_1000cf01 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x424U)))
+#define local_34 (*(byte * *)(pf_stack_frame + 28))
+#define local_30 (*(uint *)(pf_stack_frame + 32))
+#define local_2c (*(byte * *)(pf_stack_frame + 36))
+#define local_24 (*(char * *)(pf_stack_frame + 44))
+#define local_18 (*(char * *)(pf_stack_frame + 56))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x100073f0
+ * Address: 0x10008d00
  */
 
-uint recovered_100073f0(char *script,char *output,uint capacity)
+uint recovered_10008d00(char *script,char *output,uint capacity)
 
 {
-  unsigned char frame[80] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[112] __attribute__((aligned(16))) = {0};
 
-  int iVar1;
+  byte bVar1;
+  int iVar2;
   char *last;
-  uint uVar2;
-  int iVar3;
-  byte *pbVar4;
+  uint uVar3;
+  byte bVar4;
   byte bVar5;
-  byte bVar6;
-  byte *first;
+  byte *pbVar6;
+  int iVar7;
 
-  iVar1 = recovered_10001cc0(((uintptr_t)pf_module_state + 0x88dU));
-  if (iVar1 == 0 || script == (char *)0x0) {
+  local_18 = str_1000cd4a;
+  iVar2 = recovered_10002970(((uintptr_t)pf_module_state+0x26dU));
+  if (iVar2 == 0 || script == (char *)0x0) {
     return 0;
   }
-  local_1c = 0;
-LAB_10007444:
+  local_30 = 0;
+  local_24 = str_1000cf01;
+LAB_10008d76:
   if (*script == 0) {
-    return local_1c;
+    return local_30;
   }
-  first = (byte *)script;
+  local_2c = (byte *)script;
   do {
-    first = first + 1;
-    iVar3 = 0;
-    while (bVar5 = script[iVar3], bVar5 != 0) {
-      if ((byte)(bVar5 + 0xbf) < 0x1a) {
-        bVar5 = bVar5 | 0x20;
+    local_2c = local_2c + 1;
+    iVar7 = 0;
+    pbVar6 = (byte *)local_18;
+    while (bVar1 = script[iVar7], bVar1 != 0) {
+      bVar5 = bVar1 | 0x20;
+      if (0x19 < (byte)(bVar1 + 0xbf)) {
+        bVar5 = bVar1;
       }
-      bVar6 = str_1000ad49[iVar3];
-      if ((byte)(bVar6 + 0xbf) < 0x1a) {
-        bVar6 = bVar6 | 0x20;
+      bVar1 = *pbVar6;
+      bVar4 = bVar1 | 0x20;
+      if (0x19 < (byte)(bVar1 + 0xbf)) {
+        bVar4 = bVar1;
       }
-      if (bVar5 != bVar6) break;
-      iVar3 = iVar3 + 1;
-      if (iVar1 == iVar3) goto LAB_100074b0;
+      if (bVar5 != bVar4) break;
+      iVar7 = iVar7 + 1;
+      pbVar6 = pbVar6 + 1;
+      if (iVar2 == iVar7) goto LAB_10008e00;
     }
-    if (iVar1 == iVar3) break;
-    pbVar4 = (byte *)(script + 1);
+    if (iVar2 == iVar7) break;
+    pbVar6 = (byte *)(script + 1);
     script = script + 1;
-    if (*pbVar4 == 0) {
-      return local_1c;
+    if (*pbVar6 == 0) {
+      return local_30;
     }
   } while( true );
-LAB_100074b0:
-  iVar1 = recovered_10001cc0(((uintptr_t)pf_module_state + 0xa44U));
-  local_18 = (byte *)0x0;
-  if ((iVar1 != 0) && (*script != 0)) {
-    local_18 = (byte *)script;
+LAB_10008e00:
+  iVar2 = recovered_10002970(((uintptr_t)pf_module_state+0x424U));
+  local_34 = (byte *)0x0;
+  if ((iVar2 != 0) && (*script != 0)) {
+    local_34 = (byte *)script;
     do {
-      iVar3 = 0;
-      while (bVar5 = local_18[iVar3], bVar5 != 0) {
-        if ((byte)(bVar5 + 0xbf) < 0x1a) {
-          bVar5 = bVar5 | 0x20;
+      iVar7 = 0;
+      pbVar6 = (byte *)local_24;
+      while (bVar1 = local_34[iVar7], bVar1 != 0) {
+        bVar5 = bVar1 | 0x20;
+        if (0x19 < (byte)(bVar1 + 0xbf)) {
+          bVar5 = bVar1;
         }
-        bVar6 = str_1000af00[iVar3];
-        if ((byte)(bVar6 + 0xbf) < 0x1a) {
-          bVar6 = bVar6 | 0x20;
+        bVar1 = *pbVar6;
+        bVar4 = bVar1 | 0x20;
+        if (0x19 < (byte)(bVar1 + 0xbf)) {
+          bVar4 = bVar1;
         }
-        if (bVar5 != bVar6) break;
-        iVar3 = iVar3 + 1;
-        if (iVar1 == iVar3) goto LAB_10007555;
+        if (bVar5 != bVar4) break;
+        iVar7 = iVar7 + 1;
+        pbVar6 = pbVar6 + 1;
+        if (iVar2 == iVar7) goto LAB_10008ed9;
       }
-      if (iVar1 == iVar3) goto LAB_10007555;
-      pbVar4 = local_18 + 1;
-      local_18 = local_18 + 1;
-    } while (*pbVar4 != 0);
-    local_18 = (byte *)0x0;
+      if (iVar2 == iVar7) goto LAB_10008ed9;
+      pbVar6 = local_34 + 1;
+      local_34 = local_34 + 1;
+    } while (*pbVar6 != 0);
+    local_34 = (byte *)0x0;
   }
-LAB_10007555:
-  pbVar4 = (byte *)script;
+LAB_10008ed9:
+  pbVar6 = (byte *)script;
   while( true ) {
-    if (*pbVar4 == 0) {
-      return local_1c;
+    if (*pbVar6 == 0) {
+      return local_30;
     }
-    if (*pbVar4 == 0x28) break;
-    pbVar4 = pbVar4 + 1;
-    first = first + 1;
+    if (*pbVar6 == 0x28) break;
+    pbVar6 = pbVar6 + 1;
+    local_2c = local_2c + 1;
   }
-  while ((*first - 9 < 0x18 && ((0x800013U >> (*first - 9 & 0x1f) & 1) != 0))) {
-    first = first + 1;
+  while ((*local_2c - 9 < 0x18 && ((0x800013U >> (*local_2c - 9 & 0x1f) & 1) != 0))) {
+    local_2c = local_2c + 1;
   }
-  last = recovered_10009370((char *)pbVar4);
+  last = recovered_1000b510((char *)pbVar6);
   if (last != (char *)0x0) {
-    uVar2 = recovered_10009e00(output,capacity,(char *)first,last);
-    if (uVar2 != 0) {
-      local_1c = 1;
+    uVar3 = recovered_1000c2f0(output,capacity,(char *)local_2c,last);
+    if (uVar3 != 0) {
+      local_30 = 1;
     }
-    if (local_18 == (byte *)script) {
-      local_1c = 1;
+    if (local_34 == (byte *)script) {
+      local_30 = 1;
     }
-    if (local_18 == (byte *)script && (capacity != 0 && output != (char *)0x0)) {
-      iVar1 = recovered_10001cc0((int)output);
-      local_1c = 1;
-      if (iVar1 + 1U < capacity) {
-        (output + iVar1)[0] = '\n';
-        (output + iVar1)[1] = '\0';
+    if (local_34 == (byte *)script && (capacity != 0 && output != (char *)0x0)) {
+      iVar2 = recovered_10002970((int)output);
+      local_30 = 1;
+      if (iVar2 + 1U < capacity) {
+        (output + iVar2)[0] = '\n';
+        (output + iVar2)[1] = '\0';
       }
     }
-    first = (byte *)(last + 1);
+    local_2c = (byte *)(last + 1);
   }
-  script = (char *)first;
-  iVar1 = recovered_10001cc0(((uintptr_t)pf_module_state + 0x88dU));
-  if (iVar1 == 0) {
-    return local_1c;
+  iVar2 = recovered_10002970(((uintptr_t)pf_module_state+0x26dU));
+  script = (char *)local_2c;
+  if (iVar2 == 0) {
+    return local_30;
   }
-  goto LAB_10007444;
+  goto LAB_10008d76;
 }
 
-#undef str_1000ad49
-#undef str_1000af00
-#undef local_1c
+#undef str_1000cd4a
+#undef str_1000cf01
+#undef local_34
+#undef local_30
+#undef local_2c
+#undef local_24
 #undef local_18
 
-#undef PTR_str_1000af2c_1000b014
-#define PTR_str_1000af2c_1000b014 (*(char * *)(((uintptr_t)pf_module_state + 0xb58U)))
-#undef str_1000af16
-#define str_1000af16 (*(char (*)[1])(((uintptr_t)pf_module_state + 0xa5aU)))
-#undef str_1000af21
-#define str_1000af21 (*(char (*)[1])(((uintptr_t)pf_module_state + 0xa65U)))
-#undef str_1000af44
-#define str_1000af44 (*(char (*)[1])(((uintptr_t)pf_module_state + 0xa88U)))
-#define local_14 (*(uint *)(frame + 28))
+#undef PTR_str_1000cf2d_1000d018
+#define PTR_str_1000cf2d_1000d018 (*(char * *)(((uintptr_t)pf_module_state + 0x53bU)))
+#undef str_1000cf17
+#define str_1000cf17 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x43aU)))
+#undef str_1000cf22
+#define str_1000cf22 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x445U)))
+#undef str_1000cf45
+#define str_1000cf45 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x468U)))
+#define local_2c (*(int *)(pf_stack_frame + 20))
+#define local_28 (*(char * *)(pf_stack_frame + 24))
+#define local_24 (*(uint *)(pf_stack_frame + 28))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10007610
+ * Address: 0x10008fd0
  */
 
 /* WARNING: Type propagation algorithm not settling */
 
-uint recovered_10007610(char *script,char *output,uint capacity)
+uint recovered_10008fd0(char *script,char *output,uint capacity)
 
 {
-  unsigned char frame[80] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[96] __attribute__((aligned(16))) = {0};
 
-  undefined *puVar1;
-  bool bVar2;
+  byte bVar1;
+  undefined *puVar2;
   bool bVar3;
-  int iVar4;
+  bool bVar4;
   char *pcVar5;
   char *pcVar6;
   uint uVar7;
   uint uVar8;
   uint uVar9;
-  int iVar10;
+  byte bVar10;
   byte bVar11;
-  byte bVar12;
+  byte *pbVar12;
+  int iVar13;
+  int iVar14;
 
-  local_14 = 0;
-  if (capacity != 0 && (output != (char *)0x0 && script != (char *)0x0)) {
-    iVar4 = recovered_10001cc0(((uintptr_t)pf_module_state + 0xa5aU));
-    if (iVar4 != 0) {
-      local_14 = 0;
-      pcVar5 = script;
-LAB_10007687:
-      if (*pcVar5 != '\0') {
-        do {
-          iVar10 = 0;
-          while (bVar11 = pcVar5[iVar10], bVar11 != 0) {
-            if ((byte)(bVar11 + 0xbf) < 0x1a) {
-              bVar11 = bVar11 | 0x20;
-            }
-            bVar12 = str_1000af16[iVar10];
-            if ((byte)(bVar12 + 0xbf) < 0x1a) {
-              bVar12 = bVar12 | 0x20;
-            }
-            if (bVar11 != bVar12) break;
-            iVar10 = iVar10 + 1;
-            if (iVar4 == iVar10) goto LAB_100076f0;
+  if (capacity == 0 || (output == (char *)0x0 || script == (char *)0x0)) {
+    return 0;
+  }
+  local_28 = str_1000cf17;
+  local_2c = recovered_10002970(((uintptr_t)pf_module_state+0x43aU));
+  if (local_2c != 0) {
+    local_24 = 0;
+    pcVar5 = script;
+LAB_10009068:
+    if (*pcVar5 != '\0') {
+      do {
+        iVar14 = 0;
+        pbVar12 = (byte *)local_28;
+        while (bVar1 = pcVar5[iVar14], bVar1 != 0) {
+          bVar11 = bVar1 | 0x20;
+          if (0x19 < (byte)(bVar1 + 0xbf)) {
+            bVar11 = bVar1;
           }
-          if (iVar4 == iVar10) goto LAB_100076f0;
-          pcVar6 = pcVar5 + 1;
-          pcVar5 = pcVar5 + 1;
-          if (*pcVar6 == '\0') break;
-        } while( true );
-      }
-      goto LAB_1000774d;
+          bVar1 = *pbVar12;
+          bVar10 = bVar1 | 0x20;
+          if (0x19 < (byte)(bVar1 + 0xbf)) {
+            bVar10 = bVar1;
+          }
+          if (bVar11 != bVar10) break;
+          iVar14 = iVar14 + 1;
+          pbVar12 = pbVar12 + 1;
+          if (local_2c == iVar14) goto LAB_100090f0;
+        }
+        if (local_2c == iVar14) goto LAB_100090f0;
+        pcVar6 = pcVar5 + 1;
+        pcVar5 = pcVar5 + 1;
+        if (*pcVar6 == '\0') break;
+      } while( true );
     }
-    local_14 = 0;
-LAB_1000774d:
-    iVar4 = recovered_10001cc0(((uintptr_t)pf_module_state + 0xa65U));
-    if (iVar4 != 0) {
-      pcVar5 = script;
-LAB_10007787:
-      if (*pcVar5 != '\0') {
-        do {
-          iVar10 = 0;
-          while (bVar11 = pcVar5[iVar10], bVar11 != 0) {
-            if ((byte)(bVar11 + 0xbf) < 0x1a) {
-              bVar11 = bVar11 | 0x20;
-            }
-            bVar12 = str_1000af21[iVar10];
-            if ((byte)(bVar12 + 0xbf) < 0x1a) {
-              bVar12 = bVar12 | 0x20;
-            }
-            if (bVar11 != bVar12) break;
-            iVar10 = iVar10 + 1;
-            if (iVar4 == iVar10) goto LAB_100077f0;
+    goto LAB_1000915d;
+  }
+  local_24 = 0;
+LAB_1000915d:
+  local_2c = recovered_10002970(((uintptr_t)pf_module_state+0x445U));
+  if (local_2c != 0) {
+    pcVar5 = script;
+LAB_100091a8:
+    if (*pcVar5 != '\0') {
+      do {
+        iVar14 = 0;
+        pbVar12 = (byte *)str_1000cf22;
+        while (bVar1 = pcVar5[iVar14], bVar1 != 0) {
+          bVar11 = bVar1 | 0x20;
+          if (0x19 < (byte)(bVar1 + 0xbf)) {
+            bVar11 = bVar1;
           }
-          if (iVar4 == iVar10) goto LAB_100077f0;
-          pcVar6 = pcVar5 + 1;
-          pcVar5 = pcVar5 + 1;
-          if (*pcVar6 == '\0') break;
-        } while( true );
-      }
-    }
-LAB_10007846:
-    iVar4 = 0;
-    bVar3 = true;
-    do {
-      bVar2 = bVar3;
-      puVar1 = (&PTR_str_1000af2c_1000b014)[iVar4];
-      pcVar5 = script;
-LAB_10007887:
-      iVar4 = recovered_10001cc0((int)puVar1);
-      if ((iVar4 != 0) && (*pcVar5 != '\0')) {
-        do {
-          iVar10 = 0;
-          while (bVar11 = pcVar5[iVar10], bVar11 != 0) {
-            if ((byte)(bVar11 + 0xbf) < 0x1a) {
-              bVar11 = bVar11 | 0x20;
-            }
-            bVar12 = puVar1[iVar10];
-            if ((byte)(bVar12 + 0xbf) < 0x1a) {
-              bVar12 = bVar12 | 0x20;
-            }
-            if (bVar11 != bVar12) break;
-            iVar10 = iVar10 + 1;
-            if (iVar4 == iVar10) goto LAB_10007900;
+          bVar1 = *pbVar12;
+          bVar10 = bVar1 | 0x20;
+          if (0x19 < (byte)(bVar1 + 0xbf)) {
+            bVar10 = bVar1;
           }
-          if (iVar4 == iVar10) goto LAB_10007900;
-          pcVar6 = pcVar5 + 1;
-          pcVar5 = pcVar5 + 1;
-          if (*pcVar6 == '\0') break;
-        } while( true );
-      }
-LAB_10007850:
-      iVar4 = 1;
-      bVar3 = false;
-    } while (bVar2);
-    iVar4 = recovered_10001cc0(((uintptr_t)pf_module_state + 0xa88U));
-    if (iVar4 != 0) {
-LAB_10007a6b:
-      if (*script != '\0') {
-        do {
-          iVar10 = 0;
-          while (bVar11 = script[iVar10], bVar11 != 0) {
-            if ((byte)(bVar11 + 0xbf) < 0x1a) {
-              bVar11 = bVar11 | 0x20;
-            }
-            bVar12 = str_1000af44[iVar10];
-            if ((byte)(bVar12 + 0xbf) < 0x1a) {
-              bVar12 = bVar12 | 0x20;
-            }
-            if (bVar11 != bVar12) break;
-            iVar10 = iVar10 + 1;
-            if (iVar4 == iVar10) goto LAB_10007ae0;
-          }
-          if (iVar4 == iVar10) goto LAB_10007ae0;
-          pcVar5 = script + 1;
-          script = script + 1;
-          if (*pcVar5 == '\0') {
-            return local_14;
-          }
-        } while( true );
-      }
+          if (bVar11 != bVar10) break;
+          iVar14 = iVar14 + 1;
+          pbVar12 = pbVar12 + 1;
+          if (local_2c == iVar14) goto LAB_10009230;
+        }
+        if (local_2c == iVar14) goto LAB_10009230;
+        pcVar6 = pcVar5 + 1;
+        pcVar5 = pcVar5 + 1;
+        if (*pcVar6 == '\0') break;
+      } while( true );
     }
   }
-  return local_14;
-LAB_100076f0:
-  pcVar5 = recovered_10001ed0(pcVar5,'=');
-  if (pcVar5 == (char *)0x0) goto LAB_1000774d;
+LAB_10009293:
+  iVar14 = 0;
+  bVar4 = true;
+  do {
+    bVar3 = bVar4;
+    puVar2 = (&PTR_str_1000cf2d_1000d018)[iVar14];
+    pcVar5 = script;
+LAB_100092e5:
+    iVar14 = recovered_10002970((int)puVar2);
+    if ((iVar14 != 0) && (*pcVar5 != '\0')) {
+      do {
+        iVar13 = 0;
+        while (bVar1 = pcVar5[iVar13], bVar1 != 0) {
+          bVar11 = bVar1 | 0x20;
+          if (0x19 < (byte)(bVar1 + 0xbf)) {
+            bVar11 = bVar1;
+          }
+          bVar1 = puVar2[iVar13];
+          bVar10 = bVar1 | 0x20;
+          if (0x19 < (byte)(bVar1 + 0xbf)) {
+            bVar10 = bVar1;
+          }
+          if (bVar11 != bVar10) break;
+          iVar13 = iVar13 + 1;
+          if (iVar14 == iVar13) goto LAB_10009370;
+        }
+        if (iVar14 == iVar13) goto LAB_10009370;
+        pcVar6 = pcVar5 + 1;
+        pcVar5 = pcVar5 + 1;
+        if (*pcVar6 == '\0') break;
+      } while( true );
+    }
+LAB_100092a0:
+    iVar14 = 1;
+    bVar4 = false;
+  } while (bVar3);
+LAB_100094a5:
+  iVar14 = recovered_10002970(((uintptr_t)pf_module_state+0x468U));
+  if (iVar14 == 0) {
+    return local_24;
+  }
+  if (*script == '\0') {
+    return local_24;
+  }
+  do {
+    iVar13 = 0;
+    pbVar12 = (byte *)str_1000cf45;
+    while (bVar1 = script[iVar13], bVar1 != 0) {
+      bVar11 = bVar1 | 0x20;
+      if (0x19 < (byte)(bVar1 + 0xbf)) {
+        bVar11 = bVar1;
+      }
+      bVar1 = *pbVar12;
+      bVar10 = bVar1 | 0x20;
+      if (0x19 < (byte)(bVar1 + 0xbf)) {
+        bVar10 = bVar1;
+      }
+      if (bVar11 != bVar10) break;
+      iVar13 = iVar13 + 1;
+      pbVar12 = pbVar12 + 1;
+      if (iVar14 == iVar13) goto LAB_10009530;
+    }
+    if (iVar14 == iVar13) goto LAB_10009530;
+    pcVar5 = script + 1;
+    script = script + 1;
+    if (*pcVar5 == '\0') {
+      return local_24;
+    }
+  } while( true );
+LAB_100090f0:
+  pcVar5 = recovered_10002ba0(pcVar5,'=');
+  if (pcVar5 == (char *)0x0) goto LAB_1000915d;
   pcVar5 = pcVar5 + 1;
-  pcVar6 = recovered_1000a1c0(pcVar5);
+  pcVar6 = recovered_1000c7d0(pcVar5);
   if (pcVar6 != (char *)0x0) {
-    uVar7 = recovered_10009e00(output,capacity,pcVar5,pcVar6);
+    uVar7 = recovered_1000c2f0(output,capacity,pcVar5,pcVar6);
     if (uVar7 != 0) {
-      local_14 = 1;
+      local_24 = 1;
     }
     if (*pcVar6 != '\0') {
       pcVar5 = pcVar6 + 1;
     }
   }
-  iVar4 = recovered_10001cc0(((uintptr_t)pf_module_state + 0xa5aU));
-  if (iVar4 == 0) goto LAB_1000774d;
-  goto LAB_10007687;
-LAB_100077f0:
-  pcVar5 = recovered_10001ed0(pcVar5,'=');
-  if (pcVar5 == (char *)0x0) goto LAB_10007846;
+  local_2c = recovered_10002970(((uintptr_t)pf_module_state+0x43aU));
+  if (local_2c == 0) goto LAB_1000915d;
+  goto LAB_10009068;
+LAB_10009230:
+  pcVar5 = recovered_10002ba0(pcVar5,'=');
+  if (pcVar5 == (char *)0x0) goto LAB_10009293;
   pcVar5 = pcVar5 + 1;
-  pcVar6 = recovered_1000a1c0(pcVar5);
+  pcVar6 = recovered_1000c7d0(pcVar5);
   if (pcVar6 != (char *)0x0) {
-    uVar7 = recovered_10009e00(output,capacity,pcVar5,pcVar6);
+    uVar7 = recovered_1000c2f0(output,capacity,pcVar5,pcVar6);
     if (uVar7 != 0) {
-      local_14 = 1;
+      local_24 = 1;
     }
     if (*pcVar6 != '\0') {
       pcVar5 = pcVar6 + 1;
     }
   }
-  iVar4 = recovered_10001cc0(((uintptr_t)pf_module_state + 0xa65U));
-  if (iVar4 == 0) goto LAB_10007846;
-  goto LAB_10007787;
-LAB_10007900:
-  pcVar5 = recovered_10001ed0(pcVar5,'=');
-  if (pcVar5 == (char *)0x0) goto LAB_10007850;
+  local_2c = recovered_10002970(((uintptr_t)pf_module_state+0x445U));
+  if (local_2c == 0) goto LAB_10009293;
+  goto LAB_100091a8;
+LAB_10009370:
+  pcVar5 = recovered_10002ba0(pcVar5,'=');
+  if (pcVar5 == (char *)0x0) goto LAB_100092a0;
   pcVar5 = pcVar5 + 1;
-  pcVar6 = recovered_1000a1c0(pcVar5);
+  pcVar6 = recovered_1000c7d0(pcVar5);
   if (pcVar6 != (char *)0x0) {
-    uVar8 = recovered_10001cc0((int)output);
+    uVar8 = recovered_10002970((int)output);
     uVar7 = uVar8 + 1;
     uVar9 = uVar7;
     if (uVar7 < capacity) {
@@ -8263,24 +9464,24 @@ LAB_10007900:
       output[uVar9] = '>';
       output[uVar7] = '\0';
     }
-    recovered_1000a2c0(output,capacity,pcVar5,pcVar6);
-    uVar9 = recovered_10001cc0((int)output);
-    uVar7 = uVar9 + 1;
-    uVar8 = uVar7;
+    recovered_1000c8e0(output,capacity,pcVar5,pcVar6);
+    uVar8 = recovered_10002970((int)output);
+    uVar7 = uVar8 + 1;
+    uVar9 = uVar7;
     if (uVar7 < capacity) {
-      (output + uVar9)[0] = '<';
-      (output + uVar9)[1] = '\0';
-      uVar8 = uVar9 + 2;
-      uVar9 = uVar7;
+      (output + uVar8)[0] = '<';
+      (output + uVar8)[1] = '\0';
+      uVar9 = uVar8 + 2;
+      uVar8 = uVar7;
     }
-    if (uVar8 < capacity) {
-      output[uVar9] = '/';
-      output[uVar8] = '\0';
-      uVar7 = uVar8 + 1;
-      uVar9 = uVar8;
+    if (uVar9 < capacity) {
+      output[uVar8] = '/';
+      output[uVar9] = '\0';
+      uVar7 = uVar9 + 1;
     }
     else {
-      uVar7 = uVar8;
+      uVar7 = uVar9;
+      uVar9 = uVar8;
     }
     if (uVar7 < capacity) {
       output[uVar9] = 'p';
@@ -8298,18 +9499,18 @@ LAB_10007900:
     if (*pcVar6 != '\0') {
       pcVar5 = pcVar6 + 1;
     }
-    local_14 = 1;
+    local_24 = 1;
   }
-  goto LAB_10007887;
-LAB_10007ae0:
-  pcVar5 = recovered_10001ed0(script,'=');
+  goto LAB_100092e5;
+LAB_10009530:
+  pcVar5 = recovered_10002ba0(script,'=');
   if (pcVar5 == (char *)0x0) {
-    return local_14;
+    return local_24;
   }
   script = pcVar5 + 1;
-  pcVar5 = recovered_1000a1c0(script);
+  pcVar5 = recovered_1000c7d0(script);
   if (pcVar5 != (char *)0x0) {
-    uVar9 = recovered_10001cc0((int)output);
+    uVar9 = recovered_10002970((int)output);
     uVar7 = uVar9 + 1;
     uVar8 = uVar7;
     if (uVar7 < capacity) {
@@ -8318,47 +9519,57 @@ LAB_10007ae0:
       uVar8 = uVar9 + 2;
       uVar9 = uVar7;
     }
-    uVar7 = uVar8;
     if (uVar8 < capacity) {
       output[uVar9] = 't';
       output[uVar8] = '\0';
       uVar7 = uVar8 + 1;
       uVar9 = uVar8;
     }
-    uVar8 = uVar7;
+    else {
+      uVar7 = uVar8;
+    }
     if (uVar7 < capacity) {
       output[uVar9] = 'i';
       output[uVar7] = '\0';
       uVar8 = uVar7 + 1;
       uVar9 = uVar7;
     }
-    uVar7 = uVar8;
+    else {
+      uVar8 = uVar7;
+    }
     if (uVar8 < capacity) {
       output[uVar9] = 't';
       output[uVar8] = '\0';
       uVar7 = uVar8 + 1;
       uVar9 = uVar8;
     }
-    uVar8 = uVar7;
+    else {
+      uVar7 = uVar8;
+    }
     if (uVar7 < capacity) {
       output[uVar9] = 'l';
       output[uVar7] = '\0';
       uVar8 = uVar7 + 1;
       uVar9 = uVar7;
     }
-    uVar7 = uVar8;
+    else {
+      uVar8 = uVar7;
+    }
     if (uVar8 < capacity) {
       output[uVar9] = 'e';
       output[uVar8] = '\0';
       uVar7 = uVar8 + 1;
       uVar9 = uVar8;
     }
+    else {
+      uVar7 = uVar8;
+    }
     if (uVar7 < capacity) {
       output[uVar9] = '>';
       output[uVar7] = '\0';
     }
-    recovered_1000a2c0(output,capacity,script,pcVar5);
-    uVar9 = recovered_10001cc0((int)output);
+    recovered_1000c8e0(output,capacity,script,pcVar5);
+    uVar9 = recovered_10002970((int)output);
     uVar7 = uVar9 + 1;
     if (uVar7 < capacity) {
       (output + uVar9)[0] = '<';
@@ -8386,323 +9597,354 @@ LAB_10007ae0:
     if (uVar7 < capacity) {
       output[uVar9] = 'i';
       output[uVar7] = '\0';
-      uVar9 = uVar7;
-      uVar7 = uVar7 + 1;
-    }
-    uVar8 = uVar7;
-    if (uVar7 < capacity) {
-      output[uVar9] = 't';
-      output[uVar7] = '\0';
       uVar8 = uVar7 + 1;
       uVar9 = uVar7;
     }
-    uVar7 = uVar8;
+    else {
+      uVar8 = uVar7;
+    }
     if (uVar8 < capacity) {
-      output[uVar9] = 'l';
+      output[uVar9] = 't';
       output[uVar8] = '\0';
       uVar7 = uVar8 + 1;
       uVar9 = uVar8;
     }
-    uVar8 = uVar7;
+    else {
+      uVar7 = uVar8;
+    }
     if (uVar7 < capacity) {
-      output[uVar9] = 'e';
+      output[uVar9] = 'l';
       output[uVar7] = '\0';
       uVar8 = uVar7 + 1;
       uVar9 = uVar7;
     }
+    else {
+      uVar8 = uVar7;
+    }
     if (uVar8 < capacity) {
-      output[uVar9] = '>';
+      output[uVar9] = 'e';
       output[uVar8] = '\0';
+      uVar7 = uVar8 + 1;
+      uVar9 = uVar8;
+    }
+    else {
+      uVar7 = uVar8;
+    }
+    if (uVar7 < capacity) {
+      output[uVar9] = '>';
+      output[uVar7] = '\0';
     }
     if (*pcVar5 != '\0') {
       script = pcVar5 + 1;
     }
-    local_14 = 1;
+    local_24 = 1;
   }
-  iVar4 = recovered_10001cc0(((uintptr_t)pf_module_state + 0xa88U));
-  if (iVar4 == 0) {
-    return local_14;
-  }
-  goto LAB_10007a6b;
+  goto LAB_100094a5;
 }
 
-#undef PTR_str_1000af2c_1000b014
-#undef str_1000af16
-#undef str_1000af21
-#undef str_1000af44
-#undef local_14
+#undef PTR_str_1000cf2d_1000d018
+#undef str_1000cf17
+#undef str_1000cf22
+#undef str_1000cf45
+#undef local_2c
+#undef local_28
+#undef local_24
 
-#undef str_1000af53
-#define str_1000af53 (*(char (*)[1])(((uintptr_t)pf_module_state + 0xa97U)))
+#undef str_1000cf54
+#define str_1000cf54 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x477U)))
+#define local_24 (*(uint *)(pf_stack_frame + 28))
+#define local_20 (*(int *)(pf_stack_frame + 32))
+#define local_1c (*(char * *)(pf_stack_frame + 36))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10007ce0
+ * Address: 0x10009720
  */
 
-uint recovered_10007ce0(char *script,char *output,uint capacity)
+uint recovered_10009720(char *script,char *output,uint capacity)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[96] __attribute__((aligned(16))) = {0};
 
-  int iVar1;
-  byte *pbVar2;
+  byte bVar1;
   byte *last;
-  uint uVar3;
-  int iVar4;
-  byte bVar5;
-  byte bVar6;
+  uint uVar2;
+  byte bVar3;
+  byte bVar4;
+  byte *pbVar5;
+  int iVar6;
   byte *pbVar7;
-  uint uVar8;
 
-  iVar1 = recovered_10001cc0(((uintptr_t)pf_module_state + 0xa97U));
-  if (iVar1 == 0 || script == (char *)0x0) {
+  local_1c = str_1000cf54;
+  local_20 = recovered_10002970(((uintptr_t)pf_module_state+0x477U));
+  if (local_20 == 0 || script == (char *)0x0) {
     return 0;
   }
-  uVar8 = 0;
-LAB_10007d33:
+  local_24 = 0;
+LAB_10009797:
   if (*script == 0) {
-    return uVar8;
+    return local_24;
   }
   do {
-    iVar4 = 0;
-    while (bVar5 = script[iVar4], bVar5 != 0) {
-      if ((byte)(bVar5 + 0xbf) < 0x1a) {
-        bVar5 = bVar5 | 0x20;
+    iVar6 = 0;
+    pbVar7 = (byte *)local_1c;
+    while (bVar1 = script[iVar6], bVar1 != 0) {
+      bVar4 = bVar1 | 0x20;
+      if (0x19 < (byte)(bVar1 + 0xbf)) {
+        bVar4 = bVar1;
       }
-      bVar6 = str_1000af53[iVar4];
-      if ((byte)(bVar6 + 0xbf) < 0x1a) {
-        bVar6 = bVar6 | 0x20;
+      bVar1 = *pbVar7;
+      bVar3 = bVar1 | 0x20;
+      if (0x19 < (byte)(bVar1 + 0xbf)) {
+        bVar3 = bVar1;
       }
-      if (bVar5 != bVar6) break;
-      iVar4 = iVar4 + 1;
-      if (iVar1 == iVar4) goto LAB_10007da0;
+      if (bVar4 != bVar3) break;
+      iVar6 = iVar6 + 1;
+      pbVar7 = pbVar7 + 1;
+      if (local_20 == iVar6) goto LAB_10009810;
     }
-    if (iVar1 == iVar4) break;
-    pbVar2 = (byte *)(script + 1);
+    if (local_20 == iVar6) break;
+    pbVar7 = (byte *)(script + 1);
     script = script + 1;
-    if (*pbVar2 == 0) {
-      return uVar8;
+    if (*pbVar7 == 0) {
+      return local_24;
     }
   } while( true );
-LAB_10007da0:
-  pbVar2 = (byte *)recovered_10001ed0(script,'(');
-  if (pbVar2 == (byte *)0x0) {
-    return uVar8;
+LAB_10009810:
+  pbVar7 = (byte *)recovered_10002ba0(script,'(');
+  if (pbVar7 == (byte *)0x0) {
+    return local_24;
   }
-  last = (byte *)recovered_10009370((char *)pbVar2);
+  last = (byte *)recovered_1000b510((char *)pbVar7);
   if (last != (byte *)0x0) {
-    pbVar7 = pbVar2 + 1;
-joined_r0x10007dce:
-    pbVar2 = last;
-    if (pbVar7 < last) {
-      bVar5 = *pbVar7;
-      if (bVar5 < 0x2c) {
-        if ((bVar5 == 0x22) || (bVar5 == 0x27)) goto LAB_10007e05;
-LAB_10007ddb:
-        pbVar7 = pbVar7 + 1;
+    pbVar5 = pbVar7 + 1;
+joined_r0x1000983e:
+    pbVar7 = last;
+    if (pbVar5 < last) {
+      bVar1 = *pbVar5;
+      if (bVar1 < 0x2c) {
+        if ((bVar1 == 0x22) || (bVar1 == 0x27)) goto LAB_10009875;
+LAB_1000984b:
+        pbVar5 = pbVar5 + 1;
       }
       else {
-        if (bVar5 != 0x60) {
-          if (bVar5 != 0x2c) goto LAB_10007ddb;
-          uVar3 = recovered_10009e00(output,capacity,(char *)(pbVar7 + 1),(char *)last);
-          if (uVar3 != 0) {
-            uVar8 = 1;
+        if (bVar1 != 0x60) {
+          if (bVar1 != 0x2c) goto LAB_1000984b;
+          uVar2 = recovered_1000c2f0(output,capacity,(char *)(pbVar5 + 1),(char *)last);
+          if (uVar2 != 0) {
+            local_24 = 1;
           }
-          goto LAB_10007d22;
+          goto LAB_10009782;
         }
-LAB_10007e05:
-        pbVar2 = pbVar7 + 1;
-        if (last <= pbVar7 + 1) goto LAB_10007ddb;
+LAB_10009875:
+        pbVar7 = pbVar5 + 1;
+        if (last <= pbVar5 + 1) goto LAB_1000984b;
         do {
-          pbVar7 = pbVar2 + 1;
-          if ((*pbVar2 == 0x5c) && (pbVar7 < last)) {
-            pbVar7 = pbVar2 + 2;
+          pbVar5 = pbVar7 + 1;
+          if ((*pbVar7 == 0x5c) && (pbVar5 < last)) {
+            pbVar5 = pbVar7 + 2;
           }
-          else if (*pbVar2 == bVar5) break;
-          pbVar2 = pbVar7;
-        } while (pbVar7 < last);
+          else if (*pbVar7 == bVar1) break;
+          pbVar7 = pbVar5;
+        } while (pbVar5 < last);
       }
-      goto joined_r0x10007dce;
+      goto joined_r0x1000983e;
     }
   }
-LAB_10007d22:
-  script = (char *)(pbVar2 + 1);
-  iVar1 = recovered_10001cc0(((uintptr_t)pf_module_state + 0xa97U));
-  if (iVar1 == 0) {
-    return uVar8;
+LAB_10009782:
+  script = (char *)(pbVar7 + 1);
+  local_20 = recovered_10002970(((uintptr_t)pf_module_state+0x477U));
+  if (local_20 == 0) {
+    return local_24;
   }
-  goto LAB_10007d33;
+  goto LAB_10009797;
 }
 
-#undef str_1000af53
+#undef str_1000cf54
+#undef local_24
+#undef local_20
+#undef local_1c
 
-#undef str_1000ad8b
-#define str_1000ad8b (*(char (*)[1])(((uintptr_t)pf_module_state + 0x8cfU)))
-#undef str_1000ad97
-#define str_1000ad97 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x8dbU)))
-#define local_18 (*(uint *)(frame + 24))
+#undef str_1000cd8c
+#define str_1000cd8c (*(char (*)[1])(((uintptr_t)pf_module_state + 0x2afU)))
+#undef str_1000cd98
+#define str_1000cd98 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x2bbU)))
+#define local_28 (*(uint *)(pf_stack_frame + 24))
+#define local_20 (*(char * *)(pf_stack_frame + 32))
+#define local_1c (*(char * *)(pf_stack_frame + 36))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10007e60
+ * Address: 0x100098d0
  */
 
 /* WARNING: Type propagation algorithm not settling */
 
-uint recovered_10007e60(char *script,char *output,uint capacity)
+uint recovered_100098d0(char *script,char *output,uint capacity)
 
 {
-  unsigned char frame[80] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[96] __attribute__((aligned(16))) = {0};
 
-  char cVar1;
-  bool bVar2;
-  int iVar3;
-  char *pcVar4;
+  byte bVar1;
+  char cVar2;
+  bool bVar3;
+  int iVar4;
   char *pcVar5;
-  uint uVar6;
-  int iVar7;
+  char *pcVar6;
+  uint uVar7;
   byte bVar8;
   char *pcVar9;
   byte bVar10;
   char *pcVar11;
-  bool bVar12;
+  byte *pbVar12;
+  int iVar13;
+  bool bVar14;
 
-  local_18 = 0;
+  local_28 = 0;
   if (script != (char *)0x0) {
     if (*script != '\0') {
-      local_18 = 0;
+      local_28 = 0;
+      local_1c = str_1000cd8c;
+      local_20 = str_1000cd98;
       do {
-        iVar3 = recovered_10001cc0(((uintptr_t)pf_module_state + 0x8cfU));
+        iVar4 = recovered_10002970(((uintptr_t)pf_module_state+0x2afU));
         pcVar11 = (char *)0x0;
-        if ((iVar3 != 0) && (*script != '\0')) {
+        if ((iVar4 != 0) && (*script != '\0')) {
           pcVar11 = script;
           do {
-            iVar7 = 0;
-            while (bVar8 = pcVar11[iVar7], bVar8 != 0) {
-              if ((byte)(bVar8 + 0xbf) < 0x1a) {
-                bVar8 = bVar8 | 0x20;
+            iVar13 = 0;
+            pbVar12 = (byte *)local_1c;
+            while (bVar1 = pcVar11[iVar13], bVar1 != 0) {
+              bVar10 = bVar1 | 0x20;
+              if (0x19 < (byte)(bVar1 + 0xbf)) {
+                bVar10 = bVar1;
               }
-              bVar10 = str_1000ad8b[iVar7];
-              if ((byte)(bVar10 + 0xbf) < 0x1a) {
-                bVar10 = bVar10 | 0x20;
+              bVar1 = *pbVar12;
+              bVar8 = bVar1 | 0x20;
+              if (0x19 < (byte)(bVar1 + 0xbf)) {
+                bVar8 = bVar1;
               }
-              if (bVar8 != bVar10) break;
-              iVar7 = iVar7 + 1;
-              if (iVar3 == iVar7) goto LAB_10007f20;
+              if (bVar10 != bVar8) break;
+              iVar13 = iVar13 + 1;
+              pbVar12 = pbVar12 + 1;
+              if (iVar4 == iVar13) goto LAB_10009a04;
             }
-            if (iVar3 == iVar7) goto LAB_10007f20;
-            pcVar5 = pcVar11 + 1;
+            if (iVar4 == iVar13) goto LAB_10009a04;
+            pcVar6 = pcVar11 + 1;
             pcVar11 = pcVar11 + 1;
-          } while (*pcVar5 != '\0');
+          } while (*pcVar6 != '\0');
           pcVar11 = (char *)0x0;
         }
-LAB_10007f20:
-        iVar3 = recovered_10001cc0(((uintptr_t)pf_module_state + 0x8dbU));
-        pcVar5 = (char *)0x0;
-        if ((iVar3 == 0) || (*script == '\0')) {
-joined_r0x10007fa4:
-          if (pcVar11 != (char *)0x0) goto LAB_10007fa6;
-LAB_10007fc0:
-          if (pcVar5 == (char *)0x0) {
-            return local_18;
+LAB_10009a04:
+        iVar4 = recovered_10002970(((uintptr_t)pf_module_state+0x2bbU));
+        pcVar6 = (char *)0x0;
+        if ((iVar4 == 0) || (*script == '\0')) {
+joined_r0x10009a98:
+          if (pcVar11 != (char *)0x0) goto LAB_10009a9a;
+LAB_10009ab0:
+          if (pcVar6 == (char *)0x0) {
+            return local_28;
           }
         }
         else {
           do {
-            iVar7 = 0;
+            iVar13 = 0;
+            pbVar12 = (byte *)local_20;
             while( true ) {
-              bVar8 = script[iVar7];
-              pcVar5 = script;
-              if (bVar8 == 0) break;
-              if ((byte)(bVar8 + 0xbf) < 0x1a) {
-                bVar8 = bVar8 | 0x20;
+              bVar1 = script[iVar13];
+              pcVar6 = script;
+              if (bVar1 == 0) break;
+              bVar10 = bVar1 | 0x20;
+              if (0x19 < (byte)(bVar1 + 0xbf)) {
+                bVar10 = bVar1;
               }
-              bVar10 = str_1000ad97[iVar7];
-              if ((byte)(bVar10 + 0xbf) < 0x1a) {
-                bVar10 = bVar10 | 0x20;
+              bVar1 = *pbVar12;
+              bVar8 = bVar1 | 0x20;
+              if (0x19 < (byte)(bVar1 + 0xbf)) {
+                bVar8 = bVar1;
               }
-              if (bVar8 != bVar10) break;
-              iVar7 = iVar7 + 1;
-              if (iVar3 == iVar7) goto joined_r0x10007fa4;
+              if (bVar10 != bVar8) break;
+              iVar13 = iVar13 + 1;
+              pbVar12 = pbVar12 + 1;
+              if (iVar4 == iVar13) goto joined_r0x10009a98;
             }
-            if (iVar3 == iVar7) goto joined_r0x10007fa4;
-            pcVar5 = script + 1;
+            if (iVar4 == iVar13) goto joined_r0x10009a98;
+            pcVar6 = script + 1;
             script = script + 1;
-          } while (*pcVar5 != '\0');
-          pcVar5 = (char *)0x0;
-          if (pcVar11 == (char *)0x0) goto LAB_10007fc0;
-LAB_10007fa6:
-          pcVar4 = pcVar5;
-          if (pcVar11 <= pcVar5) {
-            pcVar4 = pcVar11;
+          } while (*pcVar6 != '\0');
+          pcVar6 = (char *)0x0;
+          if (pcVar11 == (char *)0x0) goto LAB_10009ab0;
+LAB_10009a9a:
+          pcVar5 = pcVar11;
+          if (pcVar6 < pcVar11) {
+            pcVar5 = pcVar6;
           }
-          bVar12 = pcVar5 == (char *)0x0;
-          pcVar5 = pcVar4;
-          if (bVar12) {
-            pcVar5 = pcVar11;
+          bVar14 = pcVar6 == (char *)0x0;
+          pcVar6 = pcVar5;
+          if (bVar14) {
+            pcVar6 = pcVar11;
           }
         }
-        pcVar11 = recovered_10001ed0(pcVar5,'(');
+        pcVar11 = recovered_10002ba0(pcVar6,'(');
         if (pcVar11 == (char *)0x0) {
-          return local_18;
+          return local_28;
         }
-        pcVar5 = recovered_10009370(pcVar11);
-        if (pcVar5 != (char *)0x0) {
-          bVar12 = false;
-LAB_10008000:
+        pcVar6 = recovered_1000b510(pcVar11);
+        if (pcVar6 != (char *)0x0) {
+          bVar14 = false;
+LAB_10009af0:
           do {
-            pcVar4 = pcVar11 + 1;
-            if (pcVar5 <= pcVar4) break;
-            iVar3 = 1;
-            pcVar9 = pcVar4;
+            pcVar5 = pcVar11 + 1;
+            if (pcVar6 <= pcVar5) break;
+            iVar4 = 1;
+            pcVar9 = pcVar5;
             do {
-              cVar1 = *pcVar9;
-              if ((cVar1 == '\"') || (cVar1 == '\'')) {
-                iVar3 = iVar3 + 1;
+              cVar2 = *pcVar9;
+              if ((cVar2 == '\"') || (cVar2 == '\'')) {
+                iVar4 = iVar4 + 1;
                 do {
                   while( true ) {
-                    if (pcVar5 <= pcVar11 + iVar3) goto LAB_10008026;
-                    pcVar9 = pcVar11 + iVar3;
-                    if ((*pcVar9 != '\\') || (pcVar5 <= pcVar11 + iVar3 + 1)) break;
-                    iVar3 = iVar3 + 2;
+                    if (pcVar6 <= pcVar11 + iVar4) goto LAB_10009b16;
+                    pcVar9 = pcVar11 + iVar4;
+                    if ((*pcVar9 != '\\') || (pcVar6 <= pcVar11 + iVar4 + 1)) break;
+                    iVar4 = iVar4 + 2;
                   }
-                  iVar3 = iVar3 + 1;
-                } while (*pcVar9 != cVar1);
+                  iVar4 = iVar4 + 1;
+                } while (*pcVar9 != cVar2);
               }
               else {
-                if (cVar1 == ',') {
-                  bVar2 = true;
-                  goto LAB_10008092;
+                if (cVar2 == ',') {
+                  bVar3 = true;
+                  goto LAB_10009b82;
                 }
-                iVar3 = iVar3 + 1;
+                iVar4 = iVar4 + 1;
               }
-LAB_10008026:
-              pcVar9 = pcVar11 + iVar3;
-            } while (pcVar9 < pcVar5);
-            bVar2 = false;
-LAB_10008092:
+LAB_10009b16:
+              pcVar9 = pcVar11 + iVar4;
+            } while (pcVar9 < pcVar6);
+            bVar3 = false;
+LAB_10009b82:
             pcVar11 = pcVar9;
-            if (1 < iVar3) {
-              if ((bVar12 && (output != (char *)0x0 && capacity != 0)) &&
-                 (iVar3 = recovered_10001cc0((int)output), iVar3 + 1U < capacity)) {
-                (output + iVar3)[0] = ' ';
-                (output + iVar3)[1] = '\0';
+            if (1 < iVar4) {
+              if ((bVar14 && (output != (char *)0x0 && capacity != 0)) &&
+                 (iVar4 = recovered_10002970((int)output), iVar4 + 1U < capacity)) {
+                (output + iVar4)[0] = ' ';
+                (output + iVar4)[1] = '\0';
               }
-              uVar6 = recovered_10009e00(output,capacity,pcVar4,pcVar9);
-              if (uVar6 != 0) {
-                bVar12 = true;
+              uVar7 = recovered_1000c2f0(output,capacity,pcVar5,pcVar9);
+              if (uVar7 != 0) {
+                bVar14 = true;
               }
-              if (!bVar2) break;
-              goto LAB_10008000;
+              if (!bVar3) break;
+              goto LAB_10009af0;
             }
-          } while (bVar2);
-          if (bVar12) {
-            local_18 = 1;
+          } while (bVar3);
+          if (bVar14) {
+            local_28 = 1;
           }
-          pcVar11 = pcVar5;
-          if (bVar12 && (output != (char *)0x0 && capacity != 0)) {
-            iVar3 = recovered_10001cc0((int)output);
-            local_18 = 1;
-            if (iVar3 + 1U < capacity) {
-              (output + iVar3)[0] = '\n';
-              (output + iVar3)[1] = '\0';
+          pcVar11 = pcVar6;
+          if (bVar14 && (output != (char *)0x0 && capacity != 0)) {
+            iVar4 = recovered_10002970((int)output);
+            local_28 = 1;
+            if (iVar4 + 1U < capacity) {
+              (output + iVar4)[0] = '\n';
+              (output + iVar4)[1] = '\0';
             }
           }
         }
@@ -8710,307 +9952,347 @@ LAB_10008092:
       } while (pcVar11[1] != '\0');
     }
   }
-  return local_18;
+  return local_28;
 }
 
-#undef str_1000ad8b
-#undef str_1000ad97
-#undef local_18
+#undef str_1000cd8c
+#undef str_1000cd98
+#undef local_28
+#undef local_20
+#undef local_1c
 
-#undef DAT_1000ad09
-#define DAT_1000ad09 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x84dU)))
-#undef str_1000acbc
-#define str_1000acbc (*(char (*)[1])(((uintptr_t)pf_module_state + 0x800U)))
-#undef str_1000accc
-#define str_1000accc (*(char (*)[1])(((uintptr_t)pf_module_state + 0x810U)))
-#undef str_1000aced
-#define str_1000aced (*(char (*)[1])(((uintptr_t)pf_module_state + 0x831U)))
-#undef str_1000ad10
-#define str_1000ad10 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x854U)))
-#undef str_1000ad3f
-#define str_1000ad3f (*(char (*)[1])(((uintptr_t)pf_module_state + 0x883U)))
-#undef str_1000ad49
-#define str_1000ad49 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x88dU)))
-#undef str_1000ad58
-#define str_1000ad58 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x89cU)))
-#undef str_1000ad62
-#define str_1000ad62 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x8a6U)))
-#undef str_1000ad6e
-#define str_1000ad6e (*(char (*)[1])(((uintptr_t)pf_module_state + 0x8b2U)))
-#undef str_1000ad78
-#define str_1000ad78 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x8bcU)))
-#undef str_1000ad8b
-#define str_1000ad8b (*(char (*)[1])(((uintptr_t)pf_module_state + 0x8cfU)))
-#undef str_1000ad97
-#define str_1000ad97 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x8dbU)))
-#define local_14 (*(uint *)(frame + 28))
+#undef DAT_1000cd0a
+#define DAT_1000cd0a (*(uint8_t *)(((uintptr_t)pf_module_state + 0x22dU)))
+#undef str_1000ccbd
+#define str_1000ccbd (*(char (*)[1])(((uintptr_t)pf_module_state + 0x1e0U)))
+#undef str_1000cccd
+#define str_1000cccd (*(char (*)[1])(((uintptr_t)pf_module_state + 0x1f0U)))
+#undef str_1000ccee
+#define str_1000ccee (*(char (*)[1])(((uintptr_t)pf_module_state + 0x211U)))
+#undef str_1000cd11
+#define str_1000cd11 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x234U)))
+#undef str_1000cd40
+#define str_1000cd40 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x263U)))
+#undef str_1000cd4a
+#define str_1000cd4a (*(char (*)[1])(((uintptr_t)pf_module_state + 0x26dU)))
+#undef str_1000cd59
+#define str_1000cd59 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x27cU)))
+#undef str_1000cd63
+#define str_1000cd63 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x286U)))
+#undef str_1000cd6f
+#define str_1000cd6f (*(char (*)[1])(((uintptr_t)pf_module_state + 0x292U)))
+#undef str_1000cd79
+#define str_1000cd79 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x29cU)))
+#undef str_1000cd8c
+#define str_1000cd8c (*(char (*)[1])(((uintptr_t)pf_module_state + 0x2afU)))
+#undef str_1000cd98
+#define str_1000cd98 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x2bbU)))
+#define local_2c (*(char * *)(pf_stack_frame + 20))
+#define local_28 (*(uint *)(pf_stack_frame + 24))
+#define local_1c (*(byte * *)(pf_stack_frame + 36))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10008150
+ * Address: 0x10009c70
  */
 
-uint recovered_10008150(char *script,char *output,uint capacity,char *status,uint status_capacity,
+uint recovered_10009c70(char *script,char *output,uint capacity,char *status,uint status_capacity,
                        uint flags)
 
 {
-  unsigned char frame[80] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[96] __attribute__((aligned(16))) = {0};
 
-  char *pcVar1;
-  uint uVar2;
+  byte bVar1;
+  byte bVar2;
   uint uVar3;
   uint uVar4;
   uint uVar5;
-  int iVar6;
-  char *pcVar7;
-  byte bVar8;
+  uint uVar6;
+  int iVar7;
+  char *pcVar8;
   int iVar9;
   byte bVar10;
-  bool bVar11;
+  byte *pbVar11;
   bool bVar12;
+  bool bVar13;
 
-  bVar11 = status != (char *)0x0;
-  bVar12 = status_capacity != 0;
-  if (bVar12 && bVar11) {
+  bVar12 = status != (char *)0x0;
+  bVar13 = status_capacity != 0;
+  if (bVar13 && bVar12) {
     *status = '\0';
   }
   if (script == (char *)0x0) {
-    local_14 = 0;
+    local_28 = 0;
   }
   else {
-    local_14 = 0;
+    local_28 = 0;
     if ((flags & 1) != 0) {
-      uVar2 = recovered_100073f0(script,output,capacity);
-      uVar3 = recovered_10007610(script,output,capacity);
-      uVar4 = recovered_10007ce0(script,output,capacity);
-      uVar5 = recovered_10007e60(script,output,capacity);
-      local_14 = uVar5 | uVar4 | uVar3 | uVar2;
+      uVar3 = recovered_10008d00(script,output,capacity);
+      uVar4 = recovered_10008fd0(script,output,capacity);
+      uVar5 = recovered_10009720(script,output,capacity);
+      uVar6 = recovered_100098d0(script,output,capacity);
+      local_28 = uVar6 | uVar5 | uVar4 | uVar3;
     }
-    iVar6 = recovered_10001cc0(((uintptr_t)pf_module_state + 0x84dU));
-    if ((iVar6 != 0) && (*script != '\0')) {
-      pcVar7 = script;
+    local_1c = &DAT_1000cd0a;
+    iVar7 = recovered_10002970(((uintptr_t)pf_module_state+0x22dU));
+    if ((iVar7 != 0) && (*script != '\0')) {
+      local_2c = script;
       do {
         iVar9 = 0;
-        while (bVar10 = pcVar7[iVar9], bVar10 != 0) {
-          if ((byte)(bVar10 + 0xbf) < 0x1a) {
-            bVar10 = bVar10 | 0x20;
+        pbVar11 = local_1c;
+        while (bVar1 = local_2c[iVar9], bVar1 != 0) {
+          bVar10 = bVar1 | 0x20;
+          if (0x19 < (byte)(bVar1 + 0xbf)) {
+            bVar10 = bVar1;
           }
-          bVar8 = (&DAT_1000ad09)[iVar9];
-          if ((byte)(bVar8 + 0xbf) < 0x1a) {
-            bVar8 = bVar8 | 0x20;
+          bVar1 = *pbVar11;
+          bVar2 = bVar1 | 0x20;
+          if (0x19 < (byte)(bVar1 + 0xbf)) {
+            bVar2 = bVar1;
           }
-          if (bVar10 != bVar8) break;
+          if (bVar10 != bVar2) break;
           iVar9 = iVar9 + 1;
-          if (iVar6 == iVar9) goto LAB_10008256;
+          pbVar11 = pbVar11 + 1;
+          if (iVar7 == iVar9) goto LAB_10009db0;
         }
-        if (iVar6 == iVar9) {
-LAB_10008256:
-          local_14 = local_14 | 2;
-          if ((bVar12 && bVar11) && (*status == '\0')) {
-            uVar2 = recovered_10001cc0(((uintptr_t)pf_module_state + 0x854U));
-            if (status_capacity <= uVar2) {
-              uVar2 = status_capacity - 1;
+        if (iVar7 == iVar9) {
+LAB_10009db0:
+          local_28 = local_28 | 2;
+          if ((bVar13 && bVar12) && (*status == '\0')) {
+            uVar4 = recovered_10002970(((uintptr_t)pf_module_state+0x234U));
+            uVar3 = status_capacity - 1;
+            if (uVar4 < status_capacity) {
+              uVar3 = uVar4;
             }
-            if (uVar2 != 0) {
-              recovered_100015c0((undefined4 *)status,(undefined4 *)str_1000ad10,uVar2);
+            if (uVar3 != 0) {
+              recovered_10002220((undefined4 *)status,(undefined4 *)str_1000cd11,uVar3);
             }
-            status[uVar2] = '\0';
+            status[uVar3] = '\0';
           }
           break;
         }
-        pcVar1 = pcVar7 + 1;
-        pcVar7 = pcVar7 + 1;
-      } while (*pcVar1 != '\0');
+        pcVar8 = local_2c + 1;
+        local_2c = local_2c + 1;
+      } while (*pcVar8 != '\0');
     }
-    if ((((flags & 2) != 0) && (iVar6 = recovered_10001cc0(((uintptr_t)pf_module_state + 0x800U)), iVar6 != 0)) &&
-       (*script != '\0')) {
-      pcVar7 = script;
-      do {
-        iVar9 = 0;
-        while (bVar10 = pcVar7[iVar9], bVar10 != 0) {
-          if ((byte)(bVar10 + 0xbf) < 0x1a) {
-            bVar10 = bVar10 | 0x20;
-          }
-          bVar8 = str_1000acbc[iVar9];
-          if ((byte)(bVar8 + 0xbf) < 0x1a) {
-            bVar8 = bVar8 | 0x20;
-          }
-          if (bVar10 != bVar8) break;
-          iVar9 = iVar9 + 1;
-          if (iVar6 == iVar9) goto LAB_100082ef;
-        }
-        if (iVar6 == iVar9) {
-LAB_100082ef:
-          local_14 = local_14 | 4;
-          if ((bVar12 && bVar11) && (*status == '\0')) {
-            uVar2 = recovered_10001cc0(((uintptr_t)pf_module_state + 0x810U));
-            if (status_capacity <= uVar2) {
-              uVar2 = status_capacity - 1;
+    if ((flags & 2) != 0) {
+      local_1c = (byte *)str_1000ccbd;
+      iVar7 = recovered_10002970(((uintptr_t)pf_module_state+0x1e0U));
+      if ((iVar7 != 0) && (*script != '\0')) {
+        local_2c = script;
+        do {
+          iVar9 = 0;
+          pbVar11 = local_1c;
+          while (bVar1 = local_2c[iVar9], bVar1 != 0) {
+            bVar10 = bVar1 | 0x20;
+            if (0x19 < (byte)(bVar1 + 0xbf)) {
+              bVar10 = bVar1;
             }
-            if (uVar2 != 0) {
-              recovered_100015c0((undefined4 *)status,(undefined4 *)str_1000accc,uVar2);
+            bVar1 = *pbVar11;
+            bVar2 = bVar1 | 0x20;
+            if (0x19 < (byte)(bVar1 + 0xbf)) {
+              bVar2 = bVar1;
             }
-            status[uVar2] = '\0';
+            if (bVar10 != bVar2) break;
+            iVar9 = iVar9 + 1;
+            pbVar11 = pbVar11 + 1;
+            if (iVar7 == iVar9) goto LAB_10009eb9;
           }
-          break;
-        }
-        pcVar1 = pcVar7 + 1;
-        pcVar7 = pcVar7 + 1;
-      } while (*pcVar1 != '\0');
+          if (iVar7 == iVar9) {
+LAB_10009eb9:
+            local_28 = local_28 | 4;
+            if ((bVar13 && bVar12) && (*status == '\0')) {
+              uVar4 = recovered_10002970(((uintptr_t)pf_module_state+0x1f0U));
+              uVar3 = status_capacity - 1;
+              if (uVar4 < status_capacity) {
+                uVar3 = uVar4;
+              }
+              if (uVar3 != 0) {
+                recovered_10002220((undefined4 *)status,(undefined4 *)str_1000cccd,uVar3);
+              }
+              status[uVar3] = '\0';
+            }
+            break;
+          }
+          pcVar8 = local_2c + 1;
+          local_2c = local_2c + 1;
+        } while (*pcVar8 != '\0');
+      }
     }
-    iVar6 = recovered_10001cc0(((uintptr_t)pf_module_state + 0x883U));
-    if ((iVar6 != 0) && (*script != '\0')) {
-      pcVar7 = script;
+    iVar7 = recovered_10002970(((uintptr_t)pf_module_state+0x263U));
+    if ((iVar7 != 0) && (*script != '\0')) {
+      local_2c = script;
       do {
         iVar9 = 0;
-        while (bVar10 = pcVar7[iVar9], bVar10 != 0) {
-          if ((byte)(bVar10 + 0xbf) < 0x1a) {
-            bVar10 = bVar10 | 0x20;
+        pbVar11 = (byte *)str_1000cd40;
+        while (bVar1 = local_2c[iVar9], bVar1 != 0) {
+          bVar10 = bVar1 | 0x20;
+          if (0x19 < (byte)(bVar1 + 0xbf)) {
+            bVar10 = bVar1;
           }
-          bVar8 = str_1000ad3f[iVar9];
-          if ((byte)(bVar8 + 0xbf) < 0x1a) {
-            bVar8 = bVar8 | 0x20;
+          bVar1 = *pbVar11;
+          bVar2 = bVar1 | 0x20;
+          if (0x19 < (byte)(bVar1 + 0xbf)) {
+            bVar2 = bVar1;
           }
-          if (bVar10 != bVar8) break;
+          if (bVar10 != bVar2) break;
           iVar9 = iVar9 + 1;
-          if (iVar6 == iVar9) goto LAB_1000852b;
+          pbVar11 = pbVar11 + 1;
+          if (iVar7 == iVar9) goto LAB_1000a1fd;
         }
-        if (iVar6 == iVar9) goto LAB_1000852b;
-        pcVar1 = pcVar7 + 1;
-        pcVar7 = pcVar7 + 1;
-      } while (*pcVar1 != '\0');
+        if (iVar7 == iVar9) goto LAB_1000a1fd;
+        pcVar8 = local_2c + 1;
+        local_2c = local_2c + 1;
+      } while (*pcVar8 != '\0');
     }
-    iVar6 = recovered_10001cc0(((uintptr_t)pf_module_state + 0x88dU));
-    if ((iVar6 != 0) && (*script != '\0')) {
-      pcVar7 = script;
+    iVar7 = recovered_10002970(((uintptr_t)pf_module_state+0x26dU));
+    if ((iVar7 != 0) && (*script != '\0')) {
+      local_2c = script;
       do {
         iVar9 = 0;
-        while (bVar10 = pcVar7[iVar9], bVar10 != 0) {
-          if ((byte)(bVar10 + 0xbf) < 0x1a) {
-            bVar10 = bVar10 | 0x20;
+        pbVar11 = (byte *)str_1000cd4a;
+        while (bVar1 = local_2c[iVar9], bVar1 != 0) {
+          bVar10 = bVar1 | 0x20;
+          if (0x19 < (byte)(bVar1 + 0xbf)) {
+            bVar10 = bVar1;
           }
-          bVar8 = str_1000ad49[iVar9];
-          if ((byte)(bVar8 + 0xbf) < 0x1a) {
-            bVar8 = bVar8 | 0x20;
+          bVar1 = *pbVar11;
+          bVar2 = bVar1 | 0x20;
+          if (0x19 < (byte)(bVar1 + 0xbf)) {
+            bVar2 = bVar1;
           }
-          if (bVar10 != bVar8) break;
+          if (bVar10 != bVar2) break;
           iVar9 = iVar9 + 1;
-          if (iVar6 == iVar9) goto LAB_1000852b;
+          pbVar11 = pbVar11 + 1;
+          if (iVar7 == iVar9) goto LAB_1000a1fd;
         }
-        if (iVar6 == iVar9) goto LAB_1000852b;
-        pcVar1 = pcVar7 + 1;
-        pcVar7 = pcVar7 + 1;
-      } while (*pcVar1 != '\0');
+        if (iVar7 == iVar9) goto LAB_1000a1fd;
+        pcVar8 = local_2c + 1;
+        local_2c = local_2c + 1;
+      } while (*pcVar8 != '\0');
     }
-    iVar6 = recovered_10001cc0(((uintptr_t)pf_module_state + 0x89cU));
-    if ((iVar6 != 0) && (*script != '\0')) {
-      pcVar7 = script;
+    iVar7 = recovered_10002970(((uintptr_t)pf_module_state+0x27cU));
+    if ((iVar7 != 0) && (*script != '\0')) {
+      local_2c = script;
       do {
         iVar9 = 0;
-        while (bVar10 = pcVar7[iVar9], bVar10 != 0) {
-          if ((byte)(bVar10 + 0xbf) < 0x1a) {
-            bVar10 = bVar10 | 0x20;
+        pbVar11 = (byte *)str_1000cd59;
+        while (bVar1 = local_2c[iVar9], bVar1 != 0) {
+          bVar10 = bVar1 | 0x20;
+          if (0x19 < (byte)(bVar1 + 0xbf)) {
+            bVar10 = bVar1;
           }
-          bVar8 = str_1000ad58[iVar9];
-          if ((byte)(bVar8 + 0xbf) < 0x1a) {
-            bVar8 = bVar8 | 0x20;
+          bVar1 = *pbVar11;
+          bVar2 = bVar1 | 0x20;
+          if (0x19 < (byte)(bVar1 + 0xbf)) {
+            bVar2 = bVar1;
           }
-          if (bVar10 != bVar8) break;
+          if (bVar10 != bVar2) break;
           iVar9 = iVar9 + 1;
-          if (iVar6 == iVar9) goto LAB_1000852b;
+          pbVar11 = pbVar11 + 1;
+          if (iVar7 == iVar9) goto LAB_1000a1fd;
         }
-        if (iVar6 == iVar9) goto LAB_1000852b;
-        pcVar1 = pcVar7 + 1;
-        pcVar7 = pcVar7 + 1;
-      } while (*pcVar1 != '\0');
+        if (iVar7 == iVar9) goto LAB_1000a1fd;
+        pcVar8 = local_2c + 1;
+        local_2c = local_2c + 1;
+      } while (*pcVar8 != '\0');
     }
-    iVar6 = recovered_10001cc0(((uintptr_t)pf_module_state + 0x8a6U));
-    if ((iVar6 != 0) && (*script != '\0')) {
-      pcVar7 = script;
+    iVar7 = recovered_10002970(((uintptr_t)pf_module_state+0x286U));
+    if ((iVar7 != 0) && (*script != '\0')) {
+      local_2c = script;
       do {
         iVar9 = 0;
-        while (bVar10 = pcVar7[iVar9], bVar10 != 0) {
-          if ((byte)(bVar10 + 0xbf) < 0x1a) {
-            bVar10 = bVar10 | 0x20;
+        pbVar11 = (byte *)str_1000cd63;
+        while (bVar1 = local_2c[iVar9], bVar1 != 0) {
+          bVar10 = bVar1 | 0x20;
+          if (0x19 < (byte)(bVar1 + 0xbf)) {
+            bVar10 = bVar1;
           }
-          bVar8 = str_1000ad62[iVar9];
-          if ((byte)(bVar8 + 0xbf) < 0x1a) {
-            bVar8 = bVar8 | 0x20;
+          bVar1 = *pbVar11;
+          bVar2 = bVar1 | 0x20;
+          if (0x19 < (byte)(bVar1 + 0xbf)) {
+            bVar2 = bVar1;
           }
-          if (bVar10 != bVar8) break;
+          if (bVar10 != bVar2) break;
           iVar9 = iVar9 + 1;
-          if (iVar6 == iVar9) goto LAB_1000852b;
+          pbVar11 = pbVar11 + 1;
+          if (iVar7 == iVar9) goto LAB_1000a1fd;
         }
-        if (iVar6 == iVar9) goto LAB_1000852b;
-        pcVar1 = pcVar7 + 1;
-        pcVar7 = pcVar7 + 1;
-      } while (*pcVar1 != '\0');
+        if (iVar7 == iVar9) goto LAB_1000a1fd;
+        pcVar8 = local_2c + 1;
+        local_2c = local_2c + 1;
+      } while (*pcVar8 != '\0');
     }
-    pcVar7 = recovered_100085e0(script,str_1000ad6e);
-    if (((((pcVar7 == (char *)0x0) &&
-          (pcVar7 = recovered_100085e0(script,str_1000ad78), pcVar7 == (char *)0x0)) &&
-         (pcVar7 = recovered_100085e0(script,str_1000ad8b), pcVar7 == (char *)0x0)) &&
-        ((pcVar7 = recovered_100085e0(script,str_1000ad97), pcVar7 == (char *)0x0 &&
-         (pcVar7 = recovered_100085e0(script,&DAT_1000ad09), pcVar7 == (char *)0x0)))) &&
-       ((pcVar7 = recovered_100085e0(script,str_1000acbc), pcVar7 == (char *)0x0 &&
-        (*script != '\0')))) {
-      local_14 = local_14 | 8;
-      recovered_10007380(status,status_capacity,str_1000aced);
+    pcVar8 = recovered_1000a230(script,str_1000cd6f);
+    if ((((pcVar8 == (char *)0x0) &&
+         (pcVar8 = recovered_1000a230(script,str_1000cd79), pcVar8 == (char *)0x0)) &&
+        (pcVar8 = recovered_1000a230(script,str_1000cd8c), pcVar8 == (char *)0x0)) &&
+       (((pcVar8 = recovered_1000a230(script,str_1000cd98), pcVar8 == (char *)0x0 &&
+         (pcVar8 = recovered_1000a230(script,&DAT_1000cd0a), pcVar8 == (char *)0x0)) &&
+        ((pcVar8 = recovered_1000a230(script,str_1000ccbd), pcVar8 == (char *)0x0 &&
+         (*script != '\0')))))) {
+      local_28 = local_28 | 8;
+      recovered_10008c90(status,status_capacity,str_1000ccee);
     }
   }
-LAB_1000852b:
-  return local_14;
+LAB_1000a1fd:
+  return local_28;
 }
 
-#undef DAT_1000ad09
-#undef str_1000acbc
-#undef str_1000accc
-#undef str_1000aced
-#undef str_1000ad10
-#undef str_1000ad3f
-#undef str_1000ad49
-#undef str_1000ad58
-#undef str_1000ad62
-#undef str_1000ad6e
-#undef str_1000ad78
-#undef str_1000ad8b
-#undef str_1000ad97
-#undef local_14
+#undef DAT_1000cd0a
+#undef str_1000ccbd
+#undef str_1000cccd
+#undef str_1000ccee
+#undef str_1000cd11
+#undef str_1000cd40
+#undef str_1000cd4a
+#undef str_1000cd59
+#undef str_1000cd63
+#undef str_1000cd6f
+#undef str_1000cd79
+#undef str_1000cd8c
+#undef str_1000cd98
+#undef local_2c
+#undef local_28
+#undef local_1c
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x100085e0
+ * Address: 0x1000a230
  */
 
-char * recovered_100085e0(char *text,char *pattern)
+char * recovered_1000a230(char *text,char *pattern)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   char *pcVar1;
   char cVar2;
-  int iVar3;
+  byte bVar3;
   int iVar4;
   byte bVar5;
   byte bVar6;
+  int iVar7;
 
   if ((pattern != (char *)0x0) &&
-     (iVar3 = recovered_10001cc0((int)pattern), iVar3 != 0 && text != (char *)0x0)) {
+     (iVar4 = recovered_10002970((int)pattern), iVar4 != 0 && text != (char *)0x0)) {
     cVar2 = *text;
     while (cVar2 != '\0') {
-      iVar4 = 0;
-      while (bVar5 = text[iVar4], bVar5 != 0) {
-        if ((byte)(bVar5 + 0xbf) < 0x1a) {
-          bVar5 = bVar5 | 0x20;
+      iVar7 = 0;
+      while (bVar3 = text[iVar7], bVar3 != 0) {
+        bVar6 = bVar3 | 0x20;
+        if (0x19 < (byte)(bVar3 + 0xbf)) {
+          bVar6 = bVar3;
         }
-        bVar6 = pattern[iVar4];
-        if ((byte)(bVar6 + 0xbf) < 0x1a) {
-          bVar6 = bVar6 | 0x20;
+        bVar3 = pattern[iVar7];
+        bVar5 = bVar3 | 0x20;
+        if (0x19 < (byte)(bVar3 + 0xbf)) {
+          bVar5 = bVar3;
         }
-        if (bVar5 != bVar6) break;
-        iVar4 = iVar4 + 1;
-        if (iVar3 == iVar4) {
+        if (bVar6 != bVar5) break;
+        iVar7 = iVar7 + 1;
+        if (iVar4 == iVar7) {
           return text;
         }
       }
-      if (iVar3 == iVar4) {
+      if (iVar4 == iVar7) {
         return text;
       }
       pcVar1 = text + 1;
@@ -9022,844 +10304,842 @@ char * recovered_100085e0(char *text,char *pattern)
 }
 
 
-#undef DAT_1000abb0
-#define DAT_1000abb0 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x6f4U)))
-#undef str_1000ae45
-#define str_1000ae45 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x989U)))
-#undef str_1000ae58
-#define str_1000ae58 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x99cU)))
-#undef str_1000ae62
-#define str_1000ae62 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x9a6U)))
-#undef str_1000ae7a
-#define str_1000ae7a (*(char (*)[1])(((uintptr_t)pf_module_state + 0x9beU)))
-#undef str_1000ae8f
-#define str_1000ae8f (*(char (*)[1])(((uintptr_t)pf_module_state + 0x9d3U)))
-#undef str_1000ae96
-#define str_1000ae96 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x9daU)))
-#undef str_1000aead
-#define str_1000aead (*(char (*)[1])(((uintptr_t)pf_module_state + 0x9f1U)))
-#undef str_1000aeb8
-#define str_1000aeb8 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x9fcU)))
-#define local_22c (*(char (*)[512])(frame + 20))
-#define local_2c (*(char * *)(frame + 532))
-#define local_28 (*(char * *)(frame + 536))
-#define local_24 (*(char * *)(frame + 540))
-#define local_20 (*(char * *)(frame + 544))
-#define local_1c (*(byte * *)(frame + 548))
-#define local_18 (*(uint *)(frame + 552))
-#define local_14 (*(byte * *)(frame + 556))
+#undef DAT_1000cbcb
+#define DAT_1000cbcb (*(uint8_t *)(((uintptr_t)pf_module_state + 0xeeU)))
+#undef str_1000ce46
+#define str_1000ce46 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x369U)))
+#undef str_1000ce59
+#define str_1000ce59 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x37cU)))
+#undef str_1000ce63
+#define str_1000ce63 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x386U)))
+#undef str_1000ce7b
+#define str_1000ce7b (*(char (*)[1])(((uintptr_t)pf_module_state + 0x39eU)))
+#undef str_1000ce90
+#define str_1000ce90 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x3b3U)))
+#undef str_1000ce97
+#define str_1000ce97 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x3baU)))
+#undef str_1000ceae
+#define str_1000ceae (*(char (*)[1])(((uintptr_t)pf_module_state + 0x3d1U)))
+#undef str_1000ceb9
+#define str_1000ceb9 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x3dcU)))
+#define local_244 (*(byte * *)(pf_stack_frame + 28))
+#define local_240 (*(int *)(pf_stack_frame + 32))
+#define local_214 (*(char (*)[532])(pf_stack_frame + 76))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10008660
+ * Address: 0x1000a2e0
  */
 
-uint recovered_10008660(char *output,uint capacity,char *first,char *last,char *url,char *html)
+uint recovered_1000a2e0(char *output,uint capacity,char *first,char *last,char *url,char *html)
 
 {
-  unsigned char frame[608] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[640] __attribute__((aligned(16))) = {0};
 
-  uint uVar1;
-  int iVar2;
+  byte bVar1;
+  byte bVar2;
+  uint uVar3;
   char *last_00;
-  char *pcVar3;
-  byte bVar4;
-  byte *pbVar5;
-  byte *pbVar6;
-  char cVar7;
-  int iVar8;
-  byte bVar9;
-  int iVar10;
-  byte *pbVar11;
+  int iVar4;
+  char *pcVar5;
+  char *pcVar6;
+  byte *pbVar7;
+  byte *pbVar8;
+  char cVar9;
+  char cVar10;
+  int iVar11;
+  byte *pbVar12;
+  byte bVar13;
+  byte *pbVar14;
+  byte *pbVar15;
+  int iVar16;
 
-  if (last <= first || first == (char *)0x0) {
-    return 0x10;
-  }
-  local_2c = &DAT_1000abb0;
-  if (html != (char *)0x0) {
-    local_2c = html;
-  }
-  local_28 = local_2c + 1;
-  local_20 = output;
-  do {
-    bVar9 = *first;
-    switch((uintptr_t)(bVar9)) {
-    case 9:
-    case 10:
-    case 0xd:
-    case 0x20:
-    case 0x2b:
-      first = first + 1;
-      goto joined_r0x10008bd9;
-    case 0xb:
-    case 0xc:
-    case 0xe:
-    case 0xf:
-    case 0x10:
-    case 0x11:
-    case 0x12:
-    case 0x13:
-    case 0x14:
-    case 0x15:
-    case 0x16:
-    case 0x17:
-    case 0x18:
-    case 0x19:
-    case 0x1a:
-    case 0x1b:
-    case 0x1c:
-    case 0x1d:
-    case 0x1e:
-    case 0x1f:
-    case 0x21:
-    case 0x23:
-    case 0x24:
-    case 0x25:
-    case 0x26:
-    case 0x28:
-    case 0x29:
-    case 0x2a:
-      goto switchD_100086ae_caseD_b;
-    case 0x22:
-    case 0x27:
-      pbVar11 = (byte *)(first + 1);
-      local_14 = (byte *)0x0;
-      if (pbVar11 < last) {
-        pbVar5 = pbVar11;
+  if (first < last && first != (char *)0x0) {
+    pcVar6 = &DAT_1000cbcb;
+    if (html != (char *)0x0) {
+      pcVar6 = html;
+    }
+    do {
+      bVar1 = *first;
+      switch((uintptr_t)(bVar1)) {
+      case 9:
+      case 10:
+      case 0xd:
+      case 0x20:
+      case 0x2b:
+        first = first + 1;
+        goto joined_r0x1000a9be;
+      case 0xb:
+      case 0xc:
+      case 0xe:
+      case 0xf:
+      case 0x10:
+      case 0x11:
+      case 0x12:
+      case 0x13:
+      case 0x14:
+      case 0x15:
+      case 0x16:
+      case 0x17:
+      case 0x18:
+      case 0x19:
+      case 0x1a:
+      case 0x1b:
+      case 0x1c:
+      case 0x1d:
+      case 0x1e:
+      case 0x1f:
+      case 0x21:
+      case 0x23:
+      case 0x24:
+      case 0x25:
+      case 0x26:
+      case 0x28:
+      case 0x29:
+      case 0x2a:
+        goto switchD_1000a357_caseD_b;
+      case 0x22:
+      case 0x27:
+        pbVar14 = (byte *)(first + 1);
+        iVar16 = 0;
+        pbVar7 = pbVar14;
+        if (pbVar14 < last) {
+          do {
+            pbVar8 = pbVar7 + 1;
+            if (pbVar8 < last && *pbVar7 == 0x5c) {
+              pbVar8 = pbVar7 + 2;
+            }
+            else if (*pbVar7 == bVar1) {
+              iVar16 = 1;
+              goto LAB_1000a5c2;
+            }
+            pbVar7 = pbVar8;
+          } while (pbVar8 < last);
+          iVar16 = 0;
+        }
+LAB_1000a5c2:
+        recovered_1000af20(output,capacity,(char *)pbVar14,(char *)pbVar7);
+        first = (char *)(pbVar7 + iVar16);
+        goto LAB_1000a9b0;
+      }
+      if (bVar1 == 0x60) {
+LAB_1000a3c1:
+        pbVar14 = (byte *)(first + 1);
+        iVar16 = 0;
+        pbVar7 = pbVar14;
+        if (pbVar14 < last) {
+          pbVar8 = pbVar14;
+          do {
+            bVar1 = *pbVar8;
+            pbVar7 = pbVar8 + 1;
+            if (pbVar7 < last && bVar1 == 0x5c) {
+              pbVar7 = pbVar8 + 2;
+            }
+            else if (bVar1 == 0x24) {
+              if ((pbVar7 < last) && (*pbVar7 == 0x7b)) goto code_r0x1000a42c;
+            }
+            else if (bVar1 == 0x60) {
+              iVar16 = 1;
+              pbVar7 = pbVar8;
+              break;
+            }
+            pbVar8 = pbVar7;
+            if (last <= pbVar7) break;
+          } while( true );
+        }
+        recovered_1000af20(output,capacity,(char *)pbVar14,(char *)pbVar7);
+        first = (char *)(pbVar7 + iVar16);
+        goto LAB_1000a9b0;
+      }
+switchD_1000a357_caseD_b:
+      iVar16 = recovered_10002970(((uintptr_t)pf_module_state+0x369U));
+      local_244 = (byte *)0x0;
+      if ((iVar16 != 0) && (*first != 0)) {
+        local_244 = (byte *)first;
         do {
-          pbVar6 = pbVar5 + 1;
-          if (pbVar6 < last && *pbVar5 == 0x5c) {
-            pbVar6 = pbVar5 + 2;
+          iVar11 = 0;
+          pbVar7 = (byte *)str_1000ce46;
+          while (bVar1 = local_244[iVar11], bVar1 != 0) {
+            bVar13 = bVar1 | 0x20;
+            if (0x19 < (byte)(bVar1 + 0xbf)) {
+              bVar13 = bVar1;
+            }
+            bVar1 = *pbVar7;
+            bVar2 = bVar1 | 0x20;
+            if (0x19 < (byte)(bVar1 + 0xbf)) {
+              bVar2 = bVar1;
+            }
+            if (bVar13 != bVar2) break;
+            iVar11 = iVar11 + 1;
+            pbVar7 = pbVar7 + 1;
+            if (iVar16 == iVar11) goto LAB_1000a5f1;
           }
-          else if (*pbVar5 == bVar9) {
-            local_14 = (byte *)0x1;
-            pbVar6 = pbVar5;
-            break;
-          }
-          pbVar5 = pbVar6;
-        } while (pbVar6 < last);
-        local_18 = capacity;
+          if (iVar16 == iVar11) goto LAB_1000a5f1;
+          pbVar7 = local_244 + 1;
+          local_244 = local_244 + 1;
+        } while (*pbVar7 != 0);
+        local_244 = (byte *)0x0;
+      }
+LAB_1000a5f1:
+      if ((byte *)first == local_244) {
+LAB_1000a771:
+        pcVar5 = recovered_10002ba0(first,'(');
+        if (pcVar5 == (char *)0x0) {
+          return 8;
+        }
+        last_00 = recovered_1000b510(pcVar5);
+        if (last_00 == (char *)0x0) {
+          return 8;
+        }
+        if (last < last_00) {
+          return 8;
+        }
+        uVar3 = recovered_1000b640(output,capacity,pcVar5 + 1,last_00,url,html,1);
+        if ((uVar3 & 8) != 0) {
+          return uVar3;
+        }
+        first = last_00 + 1;
       }
       else {
-        pbVar6 = pbVar11;
-      }
-      recovered_10008fb0(local_20,capacity,(char *)pbVar11,(char *)pbVar6);
-      pbVar11 = local_14;
-LAB_10008bca:
-      first = (char *)(pbVar11 + (int)pbVar6);
-      goto LAB_10008bcc;
-    }
-    if (bVar9 == 0x60) {
-      local_18 = capacity;
-LAB_10008726:
-      capacity = local_18;
-      local_14 = (byte *)(first + 1);
-      pbVar11 = (byte *)0x0;
-      pbVar6 = local_14;
-      if (local_14 < last) {
-        pbVar5 = local_14;
-        do {
-          bVar9 = *pbVar5;
-          pbVar6 = pbVar5 + 1;
-          if (pbVar6 < last && bVar9 == 0x5c) {
-            pbVar6 = pbVar5 + 2;
-          }
-          else if (bVar9 == 0x24) {
-            if ((pbVar6 < last) && (*pbVar6 == 0x7b)) goto code_r0x1000878a;
-          }
-          else if (bVar9 == 0x60) {
-            pbVar11 = (byte *)0x1;
-            pbVar6 = pbVar5;
-            break;
-          }
-          pbVar5 = pbVar6;
-          if (last <= pbVar6) break;
-        } while( true );
-      }
-      recovered_10008fb0(local_20,local_18,(char *)local_14,(char *)pbVar6);
-      goto LAB_10008bca;
-    }
-switchD_100086ae_caseD_b:
-    local_18 = capacity;
-    iVar2 = recovered_10001cc0(((uintptr_t)pf_module_state + 0x989U));
-    pbVar6 = (byte *)0x0;
-    if ((iVar2 != 0) && (*first != 0)) {
-      pbVar6 = (byte *)first;
-      do {
-        iVar8 = 0;
-        while (bVar9 = pbVar6[iVar8], bVar9 != 0) {
-          if ((byte)(bVar9 + 0xbf) < 0x1a) {
-            bVar9 = bVar9 | 0x20;
-          }
-          bVar4 = str_1000ae45[iVar8];
-          if ((byte)(bVar4 + 0xbf) < 0x1a) {
-            bVar4 = bVar4 | 0x20;
-          }
-          if (bVar9 != bVar4) break;
-          iVar8 = iVar8 + 1;
-          if (iVar2 == iVar8) goto LAB_10008915;
-        }
-        if (iVar2 == iVar8) goto LAB_10008915;
-        pbVar11 = pbVar6 + 1;
-        pbVar6 = pbVar6 + 1;
-      } while (*pbVar11 != 0);
-      pbVar6 = (byte *)0x0;
-    }
-LAB_10008915:
-    if ((byte *)first == pbVar6) {
-LAB_10008a0b:
-      pcVar3 = recovered_10001ed0(first,'(');
-      if (pcVar3 == (char *)0x0) {
-        return 8;
-      }
-      last_00 = recovered_10009370(pcVar3);
-      capacity = local_18;
-      if (last_00 == (char *)0x0) {
-        return 8;
-      }
-      if (last < last_00) {
-        return 8;
-      }
-      uVar1 = recovered_100093f0(local_20,local_18,pcVar3 + 1,last_00,url,html,1);
-      if ((uVar1 & 8) != 0) {
-        return uVar1;
-      }
-      first = last_00 + 1;
-    }
-    else {
-      iVar2 = recovered_10001cc0(((uintptr_t)pf_module_state + 0x99cU));
-      pbVar6 = (byte *)0x0;
-      if ((iVar2 != 0) && (*first != 0)) {
-        pbVar6 = (byte *)first;
-        do {
-          iVar8 = 0;
-          while (bVar9 = pbVar6[iVar8], bVar9 != 0) {
-            if ((byte)(bVar9 + 0xbf) < 0x1a) {
-              bVar9 = bVar9 | 0x20;
-            }
-            bVar4 = str_1000ae58[iVar8];
-            if ((byte)(bVar4 + 0xbf) < 0x1a) {
-              bVar4 = bVar4 | 0x20;
-            }
-            if (bVar9 != bVar4) break;
-            iVar8 = iVar8 + 1;
-            if (iVar2 == iVar8) goto LAB_1000898b;
-          }
-          if (iVar2 == iVar8) goto LAB_1000898b;
-          pbVar11 = pbVar6 + 1;
-          pbVar6 = pbVar6 + 1;
-        } while (*pbVar11 != 0);
-        pbVar6 = (byte *)0x0;
-      }
-LAB_1000898b:
-      if ((byte *)first == pbVar6) goto LAB_10008a0b;
-      iVar2 = recovered_10001cc0(((uintptr_t)pf_module_state + 0x9a6U));
-      pbVar6 = (byte *)0x0;
-      if ((iVar2 != 0) && (*first != 0)) {
-        pbVar6 = (byte *)first;
-        do {
-          iVar8 = 0;
-          while (bVar9 = pbVar6[iVar8], bVar9 != 0) {
-            if ((byte)(bVar9 + 0xbf) < 0x1a) {
-              bVar9 = bVar9 | 0x20;
-            }
-            bVar4 = str_1000ae62[iVar8];
-            if ((byte)(bVar4 + 0xbf) < 0x1a) {
-              bVar4 = bVar4 | 0x20;
-            }
-            if (bVar9 != bVar4) break;
-            iVar8 = iVar8 + 1;
-            if (iVar2 == iVar8) goto LAB_10008a7a;
-          }
-          if (iVar2 == iVar8) goto LAB_10008a7a;
-          pbVar11 = pbVar6 + 1;
-          pbVar6 = pbVar6 + 1;
-        } while (*pbVar11 != 0);
-        pbVar6 = (byte *)0x0;
-      }
-LAB_10008a7a:
-      if ((byte *)first == pbVar6) {
-        pcVar3 = recovered_10001ed0(first,'(');
-        if (pcVar3 == (char *)0x0) {
-          return 8;
-        }
-        local_24 = recovered_10009370(pcVar3);
-        if (local_24 == (char *)0x0) {
-          return 8;
-        }
-        if (last < local_24) {
-          return 8;
-        }
-        iVar2 = recovered_10001cc0(((uintptr_t)pf_module_state + 0x9beU));
-        pbVar6 = (byte *)0x0;
-        if ((iVar2 != 0) && (*first != 0)) {
-          pbVar6 = (byte *)first;
+        iVar16 = recovered_10002970(((uintptr_t)pf_module_state+0x37cU));
+        local_244 = (byte *)0x0;
+        if ((iVar16 != 0) && (*first != 0)) {
+          local_244 = (byte *)first;
           do {
-            iVar8 = 0;
-            while (bVar9 = pbVar6[iVar8], bVar9 != 0) {
-              if ((byte)(bVar9 + 0xbf) < 0x1a) {
-                bVar9 = bVar9 | 0x20;
+            iVar11 = 0;
+            pbVar7 = (byte *)str_1000ce59;
+            while (bVar1 = local_244[iVar11], bVar1 != 0) {
+              bVar13 = bVar1 | 0x20;
+              if (0x19 < (byte)(bVar1 + 0xbf)) {
+                bVar13 = bVar1;
               }
-              bVar4 = str_1000ae7a[iVar8];
-              if ((byte)(bVar4 + 0xbf) < 0x1a) {
-                bVar4 = bVar4 | 0x20;
+              bVar1 = *pbVar7;
+              bVar2 = bVar1 | 0x20;
+              if (0x19 < (byte)(bVar1 + 0xbf)) {
+                bVar2 = bVar1;
               }
-              if (bVar9 != bVar4) break;
-              iVar8 = iVar8 + 1;
-              if (iVar2 == iVar8) goto LAB_10008be7;
+              if (bVar13 != bVar2) break;
+              iVar11 = iVar11 + 1;
+              pbVar7 = pbVar7 + 1;
+              if (iVar16 == iVar11) goto LAB_1000a6b1;
             }
-            if (iVar2 == iVar8) goto LAB_10008be7;
-            pbVar11 = pbVar6 + 1;
-            pbVar6 = pbVar6 + 1;
-          } while (*pbVar11 != 0);
-          pbVar6 = (byte *)0x0;
+            if (iVar16 == iVar11) goto LAB_1000a6b1;
+            pbVar7 = local_244 + 1;
+            local_244 = local_244 + 1;
+          } while (*pbVar7 != 0);
+          local_244 = (byte *)0x0;
         }
-LAB_10008be7:
-        local_1c = (byte *)(local_24 + 1);
-        if ((((byte *)first != pbVar6) && (iVar2 = recovered_10001cc0(((uintptr_t)pf_module_state + 0x9beU)), iVar2 != 0)) &&
-           (*local_1c != 0)) {
-          pbVar6 = (byte *)0x1;
-          pcVar3 = local_24;
-LAB_10008c25:
-          local_14 = pbVar6;
-          pcVar3 = pcVar3 + 1;
-          iVar8 = 0;
-          while (bVar9 = pcVar3[iVar8], bVar9 != 0) {
-            if ((byte)(bVar9 + 0xbf) < 0x1a) {
-              bVar9 = bVar9 | 0x20;
-            }
-            bVar4 = str_1000ae7a[iVar8];
-            if ((byte)(bVar4 + 0xbf) < 0x1a) {
-              bVar4 = bVar4 | 0x20;
-            }
-            if (bVar9 != bVar4) break;
-            iVar8 = iVar8 + 1;
-            if (iVar2 == iVar8) goto LAB_10008e1a;
-          }
-          if (iVar2 != iVar8) goto code_r0x10008c69;
-LAB_10008e1a:
-          if (local_14 == (byte *)0x1) {
-            local_22c[0] = '\0';
-            uVar1 = recovered_10001cc0((int)local_22c);
-            cVar7 = *local_2c;
-            if (cVar7 != '\0') {
-              pcVar3 = local_28;
-              do {
-                if (uVar1 + 1 < 0x200) {
-                  if ((byte)(cVar7 + 0x9fU) < 0x1a) {
-                    cVar7 = cVar7 + -0x20;
-                  }
-                  local_22c[uVar1] = cVar7;
-                  local_22c[uVar1 + 1] = '\0';
-                  uVar1 = uVar1 + 1;
-                }
-                cVar7 = *pcVar3;
-                pcVar3 = pcVar3 + 1;
-              } while (cVar7 != '\0');
-            }
-            uVar1 = local_18;
-            pbVar6 = (byte *)recovered_100093f0(local_20,local_18,first,last,url,local_22c,0);
-            iVar2 = recovered_10001cc0(((uintptr_t)pf_module_state + 0x9beU));
-            goto LAB_10008f83;
-          }
-        }
-LAB_10008e86:
-        capacity = local_18;
-        local_14 = (byte *)recovered_100093f0(local_20,local_18,first,last,url,html,0);
-        iVar2 = recovered_10001cc0(((uintptr_t)pf_module_state + 0x9d3U));
-        uVar1 = local_18;
-        pbVar6 = local_14;
-        first = (char *)local_1c;
-        if (iVar2 == 0) {
-LAB_10008f45:
-        }
-        else if (*local_1c != 0) {
-          iVar8 = 1;
-          pcVar3 = local_24;
-LAB_10008ed3:
-          pcVar3 = pcVar3 + 1;
-          iVar10 = 0;
-          while( true ) {
-            bVar9 = pcVar3[iVar10];
-            capacity = local_18;
-            if (bVar9 == 0) break;
-            if ((byte)(bVar9 + 0xbf) < 0x1a) {
-              bVar9 = bVar9 | 0x20;
-            }
-            bVar4 = str_1000ae8f[iVar10];
-            if ((byte)(bVar4 + 0xbf) < 0x1a) {
-              bVar4 = bVar4 | 0x20;
-            }
-            if (bVar9 != bVar4) break;
-            iVar10 = iVar10 + 1;
-            if (iVar2 == iVar10) goto LAB_10008f2b;
-          }
-          if (iVar2 != iVar10) goto code_r0x10008f10;
-LAB_10008f2b:
-          if (iVar8 == 1) {
-            iVar2 = recovered_10001cc0(((uintptr_t)pf_module_state + 0x9d3U));
-            pbVar6 = local_14;
-LAB_10008f83:
-            capacity = uVar1;
-            first = (char *)(local_1c + iVar2);
-            goto LAB_10008f8b;
-          }
-          goto LAB_10008f45;
-        }
-LAB_10008f8b:
-        if (((uint)pbVar6 & 8) != 0) {
-          return (uint)pbVar6;
-        }
-      }
-      else {
-        iVar2 = recovered_10001cc0(((uintptr_t)pf_module_state + 0x9daU));
-        pbVar6 = (byte *)0x0;
-        if ((iVar2 != 0) && (*first != 0)) {
-          pbVar6 = (byte *)first;
+LAB_1000a6b1:
+        if ((byte *)first == local_244) goto LAB_1000a771;
+        iVar16 = recovered_10002970(((uintptr_t)pf_module_state+0x386U));
+        local_244 = (byte *)0x0;
+        if ((iVar16 != 0) && (*first != 0)) {
+          local_244 = (byte *)first;
           do {
-            iVar8 = 0;
-            while (bVar9 = pbVar6[iVar8], bVar9 != 0) {
-              if ((byte)(bVar9 + 0xbf) < 0x1a) {
-                bVar9 = bVar9 | 0x20;
+            iVar11 = 0;
+            pbVar7 = (byte *)str_1000ce63;
+            while (bVar1 = local_244[iVar11], bVar1 != 0) {
+              bVar13 = bVar1 | 0x20;
+              if (0x19 < (byte)(bVar1 + 0xbf)) {
+                bVar13 = bVar1;
               }
-              bVar4 = str_1000ae96[iVar8];
-              if ((byte)(bVar4 + 0xbf) < 0x1a) {
-                bVar4 = bVar4 | 0x20;
+              bVar1 = *pbVar7;
+              bVar2 = bVar1 | 0x20;
+              if (0x19 < (byte)(bVar1 + 0xbf)) {
+                bVar2 = bVar1;
               }
-              if (bVar9 != bVar4) break;
-              iVar8 = iVar8 + 1;
-              if (iVar2 == iVar8) goto LAB_10008c85;
+              if (bVar13 != bVar2) break;
+              iVar11 = iVar11 + 1;
+              pbVar7 = pbVar7 + 1;
+              if (iVar16 == iVar11) goto LAB_1000a7df;
             }
-            if (iVar2 == iVar8) goto LAB_10008c85;
-            pbVar11 = pbVar6 + 1;
-            pbVar6 = pbVar6 + 1;
-          } while (*pbVar11 != 0);
-          pbVar6 = (byte *)0x0;
+            if (iVar16 == iVar11) goto LAB_1000a7df;
+            pbVar7 = local_244 + 1;
+            local_244 = local_244 + 1;
+          } while (*pbVar7 != 0);
+          local_244 = (byte *)0x0;
         }
-LAB_10008c85:
-        if ((byte *)first == pbVar6) {
-LAB_10008dc4:
-          capacity = local_18;
-          uVar1 = recovered_100093f0(local_20,local_18,first,last,url,html,0);
-          if ((uVar1 & 8) != 0) {
-            return uVar1;
-          }
-          if (last <= first) goto LAB_10008bcc;
-          do {
-            if (((byte)*first - 0x2b < 0x11) &&
-               ((0x10003U >> ((byte)*first - 0x2b & 0x1f) & 1) != 0)) goto LAB_10008bcc;
-            first = first + 1;
-          } while (first < last);
-        }
-        else {
-          iVar2 = recovered_10001cc0(((uintptr_t)pf_module_state + 0x9f1U));
-          pbVar6 = (byte *)0x0;
-          if ((iVar2 != 0) && (*first != 0)) {
-            pbVar6 = (byte *)first;
-            do {
-              iVar8 = 0;
-              while (bVar9 = pbVar6[iVar8], bVar9 != 0) {
-                if ((byte)(bVar9 + 0xbf) < 0x1a) {
-                  bVar9 = bVar9 | 0x20;
-                }
-                bVar4 = str_1000aead[iVar8];
-                if ((byte)(bVar4 + 0xbf) < 0x1a) {
-                  bVar4 = bVar4 | 0x20;
-                }
-                if (bVar9 != bVar4) break;
-                iVar8 = iVar8 + 1;
-                if (iVar2 == iVar8) goto LAB_10008cfb;
-              }
-              if (iVar2 == iVar8) goto LAB_10008cfb;
-              pbVar11 = pbVar6 + 1;
-              pbVar6 = pbVar6 + 1;
-            } while (*pbVar11 != 0);
-            pbVar6 = (byte *)0x0;
-          }
-LAB_10008cfb:
-          if ((byte *)first == pbVar6) goto LAB_10008dc4;
-          iVar2 = recovered_10001cc0(((uintptr_t)pf_module_state + 0x9fcU));
-          capacity = local_18;
-          pbVar6 = (byte *)0x0;
-          if ((iVar2 != 0) && (*first != 0)) {
-            pbVar6 = (byte *)first;
-            do {
-              iVar8 = 0;
-              while (bVar9 = pbVar6[iVar8], bVar9 != 0) {
-                if ((byte)(bVar9 + 0xbf) < 0x1a) {
-                  bVar9 = bVar9 | 0x20;
-                }
-                bVar4 = str_1000aeb8[iVar8];
-                if ((byte)(bVar4 + 0xbf) < 0x1a) {
-                  bVar4 = bVar4 | 0x20;
-                }
-                if (bVar9 != bVar4) break;
-                iVar8 = iVar8 + 1;
-                if (iVar2 == iVar8) goto LAB_10008d6d;
-              }
-              if (iVar2 == iVar8) goto LAB_10008d6d;
-              pbVar11 = pbVar6 + 1;
-              pbVar6 = pbVar6 + 1;
-            } while (*pbVar11 != 0);
-            pbVar6 = (byte *)0x0;
-          }
-LAB_10008d6d:
-          if ((byte *)first == pbVar6) goto LAB_10008dc4;
-          uVar1 = recovered_10009980(local_20,local_18,first,last,url,html,0);
-          if ((uVar1 & 8) != 0) {
+LAB_1000a7df:
+        if ((byte *)first == local_244) {
+          pcVar5 = recovered_10002ba0(first,'(');
+          if (pcVar5 == (char *)0x0) {
             return 8;
           }
-          if (last <= first) goto LAB_10008bcc;
-          do {
-            if (((byte)*first - 0x2b < 0x11) &&
-               ((0x10003U >> ((byte)*first - 0x2b & 0x1f) & 1) != 0)) goto LAB_10008bcc;
-            first = first + 1;
-          } while (first < last);
+          pbVar7 = (byte *)recovered_1000b510(pcVar5);
+          if (pbVar7 == (byte *)0x0) {
+            return 8;
+          }
+          if (last < pbVar7) {
+            return 8;
+          }
+          iVar16 = recovered_10002970(((uintptr_t)pf_module_state+0x39eU));
+          local_244 = (byte *)0x0;
+          if ((iVar16 != 0) && (*first != 0)) {
+            local_244 = (byte *)first;
+            do {
+              iVar11 = 0;
+              pbVar14 = (byte *)str_1000ce7b;
+              while (bVar1 = local_244[iVar11], bVar1 != 0) {
+                bVar13 = bVar1 | 0x20;
+                if (0x19 < (byte)(bVar1 + 0xbf)) {
+                  bVar13 = bVar1;
+                }
+                bVar1 = *pbVar14;
+                bVar2 = bVar1 | 0x20;
+                if (0x19 < (byte)(bVar1 + 0xbf)) {
+                  bVar2 = bVar1;
+                }
+                if (bVar13 != bVar2) break;
+                iVar11 = iVar11 + 1;
+                pbVar14 = pbVar14 + 1;
+                if (iVar16 == iVar11) goto LAB_1000ab4f;
+              }
+              if (iVar16 == iVar11) goto LAB_1000ab4f;
+              pbVar14 = local_244 + 1;
+              local_244 = local_244 + 1;
+            } while (*pbVar14 != 0);
+            local_244 = (byte *)0x0;
+          }
+LAB_1000ab4f:
+          pbVar14 = pbVar7 + 1;
+          if ((byte *)first != local_244) {
+            iVar16 = recovered_10002970(((uintptr_t)pf_module_state+0x39eU));
+            if ((iVar16 != 0) && (*pbVar14 != 0)) {
+              iVar11 = 1;
+              pbVar8 = pbVar7;
+LAB_1000ab9d:
+              pbVar8 = pbVar8 + 1;
+              iVar4 = iVar16;
+              pbVar12 = (byte *)str_1000ce7b;
+              pbVar15 = pbVar8;
+              while (bVar1 = *pbVar15, bVar1 != 0) {
+                bVar13 = bVar1 | 0x20;
+                if (0x19 < (byte)(bVar1 + 0xbf)) {
+                  bVar13 = bVar1;
+                }
+                bVar1 = *pbVar12;
+                bVar2 = bVar1 | 0x20;
+                if (0x19 < (byte)(bVar1 + 0xbf)) {
+                  bVar2 = bVar1;
+                }
+                if (bVar13 != bVar2) break;
+                pbVar12 = pbVar12 + 1;
+                pbVar15 = pbVar15 + 1;
+                iVar4 = iVar4 + -1;
+                if (iVar4 == 0) goto LAB_1000accc;
+              }
+              if (iVar4 != 0) goto code_r0x1000abfc;
+LAB_1000accc:
+              if (iVar11 == 1) {
+                local_214[0] = '\0';
+                uVar3 = recovered_10002970((int)local_214);
+                cVar9 = *pcVar6;
+                if (cVar9 != '\0') {
+                  pcVar5 = pcVar6;
+                  do {
+                    pcVar5 = pcVar5 + 1;
+                    if (uVar3 + 1 < 0x200) {
+                      cVar10 = cVar9 + -0x20;
+                      if (0x19 < (byte)(cVar9 + 0x9fU)) {
+                        cVar10 = cVar9;
+                      }
+                      local_214[uVar3] = cVar10;
+                      local_214[uVar3 + 1] = '\0';
+                      uVar3 = uVar3 + 1;
+                    }
+                    cVar9 = *pcVar5;
+                  } while (cVar9 != '\0');
+                }
+                local_244 = (byte *)recovered_1000b640(output,capacity,first,last,url,local_214,0);
+                pcVar5 = str_1000ce7b;
+                goto LAB_1000ae5b;
+              }
+            }
+          }
+LAB_1000ad3f:
+          local_244 = (byte *)recovered_1000b640(output,capacity,first,last,url,html,0);
+          iVar16 = recovered_10002970(((uintptr_t)pf_module_state+0x3b3U));
+          first = (char *)pbVar14;
+          if ((iVar16 != 0) && (*pbVar14 != 0)) {
+            iVar11 = 1;
+            pbVar8 = pbVar7;
+            do {
+              pbVar8 = pbVar8 + 1;
+              pbVar12 = (byte *)str_1000ce90;
+              pbVar15 = pbVar8;
+              iVar4 = iVar16;
+              while (bVar1 = *pbVar15, bVar1 != 0) {
+                bVar13 = bVar1 | 0x20;
+                if (0x19 < (byte)(bVar1 + 0xbf)) {
+                  bVar13 = bVar1;
+                }
+                bVar1 = *pbVar12;
+                bVar2 = bVar1 | 0x20;
+                if (0x19 < (byte)(bVar1 + 0xbf)) {
+                  bVar2 = bVar1;
+                }
+                if (bVar13 != bVar2) break;
+                pbVar12 = pbVar12 + 1;
+                pbVar15 = pbVar15 + 1;
+                iVar4 = iVar4 + -1;
+                if (iVar4 == 0) goto LAB_1000ae05;
+              }
+              if (iVar4 == 0) {
+LAB_1000ae05:
+                if (iVar11 == 1) {
+                  pcVar5 = str_1000ce90;
+LAB_1000ae5b:
+                  iVar16 = recovered_10002970((int)pcVar5);
+                  first = (char *)(pbVar14 + iVar16);
+                }
+                break;
+              }
+              iVar4 = iVar11 + 1;
+              iVar11 = iVar11 + 1;
+            } while (pbVar7[iVar4] != 0);
+          }
+          if (((uint)local_244 & 8) != 0) {
+            return (uint)local_244;
+          }
         }
-        first = last;
+        else {
+          iVar16 = recovered_10002970(((uintptr_t)pf_module_state+0x3baU));
+          local_244 = (byte *)0x0;
+          if ((iVar16 != 0) && (*first != 0)) {
+            local_244 = (byte *)first;
+            do {
+              iVar11 = 0;
+              pbVar7 = (byte *)str_1000ce97;
+              while (bVar1 = local_244[iVar11], bVar1 != 0) {
+                bVar13 = bVar1 | 0x20;
+                if (0x19 < (byte)(bVar1 + 0xbf)) {
+                  bVar13 = bVar1;
+                }
+                bVar1 = *pbVar7;
+                bVar2 = bVar1 | 0x20;
+                if (0x19 < (byte)(bVar1 + 0xbf)) {
+                  bVar2 = bVar1;
+                }
+                if (bVar13 != bVar2) break;
+                iVar11 = iVar11 + 1;
+                pbVar7 = pbVar7 + 1;
+                if (iVar16 == iVar11) goto LAB_1000a9d0;
+              }
+              if (iVar16 == iVar11) goto LAB_1000a9d0;
+              pbVar7 = local_244 + 1;
+              local_244 = local_244 + 1;
+            } while (*pbVar7 != 0);
+            local_244 = (byte *)0x0;
+          }
+LAB_1000a9d0:
+          if ((byte *)first == local_244) {
+LAB_1000ac7a:
+            uVar3 = recovered_1000b640(output,capacity,first,last,url,html,0);
+            if ((uVar3 & 8) != 0) {
+              return uVar3;
+            }
+            if (last <= first) goto LAB_1000a9b0;
+            do {
+              if (((byte)*first - 0x2b < 0x11) &&
+                 ((0x10003U >> ((byte)*first - 0x2b & 0x1f) & 1) != 0)) goto LAB_1000a9b0;
+              first = first + 1;
+            } while (first < last);
+          }
+          else {
+            iVar16 = recovered_10002970(((uintptr_t)pf_module_state+0x3d1U));
+            local_244 = (byte *)0x0;
+            if ((iVar16 != 0) && (*first != 0)) {
+              local_244 = (byte *)first;
+              do {
+                iVar11 = 0;
+                pbVar7 = (byte *)str_1000ceae;
+                while (bVar1 = local_244[iVar11], bVar1 != 0) {
+                  bVar13 = bVar1 | 0x20;
+                  if (0x19 < (byte)(bVar1 + 0xbf)) {
+                    bVar13 = bVar1;
+                  }
+                  bVar1 = *pbVar7;
+                  bVar2 = bVar1 | 0x20;
+                  if (0x19 < (byte)(bVar1 + 0xbf)) {
+                    bVar2 = bVar1;
+                  }
+                  if (bVar13 != bVar2) break;
+                  iVar11 = iVar11 + 1;
+                  pbVar7 = pbVar7 + 1;
+                  if (iVar16 == iVar11) goto LAB_1000aa91;
+                }
+                if (iVar16 == iVar11) goto LAB_1000aa91;
+                pbVar7 = local_244 + 1;
+                local_244 = local_244 + 1;
+              } while (*pbVar7 != 0);
+              local_244 = (byte *)0x0;
+            }
+LAB_1000aa91:
+            if ((byte *)first == local_244) goto LAB_1000ac7a;
+            iVar16 = recovered_10002970(((uintptr_t)pf_module_state+0x3dcU));
+            local_244 = (byte *)0x0;
+            if ((iVar16 != 0) && (*first != 0)) {
+              local_244 = (byte *)first;
+              do {
+                iVar11 = 0;
+                pbVar7 = (byte *)str_1000ceb9;
+                while (bVar1 = local_244[iVar11], bVar1 != 0) {
+                  bVar13 = bVar1 | 0x20;
+                  if (0x19 < (byte)(bVar1 + 0xbf)) {
+                    bVar13 = bVar1;
+                  }
+                  bVar1 = *pbVar7;
+                  bVar2 = bVar1 | 0x20;
+                  if (0x19 < (byte)(bVar1 + 0xbf)) {
+                    bVar2 = bVar1;
+                  }
+                  if (bVar13 != bVar2) break;
+                  iVar11 = iVar11 + 1;
+                  pbVar7 = pbVar7 + 1;
+                  if (iVar16 == iVar11) goto LAB_1000ac22;
+                }
+                if (iVar16 == iVar11) goto LAB_1000ac22;
+                pbVar7 = local_244 + 1;
+                local_244 = local_244 + 1;
+              } while (*pbVar7 != 0);
+              local_244 = (byte *)0x0;
+            }
+LAB_1000ac22:
+            if ((byte *)first == local_244) goto LAB_1000ac7a;
+            uVar3 = recovered_1000bda0(output,capacity,first,last,url,html,0);
+            if ((uVar3 & 8) != 0) {
+              return 8;
+            }
+            if (last <= first) goto LAB_1000a9b0;
+            do {
+              if (((byte)*first - 0x2b < 0x11) &&
+                 ((0x10003U >> ((byte)*first - 0x2b & 0x1f) & 1) != 0)) goto LAB_1000a9b0;
+              first = first + 1;
+            } while (first < last);
+          }
+          first = last;
+        }
       }
-    }
-LAB_10008bcc:
-    if ((byte *)first == (byte *)0x0) {
-      return 0x10;
-    }
-joined_r0x10008bd9:
-    if (last <= first) {
-      return 0x10;
-    }
-  } while( true );
-code_r0x1000878a:
-  local_1c = pbVar5 + 2;
-  if (last <= local_1c) {
+LAB_1000a9b0:
+      if ((byte *)first == (byte *)0x0) {
+        return 0x10;
+      }
+joined_r0x1000a9be:
+    } while (first < last);
+  }
+  return 0x10;
+code_r0x1000a42c:
+  pbVar7 = pbVar8 + 2;
+  if (last <= pbVar7) {
     return 8;
   }
-  local_24 = (char *)0x1;
-  first = (char *)local_1c;
-LAB_100087b6:
-  bVar9 = *first;
-  if (bVar9 < 0x60) {
-    if ((bVar9 == 0x22) || (bVar9 == 0x27)) goto LAB_100087d2;
+  local_240 = 1;
+  first = (char *)pbVar7;
+LAB_1000a459:
+  bVar1 = *first;
+  if (bVar1 < 0x60) {
+    if ((bVar1 == 0x22) || (bVar1 == 0x27)) goto LAB_1000a475;
   }
   else {
-    if (bVar9 == 0x60) {
-LAB_100087d2:
+    if (bVar1 == 0x60) {
+LAB_1000a475:
       first = first + 1;
       if (first < last) {
-        pbVar6 = (byte *)first;
+        pbVar12 = (byte *)first;
         do {
-          first = (char *)(pbVar6 + 1);
-          if (first < last && *pbVar6 == 0x5c) {
-            first = (char *)(pbVar6 + 2);
+          first = (char *)(pbVar12 + 1);
+          if (first < last && *pbVar12 == 0x5c) {
+            first = (char *)(pbVar12 + 2);
           }
-          else if (*pbVar6 == bVar9) break;
-          pbVar6 = (byte *)first;
+          else if (*pbVar12 == bVar1) break;
+          pbVar12 = (byte *)first;
         } while (first < last);
       }
-      goto joined_r0x100087b0;
+      goto joined_r0x1000a453;
     }
-    if (bVar9 == 0x7b) {
-      local_24 = local_24 + 1;
-      goto LAB_10008822;
+    if (bVar1 == 0x7b) {
+      local_240 = local_240 + 1;
+      goto LAB_1000a4c4;
     }
-    if ((bVar9 == 0x7d) && (local_24 = local_24 + -1, local_24 == (char *)0x0)) goto LAB_1000882d;
+    if ((bVar1 == 0x7d) && (local_240 = local_240 + -1, local_240 == 0)) goto LAB_1000a4cf;
   }
-LAB_10008822:
+LAB_1000a4c4:
   first = first + 1;
-joined_r0x100087b0:
+joined_r0x1000a453:
   if (last <= first) {
     return 8;
   }
-  goto LAB_100087b6;
-LAB_1000882d:
-  recovered_10008fb0(local_20,local_18,(char *)local_14,(char *)pbVar5);
-  uVar1 = recovered_10008660(local_20,capacity,(char *)local_1c,first,url,html);
-  if ((uVar1 & 8) != 0) {
-    return uVar1;
+  goto LAB_1000a459;
+LAB_1000a4cf:
+  recovered_1000af20(output,capacity,(char *)pbVar14,(char *)pbVar8);
+  uVar3 = recovered_1000a2e0(output,capacity,(char *)pbVar7,first,url,html);
+  if ((uVar3 & 8) != 0) {
+    return uVar3;
   }
-  goto LAB_10008726;
-code_r0x10008c69:
-  pbVar6 = local_14 + 1;
-  if ((local_24 + 1)[(int)local_14] == '\0') goto LAB_10008e86;
-  goto LAB_10008c25;
-code_r0x10008f10:
-  iVar10 = iVar8 + 1;
-  iVar8 = iVar8 + 1;
-  if (local_24[iVar10] == '\0') goto LAB_10008f8b;
-  goto LAB_10008ed3;
+  goto LAB_1000a3c1;
+code_r0x1000abfc:
+  iVar4 = iVar11 + 1;
+  iVar11 = iVar11 + 1;
+  if (pbVar7[iVar4] == 0) goto LAB_1000ad3f;
+  goto LAB_1000ab9d;
 }
 
-#undef DAT_1000abb0
-#undef str_1000ae45
-#undef str_1000ae58
-#undef str_1000ae62
-#undef str_1000ae7a
-#undef str_1000ae8f
-#undef str_1000ae96
-#undef str_1000aead
-#undef str_1000aeb8
-#undef local_22c
-#undef local_2c
-#undef local_28
-#undef local_24
-#undef local_20
-#undef local_1c
-#undef local_18
-#undef local_14
+#undef DAT_1000cbcb
+#undef str_1000ce46
+#undef str_1000ce59
+#undef str_1000ce63
+#undef str_1000ce7b
+#undef str_1000ce90
+#undef str_1000ce97
+#undef str_1000ceae
+#undef str_1000ceb9
+#undef local_244
+#undef local_240
+#undef local_214
 
-#define local_20 (*(uint *)(frame + 16))
+#define local_30 (*(uint *)(pf_stack_frame + 16))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10008fb0
+ * Address: 0x1000af20
  */
 
-uint recovered_10008fb0(char *output,uint capacity,char *first,char *last)
+uint recovered_1000af20(char *output,uint capacity,char *first,char *last)
 
 {
-  unsigned char frame[80] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[96] __attribute__((aligned(16))) = {0};
 
-  char *pcVar1;
-  char cVar2;
-  uint uVar3;
-  uint uVar4;
-  char *pcVar5;
+  char cVar1;
+  uint uVar2;
+  char *pcVar3;
+  int iVar4;
+  int iVar5;
   uint uVar6;
-  int iVar7;
+  uint uVar7;
   int iVar8;
-  int iVar9;
-  byte bVar10;
+  char *pcVar9;
 
-  uVar6 = 0;
-  if (((((output != (char *)0x0) && (capacity != 0)) && (first <= last)) &&
-      ((first != (char *)0x0 && (last != (char *)0x0)))) &&
-     (uVar3 = recovered_10001cc0((int)output), first < last)) {
-    uVar6 = 0;
-    do {
-      if ((*first == '\\') && (pcVar5 = first + 1, pcVar5 < last)) {
-        switch((uintptr_t)(*pcVar5)) {
-        case '\"':
-          uVar4 = uVar3 + 1;
-          uVar6 = 1;
-          if (uVar4 < capacity) {
-            (output + uVar3)[0] = '\"';
-            (output + uVar3)[1] = '\0';
-            goto LAB_1000901d;
-          }
-          break;
-        default:
-          uVar6 = 1;
-          if (uVar3 + 1 < capacity) {
-            output[uVar3] = *pcVar5;
-            output[uVar3 + 1] = '\0';
-            uVar4 = uVar3 + 1;
-            goto LAB_1000901d;
-          }
-          break;
-        case '\'':
-          uVar4 = uVar3 + 1;
-          uVar6 = 1;
-          if (uVar4 < capacity) {
-            (output + uVar3)[0] = '\'';
-            (output + uVar3)[1] = '\0';
-            goto LAB_1000901d;
-          }
-          break;
-        case '\\':
-          uVar4 = uVar3 + 1;
-          uVar6 = 1;
-          if (uVar4 < capacity) {
-            (output + uVar3)[0] = '\\';
-            (output + uVar3)[1] = '\0';
-            goto LAB_1000901d;
-          }
-          break;
-        case 'b':
-        case 'f':
-        case 'v':
-          uVar6 = 1;
-          break;
-        case 'n':
-          uVar4 = uVar3 + 1;
-          uVar6 = 1;
-          if (uVar4 < capacity) {
-            (output + uVar3)[0] = '\n';
-            (output + uVar3)[1] = '\0';
-            goto LAB_1000901d;
-          }
-          break;
-        case 'r':
-          break;
-        case 't':
-          uVar4 = uVar3 + 1;
-          uVar6 = 1;
-          if (uVar4 < capacity) {
-            (output + uVar3)[0] = ' ';
-            (output + uVar3)[1] = '\0';
-            goto LAB_1000901d;
-          }
-          break;
-        case 'u':
-          pcVar1 = first + 5;
-          if (pcVar1 < last) {
-            cVar2 = first[2];
-            iVar7 = (int)cVar2;
-            if ((byte)(cVar2 - 0x30U) < 10) {
-              iVar7 = iVar7 + -0x30;
+  if ((((output == (char *)0x0) || (capacity == 0)) || (last < first)) || (first == (char *)0x0)) {
+    local_30 = 0;
+  }
+  else {
+    local_30 = 0;
+    if ((last != (char *)0x0) && (uVar2 = recovered_10002970((int)output), first < last)) {
+      local_30 = 0;
+      do {
+        if ((*first == '\\') && (pcVar3 = first + 1, pcVar3 < last)) {
+          switch((uintptr_t)(*pcVar3)) {
+          case '\"':
+            local_30 = 1;
+            if (uVar2 + 1 < capacity) {
+              (output + uVar2)[0] = '\"';
+              (output + uVar2)[1] = '\0';
+              uVar2 = uVar2 + 1;
             }
-            else if ((byte)(cVar2 + 0x9fU) < 6) {
-              iVar7 = iVar7 + -0x57;
+            break;
+          default:
+            local_30 = 1;
+            if (uVar2 + 1 < capacity) {
+              output[uVar2] = *pcVar3;
+              output[uVar2 + 1] = '\0';
+              uVar2 = uVar2 + 1;
             }
-            else {
-              if (5 < (byte)(cVar2 + 0xbfU)) goto LAB_10009335;
-              iVar7 = iVar7 + -0x37;
+            break;
+          case '\'':
+            local_30 = 1;
+            if (uVar2 + 1 < capacity) {
+              (output + uVar2)[0] = '\'';
+              (output + uVar2)[1] = '\0';
+              uVar2 = uVar2 + 1;
             }
-            if (-1 < iVar7) {
-              cVar2 = first[3];
-              iVar9 = (int)cVar2;
-              if ((byte)(cVar2 - 0x30U) < 10) {
-                iVar9 = iVar9 + -0x30;
+            break;
+          case '\\':
+            local_30 = 1;
+            if (uVar2 + 1 < capacity) {
+              (output + uVar2)[0] = '\\';
+              (output + uVar2)[1] = '\0';
+              uVar2 = uVar2 + 1;
+            }
+            break;
+          case 'b':
+          case 'f':
+          case 'v':
+            local_30 = 1;
+            break;
+          case 'n':
+            local_30 = 1;
+            if (uVar2 + 1 < capacity) {
+              (output + uVar2)[0] = '\n';
+              (output + uVar2)[1] = '\0';
+              uVar2 = uVar2 + 1;
+            }
+            break;
+          case 'r':
+            break;
+          case 't':
+            local_30 = 1;
+            if (uVar2 + 1 < capacity) {
+              (output + uVar2)[0] = ' ';
+              (output + uVar2)[1] = '\0';
+              uVar2 = uVar2 + 1;
+            }
+            break;
+          case 'u':
+            pcVar9 = first + 5;
+            if (pcVar9 < last) {
+              cVar1 = first[2];
+              iVar8 = (int)cVar1;
+              if ((byte)(cVar1 - 0x30U) < 10) {
+                iVar8 = iVar8 + -0x30;
               }
-              else if ((byte)(cVar2 + 0x9fU) < 6) {
-                iVar9 = iVar9 + -0x57;
+              else if ((byte)(cVar1 + 0x9fU) < 6) {
+                iVar8 = iVar8 + -0x57;
               }
               else {
-                if (5 < (byte)(cVar2 + 0xbfU)) goto LAB_10009335;
-                iVar9 = iVar9 + -0x37;
+                if (5 < (byte)(cVar1 + 0xbfU)) goto LAB_1000b36f;
+                iVar8 = iVar8 + -0x37;
               }
-              if (-1 < iVar9) {
-                cVar2 = first[4];
-                iVar8 = (int)cVar2;
-                if ((byte)(cVar2 - 0x30U) < 10) {
-                  uVar6 = iVar8 - 0x30;
+              if (-1 < iVar8) {
+                cVar1 = first[3];
+                iVar4 = (int)cVar1;
+                if ((byte)(cVar1 - 0x30U) < 10) {
+                  iVar4 = iVar4 + -0x30;
                 }
-                else if ((byte)(cVar2 + 0x9fU) < 6) {
-                  uVar6 = iVar8 - 0x57;
+                else if ((byte)(cVar1 + 0x9fU) < 6) {
+                  iVar4 = iVar4 + -0x57;
                 }
                 else {
-                  if (5 < (byte)(cVar2 + 0xbfU)) goto LAB_10009335;
-                  uVar6 = iVar8 - 0x37;
+                  if (5 < (byte)(cVar1 + 0xbfU)) goto LAB_1000b36f;
+                  iVar4 = iVar4 + -0x37;
                 }
-                if (-1 < (int)uVar6) {
-                  cVar2 = *pcVar1;
-                  iVar8 = (int)cVar2;
-                  if ((byte)(cVar2 - 0x30U) < 10) {
-                    local_20 = iVar8 - 0x30;
+                if (-1 < iVar4) {
+                  cVar1 = first[4];
+                  iVar5 = (int)cVar1;
+                  if ((byte)(cVar1 - 0x30U) < 10) {
+                    uVar6 = iVar5 - 0x30;
                   }
-                  else if ((byte)(cVar2 + 0x9fU) < 6) {
-                    local_20 = iVar8 - 0x57;
+                  else if ((byte)(cVar1 + 0x9fU) < 6) {
+                    uVar6 = iVar5 - 0x57;
                   }
                   else {
-                    if (5 < (byte)(cVar2 + 0xbfU)) goto LAB_10009335;
-                    local_20 = iVar8 - 0x37;
+                    if (5 < (byte)(cVar1 + 0xbfU)) goto LAB_1000b36f;
+                    uVar6 = iVar5 - 0x37;
                   }
-                  if (-1 < (int)local_20) {
-                    pcVar5 = pcVar1;
-                    if (capacity <= uVar3 + 1) goto LAB_10009356;
-                    local_20 = local_20 | (uVar6 | iVar9 << 4 | iVar7 << 8) << 4;
-                    if (0x5e < local_20 - 0x20) {
-                      local_20 = 0x20;
+                  if (-1 < (int)uVar6) {
+                    cVar1 = *pcVar9;
+                    iVar5 = (int)cVar1;
+                    if ((byte)(cVar1 - 0x30U) < 10) {
+                      uVar7 = iVar5 - 0x30;
                     }
-                    bVar10 = (byte)local_20;
-                    goto LAB_10009281;
+                    else if ((byte)(cVar1 + 0x9fU) < 6) {
+                      uVar7 = iVar5 - 0x57;
+                    }
+                    else {
+                      if (5 < (byte)(cVar1 + 0xbfU)) goto LAB_1000b36f;
+                      uVar7 = iVar5 - 0x37;
+                    }
+                    if (-1 < (int)uVar7) {
+                      local_30 = 1;
+                      if (capacity <= uVar2 + 1) goto LAB_1000b336;
+                      uVar7 = uVar7 | (uVar6 | iVar4 << 4 | iVar8 << 8) << 4;
+                      if (0x5e < uVar7 - 0x20) {
+                        uVar7 = 0x20;
+                      }
+                      output[uVar2] = (char)uVar7;
+                      output[uVar2 + 1] = '\0';
+                      uVar2 = uVar2 + 1;
+                      pcVar3 = pcVar9;
+                      break;
+                    }
                   }
                 }
               }
             }
-          }
-LAB_10009335:
-          uVar4 = uVar3 + 1;
-          uVar6 = 1;
-          if (uVar4 < capacity) {
-            (output + uVar3)[0] = 'u';
-            (output + uVar3)[1] = '\0';
-            goto LAB_1000901d;
-          }
-          break;
-        case 'x':
-          pcVar1 = first + 3;
-          if (pcVar1 < last) {
-            cVar2 = first[2];
-            iVar7 = (int)cVar2;
-            if ((byte)(cVar2 - 0x30U) < 10) {
-              iVar7 = iVar7 + -0x30;
+LAB_1000b36f:
+            local_30 = 1;
+            if (uVar2 + 1 < capacity) {
+              (output + uVar2)[0] = 'u';
+              (output + uVar2)[1] = '\0';
+              uVar2 = uVar2 + 1;
             }
-            else if ((byte)(cVar2 + 0x9fU) < 6) {
-              iVar7 = iVar7 + -0x57;
-            }
-            else if ((byte)(cVar2 + 0xbfU) < 6) {
-              iVar7 = iVar7 + -0x37;
-            }
-            else {
-              iVar7 = -1;
-            }
-            cVar2 = *pcVar1;
-            iVar9 = (int)cVar2;
-            if ((byte)(cVar2 - 0x30U) < 10) {
-              iVar9 = iVar9 + -0x30;
-            }
-            else if ((byte)(cVar2 + 0x9fU) < 6) {
-              iVar9 = iVar9 + -0x57;
-            }
-            else if ((byte)(cVar2 + 0xbfU) < 6) {
-              iVar9 = iVar9 + -0x37;
-            }
-            else {
-              iVar9 = -1;
-            }
-            if ((-1 < iVar7) && (-1 < iVar9)) {
-              pcVar5 = pcVar1;
-              if (uVar3 + 1 < capacity) {
-                bVar10 = (byte)iVar9 | (byte)(iVar7 << 4);
-LAB_10009281:
-                uVar6 = 1;
-                output[uVar3] = bVar10;
-                output[uVar3 + 1] = '\0';
-                uVar4 = uVar3 + 1;
+            break;
+          case 'x':
+            pcVar9 = first + 3;
+            if (pcVar9 < last) {
+              cVar1 = first[2];
+              iVar8 = (int)cVar1;
+              if ((byte)(cVar1 - 0x30U) < 10) {
+                iVar8 = iVar8 + -0x30;
+              }
+              else if ((byte)(cVar1 + 0x9fU) < 6) {
+                iVar8 = iVar8 + -0x57;
               }
               else {
-LAB_10009356:
-                uVar6 = 1;
-                uVar4 = uVar3;
+                iVar8 = iVar8 + -0x37;
+                if (5 < (byte)(cVar1 + 0xbfU)) {
+                  iVar8 = -1;
+                }
               }
-              goto LAB_1000901d;
+              cVar1 = *pcVar9;
+              iVar4 = (int)cVar1;
+              if ((byte)(cVar1 - 0x30U) < 10) {
+                iVar4 = iVar4 + -0x30;
+              }
+              else if ((byte)(cVar1 + 0x9fU) < 6) {
+                iVar4 = iVar4 + -0x57;
+              }
+              else {
+                iVar4 = iVar4 + -0x37;
+                if (5 < (byte)(cVar1 + 0xbfU)) {
+                  iVar4 = -1;
+                }
+              }
+              if ((-1 < iVar8) && (-1 < iVar4)) {
+                local_30 = 1;
+                if (uVar2 + 1 < capacity) {
+                  output[uVar2] = (byte)iVar4 | (byte)(iVar8 << 4);
+                  output[uVar2 + 1] = '\0';
+                  uVar2 = uVar2 + 1;
+                  pcVar3 = pcVar9;
+                }
+                else {
+LAB_1000b336:
+                  local_30 = 1;
+                  pcVar3 = pcVar9;
+                }
+                break;
+              }
+            }
+            local_30 = 1;
+            if (uVar2 + 1 < capacity) {
+              (output + uVar2)[0] = 'x';
+              (output + uVar2)[1] = '\0';
+              uVar2 = uVar2 + 1;
             }
           }
-          uVar4 = uVar3 + 1;
-          uVar6 = 1;
-          if (uVar4 < capacity) {
-            (output + uVar3)[0] = 'x';
-            (output + uVar3)[1] = '\0';
-            goto LAB_1000901d;
-          }
-        }
-        uVar4 = uVar3;
-      }
-      else {
-        uVar4 = uVar3 + 1;
-        uVar6 = 1;
-        if (uVar4 < capacity) {
-          output[uVar3] = *first;
-          output[uVar3 + 1] = '\0';
         }
         else {
-          uVar4 = uVar3;
+          local_30 = 1;
+          if (uVar2 + 1 < capacity) {
+            output[uVar2] = *first;
+            output[uVar2 + 1] = '\0';
+            uVar2 = uVar2 + 1;
+          }
+          pcVar3 = first;
         }
-        pcVar5 = first;
-      }
-LAB_1000901d:
-      first = pcVar5 + 1;
-      uVar3 = uVar4;
-    } while (first < last);
+        first = pcVar3 + 1;
+      } while (first < last);
+    }
   }
-  return uVar6;
+  return local_30;
 }
 
-#undef local_20
+#undef local_30
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10009370
+ * Address: 0x1000b510
  */
 
-char * recovered_10009370(char *first)
+char * recovered_1000b510(char *first)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   char cVar1;
   char cVar2;
@@ -9869,406 +11149,422 @@ char * recovered_10009370(char *first)
     return (char *)0x0;
   }
   iVar3 = 1;
-switchD_10009398_caseD_1:
+switchD_1000b541_caseD_1:
   first = first + 1;
-LAB_10009390:
+LAB_1000b530:
   cVar1 = *first;
   switch((uintptr_t)(cVar1)) {
   case '\0':
     first = (char *)0x0;
     break;
   default:
-    goto switchD_10009398_caseD_1;
+    goto switchD_1000b541_caseD_1;
   case '\"':
   case '\'':
-    goto switchD_10009398_caseD_22;
+    goto switchD_1000b541_caseD_22;
   case '(':
     iVar3 = iVar3 + 1;
-    goto switchD_10009398_caseD_1;
+    goto switchD_1000b541_caseD_1;
   case ')':
     iVar3 = iVar3 + -1;
-    if (iVar3 != 0) goto switchD_10009398_caseD_1;
+    if (iVar3 != 0) goto switchD_1000b541_caseD_1;
   }
   return first;
-switchD_10009398_caseD_22:
+switchD_1000b541_caseD_22:
   first = first + 1;
-LAB_100093b9:
+LAB_1000b559:
   do {
     cVar2 = *first;
     if (cVar2 == '\\') {
       if (first[1] != '\0') {
         first = first + 2;
-        goto LAB_100093b9;
+        goto LAB_1000b559;
       }
     }
     else if (cVar2 == '\0') break;
     first = first + 1;
   } while (cVar2 != cVar1);
-  goto LAB_10009390;
+  goto LAB_1000b530;
 }
 
 
-#undef DAT_1000abb0
-#define DAT_1000abb0 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x6f4U)))
-#undef str_1000ae62
-#define str_1000ae62 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x9a6U)))
-#undef str_1000ae96
-#define str_1000ae96 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x9daU)))
-#undef str_1000aead
-#define str_1000aead (*(char (*)[1])(((uintptr_t)pf_module_state + 0x9f1U)))
-#undef str_1000aeb8
-#define str_1000aeb8 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x9fcU)))
-#undef str_1000aecb
-#define str_1000aecb (*(char (*)[1])(((uintptr_t)pf_module_state + 0xa0fU)))
-#define local_dc (*(byte (*)[96])(frame + 20))
-#define local_7c (*(byte (*)[96])(frame + 116))
-#define local_1c (*(uint *)(frame + 212))
-#define local_18 (*(byte * *)(frame + 216))
-#define local_14 (*(char * *)(frame + 220))
+#undef DAT_1000cbcb
+#define DAT_1000cbcb (*(uint8_t *)(((uintptr_t)pf_module_state + 0xeeU)))
+#undef str_1000ce63
+#define str_1000ce63 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x386U)))
+#undef str_1000ce97
+#define str_1000ce97 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x3baU)))
+#undef str_1000ceae
+#define str_1000ceae (*(char (*)[1])(((uintptr_t)pf_module_state + 0x3d1U)))
+#undef str_1000ceb9
+#define str_1000ceb9 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x3dcU)))
+#undef str_1000cecc
+#define str_1000cecc (*(char (*)[1])(((uintptr_t)pf_module_state + 0x3efU)))
+#define local_ec (*(byte * *)(pf_stack_frame + 20))
+#define local_d4 (*(byte (*)[212])(pf_stack_frame + 44))
+#define local_ce (*(byte (*)[206])(pf_stack_frame + 50))
+#define local_74 (*(byte (*)[116])(pf_stack_frame + 140))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x100093f0
+ * Address: 0x1000b640
  */
 
-uint recovered_100093f0(char *output,uint capacity,char *first,char *last,char *url,char *html,
+uint recovered_1000b640(char *output,uint capacity,char *first,char *last,char *url,char *html,
                        uint depth)
 
 {
-  unsigned char frame[272] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[288] __attribute__((aligned(16))) = {0};
 
-  char cVar1;
-  int iVar2;
-  uint uVar3;
-  uint uVar4;
-  char *pcVar5;
-  byte bVar6;
-  int iVar7;
+  byte bVar1;
+  char cVar2;
+  int iVar3;
+  char *pcVar4;
+  uint uVar5;
+  uint uVar6;
+  byte bVar7;
   byte bVar8;
-  byte *pbVar9;
+  int iVar9;
   byte *pbVar10;
-  uint uVar11;
-  char *pcVar12;
-  byte *pbVar13;
-  uint uVar14;
+  byte *pbVar11;
+  uint uVar12;
+  char *pcVar13;
+  byte *pbVar14;
+  uint uVar15;
 
   if (last <= first || first == (char *)0x0) {
     return 8;
   }
-  local_1c = capacity;
-  local_14 = output;
-  iVar2 = recovered_10001cc0(((uintptr_t)pf_module_state + 0x9a6U));
-  pcVar12 = (char *)0x0;
-  if ((iVar2 != 0) && (*first != '\0')) {
-    pcVar12 = first;
+  iVar3 = recovered_10002970(((uintptr_t)pf_module_state+0x386U));
+  pcVar4 = (char *)0x0;
+  if ((iVar3 != 0) && (*first != '\0')) {
+    pcVar4 = first;
     do {
-      iVar7 = 0;
-      while (bVar8 = pcVar12[iVar7], bVar8 != 0) {
-        if ((byte)(bVar8 + 0xbf) < 0x1a) {
-          bVar8 = bVar8 | 0x20;
+      pcVar13 = str_1000ce63;
+      iVar9 = 0;
+      while (bVar1 = pcVar4[iVar9], bVar1 != 0) {
+        bVar7 = bVar1 | 0x20;
+        if (0x19 < (byte)(bVar1 + 0xbf)) {
+          bVar7 = bVar1;
         }
-        bVar6 = str_1000ae62[iVar7];
-        if ((byte)(bVar6 + 0xbf) < 0x1a) {
-          bVar6 = bVar6 | 0x20;
+        bVar1 = *pcVar13;
+        bVar8 = bVar1 | 0x20;
+        if (0x19 < (byte)(bVar1 + 0xbf)) {
+          bVar8 = bVar1;
         }
-        if (bVar8 != bVar6) break;
-        iVar7 = iVar7 + 1;
-        if (iVar2 == iVar7) goto LAB_1000949e;
+        if (bVar7 != bVar8) break;
+        iVar9 = iVar9 + 1;
+        pcVar13 = pcVar13 + 1;
+        if (iVar3 == iVar9) goto LAB_1000b70c;
       }
-      if (iVar2 == iVar7) goto LAB_1000949e;
-      pcVar5 = pcVar12 + 1;
-      pcVar12 = pcVar12 + 1;
-    } while (*pcVar5 != '\0');
-    pcVar12 = (char *)0x0;
+      if (iVar3 == iVar9) goto LAB_1000b70c;
+      pcVar13 = pcVar4 + 1;
+      pcVar4 = pcVar4 + 1;
+    } while (*pcVar13 != '\0');
+    pcVar4 = (char *)0x0;
   }
-LAB_1000949e:
-  if (pcVar12 != first) {
-    iVar2 = recovered_10001cc0(((uintptr_t)pf_module_state + 0x9daU));
-    uVar4 = local_1c;
-    pcVar12 = (char *)0x0;
-    if ((iVar2 != 0) && (*first != '\0')) {
-      pcVar12 = first;
+LAB_1000b70c:
+  if (pcVar4 == first) {
+LAB_1000b9ba:
+    pcVar4 = recovered_10002ba0(first,'(');
+    if ((pcVar4 < last && pcVar4 != (char *)0x0) && pcVar4 + 1 < last) {
+      iVar3 = 0;
       do {
-        iVar7 = 0;
-        while (bVar8 = pcVar12[iVar7], bVar8 != 0) {
-          if ((byte)(bVar8 + 0xbf) < 0x1a) {
-            bVar8 = bVar8 | 0x20;
-          }
-          bVar6 = str_1000ae96[iVar7];
-          if ((byte)(bVar6 + 0xbf) < 0x1a) {
-            bVar6 = bVar6 | 0x20;
-          }
-          if (bVar8 != bVar6) break;
-          iVar7 = iVar7 + 1;
-          if (iVar2 == iVar7) goto LAB_1000952e;
-        }
-        if (iVar2 == iVar7) goto LAB_1000952e;
-        pcVar5 = pcVar12 + 1;
-        pcVar12 = pcVar12 + 1;
-      } while (*pcVar5 != '\0');
-      pcVar12 = (char *)0x0;
-    }
-LAB_1000952e:
-    if (pcVar12 != first) {
-      uVar3 = recovered_10009980(local_14,local_1c,first,last,url,html,depth);
-      if ((uVar3 & 8) == 0) {
-        return uVar3;
-      }
-      iVar2 = recovered_10001cc0(((uintptr_t)pf_module_state + 0x9f1U));
-      pcVar12 = (char *)0x0;
-      if ((iVar2 != 0) && (*first != '\0')) {
-        pcVar12 = first;
-        do {
-          iVar7 = 0;
-          while (bVar8 = pcVar12[iVar7], bVar8 != 0) {
-            if ((byte)(bVar8 + 0xbf) < 0x1a) {
-              bVar8 = bVar8 | 0x20;
-            }
-            bVar6 = str_1000aead[iVar7];
-            if ((byte)(bVar6 + 0xbf) < 0x1a) {
-              bVar6 = bVar6 | 0x20;
-            }
-            if (bVar8 != bVar6) break;
-            iVar7 = iVar7 + 1;
-            if (iVar2 == iVar7) goto LAB_100095d6;
-          }
-          if (iVar2 == iVar7) goto LAB_100095d6;
-          pcVar5 = pcVar12 + 1;
-          pcVar12 = pcVar12 + 1;
-        } while (*pcVar5 != '\0');
-        pcVar12 = (char *)0x0;
-      }
-LAB_100095d6:
-      if (pcVar12 != first) {
-        iVar2 = recovered_10001cc0(((uintptr_t)pf_module_state + 0x9fcU));
-        pcVar12 = (char *)0x0;
-        if ((iVar2 != 0) && (*first != '\0')) {
-          pcVar12 = first;
-          do {
-            iVar7 = 0;
-            while (bVar8 = pcVar12[iVar7], bVar8 != 0) {
-              if ((byte)(bVar8 + 0xbf) < 0x1a) {
-                bVar8 = bVar8 | 0x20;
-              }
-              bVar6 = str_1000aeb8[iVar7];
-              if ((byte)(bVar6 + 0xbf) < 0x1a) {
-                bVar6 = bVar6 | 0x20;
-              }
-              if (bVar8 != bVar6) break;
-              iVar7 = iVar7 + 1;
-              if (iVar2 == iVar7) goto LAB_10009646;
-            }
-            if (iVar2 == iVar7) goto LAB_10009646;
-            pcVar5 = pcVar12 + 1;
-            pcVar12 = pcVar12 + 1;
-          } while (*pcVar5 != '\0');
-          pcVar12 = (char *)0x0;
-        }
-LAB_10009646:
-        if (pcVar12 != first) {
+        uVar5 = (byte)pcVar4[iVar3 + 1] - 9;
+        if (0x1e < uVar5) {
           return 8;
         }
-      }
-      pcVar12 = &DAT_1000abb0;
-      if (html != (char *)0x0) {
-        pcVar12 = html;
-      }
-      if (depth == 0) {
-        if (local_14 == (char *)0x0) {
-          return 0x10;
-        }
-        uVar3 = recovered_10001cc0((int)local_14);
-        cVar1 = *pcVar12;
-        while (cVar1 != '\0') {
-          pcVar12 = pcVar12 + 1;
-          if ((uVar4 != 0) && (uVar3 + 1 < uVar4)) {
-            local_14[uVar3] = cVar1;
-            local_14[uVar3 + 1] = '\0';
-            uVar3 = uVar3 + 1;
+        if ((0x800013U >> (uVar5 & 0x1f) & 1) == 0) {
+          if ((0x42000000U >> (uVar5 & 0x1f) & 1) == 0) {
+            return 8;
           }
-          cVar1 = *pcVar12;
+          pbVar10 = (byte *)(pcVar4 + iVar3 + 2);
+          pbVar11 = pbVar10;
+          if (pbVar10 < last) goto LAB_1000ba40;
+          goto LAB_1000ba4d;
         }
-        return 0x10;
-      }
-      pcVar5 = html;
-      goto LAB_10009673;
+        iVar9 = iVar3 + 2;
+        iVar3 = iVar3 + 1;
+      } while (pcVar4 + iVar9 != last);
     }
-  }
-  pcVar12 = recovered_10001ed0(first,'(');
-  if ((last <= pcVar12 || pcVar12 == (char *)0x0) || last <= pcVar12 + 1) {
     return 8;
   }
-  iVar2 = 0;
-  while( true ) {
-    uVar4 = (byte)pcVar12[iVar2 + 1] - 9;
-    if (0x1e < uVar4) {
-      return 8;
-    }
-    if ((0x800013U >> (uVar4 & 0x1f) & 1) == 0) break;
-    iVar7 = iVar2 + 2;
-    iVar2 = iVar2 + 1;
-    if (pcVar12 + iVar7 == last) {
-      return 8;
-    }
-  }
-  if ((0x42000000U >> (uVar4 & 0x1f) & 1) == 0) {
-    return 8;
-  }
-  pbVar9 = (byte *)(pcVar12 + iVar2 + 2);
-  pbVar13 = pbVar9;
-  if (pbVar9 < last) {
+  iVar3 = recovered_10002970(((uintptr_t)pf_module_state+0x3baU));
+  local_ec = (byte *)0x0;
+  if ((iVar3 != 0) && (*first != '\0')) {
+    local_ec = (byte *)first;
     do {
-      if (*pbVar13 == pcVar12[iVar2 + 1]) goto LAB_1000971b;
-      pbVar13 = pbVar13 + 1;
-    } while (pbVar13 < last);
-    pbVar13 = (byte *)last;
+      iVar9 = 0;
+      pbVar10 = (byte *)str_1000ce97;
+      while (bVar1 = local_ec[iVar9], bVar1 != 0) {
+        bVar7 = bVar1 | 0x20;
+        if (0x19 < (byte)(bVar1 + 0xbf)) {
+          bVar7 = bVar1;
+        }
+        bVar1 = *pbVar10;
+        bVar8 = bVar1 | 0x20;
+        if (0x19 < (byte)(bVar1 + 0xbf)) {
+          bVar8 = bVar1;
+        }
+        if (bVar7 != bVar8) break;
+        iVar9 = iVar9 + 1;
+        pbVar10 = pbVar10 + 1;
+        if (iVar3 == iVar9) goto LAB_1000b7e4;
+      }
+      if (iVar3 == iVar9) goto LAB_1000b7e4;
+      pcVar4 = (char *)(local_ec + 1);
+      local_ec = local_ec + 1;
+    } while (*pcVar4 != '\0');
+    local_ec = (byte *)0x0;
   }
-LAB_1000971b:
-  pbVar10 = pbVar13 + ((-2 - (int)pcVar12) - iVar2);
-  if (pbVar10 == (byte *)0x0) {
-    pbVar10 = (byte *)0x0;
+LAB_1000b7e4:
+  if (local_ec == (byte *)first) goto LAB_1000b9ba;
+  uVar5 = recovered_1000bda0(output,capacity,first,last,url,html,depth);
+  if ((uVar5 & 8) == 0) {
+    return uVar5;
   }
-  else if (*pbVar9 == 0x23) {
-    pbVar9 = (byte *)(pcVar12 + iVar2 + 3);
-    pbVar10 = pbVar13 + (-iVar2 - (int)pcVar12) + -3;
+  iVar3 = recovered_10002970(((uintptr_t)pf_module_state+0x3d1U));
+  local_ec = (byte *)0x0;
+  if ((iVar3 != 0) && (*first != '\0')) {
+    local_ec = (byte *)first;
+    do {
+      iVar9 = 0;
+      pbVar10 = (byte *)str_1000ceae;
+      while (bVar1 = local_ec[iVar9], bVar1 != 0) {
+        bVar7 = bVar1 | 0x20;
+        if (0x19 < (byte)(bVar1 + 0xbf)) {
+          bVar7 = bVar1;
+        }
+        bVar1 = *pbVar10;
+        bVar8 = bVar1 | 0x20;
+        if (0x19 < (byte)(bVar1 + 0xbf)) {
+          bVar8 = bVar1;
+        }
+        if (bVar7 != bVar8) break;
+        iVar9 = iVar9 + 1;
+        pbVar10 = pbVar10 + 1;
+        if (iVar3 == iVar9) goto LAB_1000b8c8;
+      }
+      if (iVar3 == iVar9) goto LAB_1000b8c8;
+      pcVar4 = (char *)(local_ec + 1);
+      local_ec = local_ec + 1;
+    } while (*pcVar4 != '\0');
+    local_ec = (byte *)0x0;
   }
-  if ((byte *)0x5e < pbVar10) {
-    pbVar10 = (byte *)0x5f;
+LAB_1000b8c8:
+  if (local_ec != (byte *)first) {
+    iVar3 = recovered_10002970(((uintptr_t)pf_module_state+0x3dcU));
+    local_ec = (byte *)0x0;
+    if ((iVar3 != 0) && (*first != '\0')) {
+      local_ec = (byte *)first;
+      do {
+        iVar9 = 0;
+        pbVar10 = (byte *)str_1000ceb9;
+        while (bVar1 = local_ec[iVar9], bVar1 != 0) {
+          bVar7 = bVar1 | 0x20;
+          if (0x19 < (byte)(bVar1 + 0xbf)) {
+            bVar7 = bVar1;
+          }
+          bVar1 = *pbVar10;
+          bVar8 = bVar1 | 0x20;
+          if (0x19 < (byte)(bVar1 + 0xbf)) {
+            bVar8 = bVar1;
+          }
+          if (bVar7 != bVar8) break;
+          iVar9 = iVar9 + 1;
+          pbVar10 = pbVar10 + 1;
+          if (iVar3 == iVar9) goto LAB_1000b978;
+        }
+        if (iVar3 == iVar9) goto LAB_1000b978;
+        pcVar4 = (char *)(local_ec + 1);
+        local_ec = local_ec + 1;
+      } while (*pcVar4 != '\0');
+      local_ec = (byte *)0x0;
+    }
+LAB_1000b978:
+    if (local_ec != (byte *)first) {
+      return 8;
+    }
   }
-  pbVar13 = local_7c;
-  recovered_100015c0((undefined4 *)pbVar13,(undefined4 *)pbVar9,(uint)pbVar10);
-  local_7c[(int)pbVar10] = 0;
+  pcVar4 = &DAT_1000cbcb;
+  if (html != (char *)0x0) {
+    pcVar4 = html;
+  }
+  if (depth == 0) {
+    if (output == (char *)0x0) {
+      return 0x10;
+    }
+    uVar5 = recovered_10002970((int)output);
+    cVar2 = *pcVar4;
+    while (cVar2 != '\0') {
+      pcVar4 = pcVar4 + 1;
+      if ((capacity != 0) && (uVar5 + 1 < capacity)) {
+        output[uVar5] = cVar2;
+        output[uVar5 + 1] = '\0';
+        uVar5 = uVar5 + 1;
+      }
+      cVar2 = *pcVar4;
+    }
+    return 0x10;
+  }
+  goto LAB_1000b9a6;
+  while (pbVar11 = pbVar11 + 1, pbVar11 < last) {
+LAB_1000ba40:
+    if (*pbVar11 == pcVar4[iVar3 + 1]) goto LAB_1000ba4d;
+  }
+  pbVar11 = (byte *)last;
+LAB_1000ba4d:
+  pbVar14 = pbVar11 + ((-2 - (int)pcVar4) - iVar3);
+  if (pbVar14 == (byte *)0x0) {
+    pbVar14 = (byte *)0x0;
+  }
+  else if (*pbVar10 == 0x23) {
+    pbVar10 = (byte *)(pcVar4 + iVar3 + 3);
+    pbVar14 = pbVar11 + (-iVar3 - (int)pcVar4) + -3;
+  }
+  pbVar11 = (byte *)0x5f;
+  if (pbVar14 < (byte *)0x5f) {
+    pbVar11 = pbVar14;
+  }
+  local_ec = local_d4;
+  recovered_10002220((undefined4 *)local_ec,(undefined4 *)pbVar10,(uint)pbVar11);
+  local_d4[(int)pbVar11] = 0;
   if (url == (char *)0x0) {
     return 8;
   }
   if (*url == '\0') {
     return 8;
   }
-  iVar2 = recovered_10001cf0(pbVar13,(byte *)url);
-  if (iVar2 != 0) {
-    iVar2 = recovered_10001cc0(((uintptr_t)pf_module_state + 0xa0fU));
-    if (iVar2 == 0) {
+  iVar3 = recovered_100029b0(local_d4,(byte *)url);
+  if (iVar3 != 0) {
+    iVar3 = recovered_10002970(((uintptr_t)pf_module_state+0x3efU));
+    if (iVar3 == 0) {
       return 8;
     }
-    if (local_7c[0] == 0) {
+    if (local_d4[0] == 0) {
       return 8;
     }
-    local_18 = local_7c + 6;
+    pbVar10 = local_ce;
     do {
-      iVar7 = 0;
-      while (bVar8 = pbVar13[iVar7], bVar8 != 0) {
-        if ((byte)(bVar8 + 0xbf) < 0x1a) {
-          bVar8 = bVar8 | 0x20;
+      iVar9 = 0;
+      pbVar11 = (byte *)str_1000cecc;
+      while (bVar1 = local_ec[iVar9], bVar1 != 0) {
+        bVar7 = bVar1 | 0x20;
+        if (0x19 < (byte)(bVar1 + 0xbf)) {
+          bVar7 = bVar1;
         }
-        bVar6 = str_1000aecb[iVar7];
-        if ((byte)(bVar6 + 0xbf) < 0x1a) {
-          bVar6 = bVar6 | 0x20;
+        bVar1 = *pbVar11;
+        bVar8 = bVar1 | 0x20;
+        if (0x19 < (byte)(bVar1 + 0xbf)) {
+          bVar8 = bVar1;
         }
-        if (bVar8 != bVar6) break;
-        iVar7 = iVar7 + 1;
-        if (iVar2 == iVar7) goto LAB_1000983a;
+        if (bVar7 != bVar8) break;
+        iVar9 = iVar9 + 1;
+        pbVar11 = pbVar11 + 1;
+        if (iVar3 == iVar9) goto LAB_1000bbbd;
       }
-      if (iVar2 == iVar7) goto LAB_1000983a;
-      local_18 = local_18 + 1;
-      pbVar9 = pbVar13 + 1;
-      pbVar13 = pbVar13 + 1;
-      if (*pbVar9 == 0) {
+      if (iVar3 == iVar9) goto LAB_1000bbbd;
+      pbVar10 = pbVar10 + 1;
+      pbVar11 = local_ec + 1;
+      local_ec = local_ec + 1;
+      if (*pbVar11 == 0) {
         return 8;
       }
     } while( true );
   }
-  goto LAB_100098da;
-LAB_1000983a:
+  goto LAB_1000bc61;
+LAB_1000bbbd:
   do {
-    uVar4 = (uint)local_18[-1];
-    switch((uintptr_t)(uVar4)) {
+    uVar5 = (uint)pbVar10[-1];
+    switch((uintptr_t)(uVar5)) {
     case 9:
     case 0x20:
-      local_18 = local_18 + 1;
+      pbVar10 = pbVar10 + 1;
       break;
     default:
-      goto switchD_10009849_caseD_a;
+      goto switchD_1000bbd5_caseD_a;
     case 0x22:
     case 0x27:
-      uVar3 = (uint)*local_18;
-      goto LAB_10009861;
+      uVar6 = (uint)*pbVar10;
+      goto LAB_1000bbe6;
     }
   } while( true );
-switchD_10009849_caseD_a:
-  local_18 = local_18 + -1;
-  uVar3 = uVar4;
-  uVar4 = 0;
-LAB_10009861:
-  uVar11 = 0;
-  if (uVar4 != (int)(char)uVar3 && (char)uVar3 != '\0') {
-    uVar14 = 0;
-    while ((uVar4 != 0 ||
-           ((((byte)uVar3 != 9 && ((uVar3 & 0xff) != 0x20)) && ((uVar3 & 0xff) != 0x5d))))) {
-      uVar11 = uVar14 + 1;
-      local_dc[uVar14] = (byte)uVar3;
-      uVar3 = (uint)(char)local_18[uVar14 + 1];
-      if (((uVar3 == 0) || (0x5e < uVar11)) || (uVar14 = uVar11, uVar4 == uVar3)) goto LAB_100098b5;
+switchD_1000bbd5_caseD_a:
+  pbVar10 = pbVar10 + -1;
+  uVar6 = uVar5;
+  uVar5 = 0;
+LAB_1000bbe6:
+  uVar12 = 0;
+  if (uVar5 != (int)(char)uVar6 && (char)uVar6 != '\0') {
+    uVar15 = 0;
+    while ((uVar5 != 0 ||
+           ((((byte)uVar6 != 9 && ((uVar6 & 0xff) != 0x20)) && ((uVar6 & 0xff) != 0x5d))))) {
+      uVar12 = uVar15 + 1;
+      local_74[uVar15] = (byte)uVar6;
+      uVar6 = (uint)(char)pbVar10[uVar15 + 1];
+      if (((uVar6 == 0) || (0x5e < uVar12)) || (uVar15 = uVar12, uVar5 == uVar6)) goto LAB_1000bc36;
     }
-    uVar11 = uVar14;
+    uVar12 = uVar15;
   }
-LAB_100098b5:
-  local_dc[uVar11] = 0;
-  iVar2 = recovered_10001cf0(local_dc,(byte *)url);
-  if (iVar2 != 0) {
+LAB_1000bc36:
+  local_74[uVar12] = 0;
+  iVar3 = recovered_100029b0(local_74,(byte *)url);
+  if (iVar3 != 0) {
     return 8;
   }
-LAB_100098da:
-  pcVar5 = &DAT_1000abb0;
+LAB_1000bc61:
+  pcVar4 = &DAT_1000cbcb;
   if (html != (char *)0x0) {
-    pcVar5 = html;
+    pcVar4 = html;
   }
   if (depth == 0) {
-    recovered_10009d30(local_14,local_1c,pcVar5);
-    return 0x10;
+    recovered_1000c200(output,capacity,pcVar4);
   }
-  uVar4 = local_1c;
-  pcVar12 = pcVar5;
-LAB_10009673:
-  recovered_10009bf0((uint)pcVar5,local_14,uVar4,pcVar12);
+  else {
+LAB_1000b9a6:
+    recovered_1000c0a0(output,capacity,pcVar4);
+  }
   return 0x10;
 }
 
-#undef DAT_1000abb0
-#undef str_1000ae62
-#undef str_1000ae96
-#undef str_1000aead
-#undef str_1000aeb8
-#undef str_1000aecb
-#undef local_dc
-#undef local_7c
-#undef local_1c
-#undef local_18
-#undef local_14
+#undef DAT_1000cbcb
+#undef str_1000ce63
+#undef str_1000ce97
+#undef str_1000ceae
+#undef str_1000ceb9
+#undef str_1000cecc
+#undef local_ec
+#undef local_d4
+#undef local_ce
+#undef local_74
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10009910
+ * Address: 0x1000bd20
  */
 
-uint recovered_10009910(uint in_EAX,char *output,uint capacity,char *text)
+uint recovered_1000bd20(char *output,uint capacity,char *text)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   char cVar1;
+  uint in_EAX = 0;
+  char cVar2;
 
   if (capacity != 0) {
     if (output == (char *)0x0) {
       in_EAX = 0;
     }
     else {
-      in_EAX = recovered_10001cc0((int)output);
+      in_EAX = recovered_10002970((int)output);
     }
     cVar1 = *(char *)capacity;
     while (cVar1 != '\0') {
       capacity = capacity + 1;
-      if ((byte)(cVar1 + 0x9fU) < 0x1a) {
-        cVar1 = cVar1 + -0x20;
+      cVar2 = cVar1 + -0x20;
+      if (0x19 < (byte)(cVar1 + 0x9fU)) {
+        cVar2 = cVar1;
       }
       if ((output != (char *)0x0) && (in_EAX + 1 < 0x200)) {
-        output[in_EAX] = cVar1;
+        output[in_EAX] = cVar2;
         output[in_EAX + 1] = '\0';
         in_EAX = in_EAX + 1;
       }
@@ -10279,252 +11575,258 @@ uint recovered_10009910(uint in_EAX,char *output,uint capacity,char *text)
 }
 
 
-#undef DAT_1000abb0
-#define DAT_1000abb0 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x6f4U)))
-#undef str_1000ae8f
-#define str_1000ae8f (*(char (*)[1])(((uintptr_t)pf_module_state + 0x9d3U)))
-#undef str_1000aee2
-#define str_1000aee2 (*(char (*)[1])(((uintptr_t)pf_module_state + 0xa26U)))
-#undef str_1000aef1
-#define str_1000aef1 (*(char (*)[1])(((uintptr_t)pf_module_state + 0xa35U)))
-#define local_27c (*(char (*)[512])(frame + 36))
-#define local_7c (*(byte (*)[96])(frame + 548))
-#define local_1c (*(char * *)(frame + 644))
-#define local_18 (*(uint *)(frame + 648))
-#define local_14 (*(char * *)(frame + 652))
-#define text_00 (*(char * *)(frame + 20))
+#undef DAT_1000cbcb
+#define DAT_1000cbcb (*(uint8_t *)(((uintptr_t)pf_module_state + 0xeeU)))
+#undef str_1000ce90
+#define str_1000ce90 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x3b3U)))
+#undef str_1000cee3
+#define str_1000cee3 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x406U)))
+#undef str_1000cef2
+#define str_1000cef2 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x415U)))
+#define local_274 (*(byte (*)[628])(pf_stack_frame + 60))
+#define local_214 (*(char (*)[532])(pf_stack_frame + 156))
+#define text_00 (*(char * *)(pf_stack_frame + 16))
+#define local_290 (*(byte * *)(pf_stack_frame + 32))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10009980
+ * Address: 0x1000bda0
  */
 
-uint recovered_10009980(char *output,uint capacity,char *first,char *last,char *url,char *html,
+uint recovered_1000bda0(char *output,uint capacity,char *first,char *last,char *url,char *html,
                        uint depth)
 
 {
-  unsigned char frame[704] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[720] __attribute__((aligned(16))) = {0};
 
-  byte *pbVar1;
-  int iVar2;
+  byte bVar1;
+  byte bVar2;
+  uint uVar3;
+  int iVar4;
+  byte bVar5;
   char *text;
-  byte bVar3;
-  uint uVar4;
-  byte *pbVar5;
-  uint uVar6;
-  byte bVar7;
+  int iVar6;
+  byte *pbVar7;
   byte *pbVar8;
-  int iVar9;
 
   if (last == (char *)0x0 || first == (char *)0x0) {
     return 8;
   }
-  if (((url == (char *)0x0 || last <= first) || (*url == '\0')) ||
-     ((bVar7 = *first, 0x19 < (byte)((bVar7 & 0xdf) + 0xbf) && ((bVar7 != 0x5f && (bVar7 != 0x24))))
-     )) {
+  if (url == (char *)0x0 || last <= first) {
     return 8;
   }
-  uVar4 = 0;
-  local_1c = output;
-  local_18 = capacity;
+  if (*url == '\0') {
+    return 8;
+  }
+  bVar1 = *first;
+  if (((0x19 < (byte)((bVar1 & 0xdf) + 0xbf)) && (bVar1 != 0x5f)) && (bVar1 != 0x24)) {
+    return 8;
+  }
+  uVar3 = 0;
   do {
-    bVar7 = *first;
-    if ((((9 < (byte)(bVar7 - 0x30U)) && (0x19 < (byte)((bVar7 & 0xdf) + 0xbf))) && (bVar7 != 0x5f))
-       && (bVar7 != 0x24)) goto LAB_10009a32;
-    if (uVar4 + 1 < 0x60) {
-      local_7c[uVar4] = bVar7;
-      uVar4 = uVar4 + 1;
+    bVar1 = *first;
+    if (((9 < (byte)(bVar1 - 0x30U)) && (0x19 < (byte)((bVar1 & 0xdf) + 0xbf))) &&
+       ((bVar1 != 0x5f && (bVar1 != 0x24)))) goto LAB_1000be60;
+    if (uVar3 + 1 < 0x60) {
+      local_274[uVar3] = bVar1;
+      uVar3 = uVar3 + 1;
     }
     first = first + 1;
   } while (first != last);
   first = last;
-LAB_10009a32:
-  local_7c[uVar4] = 0;
-  iVar2 = recovered_10001cf0(local_7c,(byte *)url);
-  if (iVar2 != 0) {
+LAB_1000be60:
+  local_274[uVar3] = 0;
+  iVar4 = recovered_100029b0(local_274,(byte *)url);
+  if (iVar4 != 0) {
     return 8;
   }
-  iVar2 = recovered_10001cc0(((uintptr_t)pf_module_state + 0x9d3U));
-  pbVar5 = (byte *)0x0;
-  if ((iVar2 != 0) && (local_14 = (char *)iVar2, *first != 0)) {
-    pbVar5 = (byte *)first;
+  iVar4 = recovered_10002970(((uintptr_t)pf_module_state+0x3b3U));
+  local_290 = (byte *)0x0;
+  if ((iVar4 != 0) && (*first != 0)) {
+    local_290 = (byte *)first;
     do {
-      iVar9 = 0;
-      while (bVar7 = pbVar5[iVar9], bVar7 != 0) {
-        if ((byte)(bVar7 + 0xbf) < 0x1a) {
-          bVar7 = bVar7 | 0x20;
+      iVar6 = 0;
+      pbVar7 = (byte *)str_1000ce90;
+      while (bVar1 = local_290[iVar6], bVar1 != 0) {
+        bVar5 = bVar1 | 0x20;
+        if (0x19 < (byte)(bVar1 + 0xbf)) {
+          bVar5 = bVar1;
         }
-        bVar3 = str_1000ae8f[iVar9];
-        if ((byte)(bVar3 + 0xbf) < 0x1a) {
-          bVar3 = bVar3 | 0x20;
+        bVar1 = *pbVar7;
+        bVar2 = bVar1 | 0x20;
+        if (0x19 < (byte)(bVar1 + 0xbf)) {
+          bVar2 = bVar1;
         }
-        if (bVar7 != bVar3) break;
-        iVar9 = iVar9 + 1;
-        if (iVar2 == iVar9) goto LAB_10009adf;
+        if (bVar5 != bVar2) break;
+        iVar6 = iVar6 + 1;
+        pbVar7 = pbVar7 + 1;
+        if (iVar4 == iVar6) goto LAB_1000bf45;
       }
-      if (iVar2 == iVar9) goto LAB_10009adf;
-      pbVar8 = pbVar5 + 1;
-      pbVar5 = pbVar5 + 1;
-    } while (*pbVar8 != 0);
-    pbVar5 = (byte *)0x0;
+      if (iVar4 == iVar6) goto LAB_1000bf45;
+      pbVar7 = local_290 + 1;
+      local_290 = local_290 + 1;
+    } while (*pbVar7 != 0);
+    local_290 = (byte *)0x0;
   }
-LAB_10009adf:
-  if (pbVar5 != (byte *)first) {
+LAB_1000bf45:
+  if (local_290 != (byte *)first) {
     return 8;
   }
-  iVar2 = recovered_10001cc0(((uintptr_t)pf_module_state + 0x9d3U));
-  local_14 = &DAT_1000abb0;
+  iVar4 = recovered_10002970(((uintptr_t)pf_module_state+0x3b3U));
+  pbVar7 = (byte *)(first + iVar4);
+  text = &DAT_1000cbcb;
   if (html != (char *)0x0) {
-    local_14 = html;
+    text = html;
   }
-  pbVar8 = (byte *)(first + iVar2);
-  text_00 = str_1000aee2;
-  uVar4 = recovered_10001cc0(((uintptr_t)pf_module_state + 0xa26U));
-  pbVar5 = (byte *)0x0;
-  if ((uVar4 != 0) && (*pbVar8 != 0)) {
-    pbVar5 = pbVar8;
+  text_00 = str_1000cee3;
+  iVar4 = recovered_10002970(((uintptr_t)pf_module_state+0x406U));
+  local_290 = (byte *)0x0;
+  if ((iVar4 != 0) && (*pbVar7 != 0)) {
+    local_290 = pbVar7;
     do {
-      uVar6 = 0;
-      while (bVar7 = pbVar5[uVar6], bVar7 != 0) {
-        if ((byte)(bVar7 + 0xbf) < 0x1a) {
-          bVar7 = bVar7 | 0x20;
+      iVar6 = 0;
+      pbVar8 = (byte *)str_1000cee3;
+      while (bVar1 = local_290[iVar6], bVar1 != 0) {
+        bVar5 = bVar1 | 0x20;
+        if (0x19 < (byte)(bVar1 + 0xbf)) {
+          bVar5 = bVar1;
         }
-        bVar3 = str_1000aee2[uVar6];
-        if ((byte)(bVar3 + 0xbf) < 0x1a) {
-          bVar3 = bVar3 | 0x20;
+        bVar1 = *pbVar8;
+        bVar2 = bVar1 | 0x20;
+        if (0x19 < (byte)(bVar1 + 0xbf)) {
+          bVar2 = bVar1;
         }
-        if (bVar7 != bVar3) break;
-        uVar6 = uVar6 + 1;
-        if (uVar4 == uVar6) goto LAB_10009b73;
+        if (bVar5 != bVar2) break;
+        iVar6 = iVar6 + 1;
+        pbVar8 = pbVar8 + 1;
+        if (iVar4 == iVar6) goto LAB_1000c01b;
       }
-      if (uVar4 == uVar6) goto LAB_10009b73;
-      pbVar1 = pbVar5 + 1;
-      pbVar5 = pbVar5 + 1;
-    } while (*pbVar1 != 0);
-    pbVar5 = (byte *)0x0;
+      if (iVar4 == iVar6) goto LAB_1000c01b;
+      pbVar8 = local_290 + 1;
+      local_290 = local_290 + 1;
+    } while (*pbVar8 != 0);
+    local_290 = (byte *)0x0;
   }
-LAB_10009b73:
-  if (pbVar5 == pbVar8) {
-    local_27c[0] = '\0';
-    recovered_10009910(uVar4,local_27c,(uint)local_14,text_00);
+LAB_1000c01b:
+  if (local_290 == pbVar7) {
+    local_214[0] = '\0';
+    recovered_1000bd20(local_214,(uint)text,text_00);
   }
   else {
-    pbVar5 = (byte *)recovered_100085e0((char *)pbVar8,str_1000aef1);
-    text = local_14;
-    if (pbVar5 != pbVar8) goto LAB_10009bbb;
-    local_27c[0] = '\0';
-    recovered_10009d90((uint)local_14,local_27c,(uint)local_14,text_00);
+    pbVar8 = (byte *)recovered_1000a230((char *)pbVar7,str_1000cef2);
+    if (pbVar8 != pbVar7) goto LAB_1000c074;
+    local_214[0] = '\0';
+    recovered_1000c270(local_214,(uint)text,text_00);
   }
-  text = local_27c;
-LAB_10009bbb:
+  text = local_214;
+LAB_1000c074:
   if (depth == 0) {
-    recovered_10009d30(local_1c,local_18,text);
+    recovered_1000c200(output,capacity,text);
   }
   else {
-    recovered_10009bf0((uint)text,local_1c,local_18,text);
+    recovered_1000c0a0(output,capacity,text);
   }
   return 0x10;
 }
 
-#undef DAT_1000abb0
-#undef str_1000ae8f
-#undef str_1000aee2
-#undef str_1000aef1
-#undef local_27c
-#undef local_7c
-#undef local_1c
-#undef local_18
-#undef local_14
+#undef DAT_1000cbcb
+#undef str_1000ce90
+#undef str_1000cee3
+#undef str_1000cef2
+#undef local_274
+#undef local_214
 #undef text_00
+#undef local_290
 
-#undef str_1000aed1
-#define str_1000aed1 (*(char (*)[1])(((uintptr_t)pf_module_state + 0xa15U)))
+#undef str_1000ced2
+#define str_1000ced2 (*(char (*)[1])(((uintptr_t)pf_module_state + 0x3f5U)))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10009bf0
+ * Address: 0x1000c0a0
  */
 
-uint recovered_10009bf0(uint in_EAX,char *output,uint capacity,char *text)
+uint recovered_1000c0a0(char *output,uint capacity,char *text)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   uint uVar1;
-  byte bVar2;
-  bool bVar3;
-  uint uVar4;
+  uint uVar2;
+  byte bVar3;
+  bool bVar4;
   uint uVar5;
 
+  uVar2 = 0x1000c0b5;
   if (text != (char *)0x0) {
     if (output == (char *)0x0) {
-      in_EAX = 0;
+      uVar2 = 0;
     }
     else {
-      in_EAX = recovered_10001cc0((int)output);
+      uVar2 = recovered_10002970((int)output);
     }
-    bVar2 = *text;
-    if (bVar2 != 0) {
-      bVar3 = capacity != 0 && output != (char *)0x0;
-      uVar4 = in_EAX;
+    bVar3 = *text;
+    if (bVar3 != 0) {
+      bVar4 = capacity != 0 && output != (char *)0x0;
+      uVar5 = uVar2;
       do {
-        if (((byte)(bVar2 - 0x30U) < 10) || ((byte)((bVar2 & 0xdf) + 0xbf) < 0x1a)) {
-LAB_10009cb8:
-          in_EAX = uVar4 + 1;
-          if (bVar3 && in_EAX < capacity) {
-LAB_10009c50:
-            output[uVar4] = bVar2;
-            output[in_EAX] = '\0';
-            uVar4 = in_EAX;
+        if (((byte)(bVar3 - 0x30U) < 10) || ((byte)((bVar3 & 0xdf) + 0xbf) < 0x1a)) {
+LAB_1000c188:
+          uVar2 = uVar5 + 1;
+          if (bVar4 && uVar2 < capacity) {
+LAB_1000c120:
+            output[uVar5] = bVar3;
+            output[uVar2] = '\0';
+            uVar5 = uVar2;
           }
         }
         else {
-          in_EAX = (uint)bVar2;
-          if (in_EAX < 0x5f) {
-            if (1 < in_EAX - 0x2d) {
-              if (in_EAX != 0x20) goto LAB_10009cbe;
-              bVar2 = 0x2b;
+          uVar2 = (uint)bVar3;
+          if (uVar2 < 0x5f) {
+            if (1 < uVar2 - 0x2d) {
+              if (uVar2 != 0x20) goto LAB_1000c18e;
+              bVar3 = 0x2b;
             }
-            goto LAB_10009cb8;
+            goto LAB_1000c188;
           }
-          if ((in_EAX == 0x7e) || (in_EAX == 0x5f)) goto LAB_10009cb8;
-LAB_10009cbe:
-          if (bVar3) {
-            uVar1 = uVar4 + 1;
+          if ((uVar2 == 0x7e) || (uVar2 == 0x5f)) goto LAB_1000c188;
+LAB_1000c18e:
+          if (bVar4) {
+            uVar1 = uVar5 + 1;
             if (uVar1 < capacity) {
-              (output + uVar4)[0] = '%';
-              (output + uVar4)[1] = '\0';
-              uVar5 = uVar4 + 2;
-              uVar4 = uVar1;
-              uVar1 = uVar5;
+              (output + uVar5)[0] = '%';
+              (output + uVar5)[1] = '\0';
+              uVar2 = uVar5 + 2;
+              uVar5 = uVar1;
+              uVar1 = uVar2;
             }
-            in_EAX = uVar1;
+            uVar2 = uVar1;
             if (uVar1 < capacity) {
-              output[uVar4] = str_1000aed1[(byte)*text >> 4];
+              output[uVar5] = str_1000ced2[(byte)*text >> 4];
               output[uVar1] = '\0';
-              in_EAX = uVar1 + 1;
-              uVar4 = uVar1;
+              uVar2 = uVar1 + 1;
+              uVar5 = uVar1;
             }
-            if (capacity <= in_EAX) goto LAB_10009c5c;
-            bVar2 = str_1000aed1[(byte)*text & 0xf];
-            goto LAB_10009c50;
+            if (capacity <= uVar2) goto LAB_1000c12d;
+            bVar3 = str_1000ced2[(byte)*text & 0xf];
+            goto LAB_1000c120;
           }
         }
-LAB_10009c5c:
-        bVar2 = text[1];
+LAB_1000c12d:
+        bVar3 = text[1];
         text = text + 1;
-      } while (bVar2 != 0);
+      } while (bVar3 != 0);
     }
   }
-  return in_EAX;
+  return uVar2;
 }
 
-#undef str_1000aed1
+#undef str_1000ced2
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10009d30
+ * Address: 0x1000c200
  */
 
-uint recovered_10009d30(char *output,uint capacity,char *text)
+uint recovered_1000c200(char *output,uint capacity,char *text)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   char cVar1;
   undefined4 in_EAX = 0;
@@ -10532,7 +11834,7 @@ uint recovered_10009d30(char *output,uint capacity,char *text)
 
   uVar2 = CONCAT31((int3)((uint)in_EAX >> 8),output == (char *)0x0);
   if (text != (char *)0x0 && output != (char *)0x0) {
-    uVar2 = recovered_10001cc0((int)output);
+    uVar2 = recovered_10002970((int)output);
     cVar1 = *text;
     while (cVar1 != '\0') {
       text = text + 1;
@@ -10549,31 +11851,34 @@ uint recovered_10009d30(char *output,uint capacity,char *text)
 
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10009d90
+ * Address: 0x1000c270
  */
 
-uint recovered_10009d90(uint in_EAX,char *output,uint capacity,char *text)
+uint recovered_1000c270(char *output,uint capacity,char *text)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   byte bVar1;
+  uint in_EAX = 0;
+  byte bVar2;
 
   if (capacity != 0) {
     if (output == (char *)0x0) {
       in_EAX = 0;
     }
     else {
-      in_EAX = recovered_10001cc0((int)output);
+      in_EAX = recovered_10002970((int)output);
     }
     bVar1 = *(byte *)capacity;
     while (bVar1 != 0) {
       capacity = capacity + 1;
-      if ((byte)(bVar1 + 0xbf) < 0x1a) {
-        bVar1 = bVar1 | 0x20;
+      bVar2 = bVar1 | 0x20;
+      if (0x19 < (byte)(bVar1 + 0xbf)) {
+        bVar2 = bVar1;
       }
       if ((output != (char *)0x0) && (in_EAX + 1 < 0x200)) {
-        output[in_EAX] = bVar1;
+        output[in_EAX] = bVar2;
         output[in_EAX + 1] = '\0';
         in_EAX = in_EAX + 1;
       }
@@ -10584,47 +11889,46 @@ uint recovered_10009d90(uint in_EAX,char *output,uint capacity,char *text)
 }
 
 
-#define local_24 (*(int *)(frame + 28))
-#define local_14 (*(int *)(frame + 44))
+#define local_20 (*(int *)(pf_stack_frame + 16))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x10009e00
+ * Address: 0x1000c2f0
  */
 
-uint recovered_10009e00(char *output,uint capacity,char *first,char *last)
+uint recovered_1000c2f0(char *output,uint capacity,char *first,char *last)
 
 {
-  unsigned char frame[96] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[80] __attribute__((aligned(16))) = {0};
 
-  byte *pbVar1;
+  byte bVar1;
   byte bVar2;
-  byte bVar3;
-  uint uVar4;
+  uint uVar3;
+  byte *pbVar4;
   byte *pbVar5;
-  int iVar6;
-  char cVar7;
-  ushort uVar8;
+  char cVar6;
+  ushort uVar7;
+  int iVar8;
   byte *pbVar9;
-  byte *pbVar10;
   byte *last_00;
+  byte *pbVar10;
 
   if ((((first == (char *)0x0) || (last <= first)) || (output == (char *)0x0)) || (capacity == 0)) {
     return 0;
   }
-  uVar4 = 0;
-LAB_10009e39:
-  pbVar5 = (byte *)first;
+  uVar3 = 0;
+LAB_1000c33d:
+  pbVar4 = (byte *)first;
   do {
-    bVar2 = *first;
-    switch((uintptr_t)(bVar2)) {
+    bVar1 = *first;
+    switch((uintptr_t)(bVar1)) {
     case 9:
     case 10:
     case 0xd:
     case 0x20:
     case 0x2b:
       first = first + 1;
-      pbVar5 = pbVar5 + 1;
+      pbVar4 = pbVar4 + 1;
       if (last <= first) {
-        return uVar4;
+        return uVar3;
       }
       break;
     case 0xb:
@@ -10655,207 +11959,204 @@ LAB_10009e39:
     case 0x28:
     case 0x29:
     case 0x2a:
-      goto switchD_10009e4e_caseD_b;
+      goto switchD_1000c365_caseD_b;
     case 0x22:
     case 0x27:
-      pbVar10 = (byte *)(first + 1);
-      local_14 = 0;
-      pbVar5 = pbVar10;
-      if (pbVar10 < last) goto LAB_10009e8f;
-      goto LAB_1000a06b;
+      pbVar5 = (byte *)(first + 1);
+      iVar8 = 0;
+      pbVar4 = pbVar5;
+      if (pbVar5 < last) goto LAB_1000c3b1;
+      goto LAB_1000c5d5;
     default:
-      if (bVar2 == 0x60) {
-        pbVar10 = (byte *)(first + 1);
-        local_14 = 0;
-        pbVar5 = pbVar10;
-        if (last <= pbVar10) goto LAB_1000a144;
-        goto LAB_10009ed5;
+      if (bVar1 == 0x60) {
+        pbVar5 = (byte *)(first + 1);
+        iVar8 = 0;
+        pbVar4 = pbVar5;
+        if (last <= pbVar5) goto LAB_1000c6b9;
+        goto LAB_1000c401;
       }
-      goto switchD_10009e4e_caseD_b;
+      goto switchD_1000c365_caseD_b;
     }
   } while( true );
-LAB_10009ed5:
-  pbVar5 = pbVar10;
+LAB_1000c401:
+  pbVar4 = pbVar5;
   do {
-    bVar2 = *pbVar5;
-    pbVar9 = pbVar5 + 1;
-    if (pbVar9 < last && bVar2 == 0x5c) {
-      pbVar9 = pbVar5 + 2;
+    bVar1 = *pbVar4;
+    pbVar9 = pbVar4 + 1;
+    if (pbVar9 < last && bVar1 == 0x5c) {
+      pbVar9 = pbVar4 + 2;
     }
-    else if (bVar2 == 0x24) {
+    else if (bVar1 == 0x24) {
       if ((pbVar9 < last) && (*pbVar9 == 0x7b)) break;
     }
-    else if (bVar2 == 0x60) {
-      local_14 = 1;
-      goto LAB_1000a144;
+    else if (bVar1 == 0x60) {
+      iVar8 = 1;
+      goto LAB_1000c6b9;
     }
-    pbVar5 = pbVar9;
+    pbVar4 = pbVar9;
     if (last <= pbVar9) {
-      local_14 = 0;
-      goto LAB_1000a144;
+      iVar8 = 0;
+      goto LAB_1000c6b9;
     }
   } while( true );
-  pbVar9 = pbVar5 + 2;
+  pbVar9 = pbVar4 + 2;
   if (last <= pbVar9) {
     return 0;
   }
-  local_24 = 1;
+  local_20 = 1;
   last_00 = pbVar9;
-LAB_10009f53:
-  bVar2 = *last_00;
-  if (bVar2 < 0x60) {
-    if ((bVar2 == 0x22) || (bVar2 == 0x27)) goto LAB_10009f75;
+LAB_1000c481:
+  bVar1 = *last_00;
+  if (bVar1 < 0x60) {
+    if ((bVar1 == 0x22) || (bVar1 == 0x27)) goto LAB_1000c4a5;
   }
   else {
-    if (bVar2 == 0x60) {
-LAB_10009f75:
-      last_00 = last_00 + 1;
-      if (last_00 < last) {
-        do {
-          bVar3 = *last_00;
-          pbVar1 = last_00 + 1;
-          if (pbVar1 < last && bVar3 == 0x5c) {
-            last_00 = last_00 + 2;
-          }
-          else {
-            last_00 = pbVar1;
-            if (bVar3 == bVar2) break;
-          }
-        } while (last_00 < last);
-      }
-      goto joined_r0x10009f4d;
+    if (bVar1 == 0x60) {
+LAB_1000c4a5:
+      pbVar10 = last_00 + 1;
+      do {
+        while( true ) {
+          last_00 = pbVar10;
+          if (last <= pbVar10) goto joined_r0x1000c510;
+          bVar2 = *pbVar10;
+          last_00 = pbVar10 + 1;
+          if (last <= last_00 || bVar2 != 0x5c) break;
+          pbVar10 = pbVar10 + 2;
+        }
+        pbVar10 = last_00;
+      } while (bVar2 != bVar1);
+      goto joined_r0x1000c510;
     }
-    if (bVar2 != 0x7b) {
-      if ((bVar2 != 0x7d) || (local_24 = local_24 + -1, local_24 != 0)) goto LAB_10009fc3;
-      recovered_10008fb0(output,capacity,(char *)pbVar10,(char *)pbVar5);
-      uVar4 = recovered_10009e00(output,capacity,(char *)pbVar9,(char *)last_00);
-      if (uVar4 == 0) {
+    if (bVar1 != 0x7b) {
+      if ((bVar1 != 0x7d) || (local_20 = local_20 + -1, local_20 != 0)) goto LAB_1000c509;
+      recovered_1000af20(output,capacity,(char *)pbVar5,(char *)pbVar4);
+      uVar3 = recovered_1000c2f0(output,capacity,(char *)pbVar9,(char *)last_00);
+      if (uVar3 == 0) {
         return 0;
       }
-      pbVar10 = last_00 + 1;
-      if (last <= pbVar10) goto code_r0x1000a013;
-      goto LAB_10009ed5;
+      pbVar5 = last_00 + 1;
+      if (last <= pbVar5) goto code_r0x1000c56a;
+      goto LAB_1000c401;
     }
-    local_24 = local_24 + 1;
+    local_20 = local_20 + 1;
   }
-LAB_10009fc3:
+LAB_1000c509:
   last_00 = last_00 + 1;
-joined_r0x10009f4d:
+joined_r0x1000c510:
   if (last <= last_00) {
     return 0;
   }
-  goto LAB_10009f53;
-code_r0x1000a013:
-  local_14 = 0;
-  pbVar5 = pbVar10;
-LAB_1000a144:
-  uVar4 = recovered_10008fb0(output,capacity,(char *)pbVar10,(char *)pbVar5);
-  if ((uVar4 == 0) && (pbVar10 != pbVar5)) {
+  goto LAB_1000c481;
+code_r0x1000c56a:
+  iVar8 = 0;
+  pbVar4 = pbVar5;
+LAB_1000c6b9:
+  uVar3 = recovered_1000af20(output,capacity,(char *)pbVar5,(char *)pbVar4);
+  if ((uVar3 == 0) && (pbVar5 != pbVar4)) {
     return 0;
   }
-  goto LAB_1000a16b;
-LAB_10009e8f:
+  first = (char *)(pbVar4 + iVar8);
+  goto LAB_1000c6e9;
+LAB_1000c3b1:
   do {
-    if (pbVar5 + 1 < last && *pbVar5 == 0x5c) {
-      pbVar9 = pbVar5 + 2;
+    if (pbVar4 + 1 < last && *pbVar4 == 0x5c) {
+      pbVar9 = pbVar4 + 2;
     }
     else {
-      pbVar9 = pbVar5 + 1;
-      if (*pbVar5 == bVar2) {
-        local_14 = 1;
-        goto LAB_1000a06b;
+      pbVar9 = pbVar4 + 1;
+      if (*pbVar4 == bVar1) {
+        iVar8 = 1;
+        goto LAB_1000c5d5;
       }
     }
-    pbVar5 = pbVar9;
-  } while (pbVar5 < last);
-  local_14 = 0;
-LAB_1000a06b:
-  uVar4 = recovered_10008fb0(output,capacity,(char *)pbVar10,(char *)pbVar5);
-  if (uVar4 == 0) {
+    pbVar4 = pbVar9;
+  } while (pbVar4 < last);
+  iVar8 = 0;
+LAB_1000c5d5:
+  uVar3 = recovered_1000af20(output,capacity,(char *)pbVar5,(char *)pbVar4);
+  if (uVar3 == 0) {
     return 0;
   }
-LAB_1000a16b:
-  first = (char *)(pbVar5 + local_14);
-LAB_1000a16e:
-  uVar4 = 1;
-  if (last <= first) {
-    return 1;
-  }
-  goto LAB_10009e39;
-switchD_10009e4e_caseD_b:
-  pbVar10 = (byte *)first;
+  first = (char *)(pbVar4 + iVar8);
+  goto LAB_1000c6e9;
+switchD_1000c365_caseD_b:
+  pbVar5 = (byte *)first;
   if (first < last) {
     do {
-      if ((byte)(*pbVar10 - 0x2b) < 2) goto LAB_1000a040;
-      pbVar10 = pbVar10 + 1;
-    } while (pbVar10 < last);
-    pbVar10 = (byte *)last;
+      if ((byte)(*pbVar5 - 0x2b) < 2) goto LAB_1000c5a2;
+      pbVar5 = pbVar5 + 1;
+    } while (pbVar5 < last);
+    pbVar5 = (byte *)last;
   }
-LAB_1000a040:
-  if (first < pbVar10) {
-    pbVar5 = (byte *)(first + ((int)pbVar10 - (int)pbVar5));
+LAB_1000c5a2:
+  if (first < pbVar5) {
+    pbVar4 = (byte *)(first + ((int)pbVar5 - (int)pbVar4));
     do {
       if ((0x17 < (byte)*first - 9) || ((0x800013U >> ((byte)*first - 9 & 0x1f) & 1) == 0))
-      goto LAB_1000a098;
+      goto LAB_1000c60d;
       first = first + 1;
-    } while ((byte *)first != pbVar10);
-    first = (char *)pbVar5;
+    } while ((byte *)first != pbVar5);
+    first = (char *)pbVar4;
   }
-LAB_1000a098:
-  if (pbVar10 <= first) {
+LAB_1000c60d:
+  if (pbVar5 <= first) {
     return 0;
   }
-  pbVar9 = (byte *)(first + (4 - (int)pbVar10));
-  pbVar5 = pbVar10;
-  while ((pbVar5[-1] - 9 < 0x18 && ((0x800013U >> (pbVar5[-1] - 9 & 0x1f) & 1) != 0))) {
-    pbVar5 = pbVar5 + -1;
+  pbVar9 = (byte *)(first + (4 - (int)pbVar5));
+  pbVar4 = pbVar5;
+  while ((pbVar4[-1] - 9 < 0x18 && ((0x800013U >> (pbVar4[-1] - 9 & 0x1f) & 1) != 0))) {
+    pbVar4 = pbVar4 + -1;
     pbVar9 = pbVar9 + 1;
-    if (pbVar5 <= first) {
+    if (pbVar4 <= first) {
       return 0;
     }
   }
-  if ((pbVar9 != (byte *)0x0) || (iVar6 = recovered_10005480((int)first,((uintptr_t)pf_module_state + 0xa55U),4), iVar6 != 0))
+  if ((pbVar9 != (byte *)0x0) || (iVar8 = recovered_10006740((int)first,((uintptr_t)pf_module_state+0x435U),4), iVar8 != 0))
   {
     pbVar9 = (byte *)first;
-    if (pbVar5 <= first) {
-      recovered_10001cc0((int)output);
-      first = (char *)pbVar10;
-      goto LAB_1000a16e;
+    if (first < pbVar4) {
+      do {
+        uVar7 = CONCAT11(*pbVar9,*pbVar9) & 0xdfff;
+        cVar6 = (char)uVar7;
+        if (((((byte)((char)(uVar7 >> 8) + 0xa5U) < 0xe6) && (cVar6 != '+')) &&
+            ((byte)(cVar6 - 0x3aU) < 0xf6)) && ((byte)(cVar6 - 0x2fU) < 0xfe)) {
+          return 0;
+        }
+        pbVar9 = pbVar9 + 1;
+      } while (pbVar9 < pbVar4);
+      uVar3 = recovered_10002970((int)output);
+      do {
+        if (uVar3 + 1 < capacity) {
+          output[uVar3] = *first;
+          output[uVar3 + 1] = '\0';
+          uVar3 = uVar3 + 1;
+        }
+        first = first + 1;
+      } while (first < pbVar4);
+      first = (char *)pbVar5;
+      goto LAB_1000c6e9;
     }
-    do {
-      uVar8 = CONCAT11(*pbVar9,*pbVar9) & 0xdfff;
-      cVar7 = (char)uVar8;
-      if (((((byte)((char)(uVar8 >> 8) + 0xa5U) < 0xe6) && (cVar7 != '+')) &&
-          ((byte)(cVar7 - 0x3aU) < 0xf6)) && ((byte)(cVar7 - 0x2fU) < 0xfe)) {
-        return 0;
-      }
-      pbVar9 = pbVar9 + 1;
-    } while (pbVar9 < pbVar5);
-    uVar4 = recovered_10001cc0((int)output);
-    do {
-      if (uVar4 + 1 < capacity) {
-        output[uVar4] = *first;
-        output[uVar4 + 1] = '\0';
-        uVar4 = uVar4 + 1;
-      }
-      first = first + 1;
-    } while (first < pbVar5);
+    recovered_10002970((int)output);
   }
-  first = (char *)pbVar10;
-  goto LAB_1000a16e;
+  first = (char *)pbVar5;
+LAB_1000c6e9:
+  uVar3 = 1;
+  if (last <= first) {
+    return 1;
+  }
+  goto LAB_1000c33d;
 }
 
-#undef local_24
-#undef local_14
+#undef local_20
 
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x1000a1c0
+ * Address: 0x1000c7d0
  */
 
-char * recovered_1000a1c0(char *first)
+char * recovered_1000c7d0(char *first)
 
 {
-  unsigned char frame[64] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
 
   byte bVar1;
   byte bVar2;
@@ -10869,20 +12170,20 @@ char * recovered_1000a1c0(char *first)
   iVar3 = 0;
   iVar5 = 0;
   iVar4 = 0;
-LAB_1000a1e0:
+LAB_1000c7f0:
   do {
     bVar1 = *first;
     if (0x26 < bVar1) {
       if ((bVar1 == 0x27) || (bVar1 == 0x60)) {
-LAB_1000a205:
+LAB_1000c815:
         first = first + 1;
-LAB_1000a219:
+LAB_1000c829:
         do {
           bVar2 = *first;
           if (bVar2 == 0x5c) {
             if (first[1] != 0) {
               first = first + 2;
-              goto LAB_1000a219;
+              goto LAB_1000c829;
             }
           }
           else if (bVar2 == 0) break;
@@ -10890,17 +12191,17 @@ LAB_1000a219:
         } while (bVar2 != bVar1);
       }
       else {
-        if (bVar1 != 0x28) goto LAB_1000a234;
+        if (bVar1 != 0x28) goto LAB_1000c844;
         iVar3 = iVar3 + 1;
         first = first + 1;
       }
-      goto LAB_1000a1e0;
+      goto LAB_1000c7f0;
     }
-    if (bVar1 == 0x22) goto LAB_1000a205;
+    if (bVar1 == 0x22) goto LAB_1000c815;
     if (bVar1 == 0) {
       return first;
     }
-LAB_1000a234:
+LAB_1000c844:
     if (iVar3 < 1 || bVar1 != 0x29) {
       if (bVar1 == 0x5b) {
         iVar5 = iVar5 + 1;
@@ -10913,10 +12214,10 @@ LAB_1000a234:
         }
         else if (iVar4 < 1 || bVar1 != 0x7d) {
           if ((bVar1 == 10) || (bVar1 == 0x3b)) {
-            if (iVar3 == 0) goto LAB_1000a2a8;
+            if (iVar3 == 0) goto LAB_1000c8b8;
           }
           else if (bVar1 == 0xd && iVar3 == 0) {
-LAB_1000a2a8:
+LAB_1000c8b8:
             iVar3 = 0;
             if (iVar5 == 0 && iVar4 == 0) {
               return first;
@@ -10942,27 +12243,24 @@ LAB_1000a2a8:
 }
 
 
-#define local_41c (*(byte (*)[1024])(frame + 20))
-#define local_1c (*(uint *)(frame + 1044))
-#define local_18 (*(uint *)(frame + 1048))
-#define local_11 (*(bool *)(frame + 1055))
+#define local_414 (*(byte (*)[1044])(pf_stack_frame + 28))
 /* Recovered working notes; Pooka's Free Software License.
- * Address: 0x1000a2c0
+ * Address: 0x1000c8e0
  */
 
-uint recovered_1000a2c0(char *output,uint capacity,char *first,char *last)
+uint recovered_1000c8e0(char *output,uint capacity,char *first,char *last)
 
 {
-  unsigned char frame[1104] __attribute__((aligned(16))) = {0};
+  unsigned char pf_stack_frame[1104] __attribute__((aligned(16))) = {0};
 
   byte bVar1;
   uint uVar2;
   uint uVar3;
   byte *output_00;
 
-  local_41c[0] = 0;
-  output_00 = local_41c;
-  uVar2 = recovered_10009e00((char *)output_00,0x400,first,last);
+  local_414[0] = 0;
+  output_00 = local_414;
+  uVar2 = recovered_1000c2f0((char *)output_00,0x400,first,last);
   if (uVar2 == 0) {
     return 0;
   }
@@ -10970,15 +12268,13 @@ uint recovered_1000a2c0(char *output,uint capacity,char *first,char *last)
     uVar2 = 0;
   }
   else {
-    uVar2 = recovered_10001cc0((int)output);
+    uVar2 = recovered_10002970((int)output);
   }
-  local_11 = capacity != 0 && output != (char *)0x0;
-  local_18 = capacity;
-LAB_1000a339:
+LAB_1000c959:
   while (bVar1 = *output_00, bVar1 < 0x3c) {
     if (bVar1 == 0x26) {
       if (output != (char *)0x0) {
-        uVar2 = recovered_10001cc0((int)output);
+        uVar2 = recovered_10002970((int)output);
         if (capacity != 0) {
           if (uVar2 + 1 < capacity) {
             (output + uVar2)[0] = '&';
@@ -11005,7 +12301,7 @@ LAB_1000a339:
             (output + uVar2)[1] = '\0';
           }
         }
-        goto LAB_1000a330;
+        goto LAB_1000c950;
       }
       uVar2 = 0;
       output_00 = output_00 + 1;
@@ -11014,25 +12310,23 @@ LAB_1000a339:
       if (bVar1 == 0) {
         return uVar2;
       }
-LAB_1000a3db:
-      if (local_11 == false) goto LAB_1000a338;
-      local_1c = uVar2 + 1;
-      if (local_1c < capacity) {
+LAB_1000c9fb:
+      if (capacity == 0 || output == (char *)0x0) goto LAB_1000c958;
+      if (uVar2 + 1 < capacity) {
         output[uVar2] = bVar1;
         output[uVar2 + 1] = '\0';
-        uVar2 = local_1c;
+        uVar2 = uVar2 + 1;
       }
       output_00 = output_00 + 1;
-      capacity = local_18;
     }
   }
   if (bVar1 == 0x3c) {
     if (output == (char *)0x0) {
       uVar2 = 0;
       output_00 = output_00 + 1;
-      goto LAB_1000a339;
+      goto LAB_1000c959;
     }
-    uVar2 = recovered_10001cc0((int)output);
+    uVar2 = recovered_10002970((int)output);
     if (capacity != 0) {
       if (uVar2 + 1 < capacity) {
         (output + uVar2)[0] = '&';
@@ -11045,10 +12339,10 @@ LAB_1000a3db:
         (output + uVar2)[1] = '\0';
       }
       else {
-LAB_1000a488:
+LAB_1000caac:
         uVar3 = uVar2;
       }
-LAB_1000a48a:
+LAB_1000caae:
       if (uVar3 + 1 < capacity) {
         (output + uVar3)[0] = 't';
         (output + uVar3)[1] = '\0';
@@ -11061,13 +12355,13 @@ LAB_1000a48a:
     }
   }
   else {
-    if (bVar1 != 0x3e) goto LAB_1000a3db;
+    if (bVar1 != 0x3e) goto LAB_1000c9fb;
     if (output == (char *)0x0) {
       uVar2 = 0;
       output_00 = output_00 + 1;
-      goto LAB_1000a339;
+      goto LAB_1000c959;
     }
-    uVar2 = recovered_10001cc0((int)output);
+    uVar2 = recovered_10002970((int)output);
     if (capacity != 0) {
       if (uVar2 + 1 < capacity) {
         (output + uVar2)[0] = '&';
@@ -11075,20 +12369,17 @@ LAB_1000a48a:
         uVar2 = uVar2 + 1;
       }
       uVar3 = uVar2 + 1;
-      if (capacity <= uVar3) goto LAB_1000a488;
+      if (capacity <= uVar3) goto LAB_1000caac;
       (output + uVar2)[0] = 'g';
       (output + uVar2)[1] = '\0';
-      goto LAB_1000a48a;
+      goto LAB_1000caae;
     }
   }
-LAB_1000a330:
-  uVar2 = recovered_10001cc0((int)output);
-LAB_1000a338:
+LAB_1000c950:
+  uVar2 = recovered_10002970((int)output);
+LAB_1000c958:
   output_00 = output_00 + 1;
-  goto LAB_1000a339;
+  goto LAB_1000c959;
 }
 
-#undef local_41c
-#undef local_1c
-#undef local_18
-#undef local_11
+#undef local_414

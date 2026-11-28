@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Preserve hashed resource bytes, including original line endings.
+assets/disk/files/** -text

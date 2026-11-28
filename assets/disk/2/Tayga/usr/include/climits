@@ -1,6 +1,0 @@
-#ifndef WINTER_HEADER_CLIMITS
-#define WINTER_HEADER_CLIMITS
-
-#include "limits.h"
-
-#endif

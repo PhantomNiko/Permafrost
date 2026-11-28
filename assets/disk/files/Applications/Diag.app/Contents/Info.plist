@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+	"http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleName</key>
+	<string>Diagnostics</string>
+	<key>CFBundleExecutable</key>
+	<string>Diag</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleIdentifier</key>
+	<string>FarWest.Permafrost.Diag</string>
+	<key>CFBundleDisplayName</key>
+	<string>Diagnostics</string>
+	<key>pWindow</key>
+	<string>FollowDefault</string>
+</dict>
+</plist>

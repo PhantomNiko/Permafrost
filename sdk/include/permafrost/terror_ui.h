@@ -1,5 +1,5 @@
 /* Pooka's Free Software License. Public declarations recovered from the reference distribution. */
-#include "native_api.h"
+#include <permafrost/native_api.h>
 #ifndef TERROR_UI_H
 #define TERROR_UI_H
 
@@ -119,6 +119,119 @@ typedef struct TerrorUIRect {
 	int32_t height;
 } TerrorUIRect;
 
+typedef struct TerrorUIScrollbarSnapshot {
+	void* pixels;
+	uintptr_t pixelsSize;
+	TerrorUIRect rect;
+	uint32_t windowWidth;
+	uint32_t windowHeight;
+	uint32_t stride;
+	bool valid;
+} TerrorUIScrollbarSnapshot;
+
+/* Theme roles use the matching TundraColours variable names. */
+typedef enum TerrorUIColourRole {
+	TERROR_UI_COLOUR_WINDOW_BACKGROUND = 0,
+	TERROR_UI_COLOUR_TEXT = 1,
+	TERROR_UI_COLOUR_CONTROL = 2,
+	TERROR_UI_COLOUR_CONTROL_BORDER = 3,
+	TERROR_UI_COLOUR_ACCENT = 4,
+	TERROR_UI_COLOUR_SCROLLBAR_TRACK = 5,
+	TERROR_UI_COLOUR_SCROLLBAR_THUMB = 6,
+	TERROR_UI_COLOUR_SCROLLBAR_BUTTON = 7,
+	TERROR_UI_COLOUR_SCROLLBAR_TRACK_BORDER = 8,
+	TERROR_UI_COLOUR_SCROLLBAR_THUMB_BORDER = 9,
+	TERROR_UI_COLOUR_SCROLLBAR_BUTTON_BORDER = 10,
+	TERROR_UI_COLOUR_SCROLLBAR_ARROW = 11,
+	TERROR_UI_COLOUR_CONTROL_PRESSED_SHADE = 12,
+	TERROR_UI_COLOUR_CONTROL_HOVER_SHADE = 13,
+	TERROR_UI_COLOUR_SELECTED_TEXT = 14,
+	TERROR_UI_COLOUR_TUNDRA_SHADOW = 15,
+	TERROR_UI_COLOUR_TUNDRA_DOCK_PLACEHOLDER = 16,
+	TERROR_UI_COLOUR_SUCCESS_TEXT = 17,
+	TERROR_UI_COLOUR_ERROR_TEXT = 18,
+	TERROR_UI_COLOUR_EREBUS_APPLICATION_ICON = 19,
+	TERROR_UI_COLOUR_CONTROL_DISABLED_BORDER = 20,
+	TERROR_UI_COLOUR_SEPARATOR = 21,
+	TERROR_UI_COLOUR_TUNDRA_DESKTOP_STRIPE = 22,
+	TERROR_UI_COLOUR_WINDOW_ACTIVE_BACKGROUND = 23,
+	TERROR_UI_COLOUR_MENU_BACKGROUND = 24,
+	TERROR_UI_COLOUR_MENU_TEXT = 25,
+	TERROR_UI_COLOUR_MENU_BORDER = 26,
+	TERROR_UI_COLOUR_EREBUS_FOLDER_BACKGROUND = 27,
+	TERROR_UI_COLOUR_EREBUS_DESKTOP_ICON_BORDER = 28,
+	TERROR_UI_COLOUR_EREBUS_FOLDER_BORDER = 29,
+	TERROR_UI_COLOUR_EREBUS_FOLDER_TAB = 30,
+	TERROR_UI_COLOUR_FIELD_BACKGROUND = 31,
+	TERROR_UI_COLOUR_EREBUS_ICON_BORDER = 32,
+	TERROR_UI_COLOUR_SELECTION_INACTIVE = 33,
+	TERROR_UI_COLOUR_WINDOW_CONTROL_BORDER = 34,
+	TERROR_UI_COLOUR_SUCCESS_BORDER = 35,
+	TERROR_UI_COLOUR_SUCCESS_BACKGROUND = 36,
+	TERROR_UI_COLOUR_WARNING_BORDER = 37,
+	TERROR_UI_COLOUR_WARNING_BACKGROUND = 38,
+	TERROR_UI_COLOUR_EREBUS_DOCUMENT_ACCENT_BORDER = 39,
+	TERROR_UI_COLOUR_EREBUS_DOCUMENT_ACCENT_BACKGROUND = 40,
+	TERROR_UI_COLOUR_EREBUS_APPLICATION_ICON_BORDER = 41,
+	TERROR_UI_COLOUR_TABLE_HEADER = 42,
+	TERROR_UI_COLOUR_SELECTION = 43,
+	TERROR_UI_COLOUR_ALTERNATE_ROW = 44,
+	TERROR_UI_COLOUR_PANEL_BACKGROUND = 45,
+	TERROR_UI_COLOUR_EREBUS_PATH_TEXT = 46,
+	TERROR_UI_COLOUR_EREBUS_PATH_SEPARATOR = 47,
+	TERROR_UI_COLOUR_TUNDRA_DOCK_BORDER = 48,
+	TERROR_UI_COLOUR_SECONDARY_TEXT = 49,
+	TERROR_UI_COLOUR_DISABLED_TEXT = 50,
+	TERROR_UI_COLOUR_NOTICE_BACKGROUND = 51,
+	TERROR_UI_COLOUR_NOTICE_BORDER = 52,
+	TERROR_UI_COLOUR_NOTICE_TEXT = 53,
+	TERROR_UI_COLOUR_RESIZE_GRIP = 54,
+	TERROR_UI_COLOUR_RESIZE_GRIP_HIGHLIGHT = 55,
+	TERROR_UI_COLOUR_RESIZE_GRIP_BORDER = 56,
+	TERROR_UI_COLOUR_WINDOW_ACTIVE_BORDER = 57,
+	TERROR_UI_COLOUR_WINDOW_ACTIVE_TITLE = 58,
+	TERROR_UI_COLOUR_CONTROL_DISABLED = 59,
+	TERROR_UI_COLOUR_WINDOW_CLOSE = 60,
+	TERROR_UI_COLOUR_WINDOW_MINIMISE = 61,
+	TERROR_UI_COLOUR_WINDOW_MAXIMISE = 62,
+	TERROR_UI_COLOUR_WINDOW_SHADE = 63,
+	TERROR_UI_COLOUR_WINDOW_INACTIVE_TEXT = 64,
+	TERROR_UI_COLOUR_POINTER = 65,
+	TERROR_UI_COLOUR_POINTER_SHADOW = 66,
+	TERROR_UI_COLOUR_POINTER_PRESSED = 67,
+	TERROR_UI_COLOUR_POINTER_SECONDARY = 68,
+	TERROR_UI_COLOUR_GRAPH_BACKGROUND = 69,
+	TERROR_UI_COLOUR_GRAPH_BORDER = 70,
+	TERROR_UI_COLOUR_TUNDRA_DESKTOP_TOP = 71,
+	TERROR_UI_COLOUR_TUNDRA_DESKTOP_BOTTOM = 72,
+} TerrorUIColourRole;
+
+typedef struct TerrorUIScrollbarModel {
+ int32_t minimum, maximum, value, pageSize;
+} TerrorUIScrollbarModel;
+
+typedef struct TerrorUIScrollbarLayout {
+ int32_t orientation; /* 0: vertical, 1: horizontal. */
+ TerrorUIRect bar, track, decrease, increase, thumb;
+} TerrorUIScrollbarLayout;
+
+typedef struct TerrorUIScrollbarsLayout {
+ TerrorUIRect content;
+ bool hasVertical, hasHorizontal;
+ uint16_t reserved;
+ TerrorUIScrollbarLayout vertical, horizontal;
+} TerrorUIScrollbarsLayout;
+
+uint32_t terror_ui_colour(TerrorUIColourRole role);
+void terror_ui_reload_colours(void);
+void terror_ui_scrollbars_layout(TerrorUIRect rect,
+ const TerrorUIScrollbarModel *vertical,const TerrorUIScrollbarModel *horizontal,
+ TerrorUIScrollbarsLayout *outLayout);
+void terror_ui_scrollbar_draw(TerrorUIWindow *window,
+ const TerrorUIScrollbarLayout *layout,uint32_t offset);
+int32_t terror_ui_scrollbar_value_from_point(const TerrorUIScrollbarLayout *layout,
+ const TerrorUIScrollbarModel *model,int32_t coordinate,int32_t grabOffset);
+
 typedef struct TerrorUIEdgeInsets {
 	int32_t top;
 	int32_t left;
@@ -151,11 +264,13 @@ enum {
 	TERROR_UI_VIEW_HSTACK = 5u,
 	TERROR_UI_VIEW_VSTACK = 6u,
 	TERROR_UI_VIEW_ZSTACK = 7u,
+	TERROR_UI_VIEW_TEXT_FIELD = 8u,
 
 	TERROR_UI_VIEW_HAS_FOREGROUND = 1u << 0u,
 	TERROR_UI_VIEW_HAS_BACKGROUND = 1u << 1u,
 	TERROR_UI_VIEW_HAS_WIDTH = 1u << 2u,
 	TERROR_UI_VIEW_HAS_HEIGHT = 1u << 3u,
+	TERROR_UI_VIEW_SECRET_TEXT = 1u << 4u,
 
 	TERROR_UI_ALIGNMENT_LEADING = 0u,
 	TERROR_UI_ALIGNMENT_CENTER = 1u,
@@ -172,6 +287,7 @@ struct TerrorUIView {
 	uint32_t kind;
 	uint32_t flags;
 	const char* text;
+	uintptr_t textCapacity;
 	const TerrorUIView* children;
 	uint32_t childCount;
 	uint32_t spacing;
@@ -224,6 +340,10 @@ uint32_t terror_ui_window_present_buffer(TerrorUIWindow* window);
 uint32_t terror_ui_window_resize_buffer(TerrorUIWindow* window, uint32_t width, uint32_t height);
 uint32_t terror_ui_window_sync_buffer(TerrorUIWindow* window, const WmBaremetalProgramAppWindowInfo* info);
 uint32_t terror_ui_window_query(TerrorUIWindow* window, WmBaremetalProgramAppWindowInfo* outInfo);
+void terror_ui_window_begin_frame(TerrorUIWindow* window);
+uint32_t terror_ui_window_present_rect(TerrorUIWindow* window, TerrorUIRect rect);
+uint32_t terror_ui_window_set_custom_menus(TerrorUIWindow* window, const void* menus);
+uint32_t terror_ui_window_pointer_state_ex(TerrorUIWindow* window, void* outInfo);
 bool terror_ui_window_should_close(TerrorUIWindow* window);
 uint32_t terror_ui_window_close(TerrorUIWindow* window);
 uint32_t terror_ui_window_set_menus(
@@ -266,6 +386,7 @@ TerrorUIEdgeInsets terror_ui_insets_xy(int32_t horizontal, int32_t vertical);
 TerrorUIEdgeInsets terror_ui_insets_make(int32_t top, int32_t left, int32_t bottom, int32_t right);
 TerrorUIView terror_ui_view_empty(void);
 TerrorUIView terror_ui_text(const char* text);
+TerrorUIView terror_ui_text_field(char* buffer, uintptr_t capacity, bool secret, TerrorUIActionFn action, void* context);
 TerrorUIView terror_ui_rectangle(uint32_t rgb);
 TerrorUIView terror_ui_spacer(void);
 TerrorUIView terror_ui_button(const char* title, TerrorUIActionFn action, void* context);
@@ -281,6 +402,10 @@ TerrorUIView terror_ui_view_alignment(TerrorUIView view, uint32_t alignment);
 TerrorUISize terror_ui_view_measure(const TerrorUIView* view, TerrorUISize available);
 uint32_t terror_ui_input_poll(TerrorUIWindow* window, TerrorUIInput* input);
 uint32_t terror_ui_window_render_view(TerrorUIWindow* window, const TerrorUIView* view, const TerrorUIInput* input);
+uint32_t terror_ui_view_draw(TerrorUIWindow* window, const TerrorUIView* view, TerrorUIRect rect, const TerrorUIInput* input);
+bool terror_ui_scrollbar_capture(void* snapshot, TerrorUIWindow* window, TerrorUIRect rect);
+bool terror_ui_scrollbar_restore(void* snapshot, TerrorUIWindow* window);
+void terror_ui_scrollbar_release(void* snapshot);
 
 #ifdef __cplusplus
 }

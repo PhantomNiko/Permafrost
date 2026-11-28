@@ -13401,3 +13401,5 @@ double pf_release_exp(double value) {
 float pf_release_expf(float value){return (float)pf_release_exp((double)value);}
 long double pf_release_expl(long double value){return (long double)pf_release_exp((double)value);}
 double pf_release_difftime(long end,long start){return (double)end-(double)start;}
+
+#include "../common/metrics110.h"

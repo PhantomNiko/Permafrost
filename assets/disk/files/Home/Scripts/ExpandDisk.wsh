@@ -1,0 +1,235 @@
+print("PolynyaFS ExpandDisk")
+print("This utility plans first and writes only after an explicit confirmation.")
+print("Whole-disk and WBPT table-container device addresses are accepted.")
+print("Create-master with an explicit GPT, WBPT, or PLYT choice can initialise verified")
+print("blank table metadata. Auto detection and add-slave never create a table.")
+device("list")
+
+print("Target whole-disk or WBPT table-container device address?")
+target = input()
+ready = target != ""
+
+if ready
+	print("Operation: 1 = add a slave to the boot volume, 2 = create a new master volume")
+	operationChoice = toNumber(input())
+	if operationChoice == 2
+		operation = "master"
+	else
+		operation = "slave"
+	end
+
+	print("Member encryption mode:")
+	print("  1 = plain")
+	print("  2 = password + erase-on-mount")
+	print("  3 = password + persistent credentials")
+	print("  4 = auto-unlock + erase-on-mount (choose an offline recovery password)")
+	print("  5 = auto-unlock + persistent credentials")
+	print("Erase-on-mount modes require an offline .pfr recovery bundle before apply.")
+	print("Persistent auto-unlock is convenient but provides no theft protection.")
+	encryptionChoice = toNumber(input())
+	if encryptionChoice == 2
+		encryption = "password-erase"
+	elseif encryptionChoice == 3
+		encryption = "password-persistent"
+	elseif encryptionChoice == 4
+		encryption = "auto-erase"
+	elseif encryptionChoice == 5
+		encryption = "auto-persistent"
+	else
+		encryption = "plain"
+	end
+
+	print("Partition table: 1 = auto, 2 = GPT, 3 = WBPT, 4 = PLYT")
+	tableChoice = toNumber(input())
+	if tableChoice == 2
+		tableType = "gpt"
+	elseif tableChoice == 3
+		tableType = "wbpt"
+	elseif tableChoice == 4
+		tableType = "plyt"
+	else
+		tableType = "auto"
+	end
+
+	volumeName = ""
+	caseSensitive = 0
+	if operation == "master"
+		print("New volume name? (empty uses Polynya OS)")
+		volumeName = input()
+		print("Case-sensitive names? Type YES to enable.")
+		caseAnswer = input()
+		if caseAnswer == "YES"
+			caseSensitive = 1
+		end
+	end
+
+	print("Alignment in 512-byte sectors? (0 or empty uses 2048 = 1 MiB)")
+	alignment = input()
+	if alignment == "" or alignment == "0"
+		alignment = "2048"
+	end
+	print("WBPT table base LBA? (PLYT and GPT require 0)")
+	tableBase = input()
+	if tableBase == ""
+		tableBase = "0"
+	end
+	print("WBPT table sector span? (PLYT and GPT require 0 or the whole disk)")
+	tableSectors = input()
+	if tableSectors == ""
+		tableSectors = "0"
+	end
+	print("Exact new partition first LBA?")
+	print("(0 selects trailing free space for PLYT, or the largest interval otherwise)")
+	firstLba = input()
+	if firstLba == ""
+		firstLba = "0"
+	end
+	print("Exact new partition sector count? (0 fills the selected free interval)")
+	sectorCount = input()
+	if sectorCount == ""
+		sectorCount = "0"
+	end
+	confirmationFlags = 0
+	planTokenLow = 0
+	planTokenHigh = 0
+
+	plan = expandDisk("inspect", target, operation, encryption, tableType, volumeName, caseSensitive, alignment, 0, tableBase, tableSectors, firstLba, sectorCount)
+	if not plan["ok"]
+		print("ExpandDisk plan failed: " + plan["error"])
+		ready = false
+	else
+		planTokenLow = plan["planTokenLow"]
+		planTokenHigh = plan["planTokenHigh"]
+		print("Planned " + plan["table"] + " entry " + toString(plan["tableEntry"]))
+		print("Partition LBA " + plan["partitionFirstLba"] + ", sectors " + plan["partitionSectors"])
+		print("Volume blocks: " + plan["oldVolumeBlocks"] + " -> " + plan["newVolumeBlocks"])
+		if plan["belowRecommendedSize"]
+			print("WARNING: the selected partition is below the recommended size.")
+		end
+		if plan["initialisesTable"]
+			print("WARNING: apply will initialise a new partition table on this blank target.")
+			print("Type INITIALISE TABLE to acknowledge this table creation.")
+			if input() == "INITIALISE TABLE"
+				confirmationFlags = confirmationFlags + 128
+			else
+				print("Expansion cancelled without writing.")
+				ready = false
+			end
+		end
+		if ready and plan["relocatesGpt"]
+			print("NOTICE: apply will relocate the GPT backup to the physical disk end.")
+			print("Type RELOCATE GPT to acknowledge use of the added disk capacity.")
+			if input() == "RELOCATE GPT"
+				confirmationFlags = confirmationFlags + 256
+			else
+				print("Expansion cancelled without writing.")
+				ready = false
+			end
+		end
+		if ready and plan["noTheftProtection"]
+			print("WARNING: persistent auto-unlock provides no theft protection.")
+			print("Anyone possessing the disk can use its embedded credential.")
+			print("Type NO THEFT PROTECTION to accept this mode.")
+			if input() == "NO THEFT PROTECTION"
+				confirmationFlags = confirmationFlags + 32
+			else
+				print("Expansion cancelled without writing.")
+				ready = false
+			end
+		end
+		if ready and plan["mixedEncryption"]
+			print("WARNING: metadata and file data may occupy differently protected members.")
+			print("Type MIXED ENCRYPTION to acknowledge this mixed-volume layout.")
+			if input() == "MIXED ENCRYPTION"
+				confirmationFlags = confirmationFlags + 64
+			else
+				print("Expansion cancelled without writing.")
+				ready = false
+			end
+		end
+	end
+
+	if ready and (plan["targetDiffers"] or plan["allMembersRequired"])
+		print("WARNING: this expansion spans a disk other than the boot master.")
+		print("The completed volume requires every physical member disk to be present.")
+		print("Type ALL DISKS PRESENT to acknowledge both conditions.")
+		if input() == "ALL DISKS PRESENT"
+			confirmationFlags = confirmationFlags + 6
+		else
+			print("Expansion cancelled without writing.")
+			ready = false
+		end
+	end
+
+	if ready and plan["recoveryRequired"]
+		print("Preparing encryption and writing the offline recovery bundle.")
+		prepared = expandDisk("prepare", target, operation, encryption, tableType, volumeName, caseSensitive, alignment, confirmationFlags, tableBase, tableSectors, firstLba, sectorCount, planTokenLow, planTokenHigh)
+		if not prepared["ok"] or not prepared["recoverySaved"]
+			print("Recovery preparation failed: " + prepared["error"])
+			ready = false
+		else
+			print("Recovery bundle written and flushed to " + prepared["recoveryPath"])
+			print("Copy this .pfr file to offline media before continuing.")
+			print("The password and .pfr are both required after an interrupted erased mount.")
+			refreshed = expandDisk("inspect", target, operation, encryption, tableType, volumeName, caseSensitive, alignment, 0, tableBase, tableSectors, firstLba, sectorCount)
+			if not refreshed["ok"]
+				print("Post-recovery plan refresh failed: " + refreshed["error"])
+				print("No partition-table changes were made.")
+				ready = false
+			else
+				planStable = refreshed["warnings"] == plan["warnings"]
+				planStable = planStable and refreshed["targetDevice"] == plan["targetDevice"]
+				planStable = planStable and refreshed["targetDrive"] == plan["targetDrive"]
+				planStable = planStable and refreshed["table"] == plan["table"]
+				planStable = planStable and refreshed["tableEntry"] == plan["tableEntry"]
+				planStable = planStable and refreshed["memberIndex"] == plan["memberIndex"]
+				planStable = planStable and refreshed["partitionFirstLba"] == plan["partitionFirstLba"]
+				planStable = planStable and refreshed["partitionSectors"] == plan["partitionSectors"]
+				planStable = planStable and refreshed["oldVolumeBlocks"] == plan["oldVolumeBlocks"]
+				planStable = planStable and refreshed["newVolumeBlocks"] == plan["newVolumeBlocks"]
+				planStable = planStable and (refreshed["planTokenLow"] or refreshed["planTokenHigh"])
+				if not planStable
+					print("Plan changed while preparing recovery; inspect and confirm again.")
+					print("No partition-table changes were made.")
+					ready = false
+				else
+					print("Reverified " + refreshed["table"] + " entry " + toString(refreshed["tableEntry"]))
+					print("Partition LBA " + refreshed["partitionFirstLba"] + ", sectors " + refreshed["partitionSectors"])
+					print("Volume blocks: " + refreshed["oldVolumeBlocks"] + " -> " + refreshed["newVolumeBlocks"])
+					print("Type REFRESHED PLAN to accept this post-recovery inspection.")
+					if input() == "REFRESHED PLAN"
+						plan = refreshed
+						planTokenLow = refreshed["planTokenLow"]
+						planTokenHigh = refreshed["planTokenHigh"]
+						print("Type RECOVERY BUNDLE SAVED only after verifying the offline copy.")
+						if input() == "RECOVERY BUNDLE SAVED"
+							confirmationFlags = confirmationFlags + 16
+						else
+							print("Expansion cancelled; no partition-table changes were made.")
+							ready = false
+						end
+					else
+						print("Expansion cancelled; the refreshed plan was not accepted.")
+						ready = false
+					end
+				end
+			end
+		end
+	end
+
+	if ready
+		print("Type APPLY to create the partition and PolynyaFS member.")
+		if input() == "APPLY"
+			applied = expandDisk("apply", target, operation, encryption, tableType, volumeName, caseSensitive, alignment, confirmationFlags, tableBase, tableSectors, firstLba, sectorCount, planTokenLow, planTokenHigh)
+			if applied["ok"] and applied["applied"]
+				print("PolynyaFS disk operation complete.")
+			else
+				print("ExpandDisk apply failed: " + applied["error"])
+			end
+		else
+			print("Expansion cancelled without writing.")
+		end
+	end
+else
+	print("Invalid target device address; no disk changes were made.")
+end

@@ -1,0 +1,9 @@
+driverOk = true
+driverErr = ""
+graphicsOk = true
+graphicsErr = ""
+
+driverOk, driverErr = pcall(drivers, "package", "auto")
+if not driverOk
+	print(driverErr)
+end

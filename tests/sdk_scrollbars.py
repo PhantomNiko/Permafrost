@@ -21,7 +21,7 @@ p.add_argument('--out',type=Path,required=True)
 a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
 obj=a.out/'sdk-scrollbars.o'
 compile_object(Path('tests/sdk_scrollbars.c'),obj,a.architecture,
- ['recovery/in-progress/sdk/include','sdk/include'],pic=True)
+ ['sdk/include','sdk/include'],pic=True)
 fixture=link_dynamic_executable([obj],a.out/'sdk-scrollbars',a.architecture,
  {'/lib/TerrorUI.dylib':a.source})
 blob=fixture.read_bytes();meta,memory=inspect(blob)

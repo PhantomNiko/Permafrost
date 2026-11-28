@@ -378,3 +378,5 @@ double pf_release_exp(double value);
 float pf_release_expf(float value);
 
 long double pf_release_expl(long double value);
+
+uint32_t pf_ttf_metrics110(void *font,const char *text,int32_t *out);

@@ -1,0 +1,14 @@
+Invite Foreign["c"] {
+	Header "/Library/Headers/Steward.h" As Shell;
+	Link "/Library/Native/Steward.dylib";
+};
+
+Trick Wake() -> Paw32 {
+	Loaf Yarn greeting = "Hello from Amur!";
+	Sniff (Shell.Steward_shell_set_string("AmurGreeting", greeting) == 0u) {
+		Meow["line"]("Could not set AmurGreeting in WinterShell");
+		Fetch 1;
+	}
+	Meow["line"]("Set AmurGreeting");
+	Fetch 0;
+}

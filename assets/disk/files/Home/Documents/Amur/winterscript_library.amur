@@ -1,0 +1,30 @@
+Invite Foreign["c"] {
+	Header "/Library/Headers/WinterScript.h" As Script;
+	Header "/Library/Headers/Steward.h" As Console;
+	Link "/Library/Native/WinterScript.dylib";
+	Link "/Library/Native/Steward.dylib";
+};
+
+:3 A C callback receives a borrowed, zero-terminated string
+Purebred Trick PrintAmur(Feral[Kibble] input) -> Aloof {
+	Console.Steward_console_write_line(input);
+}
+
+:3 This exposed Trick is compiled into AmurStarter.dylib
+Expose Trick RunAmurScript() -> Paw32 {
+	Loaf context = Script.WinterScriptCreate();
+	Sniff ((context As Claw64) == 0uL) {
+		Meow["error"]("Could not create the WinterScript interpreter");
+		Fetch 1;
+	}
+	Sniff (not Script.WinterScriptRegisterInputFunction(context, "Amur", &PrintAmur)) { :3 This registers a Trick as a WinterScript function for the running WinterScript instance
+		Console.Steward_console_write_line(Script.WinterScriptLastError(context));
+		Script.WinterScriptDestroy(context);
+		Fetch 1;
+	}
+	Loaf Mood ran = Script.WinterScriptRunFile(context, "\\Home\\Documents\\Amur\\Amur.ws");
+	Sniff (not ran) { Console.Steward_console_write_line(Script.WinterScriptLastError(context)); }
+	Script.WinterScriptDestroy(context);
+	Sniff (ran) { Fetch 0; }
+	Fetch 1;
+}

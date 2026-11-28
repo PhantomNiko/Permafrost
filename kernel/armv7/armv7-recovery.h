@@ -24,6 +24,8 @@ static inline uint32_t pf_arm_bits64_unsigned(uint64_t value,uint32_t mode){retu
 #define VectorUnsignedToFloat(value,mode) ((double)(uint32_t)(value))
 static inline int32_t pf_arm_signed_sat(int64_t value,unsigned bits){int64_t high=((int64_t)1<<(bits-1))-1,low=-high-1;return value>high?high:value<low?low:value;}
 static inline uint32_t pf_arm_unsigned_sat(int64_t value,unsigned bits){uint64_t high=((uint64_t)1<<bits)-1;return value<0?0:(uint64_t)value>high?high:value;}
+/* QADD treats both register operands as signed before widening the sum. */
+static inline int32_t pf_arm_qadd32(uint32_t left,uint32_t right){return pf_arm_signed_sat((int64_t)(int32_t)left+(int32_t)right,32);}
 #define SignedSaturate(value,bits) pf_arm_signed_sat((int64_t)(value),bits)
 #define UnsignedSaturate(value,bits) pf_arm_unsigned_sat((int64_t)(value),bits)
 #define SignedDoesSaturate(value,bits) ((void)0)

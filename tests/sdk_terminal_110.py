@@ -48,7 +48,7 @@ def main():
             for language in ['c', 'cpp']:
                 source, obj, binary = root / ('probe.' + language), root / 'probe.o', root / 'probe'
                 source.write_text(SOURCE)
-                compile_object(source, obj, arch, ['recovery/in-progress/sdk/include', 'sdk/include'], pic=True)
+                compile_object(source, obj, arch, ['sdk/include', 'sdk/include'], pic=True)
                 link_dynamic_executable([obj], binary, arch, {}, entry='probe')
                 blob = bytearray(binary.read_bytes());struct.pack_into('<I', blob, 12, 6);binary.write_bytes(blob)
                 meta, _ = inspect(blob)

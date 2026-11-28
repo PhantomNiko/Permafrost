@@ -1,6 +1,6 @@
 /* Pooka's Free Software License. QEMU boot mouse transport and report guards. */
 #include <assert.h>
-#include "../recovery/in-progress/firmware/uefi/common/loader.c"
+#include "../firmware/uefi/common/loader.c"
 static PFUSB usb;
 static void *handles[1]={&usb};
 static PFUSBCallback callback;

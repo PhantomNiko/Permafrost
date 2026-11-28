@@ -14,9 +14,9 @@ other bits, and the native destructor-registration entry returns success
 without retaining callbacks. The recovered implementation preserves these
 behaviors.
 
-This is the current Permafrost 1.0 runtime. All four architecture VMs execute
-the C and C++ SDK examples, including constructor initialization and a file
-write/read round trip.
+This is the candidate Permafrost 1.1 runtime. The existing recovered C and C++
+implementation now uses the 1.1 x86 service-table address. Native 1.1 runtime
+equivalence and VM execution of the SDK examples remain validation requirements.
 
 The architecture directories now recover the guest C runtime from C source.
 `crt.c` supplies process startup, argument parsing, constructor and finalizer

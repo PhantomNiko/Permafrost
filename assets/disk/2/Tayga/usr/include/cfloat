@@ -1,6 +1,0 @@
-#ifndef WINTER_HEADER_CFLOAT
-#define WINTER_HEADER_CFLOAT
-
-#include "float.h"
-
-#endif

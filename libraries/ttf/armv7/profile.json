@@ -1,7 +1,7 @@
 {
   "module": "WinterTTF",
   "architecture": "armv7",
-  "version": "1.0",
+  "version": "1.1",
   "install_name": "/lib/WinterTTF.dylib",
   "functions": {
     "721c": "recovered_1000721c",
@@ -381,7 +381,8 @@
     "0xf00042": "pf_release_difftime",
     "0xf00043": "pf_release_exp",
     "0xf00044": "pf_release_expf",
-    "0xf00045": "pf_release_expl"
+    "0xf00045": "pf_release_expl",
+    "1fff0000": "pf_ttf_metrics110"
   },
   "exports": [
     {
@@ -1491,6 +1492,12 @@
     {
       "name": "_wmfs_write_entire_file",
       "address": 27476,
+      "section": 1,
+      "weak": false
+    },
+    {
+      "name": "__Z19wm_ttf_font_metricsPvPKcP16WmTtfTextMetrics",
+      "address": 536805376,
       "section": 1,
       "weak": false
     }
@@ -2784,5 +2791,6 @@
         "offset": 49704
       }
     }
-  ]
+  ],
+  "recovery_note": "Inherited C font backend checked against the 1.1 reference; the new metrics export is recovered as common C."
 }

@@ -16,7 +16,7 @@ extern unsigned char pf_module_state[];
 #define PF_MODULE_WMAP_BASE 0x40010800U
 static inline void WaitForEvent(void){__asm__ volatile("wfe");}
 #else
-#define PF_MODULE_WMAP_BASE 0x6800U
+#define PF_MODULE_WMAP_BASE 0x280800U
 static inline void WaitForEvent(void){__asm__ volatile("pause");}
 #endif
 static inline void DataMemoryBarrier(uint32_t scope){(void)scope;__sync_synchronize();}
@@ -432,3 +432,5 @@ double pf_release_exp(double value);
 float pf_release_expf(float value);
 
 long double pf_release_expl(long double value);
+
+uint32_t pf_ttf_metrics110(void *font,const char *text,int32_t *out);

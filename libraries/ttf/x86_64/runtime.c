@@ -626,7 +626,7 @@ int recovered_10000b35(int value)
 
 /* Preserve the native WMAP tail-call arguments. Pooka's Free Software License. */
 void * recovered_10000b42(size_t size) {
- volatile uint32_t *api=(volatile uint32_t *)(uintptr_t)0x6800;
+ volatile uint32_t *api=(volatile uint32_t *)(uintptr_t)0x280800;
  if(api[0]!=0x50414d57 || api[2]<0x58 || !api[19]){return 0;}
  return ((void *(*)(size_t))(uintptr_t)api[0x4c/4])(size);
 }
@@ -634,7 +634,7 @@ void * recovered_10000b42(size_t size) {
 
 /* Preserve the native WMAP tail-call arguments. Pooka's Free Software License. */
 void recovered_10000b77(void *pointer) {
- volatile uint32_t *api=(volatile uint32_t *)(uintptr_t)0x6800;
+ volatile uint32_t *api=(volatile uint32_t *)(uintptr_t)0x280800;
  if(api[0]!=0x50414d57 || api[2]<0x58 || !api[20]){return;}
  ((void (*)(void *))(uintptr_t)api[0x50/4])(pointer);
 }
@@ -642,7 +642,7 @@ void recovered_10000b77(void *pointer) {
 
 /* Preserve the native WMAP tail-call arguments. Pooka's Free Software License. */
 void * recovered_10000baa(void *pointer,size_t size) {
- volatile uint32_t *api=(volatile uint32_t *)(uintptr_t)0x6800;
+ volatile uint32_t *api=(volatile uint32_t *)(uintptr_t)0x280800;
  if(api[0]!=0x50414d57 || api[2]<0x58 || !api[21]){return 0;}
  return ((void *(*)(void *,size_t))(uintptr_t)api[0x54/4])(pointer,size);
 }
@@ -2294,17 +2294,17 @@ void recovered_10001dd6(long param_1,ulong param_2,ulong *param_3)
 #undef DAT_02044ee8
 
 #undef DAT_00006800
-#define DAT_00006800 (*(uint8_t *)(0x6800U))
+#define DAT_00006800 (*(uint8_t *)(0x280800U))
 #undef DAT_00006804
-#define DAT_00006804 (*(uint8_t *)(0x6804U))
+#define DAT_00006804 (*(uint8_t *)(0x280804U))
 #undef DAT_00006808
-#define DAT_00006808 (*(uint8_t *)(0x6808U))
+#define DAT_00006808 (*(uint8_t *)(0x280808U))
 #undef _DAT_00006800
-#define _DAT_00006800 (*(int *)(0x6800U))
+#define _DAT_00006800 (*(int *)(0x280800U))
 #undef _DAT_00006804
-#define _DAT_00006804 (*(int *)(0x6804U))
+#define _DAT_00006804 (*(int *)(0x280804U))
 #undef _DAT_00006808
-#define _DAT_00006808 (*(uint *)(0x6808U))
+#define _DAT_00006808 (*(uint *)(0x280808U))
 /* Recovered working notes; Pooka's Free Software License.
  * Address: 0x10001e36
  */
@@ -2376,13 +2376,13 @@ void recovered_10001e74(long param_1,long param_2)
 #undef DAT_020465a0
 
 #undef DAT_00006840
-#define DAT_00006840 (*(uint8_t *)(0x6840U))
+#define DAT_00006840 (*(uint8_t *)(0x280840U))
 #undef DAT_1000d100
 #define DAT_1000d100 (*(uint64_t *)(((uintptr_t)pf_module_state + 0x1e34U)))
 #undef DAT_1000d110
 #define DAT_1000d110 (*(uint8_t *)(((uintptr_t)pf_module_state + 0x1e44U)))
 #undef _DAT_00006840
-#define _DAT_00006840 (*(uint *)(0x6840U))
+#define _DAT_00006840 (*(uint *)(0x280840U))
 #define local_208 (*(undefined1 (*)[512])(frame + 16))
 /* Recovered working notes; Pooka's Free Software License.
  * Address: 0x10001f21
@@ -2527,9 +2527,9 @@ void recovered_1000207f(void)
 
 
 #undef DAT_00006844
-#define DAT_00006844 (*(uint8_t *)(0x6844U))
+#define DAT_00006844 (*(uint8_t *)(0x280844U))
 #undef _DAT_00006844
-#define _DAT_00006844 (*(uint *)(0x6844U))
+#define _DAT_00006844 (*(uint *)(0x280844U))
 /* Recovered working notes; Pooka's Free Software License.
  * Address: 0x1000209c
  */
@@ -2716,9 +2716,9 @@ LAB_020039e2:
 #undef str_0203dd2a
 
 #undef DAT_00006834
-#define DAT_00006834 (*(uint8_t *)(0x6834U))
+#define DAT_00006834 (*(uint8_t *)(0x280834U))
 #undef _DAT_00006834
-#define _DAT_00006834 (*(uint *)(0x6834U))
+#define _DAT_00006834 (*(uint *)(0x280834U))
 /* Recovered working notes; Pooka's Free Software License.
  * Address: 0x100023bc
  */
@@ -3159,9 +3159,9 @@ int recovered_100028e0(char *path)
 #undef DAT_02044e50
 
 #undef DAT_0000683c
-#define DAT_0000683c (*(uint8_t *)(0x683cU))
+#define DAT_0000683c (*(uint8_t *)(0x28083cU))
 #undef _DAT_0000683c
-#define _DAT_0000683c (*(uint *)(0x683cU))
+#define _DAT_0000683c (*(uint *)(0x28083cU))
 /* Recovered working notes; Pooka's Free Software License.
  * Address: 0x1000290b
  */
@@ -3226,9 +3226,9 @@ int recovered_10002940(char *from,char *to)
 #undef local_2c
 
 #undef DAT_00006838
-#define DAT_00006838 (*(uint8_t *)(0x6838U))
+#define DAT_00006838 (*(uint8_t *)(0x280838U))
 #undef _DAT_00006838
-#define _DAT_00006838 (*(uint *)(0x6838U))
+#define _DAT_00006838 (*(uint *)(0x280838U))
 /* Recovered working notes; Pooka's Free Software License.
  * Address: 0x100029d8
  */
@@ -3523,17 +3523,17 @@ void recovered_10002c25(void)
 #undef DAT_020467a0
 
 #undef DAT_00006800
-#define DAT_00006800 (*(uint8_t *)(0x6800U))
+#define DAT_00006800 (*(uint8_t *)(0x280800U))
 #undef DAT_00006804
-#define DAT_00006804 (*(uint8_t *)(0x6804U))
+#define DAT_00006804 (*(uint8_t *)(0x280804U))
 #undef DAT_00006808
-#define DAT_00006808 (*(uint8_t *)(0x6808U))
+#define DAT_00006808 (*(uint8_t *)(0x280808U))
 #undef _DAT_00006800
-#define _DAT_00006800 (*(int *)(0x6800U))
+#define _DAT_00006800 (*(int *)(0x280800U))
 #undef _DAT_00006804
-#define _DAT_00006804 (*(int *)(0x6804U))
+#define _DAT_00006804 (*(int *)(0x280804U))
 #undef _DAT_00006808
-#define _DAT_00006808 (*(uint *)(0x6808U))
+#define _DAT_00006808 (*(uint *)(0x280808U))
 /* Recovered working notes; Pooka's Free Software License.
  * Address: 0x10002c3d
  */
@@ -12154,3 +12154,5 @@ double pf_release_exp(double value) {
 float pf_release_expf(float value){return (float)pf_release_exp((double)value);}
 long double pf_release_expl(long double value){return (long double)pf_release_exp((double)value);}
 double pf_release_difftime(long end,long start){return (double)end-(double)start;}
+
+#include "../common/metrics110.h"

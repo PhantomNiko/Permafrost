@@ -1,3 +1,7 @@
+#include "literals110.h"
+/* Permafrost recovered source; Pooka's Free Software License. */
+#pragma once
+#include "support.h"
 /* Permafrost recovered source; Pooka's Free Software License. */
 #pragma once
 #include "support.h"
@@ -40,282 +44,529 @@ static inline uint32_t pf_arm_unsigned_sat(int64_t value,unsigned bits){uint64_t
 #define VectorUnsignedToFloat(value,mode) ((double)(uint32_t)(value))
 
 extern uint8_t pf_module_state[];
-uint32_t recovered_10001838(uint32_t a,uint32_t b);
-uint recovered_10001840(uint param_1,uint param_2,uint *param_3);
-uint32_t recovered_100018b8(uint32_t a,uint32_t b);
-uint32_t recovered_100018dc(uint32_t a,uint32_t b);
-uint32_t recovered_10001914(uint32_t a,uint32_t b);
-undefined8 recovered_10001958(uint param_1,uint param_2,uint param_3,uint param_4,uint *param_5);
-undefined8 recovered_10001a60(float param_1);
-undefined8 recovered_10001a70(float param_1);
-float recovered_10001a80(uint param_1,uint param_2);
-float recovered_10001a9c(int param_1,int param_2);
-void recovered_10001ab8(void);
-void recovered_10001acc(int *in_r3);
-int recovered_10001cb4(int *in_r3);
-long recovered_10001cf8(int *in_r3);
-int recovered_10001d48(int *in_r3);
-long recovered_10001d80(int *in_r3);
-uint * recovered_10001dc0(int param_1,int *in_r3);
-longlong recovered_10001e64(uint param_1,int param_2,uint param_3);
-undefined8 recovered_10001ec0(uint param_1,uint param_2,uint param_3);
-undefined8 recovered_10001f18(uint param_1,int param_2,uint param_3);
-undefined8 recovered_10001f64(uint param_1,uint param_2,uint param_3,uint param_4);
-undefined8 recovered_10001f80(uint param_1,uint param_2,uint param_3,uint param_4,uint *param_5);
-undefined8 recovered_10002088(uint in_r0,uint in_r1,uint in_r2,uint in_r3);
-undefined8 recovered_100020bc(uint param_1,uint param_2,uint param_3,uint param_4);
-undefined8 recovered_10002134(uint param_1,uint param_2,uint param_3,uint param_4);
-void recovered_100021b8(void);
-int recovered_100021c0(int param_1);
-void * recovered_100021cc(size_t size);
-void recovered_10002210(void *pointer);
-void * recovered_10002250(void *pointer,size_t size);
-void * recovered_1000229c(void *dst,void *src,uint bytes);
-void * recovered_100022b8(void *dst,void *src,uint bytes);
-void * recovered_1000230c(void *dst,int byte,uint bytes);
-void recovered_10002324(undefined1 *param_1,int param_2);
-void recovered_1000233c(undefined1 *param_1,int param_2);
-int recovered_10002354(char *param_1,char *param_2,int param_3);
-bool recovered_1000237c(int param_1);
-bool recovered_10002390(int param_1);
-bool recovered_100023a4(uint param_1);
-bool recovered_100023bc(uint param_1);
-bool recovered_100023e8(int param_1);
-bool recovered_10002408(int param_1);
-int recovered_1000241c(int param_1);
-int recovered_1000242c(int param_1);
-uint recovered_1000243c(char *text);
-int recovered_1000246c(byte *param_1,byte *param_2);
-int recovered_10002498(byte *param_1,byte *param_2);
-void recovered_1000249c(int param_1,int param_2);
-void * recovered_100024b8(int param_1);
-char * recovered_10002500(char *param_1,char param_2);
-int recovered_1000252c(int param_1,char *param_2);
-char * recovered_10002570(char *param_1,char *param_2);
-char * recovered_100025b0(char *param_1,char *param_2);
-undefined4 recovered_100025f8(void);
-undefined4 recovered_10002604(void);
-undefined8 recovered_10002610(undefined4 *param_1);
-double recovered_10002628(undefined4 param_1,undefined4 param_2,int param_3);
-double recovered_10002668(undefined4 param_1,undefined4 param_2,int *param_3);
-double recovered_10002700(undefined4 param_1,undefined4 param_2,undefined4 param_3,
-                         undefined4 param_4);
-double recovered_10002738(undefined4 param_1,undefined4 param_2,undefined4 param_3,
-                         undefined4 param_4);
-double recovered_100027b4(undefined4 param_1,undefined4 param_2);
-double recovered_100027e4(undefined4 param_1,undefined4 param_2);
-double recovered_10002828(undefined4 param_1,undefined4 param_2);
-double recovered_10002878(undefined4 param_1,undefined4 param_2);
-undefined8 recovered_10002948(undefined4 param_1,undefined4 param_2);
-double recovered_10002978(void);
-void recovered_100029d8(double in_d0);
-double recovered_10002a30(undefined4 param_1,undefined4 in_r1);
-double recovered_10002a80(undefined4 param_1,undefined4 param_2);
-undefined8 recovered_10002aa0(undefined4 param_1,undefined4 param_2);
-undefined8 recovered_10002b5c(undefined4 param_1,undefined4 param_2);
-void recovered_10002be4(uint param_1,uint param_2);
-void recovered_10002c18(int param_1,int param_2);
-float recovered_10002c40(float param_1,float param_2);
-float recovered_10002c7c(float param_1,int *param_2);
-float recovered_10002ca8(float param_1,int param_2);
-float recovered_10002cd4(float param_1,float param_2);
-float recovered_10002d0c(float param_1);
-float recovered_10002d44(float param_1);
-undefined4 recovered_10002d6c(undefined4 param_1,undefined4 param_2);
-float recovered_10002dac(float param_1);
-float recovered_10002dd4(float param_1);
-float recovered_10002dfc(float param_1);
-long recovered_10002e24(undefined4 in_r0,undefined4 in_r1);
-float recovered_10002e34(float param_1);
-float recovered_10002e5c(float param_1);
-float recovered_10002e84(float param_1);
-int recovered_10002ea0(byte *param_1,undefined4 *param_2,uint param_3);
-uint recovered_10002fc8(int param_1);
-int recovered_1000300c(byte *param_1,undefined4 *param_2,uint param_3);
-double recovered_1000312c(byte *param_1,undefined4 *param_2);
-float recovered_100032c8(byte *in_r0,undefined4 *in_r1);
-int recovered_100032e4(byte *param_1,uint param_2,byte *param_3,double *param_4);
-void recovered_100036e0(int *param_1,uint *param_2,int *param_3,undefined1 param_4);
-void recovered_1000371c(int *param_1,uint *param_2,int *param_3,char *param_4);
-void recovered_10003770(int *param_1,uint *param_2,int *param_3,uint param_4,uint param_5,
-                       int param_6);
-void recovered_10003810(byte *in_r0,uint in_r1,byte *in_r2);
-void recovered_1000383c(uint param_1,uint param_2,int *param_3,int *param_4);
-undefined4 recovered_100038a4(int param_1);
-void recovered_100038f4(char *param_1,int param_2);
-void recovered_100039a8(int param_1);
-void recovered_10003a34(void);
-void recovered_10003a3c(void);
-void recovered_10003a44(int param_1,int param_2);
-void recovered_10003a94(void);
-void recovered_10003ae8(int param_1);
-void recovered_10003b10(void);
-bool recovered_10003b34(int param_1,int param_2,char *param_3,int param_4);
-undefined4 recovered_10003bb8(void);
-void recovered_10003bc0(void);
-undefined4 recovered_10003bc4(void);
-undefined4 * recovered_10003bcc(int param_1,int param_2);
-undefined4 recovered_10003e88(char *param_1,void *param_2);
-undefined4 recovered_10003ed4(int param_1,uint param_2);
-undefined4 * recovered_10003f5c(int param_1,int param_2,uint *param_3);
-undefined4 recovered_10003f88(uint *param_1);
-int recovered_10003fcc(undefined1 *param_1,int param_2,int param_3,int *param_4);
-uint recovered_1000406c(int *param_1);
-int recovered_10004158(int param_1,int param_2,int param_3,uint *param_4);
-undefined4 recovered_10004264(int *param_1,uint param_2,int param_3);
-undefined4 recovered_100042fc(int param_1);
-undefined4 recovered_10004320(uint *param_1);
-undefined1 recovered_10004398(int param_1);
-undefined1 recovered_100043a8(int param_1);
-void recovered_100043b8(int param_1);
-uint recovered_100043d4(uint param_1,int param_2);
-undefined4 recovered_100043f8(int param_1);
-undefined4 recovered_10004440(char *param_1);
-undefined4 recovered_10004484(int param_1,int param_2,undefined4 param_3,undefined4 param_4);
-undefined4 recovered_10004530(char *param_1,void *param_2,uint param_3);
-undefined4 recovered_10004584(int param_1,int *param_2,uint *param_3);
-bool recovered_1000463c(int param_1,int param_2,int param_3);
-undefined4 recovered_1000467c(void);
-void recovered_10004684(void);
-undefined4 recovered_10004688(void);
-undefined4 recovered_10004690(void);
-undefined4 recovered_10004698(void);
-char * recovered_100046a0(int param_1,char param_2,int param_3);
-int recovered_100046c8(byte *param_1,byte *param_2,int param_3);
-undefined4 recovered_10004708(int param_1);
-undefined4 recovered_100047c4(void);
-undefined4 recovered_100047cc(void);
-void recovered_100047d4(void);
-undefined4 recovered_100047ec(int param_1);
-void recovered_1000483c(int param_1);
-undefined4 recovered_1000484c(undefined4 *param_1);
-int recovered_10004864(undefined4 param_1,int param_2);
-void recovered_10004884(void);
-undefined4 recovered_10004908(void);
-void recovered_10004910(int param_1);
-long recovered_10004920(int param_1);
-void * recovered_1000494c(uint size);
-void * recovered_10004978(uint size);
-void recovered_1000497c(void *pointer);
-void recovered_10004a3c(void *pointer);
-void recovered_10004afc(void *pointer,uint size);
-void recovered_10004bbc(void *pointer,uint size);
-undefined4 recovered_10004c7c(void);
-uint recovered_10004c84(uint *param_1);
-void recovered_10004c94(uint *param_1);
-void recovered_10004ca4(void);
-undefined1 * recovered_10004ca8(uint param_1);
-void recovered_10004cf4(int param_1);
-int recovered_10004d04(int param_1);
-void recovered_10004d0c(void);
-void recovered_10004d68(int param_1,undefined4 param_2,undefined4 param_3);
-void recovered_10004d90(undefined4 *param_1);
-void recovered_10004e10(void);
-void recovered_10004e48(undefined4 *param_1);
-void recovered_10004e60(undefined4 *param_1);
-void recovered_10004e90(undefined4 *in_r0);
-void recovered_10004e9c(void);
-void recovered_10004ea8(undefined4 *param_1);
-void recovered_10004ecc(undefined4 *param_1);
-void recovered_10004f78(undefined4 *in_r0);
-undefined4 recovered_10004f84(void);
-void recovered_10004f8c(void);
-int recovered_10004f98(int *param_1,undefined4 param_2,int *param_3);
-bool recovered_10004fd8(int *param_1,int *param_2);
-void recovered_10005080(void);
-undefined4 recovered_10005084(void);
-bool recovered_1000508c(int param_1);
-bool recovered_100050a0(int param_1);
-bool recovered_100050dc(uint param_1);
-bool recovered_10005108(undefined4 param_1,uint param_2);
-bool recovered_10005124(uint param_1);
-bool recovered_10005140(undefined4 param_1,uint param_2);
-bool recovered_1000515c(undefined4 param_1,uint param_2);
-double recovered_10005178(undefined4 param_1,undefined4 param_2);
-ulonglong recovered_100051d0(byte *param_1,undefined4 *param_2,uint param_3);
-ulonglong recovered_10005334(byte *param_1,undefined4 *param_2,uint param_3);
-undefined4 recovered_10005338(int param_1,int *param_2,undefined2 *param_3);
-uint * recovered_10005554(uint param_1,int *param_2);
-uint recovered_10005680(undefined4 *param_1);
-void recovered_100056b8(undefined4 param_1,int param_2);
-uint recovered_100056e0(undefined4 *param_1);
-int * recovered_10005730(int param_1,uint param_2,uint param_3);
-int * recovered_100058a4(int *param_1,int param_2);
-void recovered_100058d4(undefined4 *param_1);
-void recovered_100058f4(int *param_1);
-undefined4 recovered_10005d24(int param_1);
-void recovered_10005dac(int param_1);
-void recovered_10005e2c(int param_1);
-int recovered_10005ea0(int *param_1);
-void recovered_10005fec(int param_1,undefined4 *param_2,undefined4 *param_3);
-void recovered_10006020(int param_1,int param_2,int param_3);
-void recovered_10006064(int param_1);
-void recovered_100060bc(int param_1,int param_2);
-void recovered_100060f4(int param_1,int *param_2,int param_3);
-void recovered_10006160(int *param_1,undefined1 *param_2,undefined1 *param_3);
-void recovered_10006178(int param_1);
-void recovered_100063cc(void);
-byte recovered_10006758(int param_1);
-void recovered_10006788(int param_1,undefined1 param_2,undefined1 param_3,undefined1 param_4);
-int * recovered_100067a0(int param_1);
-void recovered_10006878(int param_1,undefined4 *param_2,undefined4 *param_3);
-byte recovered_100068bc(int param_1,uint param_2);
-void recovered_100068dc(void);
-void recovered_10006b18(void);
-void recovered_10006b1c(void);
-void recovered_10006b20(void);
-undefined4 recovered_10006b24(void);
-void recovered_10006b2c(void);
-undefined4 recovered_10006b30(void);
-uint recovered_10006b38(char *param_1,int *param_2,int *param_3);
-undefined4 recovered_10007038(char *param_1,void *param_2);
-bool recovered_10007084(int *param_1,char *param_2);
-void recovered_10007098(void *param_1);
-undefined4 recovered_100070d8(char *param_1,undefined4 param_2);
-void recovered_10007124(void *param_1,undefined4 param_2);
-int * recovered_1000716c(int param_1,int param_2,uint param_3,int param_4,uint param_5,
-                        double param_6);
-void recovered_100072dc(void *param_1);
-undefined4 * recovered_1000731c(undefined4 *param_1);
-void recovered_10007338(int *param_1,int param_2,uint param_3,int param_4);
-int recovered_10007434(int param_1);
-undefined4 recovered_10007464(int *param_1,int param_2,int *param_3,int param_4);
-void recovered_100074b8(int *param_1);
-void recovered_100074e8(int *param_1,uint param_2);
-undefined4 * recovered_10007550(undefined4 *param_1,int param_2,uint param_3,int in_r3);
-char * recovered_10007584(uint size);
-undefined4 recovered_100075a0(int param_1);
-undefined4 * recovered_100075f0(undefined4 *param_1);
-void recovered_10007614(int *param_1,uint param_2);
-void recovered_10007670(int *param_1,uint param_2);
-void recovered_100076d0(int param_1);
-undefined4 * recovered_100076e0(undefined4 *param_1,int *param_2);
-uint recovered_10007728(uint param_1,uint param_2,int param_3);
-void recovered_1000778c(int param_1);
-void recovered_100077b4(int *param_1,char param_2,uint param_3);
-void recovered_100077ec(undefined4 *param_1,int *param_2,uint param_3,uint param_4);
-bool recovered_1000783c(int *param_1,char *param_2);
-void recovered_10007880(int *param_1);
-void recovered_100078b4(int *param_1,undefined1 param_2);
-void recovered_10007918(int *param_1,int *param_2);
-uint recovered_10007934(int *param_1,char param_2,uint param_3);
-bool recovered_10007968(char *param_1,int param_2,char *param_3,int param_4);
-int recovered_100079a0(int *param_1,int *param_2);
-void recovered_10007a08(int *param_1,uint param_2);
-void recovered_10007a88(int param_1);
-void recovered_10007aa0(undefined4 *param_1,undefined4 *param_2);
-int * recovered_10007acc(int *param_1,int param_2,uint param_3,int in_r3);
-int * recovered_10007bb0(int *param_1);
-void recovered_10007bd0(int *param_1);
-undefined4 * recovered_10007c18(undefined4 *param_1,int param_2);
-int recovered_10007c58(int *param_1,int param_2,undefined1 *param_3,undefined1 *param_4);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* Original analysis identifiers for manual recovery units. */
+#include "word_divide.h"
+#include "arm_exclusive.h"
+static inline void HintYield(void){__asm__ volatile("yield":::"memory");}
+extern uint8_t pf_module_state[];
+uint recovered_100010c0(uint a,uint b);
+uint recovered_10001110(uint a,uint b);
+uint recovered_10001148(uint a,uint b);
+uint recovered_100011b8(uint a,uint b);
+unsigned long long recovered_10001224(float value);
+long long recovered_10001234(float value);
+float recovered_10001244(unsigned long long value);
+float recovered_10001260(undefined4 param_1,undefined4 param_2);
+void recovered_10001280(void);
+void recovered_1000130c(void);
+bool recovered_1000158c(undefined4 *param_1,undefined4 *param_2,int param_3);
+bool recovered_10001608(undefined4 *param_1,undefined4 *param_2,int param_3);
+bool recovered_10001850(undefined4 param_1,undefined4 param_2);
+int recovered_100018e8(int *in_r3);
+long recovered_10001998(int *in_r3);
+int recovered_10001a54(int *in_r3);
+long recovered_10001afc(int *in_r3);
+uint * recovered_10001bac(int param_1,int *in_r3);
+uint * recovered_10001c30(int param_1,uint *param_2,uint *param_3);
+void recovered_10001e88(int param_1,uint *param_2);
+uint * recovered_10001f10(int param_1,uint *param_2,uint *param_3);
+void recovered_10001fa0(int param_1);
+void recovered_1000201c(int param_1);
+uint * recovered_10002188(uint *param_1,uint param_2);
+longlong recovered_10002728(uint param_1,int param_2,uint param_3);
+undefined8 recovered_1000277c(uint param_1,uint param_2,uint param_3);
+undefined8 recovered_100027d0(uint param_1,int param_2,uint param_3);
+undefined8 recovered_1000281c(uint param_1,uint param_2,uint param_3,uint param_4);
+undefined8 recovered_10002900(uint in_r0,uint in_r1,uint in_r2,uint in_r3);
+undefined8 recovered_10002980(uint param_1,uint param_2,uint param_3,uint param_4);
+undefined8 recovered_10002a98(uint param_1,uint param_2,uint param_3,uint param_4);
+void recovered_10002b54(void);
+int recovered_10002b5c(int param_1);
+void * recovered_10002b68(uintptr_t size);
+void recovered_10002bbc(void *pointer);
+void * recovered_10002c0c(void *pointer,uintptr_t size);
+void * recovered_10002c60(void *dst,void *src,uint bytes);
+void * recovered_10002ee4(void *dst,void *src,uint bytes);
+void * recovered_100033f0(void *dst,int byte,uint bytes);
+void recovered_100035f0(undefined1 *param_1,int param_2);
+void recovered_100037ec(undefined1 *param_1,int param_2);
+char * recovered_100039e8(int param_1,char param_2,int param_3);
+int recovered_10003a1c(char *param_1,char *param_2,int param_3);
+int recovered_10003c14(byte *param_1,byte *param_2);
+bool recovered_10003c64(int param_1);
+bool recovered_10003c78(int param_1);
+bool recovered_10003c8c(uint param_1);
+bool recovered_10003ca4(uint param_1);
+uchar recovered_10003cd0(int param_1);
+bool recovered_10003cf0(int param_1);
+int recovered_10003d04(int param_1);
+int recovered_10003d14(int param_1);
+uint recovered_10003d24(char *text);
+int recovered_10003d4c(byte *param_1,byte *param_2);
+int recovered_10003d90(byte *param_1,byte *param_2);
+void recovered_10003dd4(int param_1,int param_2);
+void * recovered_10003df0(int param_1);
+char * recovered_10004104(char *param_1,char param_2);
+int recovered_10004138(int param_1,char *param_2);
+int recovered_1000419c(char *param_1,char *param_2);
+char * recovered_10004204(char *param_1,char *param_2);
+char * recovered_10004264(char *param_1,char *param_2);
+undefined * recovered_100042c8(void);
+undefined ** recovered_100042d8(void);
+undefined8 recovered_100042e8(undefined4 *param_1);
+double recovered_10004398(undefined4 param_1,undefined4 param_2,int param_3);
+double recovered_100043dc(undefined4 param_1,undefined4 param_2,int *param_3);
+double recovered_10004494(undefined4 param_1,undefined4 param_2,undefined4 param_3,
+                         undefined4 param_4);
+double recovered_100044cc(undefined4 param_1,undefined4 param_2,undefined4 param_3,
+                         undefined4 param_4);
+double recovered_1000454c(undefined4 param_1,undefined4 param_2);
+double recovered_1000457c(undefined4 param_1,undefined4 param_2);
+double recovered_100045c0(undefined4 param_1,undefined4 param_2);
+double recovered_10004608(undefined4 param_1,undefined4 param_2);
+undefined8 recovered_10004748(undefined4 param_1,undefined4 param_2);
+double recovered_10004778(void);
+double recovered_10004838(undefined4 param_1,undefined4 in_r1);
+double recovered_100048e8(undefined4 param_1,undefined4 param_2);
+long long recovered_10004908(double value);
+unsigned long long recovered_100049c8(double value);
+double recovered_10004a50(unsigned long long value);
+double recovered_10004a98(long long value);
+float recovered_10004b28(float param_1,float param_2);
+float recovered_10004b6c(float value,int *exponent);
+float recovered_10004c28(float param_1,int param_2);
+float recovered_10004c74(float param_1,float param_2);
+float recovered_10004cfc(float param_1);
+float recovered_10004d34(float param_1);
+undefined4 recovered_10004d80(undefined4 param_1,undefined4 param_2);
+float recovered_10004dd4(float param_1);
+float recovered_10004e30(float param_1);
+float recovered_10004e88(float param_1);
+long recovered_10004fcc(undefined4 in_r0,undefined4 in_r1);
+float recovered_10005000(float param_1);
+float recovered_100050c8(float param_1);
+float recovered_10005180(float param_1);
+int recovered_1000519c(byte *param_1,undefined4 *param_2,uint param_3);
+int recovered_100052f0(byte *param_1,undefined4 *param_2,uint param_3);
+double recovered_10005450(byte *param_1,undefined4 *param_2);
+float recovered_10005624(byte *in_r0,undefined4 *in_r1);
+int recovered_10005640(byte *param_1,uint param_2,byte *param_3,double *param_4);
+int recovered_10006408(char *buffer,uintptr_t capacity,char *format,...);
+void recovered_10006438(int *param_1,int *param_2,int *param_3);
+uint * recovered_10006638(uint *param_1,uint *param_2);
+undefined4 recovered_100066bc(uint *param_1,int param_2);
+void recovered_1000671c(char *param_1,int param_2);
+void recovered_10006900(void);
+void recovered_100069c0(void);
+void recovered_10006a7c(int param_1,int param_2);
+void recovered_10006ad4(void);
+void recovered_10006b20(void);
+uchar recovered_10006b6c(int param_1,int param_2,char *param_3,int param_4);
+undefined4 recovered_10006cc0(void);
+void recovered_10006cc8(void);
+undefined4 recovered_10006ccc(void);
+undefined4 * recovered_10006cd4(int param_1,int param_2);
+undefined4 * recovered_10007058(int param_1,int param_2,uint *param_3);
+undefined4 recovered_10007158(uint *param_1);
+int recovered_10007250(undefined1 *param_1,int param_2,int param_3,int *param_4);
+uint recovered_1000737c(int *param_1);
+int recovered_1000757c(int param_1,int param_2,int param_3,uint *param_4);
+undefined4 recovered_100076f4(int *param_1,uint param_2,int param_3);
+undefined4 recovered_100077a4(int param_1);
+undefined4 recovered_100077cc(uint *param_1);
+undefined1 recovered_100078a4(int param_1);
+undefined1 recovered_100078b4(int param_1);
+void recovered_100078c4(int param_1);
+uint recovered_100078e0(uint param_1,int param_2);
+undefined4 recovered_10007904(int param_1);
+undefined4 recovered_10007994(int param_1,int param_2,undefined4 param_3,undefined4 param_4);
+undefined4 recovered_10007b08(int param_1,int *param_2,uint *param_3);
+uchar recovered_10007c08(int param_1,int param_2,int param_3);
+undefined4 recovered_10007c90(void);
+void recovered_10007c98(void);
+undefined4 recovered_10007c9c(void);
+undefined4 recovered_10007ca4(void);
+undefined4 recovered_10007cac(void);
+int recovered_10007cb4(byte *param_1,byte *param_2,int param_3);
+char * recovered_10007cf8(int param_1);
+undefined4 recovered_10007df8(void);
+undefined4 recovered_10007e00(void);
+void recovered_10007e08(void);
+__attribute__((naked,noreturn)) void recovered_10007e30(void *context,...);
+__attribute__((naked,returns_twice)) int recovered_10007e40(void *context);
+__attribute__((naked,noreturn)) int recovered_10007e90(int context,int value);
+void recovered_10007ee8(void);
+undefined4 recovered_10007f74(void);
+void recovered_10007f7c(int param_1);
+long recovered_10007f8c(int param_1);
+void * recovered_10007fcc(uint size);
+void * recovered_10007ff8(uint size);
+void recovered_10008024(void *pointer);
+void recovered_100080ec(void *pointer);
+void recovered_100081b4(void *pointer,uint size);
+void recovered_1000827c(void *pointer,uint size);
+undefined4 recovered_10008344(void);
+uint recovered_1000834c(uint *param_1);
+void recovered_1000835c(uint *param_1);
+void recovered_1000836c(void);
+undefined1 * recovered_10008370(uint param_1);
+void recovered_1000847c(int param_1);
+void recovered_100084e0(int param_1,undefined4 param_2,int param_3);
+int recovered_10008514(int param_1);
+void recovered_1000851c(void);
+void recovered_100085d4(int param_1,undefined4 param_2,undefined4 param_3);
+void recovered_100085fc(undefined4 *param_1);
+void recovered_10008690(void);
+void recovered_100086c8(undefined4 *param_1);
+void recovered_100086ec(undefined4 *param_1);
+void recovered_10008734(undefined4 *in_r0);
+void recovered_10008740(void);
+void recovered_1000874c(undefined4 *param_1);
+void recovered_100087bc(undefined4 *param_1);
+void recovered_1000887c(undefined4 *in_r0);
+undefined4 recovered_10008888(void);
+void recovered_10008890(void);
+int recovered_1000889c(int *param_1,undefined4 param_2,int *param_3);
+void recovered_10008990(void);
+undefined4 recovered_10008994(void);
+bool recovered_1000899c(int param_1);
+uchar recovered_100089b0(int param_1);
+bool recovered_100089f0(uint param_1);
+bool recovered_10008a1c(undefined4 param_1,uint param_2);
+bool recovered_10008a38(uint param_1);
+bool recovered_10008a54(undefined4 param_1,uint param_2);
+bool recovered_10008a70(undefined4 param_1,uint param_2);
+double recovered_10008a90(double value);
+float recovered_10008b78(float value);
+long double recovered_10008c78(long double value);
+double recovered_10008d60(long end,long start);
+double recovered_10008d7c(undefined4 param_1,undefined4 param_2);
+ulonglong recovered_10008dd4(byte *param_1,undefined4 *param_2,uint param_3);
+ulonglong recovered_10008f4c(byte *param_1,undefined4 *param_2,uint param_3);
+undefined4 recovered_10008f50(int param_1,int *param_2,undefined2 *param_3);
+uint * recovered_10009304(uint param_1,int *param_2);
+undefined4 * recovered_100094a0(undefined4 *param_1);
+int * recovered_100094c4(int param_1,uint param_2,uint param_3);
+undefined8 recovered_10009904(uint *param_1);
+void recovered_10009d98(undefined4 *param_1);
+void recovered_1000a2f8(int param_1);
+void recovered_1000a398(int param_1);
+int recovered_1000a4fc(int *param_1);
+void recovered_1000a664(int param_1,undefined4 *param_2,undefined4 *param_3);
+void recovered_1000a698(int param_1,int param_2,int param_3);
+void recovered_1000a710(int param_1);
+void recovered_1000a768(int param_1,int param_2);
+void recovered_1000a7d0(int param_1,int *param_2,int param_3);
+void recovered_1000a94c(int param_1);
+void recovered_1000aa04(int param_1);
+bool recovered_1000b2e4(int param_1);
+byte recovered_1000c0e8(int param_1);
+void recovered_1000c470(int param_1,undefined1 param_2,undefined1 param_3,undefined1 param_4);
+int * recovered_1000c4a0(int param_1);
+void recovered_1000c5d4(int param_1,undefined4 *param_2,undefined4 *param_3);
+byte recovered_1000c618(int param_1,uint param_2);
+void recovered_1000c770(void);
+void recovered_1000d65c(void);
+void recovered_1000d964(void);
+void recovered_1000d968(void);
+undefined4 recovered_1000d96c(void);
+void recovered_1000d974(void);
+undefined4 recovered_1000d978(void);
+void recovered_1000dbac(int *param_1,undefined4 *param_2);
+uint recovered_1000e190(char *param_1,int *param_2,int *param_3);
+void recovered_1000e580(void);
+undefined4 recovered_1000e5d0(char *param_1,undefined4 param_2);
+void recovered_1000e624(void *param_1,undefined4 param_2);
+int * recovered_1000e678(int param_1,int param_2,uint param_3,int param_4,uint param_5,
+                        double param_6);
+void recovered_1000e878(void *param_1);
+uint * recovered_1000e8c8(uint param_1,uint param_2,undefined1 param_3,undefined1 param_4,
+                         undefined1 param_5,undefined1 param_6);
+void recovered_1000e9f8(uint *param_1,uint param_2,uint param_3,undefined1 param_4,
+                       undefined1 param_5,undefined1 param_6,undefined1 param_7);
+void recovered_1000ea5c(void *param_1);
+void recovered_1000ea9c(uint *param_1,int *param_2,uint param_3,uint param_4);
+uint * recovered_1000ec5c(int param_1,undefined4 param_2,uint param_3,uint param_4,uint param_5,
+                         uint param_6);
+void *recovered_1000ee80(float size);
+undefined1 recovered_1000f130(int param_1);
+void recovered_1000f174(int param_1,undefined4 *param_2,undefined4 *param_3);
+bool recovered_1000f1f0(int param_1,uint param_2);
+bool recovered_1000f284(int param_1);
+byte recovered_1000f484(int param_1,uint param_2);
+void recovered_1000f5c4(int *param_1,int param_2,uint param_3,int param_4);
+undefined8
+recovered_1000f788(uint param_1,uint param_2,uint param_3,uint param_4,uint param_5,int param_6);
+int * recovered_1000f880(int *param_1);
+int recovered_1000f8d4(int *param_1,int *param_2);
+int * recovered_1000f9fc(int *param_1,int param_2,uint param_3,int in_r3);
+int recovered_1000fc54(int *param_1,int param_2,undefined1 *param_3,undefined1 *param_4);
+void recovered_1000fdb8(void);
 
-double pf_release_difftime(long end,long start);
-
-double pf_release_exp(double value);
-
-float pf_release_expf(float value);
-
-long double pf_release_expl(long double value);
+/* Original analysis identifiers for manual recovery units. */

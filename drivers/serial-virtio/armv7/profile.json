@@ -1,223 +1,223 @@
 {
-  "module": "KextVirtioSpice",
+  "module": "DriverSerialVirtio",
   "architecture": "armv7",
-  "version": "1.0",
-  "install_name": "/Drivers/serial~virtio~spice.kext",
+  "version": "1.1",
+  "install_name": "/Drivers/serial~virtio~console.kext",
   "functions": {
-    "0x2440": "recovered_10002440",
-    "0x2450": "recovered_10002450",
-    "0x2760": "recovered_10002760",
-    "0x2774": "recovered_10002774",
-    "0x2d14": "recovered_10002d14",
-    "0x2d78": "recovered_10002d78",
-    "0x2dcc": "recovered_10002dcc",
-    "0x2e7c": "recovered_10002e7c",
-    "0x2ea4": "recovered_10002ea4",
-    "0x2ee0": "recovered_10002ee0",
-    "0x2f48": "recovered_10002f48",
-    "0x2fa8": "recovered_10002fa8",
-    "0x316c": "recovered_1000316c",
-    "0x31e0": "recovered_100031e0",
-    "0x3554": "recovered_10003554",
-    "0x35e8": "recovered_100035e8",
-    "0x3638": "recovered_10003638",
-    "0x3670": "recovered_10003670",
-    "0x36e0": "recovered_100036e0",
-    "0x3748": "recovered_10003748",
-    "0x382c": "recovered_1000382c",
-    "0x38ac": "recovered_100038ac",
-    "0x39cc": "recovered_100039cc",
-    "0x3a88": "recovered_10003a88",
-    "0x3b10": "recovered_10003b10",
-    "0x3b5c": "recovered_10003b5c",
-    "0x3b6c": "recovered_10003b6c",
-    "0x3b7c": "recovered_10003b7c",
-    "0x3bc4": "recovered_10003bc4",
-    "0x3bec": "recovered_10003bec",
-    "0x3c08": "recovered_10003c08"
+    "0x2c30": "recovered_10002c30",
+    "0x2c40": "recovered_10002c40",
+    "0x2db8": "recovered_10002db8",
+    "0x2fbc": "recovered_10002fbc",
+    "0x315c": "recovered_1000315c",
+    "0x31d4": "recovered_100031d4",
+    "0x3548": "recovered_10003548",
+    "0x355c": "recovered_1000355c",
+    "0x35b0": "recovered_100035b0",
+    "0x3610": "recovered_10003610",
+    "0x36c0": "recovered_100036c0",
+    "0x36e8": "recovered_100036e8",
+    "0x3724": "recovered_10003724",
+    "0x37b8": "recovered_100037b8",
+    "0x3808": "recovered_10003808",
+    "0x3840": "recovered_10003840",
+    "0x38b0": "recovered_100038b0",
+    "0x3918": "recovered_10003918",
+    "0x39fc": "recovered_100039fc",
+    "0x3a7c": "recovered_10003a7c",
+    "0x3b9c": "recovered_10003b9c",
+    "0x3c58": "recovered_10003c58",
+    "0x3ce0": "recovered_10003ce0",
+    "0x3d2c": "recovered_10003d2c",
+    "0x3d3c": "recovered_10003d3c",
+    "0x3d4c": "recovered_10003d4c",
+    "0x3d94": "recovered_10003d94",
+    "0x3dbc": "recovered_10003dbc",
+    "0x3dd8": "recovered_10003dd8"
   },
   "exports": [
     {
       "name": "___divdi3",
-      "address": 14508,
+      "address": 14972,
       "section": 1,
       "weak": true
     },
     {
       "name": "___divsi3",
-      "address": 13936,
+      "address": 14400,
       "section": 1,
       "weak": true
     },
     {
       "name": "___fixdfdi",
-      "address": 15120,
+      "address": 15584,
       "section": 1,
       "weak": true
     },
     {
       "name": "___fixsfdi",
-      "address": 15212,
+      "address": 15676,
       "section": 1,
       "weak": true
     },
     {
       "name": "___fixunsdfdi",
-      "address": 14984,
+      "address": 15448,
       "section": 1,
       "weak": true
     },
     {
       "name": "___fixunssfdi",
-      "address": 15196,
+      "address": 15660,
       "section": 1,
       "weak": true
     },
     {
       "name": "___floatdidf",
-      "address": 15300,
+      "address": 15764,
       "section": 1,
       "weak": true
     },
     {
       "name": "___floatdisf",
-      "address": 15368,
+      "address": 15832,
       "section": 1,
       "weak": true
     },
     {
       "name": "___floatundidf",
-      "address": 15228,
+      "address": 15692,
       "section": 1,
       "weak": true
     },
     {
       "name": "___floatundisf",
-      "address": 15340,
+      "address": 15804,
       "section": 1,
       "weak": true
     },
     {
       "name": "___moddi3",
-      "address": 14796,
+      "address": 15260,
       "section": 1,
       "weak": true
     },
     {
       "name": "___modsi3",
-      "address": 14048,
+      "address": 14512,
       "section": 1,
       "weak": true
     },
     {
       "name": "___udivdi3",
-      "address": 14152,
+      "address": 14616,
       "section": 1,
       "weak": true
     },
     {
       "name": "___udivsi3",
-      "address": 13800,
+      "address": 14264,
       "section": 1,
       "weak": true
     },
     {
       "name": "___umoddi3",
-      "address": 14380,
+      "address": 14844,
       "section": 1,
       "weak": true
     },
     {
       "name": "___umodsi3",
-      "address": 13880,
+      "address": 14344,
       "section": 1,
       "weak": true
     },
     {
       "name": "_winterboot_kext_descriptor",
-      "address": 9280,
+      "address": 11312,
       "section": 1,
       "weak": false
     },
     {
       "name": "_winterboot_kext_init",
-      "address": 9296,
+      "address": 11328,
       "section": 1,
       "weak": false
     }
   ],
   "relocations": [
     {
-      "offset": 988,
+      "offset": 524,
       "width": 4,
       "target": {
         "kind": "function",
-        "address": "0x3b10"
+        "address": "0x3ce0"
       },
       "tag": 0
     },
     {
-      "offset": 992,
+      "offset": 528,
       "width": 4,
       "target": {
         "kind": "function",
-        "address": "0x3a88"
+        "address": "0x3c58"
       },
       "tag": 0
     },
     {
-      "offset": 996,
+      "offset": 532,
       "width": 4,
       "target": {
         "kind": "function",
-        "address": "0x3bc4"
+        "address": "0x3d94"
       },
       "tag": 0
     },
     {
-      "offset": 1000,
+      "offset": 536,
       "width": 4,
       "target": {
         "kind": "function",
-        "address": "0x3b7c"
+        "address": "0x3d4c"
       },
       "tag": 0
     },
     {
-      "offset": 1004,
+      "offset": 540,
       "width": 4,
       "target": {
         "kind": "function",
-        "address": "0x35e8"
+        "address": "0x37b8"
       },
       "tag": 0
     },
     {
-      "offset": 17384,
+      "offset": 16920,
       "width": 4,
       "target": {
         "kind": "data",
-        "offset": 36
+        "offset": 52
       },
       "tag": 0
     },
     {
-      "offset": 17388,
+      "offset": 16924,
       "width": 4,
       "target": {
         "kind": "data",
-        "offset": 258
+        "offset": 78
       },
       "tag": 0
     },
     {
-      "offset": 17392,
+      "offset": 16928,
       "width": 4,
       "target": {
         "kind": "data",
-        "offset": 264
+        "offset": 84
       },
       "tag": 1
     }
-  ]
+  ],
+  "data_exports": [],
+  "state_address_bias": 3572
 }

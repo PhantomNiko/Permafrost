@@ -1,5 +1,6 @@
 /* Pooka's Free Software License. Recovered fixed-point cube and CPU rasterizer. */
 #include "render.h"
+#include <permafrost/terror_ui.h>
 uint32_t gCubeWindowWidth=360,gCubeWindowHeight=260;
 static const int32_t vertices[8][3]={{-72,-72,-72},{72,-72,-72},{72,72,-72},{-72,72,-72},{-72,-72,72},{72,-72,72},{72,72,72},{-72,72,72}};
 static const int16_t sine[64]={0,1606,3196,4756,6270,7723,9102,10394,11585,12665,13623,14449,15137,15679,16069,16305,16384,16305,16069,15679,15137,14449,13623,12665,11585,10394,9102,7723,6270,4756,3196,1606,0,-1606,-3196,-4756,-6270,-7723,-9102,-10394,-11585,-12665,-13623,-14449,-15137,-15679,-16069,-16305,-16384,-16305,-16069,-15679,-15137,-14449,-13623,-12665,-11585,-10394,-9102,-7723,-6270,-4756,-3196,-1606};
@@ -39,7 +40,8 @@ static int64_t edge(const CubeVertex *a,const CubeVertex *b,int32_t x,int32_t y)
     return (int64_t)(b->y-a->y)*(x-a->x)-(int64_t)(b->x-a->x)*(y-a->y);
 }
 void drawCubeCpu(uint8_t *pixels,const CubeVertex vertices[8],const CubeFace faces[12]) {
-    if(pixels)for(uint32_t y=0;y<gCubeWindowHeight;y++)for(uint32_t x=0;x<gCubeWindowWidth;x++)pixel(pixels,x,y,0x10131aff);
+    uint32_t background=(terror_ui_colour(0)<<8)|255;
+    if(pixels)for(uint32_t y=0;y<gCubeWindowHeight;y++)for(uint32_t x=0;x<gCubeWindowWidth;x++)pixel(pixels,x,y,background);
     for(unsigned i=0;i<12;i++) {
         const CubeVertex *a=&vertices[faces[i].indices[0]],*b=&vertices[faces[i].indices[1]],*c=&vertices[faces[i].indices[2]];
         int32_t left=a->x,right=a->x,top=a->y,bottom=a->y;
@@ -60,11 +62,12 @@ void cube_edges(uint8_t *pixels,const CubeVertex vertices[8]) {
     for(unsigned i=0;i<12;i++) {
         int32_t x=vertices[edges[i][0]].x,y=vertices[edges[i][0]].y;
         int32_t endX=vertices[edges[i][1]].x,endY=vertices[edges[i][1]].y;
+        uint32_t edgeColour=(terror_ui_colour(45)<<8)|255;
         int32_t dx=endX-x;if(dx<0)dx=-dx;
         int32_t dy=endY-y;if(dy>0)dy=-dy;
         int32_t sx=x<endX?1:-1,sy=y<endY?1:-1,error=dx+dy;
         for(;;) {
-            pixel(pixels,x,y,0x08090dff);if(x==endX&&y==endY)break;
+            pixel(pixels,x,y,edgeColour);if(x==endX&&y==endY)break;
             int32_t doubled=error*2;
             if(doubled>=dy){error+=dy;x+=sx;}if(doubled<=dx){error+=dx;y+=sy;}
         }

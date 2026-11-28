@@ -1,15 +1,17 @@
 {
-  "version": "1.0",
+  "version": "1.1",
   "base": 268435456,
-  "text_start": 268436832,
-  "text_end": 268481819,
-  "state_end": 268509184,
+  "text_start": 268436912,
+  "text_end": 268499924,
+  "state_end": 268525568,
   "translation": {
     "pointer_bytes": 8,
     "scalar_storage_views": true,
     "pointer_spills": true,
-    "state_base": 268481819,
-    "state_end": 268509184,
+    "integer_vector_128": true,
+    "atomic_views": true,
+    "state_base": 268499924,
+    "state_end": 268525568,
     "state_anchor": "pf_module_state",
     "declarations": [
       "/* Permafrost recovered source; Pooka's Free Software License. */",
@@ -221,8 +223,13 @@
       "/* Original analysis identifiers for manual recovery units. */"
     ],
     "source_replacements": {
-      "100084d0": {
-        "(*(code *)(ulong)_DAT_000068a0)(puVar7)": "(*(code *)(ulong)_DAT_000068a0)(puVar7,*(uint *)((char *)plVar3+0x1c),*(uint *)((char *)plVar3+0x20))"
+      "10006be0": {
+        "0x1000fe34": "((uintptr_t)pf_module_state+0x260U)",
+        "0x1000fe37": "((uintptr_t)pf_module_state+0x263U)"
+      },
+      "10006ba0": {
+        "0x1000fe34": "((uintptr_t)pf_module_state+0x260U)",
+        "0x1000fe19": "((uintptr_t)pf_module_state+0x245U)"
       }
     }
   }

@@ -1,0 +1,45 @@
+Invite Foreign["c"] {
+	Header "/Library/Headers/WinterRwby.h" As Ruby;
+	Header "/Library/Headers/Steward.h" As Console;
+	Link "/Library/Native/WinterRwby.dylib";
+	Link "/Library/Native/Steward.dylib";
+};
+
+Trick Wake() -> Paw32 {
+	Loaf context = Ruby.WinterRwbyCreate();
+	Sniff ((context As Claw64) == 0uL) {
+		Meow["error"]("Could not create the Ruby interpreter");
+		Fetch 1;
+	}
+	Meow["line"]("Ruby REPL using WinterRwby; type exit to finish.");
+	Meow["line"]("Use :begin and :end to enter a script over multiple lines.");
+	Roam Mood enteringScript = Grumpy;
+	Roam Yarn script = "";
+	Prowl (Happy) {
+		Sniff (enteringScript) { Meow("...> "); }
+		Ignore { Meow("ruby> "); }
+		Loaf Yarn line = Listen["line"]();
+		Sniff (line == "exit" || line == "quit") { Bolt; }
+		Sniff (line == ":begin" && not enteringScript) {
+			enteringScript = Happy;
+			script = "";
+			Scamper;
+		}
+		Sniff (enteringScript && line != ":end") {
+			script ..= line .. "\n";
+			Scamper;
+		}
+		Sniff (not enteringScript) { script = line .. ""; }
+		enteringScript = Grumpy;
+		Sniff (#script == 0) { Scamper; }
+		Sniff (Ruby.WinterRwbyEvaluate(context, script)) {
+			Sniff (not Ruby.WinterRwbyResultIsNil(context)) {
+				Console.Steward_console_write_line(Ruby.WinterRwbyResult(context));
+			}
+		} Ignore {
+			Console.Steward_console_write_line(Ruby.WinterRwbyLastError(context));
+		}
+	}
+	Ruby.WinterRwbyDestroy(context);
+	Fetch 0;
+}

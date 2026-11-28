@@ -1,14 +1,25 @@
-/* Permafrost source firmware: disk loading, WFE5 handoff, and live services.
+/* Permafrost source firmware: disk loading, WFE11 handoff, and live services.
  * Boot-context and command fields follow the current reference firmware and kernel.
  * Pooka's Free Software License. */
 #include "platform.h"
 #include "efi_context.h"
 #include "service_context.h"
+#include "pfs.h"
+#include "pfz.h"
+#ifndef PF_EFI_RETIRE_SERVICES
+#define PF_EFI_RETIRE_SERVICES 1
+#endif
+#if defined(__x86_64__) && PF_EFI_RETIRE_SERVICES
+#include "paging.h"
+#endif
 static System *system_table;
 static Services *services;
 static Block *disk;
 static uint64_t payload_lba;
 static uint32_t payload_sectors;
+static struct pf_pfs boot_volume;
+static uint8_t *pfs_scratch;
+static uint32_t boot_starts[2],boot_lengths[2];
 static uint32_t *context,*command;
 static uint8_t *io_buffer;
 static uint8_t sector[512] __attribute__((aligned(4096)));
@@ -41,23 +52,41 @@ static int read_sectors(uint64_t lba,uint32_t count,void *out){
     if(!count || lba>disk->media->last || count-1>disk->media->last-lba)return 0;
     return !failed(disk->read(disk,disk->media->id,lba,(uintptr_t)count*512,out));
 }
+/* ReadBlocks destinations and lengths retain the firmware's alignment. */
+static int pfs_disk_read(void *unused,uint64_t offset,void *destination,size_t count){
+    (void)unused;uint8_t *out=destination;
+    uint64_t sectors=disk->media->last+1;
+    if(sectors>UINT64_MAX/512 || offset>sectors*512 || count>sectors*512-offset)return 0;
+    while(count){
+        size_t within=(size_t)(offset&511),used=65536-within;
+        if(used>count)used=count;
+        uint32_t blocks=(uint32_t)((within+used+511)/512);
+        if(!read_sectors(offset/512,blocks,io_buffer))return 0;
+        copy(out,io_buffer+within,used);out+=used;offset+=used;count-=used;
+    }
+    return 1;
+}
 static int find_payload(Block *candidate){
     disk=candidate;
-    if(!candidate->media || !candidate->media->present || candidate->media->block_size!=512)return 0;
-    if(read_sectors(65,1,sector) && equal(sector,"WBPT",4)){
-        payload_lba=0;payload_sectors=(uint32_t)(candidate->media->last+1);return 1;
-    }
-    if(!read_sectors(1,1,sector) || !equal(sector,"EFI PART",8))return 0;
-    uint64_t entries=le64(sector+72);uint32_t count=le32(sector+80),stride=le32(sector+84);
-    if(count>128 || stride!=128)return 0;
-    for(uint32_t i=0;i<count;i++){
-        if(!read_sectors(entries+i/4,1,sector))return 0;
-        uint8_t *record=sector+(i%4)*128;
-        uint64_t first=le64(record+32),last=le64(record+40);
-        if(!first || last<first || last-first>=UINT32_MAX || last>candidate->media->last)continue;
-        if(last-first>=65 && read_sectors(first+65,1,sector) && equal(sector,"WBPT",4)){
-            payload_lba=first;payload_sectors=(uint32_t)(last-first+1);return 1;
+    if(!candidate->media || !candidate->media->present || candidate->media->block_size!=512 ||
+       candidate->media->last>=UINT32_MAX)return 0;
+    uint64_t headers[7]={0,256,257,0,0,0,0};
+    clear(boot_starts,sizeof(boot_starts));clear(boot_lengths,sizeof(boot_lengths));
+    if(read_sectors(0,1,sector) && sector[510]==0x55 && sector[511]==0xaa){
+        for(unsigned i=0;i<4;i++){
+            const uint8_t *record=sector+446+i*16;
+            uint32_t first=le32(record+8),count=le32(record+12);
+            if(record[4]!=0x7f || !first || count<257 || first>candidate->media->last ||
+               count-1>candidate->media->last-first)continue;
+            headers[3+i]=(uint64_t)first+256;
+            boot_starts[0]=first;boot_lengths[0]=count;
         }
+    }
+    for(unsigned i=0;i<7;i++){
+        if(headers[i]>candidate->media->last || !read_sectors(headers[i],1,sector) ||
+           !equal(sector,"PolynyaFS",9))continue;
+        if(pf_pfs_open(&boot_volume,pfs_disk_read,0,headers[i]*512,pfs_scratch))continue;
+        payload_lba=0;payload_sectors=(uint32_t)(candidate->media->last+1);return 1;
     }
     return 0;
 }
@@ -75,83 +104,19 @@ static int select_disk(void){
     services->free_pool(handles);return found;
 }
 #include "disk_context.h"
-struct Volume {uint32_t base,sectors,cluster_sectors,fat_sector,fat_sectors,data_sector,clusters;};
-static int volume_read(struct Volume *volume,uint32_t first,uint32_t count,void *out){
-    if(first>volume->sectors || count>volume->sectors-first)return 0;
-    return read_sectors(payload_lba+volume->base+first,count,out);
-}
-static int chain(struct Volume *volume,const uint8_t *fat,uint32_t first,size_t size,uint8_t *out){
-    size_t cluster_bytes=(size_t)volume->cluster_sectors*512;
-    if(!cluster_bytes)return 0;
-    uint8_t *temporary=0;
-    size_t written=0;uint32_t steps=0;
-    while(written<size){
-        if(first<2 || first-2>=volume->clusters || steps>=volume->clusters ||
-           (uint64_t)first*4+4>(uint64_t)volume->fat_sectors*512)break;
-        uint64_t relative=(uint64_t)volume->data_sector+(uint64_t)(first-2)*volume->cluster_sectors;
-        if(relative>UINT32_MAX)break;
-        size_t remaining=size-written;
-        if(remaining<cluster_bytes){
-            if(!temporary)temporary=allocate(cluster_bytes,0);
-            if(!temporary || !volume_read(volume,(uint32_t)relative,volume->cluster_sectors,temporary))break;
-            copy(out+written,temporary,remaining);written+=remaining;break;
-        }
-        /* Source-built universal kernels span thousands of adjacent clusters.
-         * Read their full runs directly into the output, with a 2 MiB I/O cap. */
-        uint32_t run=1,next=le32(fat+(size_t)first*4);
-        uint32_t limit=4096/volume->cluster_sectors;if(!limit)limit=1;
-        while(run<limit && run<remaining/cluster_bytes &&
-              run<volume->clusters-steps && first-2+run<volume->clusters &&
-              next==first+run && (uint64_t)next*4+4<=(uint64_t)volume->fat_sectors*512){
-            run++;next=le32(fat+(size_t)next*4);
-        }
-        if(!volume_read(volume,(uint32_t)relative,run*volume->cluster_sectors,out+written))break;
-        written+=(size_t)run*cluster_bytes;steps+=run;first=next;
-    }
-    if(temporary)services->free_pages((uintptr_t)temporary,(cluster_bytes+4095)/4096);
-    return written==size;
-}
-static uint8_t *load_file(uint32_t base,uint32_t sectors,const char *name,size_t *size){
-    struct Volume volume={.base=base,.sectors=sectors};
-    if(!volume_read(&volume,0,1,sector))return 0;
-    int wide=equal(sector,"WMFS64\0\0",8);
-    if(!wide && !equal(sector,"WMFS32\0\0",8))return 0;
-    if(le32(sector+8)!=1 || le32(sector+12)!=512)return 0;
-    volume.cluster_sectors=le32(sector+16);volume.fat_sector=le32(sector+20);volume.fat_sectors=le32(sector+24);
-    uint32_t root_sector=le32(sector+28),root_amount=le32(sector+32);
-    uint32_t root_first=wide?le32(sector+36):0;
-    volume.data_sector=wide?root_sector:le32(sector+36);volume.clusters=wide?root_amount:le32(sector+40);
-    size_t directory_size=wide?le32(sector+40):(size_t)root_amount*512;
-    if(!volume.cluster_sectors || volume.cluster_sectors>128 || !volume.fat_sectors ||
-       volume.fat_sectors>32768 || directory_size>0x400000 || !directory_size)return 0;
-    uint8_t *fat=allocate((size_t)volume.fat_sectors*512,0),*directory=allocate(directory_size,0);
-    if(!fat || !directory || !volume_read(&volume,volume.fat_sector,volume.fat_sectors,fat))return 0;
-    int ok=wide?chain(&volume,fat,root_first,directory_size,directory):volume_read(&volume,root_sector,root_amount,directory);
-    if(!ok)return 0;
-    uint8_t *result=0;
-    for(size_t offset=0;offset+256<=directory_size;offset+=256){
-        if(!name_equal(directory+offset,name))continue;
-        uint32_t first=le32(directory+offset+240),length=le32(directory+offset+244);
-        if(!length || length>0x4000000)break;
-        result=allocate(length,0);
-        if(!result || !chain(&volume,fat,first,length,result)){result=0;break;}
-        *size=length;break;
-    }
-    services->free_pages((uintptr_t)fat,((size_t)volume.fat_sectors*512+4095)/4096);
-    services->free_pages((uintptr_t)directory,(directory_size+4095)/4096);return result;
-}
+#include "ramfb.h"
 struct Segment {uint64_t address,size,offset,used;};
-static uintptr_t load_kernel(uint8_t *file,size_t length){
-    uint8_t *image=file;size_t size=length;
-    if(size>=8 && be32(image)==0xcafebabe){
-        uint32_t count=be32(image+4);int found=0;
-        if(count>16 || 8+(uint64_t)count*20>size)return 0;
-        for(uint32_t i=0;i<count;i++){
-            uint8_t *record=image+8+i*20;uint32_t off=be32(record+8),bytes=be32(record+12);
-            if(be32(record)==CPU_TYPE && off<=size && bytes<=size-off){image+=off;size=bytes;found=1;break;}
-        }
-        if(!found)return 0;
+static uint8_t *load_file(const char *name,size_t *size){
+    struct pf_pfs_entry entry;
+    if(pf_pfs_lookup(&boot_volume,name,&entry) || entry.kind!=1 || !entry.size || entry.size>0x8000000U)return 0;
+    uint8_t *result=allocate((size_t)entry.size,0);
+    if(!result)return 0;
+    if(pf_pfs_read_file(&boot_volume,&entry,0,result,(size_t)entry.size)){
+        services->free_pages((uintptr_t)result,((size_t)entry.size+4095)/4096);return 0;
     }
+    *size=(size_t)entry.size;return result;
+}
+static uintptr_t load_thin(uint8_t *image,size_t size){
     if(size<28 || le32(image+4)!=CPU_TYPE)return 0;
     int wide=le32(image)==0xfeedfacf;
     if(!wide && le32(image)!=0xfeedface)return 0;
@@ -184,6 +149,30 @@ static uintptr_t load_kernel(uint8_t *file,size_t length){
         copy((void *)(uintptr_t)segments[i].address,image+segments[i].offset,(size_t)segments[i].used);
     }
     return entry;
+}
+static uintptr_t load_kernel(uint8_t *file,size_t length){
+    uint8_t *image=file;size_t size=length;
+    if(size>=8 && be32(image)==0xcafebabe){
+        uint32_t count=be32(image+4);int found=0;
+        if(count>16 || 8+(uint64_t)count*20>size)return 0;
+        for(uint32_t i=0;i<count;i++){
+            uint8_t *record=image+8+i*20;uint32_t off=be32(record+8),bytes=be32(record+12);
+            if(be32(record)==CPU_TYPE && off<=size && bytes<=size-off){image+=off;size=bytes;found=1;break;}
+        }
+        if(!found)return 0;
+    }
+    if(size>=16 && equal(image,"PFZ1",4)){
+        size_t decoded_size=le32(image+4),written=0;
+        if(!decoded_size || decoded_size>0x8000000U)return 0;
+        uint8_t *decoded=allocate(decoded_size,0);
+        if(!decoded)return 0;
+        uintptr_t entry=0;
+        if(!pf_pfz_unpack(image,size,decoded,decoded_size,&written) && written==decoded_size)
+            entry=load_thin(decoded,written);
+        services->free_pages((uintptr_t)decoded,(decoded_size+4095)/4096);
+        return entry;
+    }
+    return load_thin(image,size);
 }
 static unsigned usb_keyboard_available;
 static uint32_t usb_keyboard_read(void);
@@ -229,6 +218,7 @@ static RelativePointer *relative_devices[8];
 static AbsolutePointer *absolute_devices[8];
 static unsigned relative_count,absolute_count;
 #include "usb_tablet.h"
+#include "usb_mouse.h"
 #include "usb_keyboard.h"
 static void pointer_devices(void){
     relative_count=absolute_count=0;
@@ -244,7 +234,7 @@ static void pointer_devices(void){
         }
         services->free_pool(handles);
     }
-    /* WFE5 advertises pointer protocols before the kernel selects its input
+    /* WFE11 advertises pointer protocols before the kernel selects its input
        backend. Publish both the legacy 32-bit and full-width handle arrays. */
     context[0x4d6]=relative_count;context[0x4d7]=absolute_count;
     for(unsigned i=0;i<8;i++){
@@ -264,6 +254,7 @@ static int32_t bounded_i32(int64_t value){
 static uint32_t pointer_read(uint32_t *out){
     if(!out)return 0;
     if(usb_tablet_available)return usb_tablet_read(out);
+    if(usb_mouse_available)return usb_mouse_read(out);
     clear(out,32);uint32_t changed=0;
     for(unsigned i=0;i<relative_count;i++){
         RelativePointer *device=relative_devices[i];RelativeState state={0};
@@ -362,6 +353,39 @@ static int video_select(Video *video){
     context[0x1c]=bit_shift(red);context[0x1d]=bit_shift(green);context[0x1e]=bit_shift(blue);
     return 1;
 }
+static uint32_t ramfb_mode(uint32_t *request){
+#if defined(__arm__) || defined(__aarch64__) || defined(PF_RAMFB_TEST)
+    if(!request)return 0;
+    if(!request[8] || !request[9]){if(!ramfb_active)return 0;goto report;}
+    if(request[8]>8192 || request[9]>8192 ||
+       (request[10] && request[10]!=32 && (request[11]&1)))return 0;
+    uint64_t needed=(uint64_t)request[8]*request[9]*4;
+    if(needed>0x4000000U)return 0;
+    uint32_t *pixels=ramfb_pixels;
+    if(needed>ramfb_capacity){pixels=allocate((size_t)needed,0);if(!pixels)return 0;clear(pixels,(size_t)needed);}
+    if(!ramfb_configure((uintptr_t)pixels,request[8],request[9],request[8]*4)){
+        if(pixels!=ramfb_pixels)services->free_pages((uintptr_t)pixels,((size_t)needed+4095)/4096);
+        return 0;
+    }
+    if(pixels!=ramfb_pixels){
+        if(ramfb_pixels)services->free_pages((uintptr_t)ramfb_pixels,(ramfb_capacity+4095)/4096);
+        ramfb_pixels=pixels;ramfb_capacity=(size_t)needed;
+    }
+    ramfb_active=1;blt_video=0;
+    context[PF_EFI_INPUT_CAPABILITIES/4]&=~(PF_EFI_PRESENT_SUPPORTED|PF_EFI_PRESENT_ACTIVE);
+    context[0x13]=(uint32_t)(uintptr_t)pixels;context[0x192]=0;
+    context[0x14]=(uint32_t)needed;context[0x15]=request[8]*4;
+    context[0x16]=request[8];context[0x17]=request[9];context[0x18]=32;
+    context[0x19]=0xff0000;context[0x1a]=0xff00;context[0x1b]=0xff;
+    context[0x1c]=16;context[0x1d]=8;context[0x1e]=0;
+report:
+    request[12]=context[0x13];request[13]=0;
+    for(unsigned n=0;n<11;n++)request[14+n]=context[0x14+n];
+    return 1;
+#else
+    (void)request;return 0;
+#endif
+}
 static void video_context(void);
 static uint32_t video_change_one(Video *video,uint32_t *request){
     if(!video || !video->mode || !video->mode->info)return 0;
@@ -380,7 +404,7 @@ static uint32_t video_change_one(Video *video,uint32_t *request){
             }
             if(info)services->free_pool(info);
         }
-        if(!found)return 0;
+        if(!found)return ramfb_mode(request);
         if(selected!=video->mode->current && failed(video->set(video,selected)))return 0;
     }
     if(!video_select(video))return 0;selected_video=video;
@@ -389,6 +413,7 @@ static uint32_t video_change_one(Video *video,uint32_t *request){
     return 1;
 }
 static uint32_t video_change(uint32_t *request){
+    if(ramfb_active)return ramfb_mode(request);
     if(selected_video)return video_change_one(selected_video,request);
     uintptr_t count=0;void **handles=0;uint32_t result=0;
     if(failed(services->handles(2,&video_guid,0,&count,&handles)))return 0;
@@ -478,12 +503,17 @@ static void video_context(void){
     if(system_table->output_handle && !failed(services->protocol(system_table->output_handle,&video_guid,(void **)&console)))video_select(console);
 }
 
-/* WFE5 exposes the WBPT disk through cached physical-sector extents. */
+/* WFE11 exposes the boot disk through cached physical-sector extents. */
 static int prefetch_disk_context(void){
     /* Missing extents fall through to indexed EFI I/O. Keep large disks from
        exhausting the cache table or consuming the kernel's working memory. */
     uint32_t cached_sectors=payload_sectors;
+#if defined(__x86_64__) && PF_EFI_RETIRE_SERVICES
+    /* Retired EFI cannot service uncached boot extents. */
+    if(cached_sectors>1000000U)return 0;
+#else
     if(cached_sectors>262144U)cached_sectors=262144U;
+#endif
     unsigned count=0;
     for(uint32_t offset=0;offset<cached_sectors;){
         uint32_t sectors=cached_sectors-offset;if(sectors>4096)sectors=4096;
@@ -569,7 +599,7 @@ Status EFI_ABI pf_efi_entry(void *image,System *table){
     (void)image;if(!table || !table->boot)return (Status)-1;
     system_table=table;services=table->boot;
     if(services->watchdog)services->watchdog(0,0,0,0);
-    message("Permafrost 1.0 source firmware\r\n");
+    message("Permafrost 1.1 source firmware\r\n");
     if(!allocate(4096,SHARED_ADDRESS) || !allocate(0x100000,PROGRAM_ADDRESS)){message("Shared memory reservation failed.\r\n");return (Status)-1;}
 #if defined(__aarch64__)
     /* Older ARM64 tools share the ARM32 WMAP address. Reserve its page so
@@ -578,17 +608,13 @@ Status EFI_ABI pf_efi_entry(void *image,System *table){
     clear((void *)0x40010000U,4096);
 #endif
     clear((void *)(uintptr_t)SHARED_ADDRESS,4096);
-    context=allocate(PF_EFI_CONTEXT_BYTES,0);command=allocate(4096,0);io_buffer=allocate(65536,0);
-    if(!context || !command || !io_buffer || !select_disk()){message("Permafrost disk not found.\r\n");return (Status)-1;}
+    context=allocate(PF_EFI_CONTEXT_BYTES,0);command=allocate(4096,0);io_buffer=allocate(65536,0);pfs_scratch=allocate(PF_PFS_BLOCK_SIZE,0);
+    if(!context || !command || !io_buffer || !pfs_scratch || !select_disk()){message("Permafrost disk not found.\r\n");return (Status)-1;}
     clear(context,PF_EFI_CONTEXT_BYTES);clear(command,4096);
-    if(!read_sectors(payload_lba+65,1,sector) || !equal(sector,"WBPT",4) || sector[6]<2)return (Status)-1;
-    uint32_t starts[2]={le32(sector+36),le32(sector+68)},lengths[2]={le32(sector+40),le32(sector+72)};
-    uintptr_t entry=0;
-    for(unsigned i=0;i<2 && !entry;i++){
-        if(starts[i]>=payload_sectors || lengths[i]>payload_sectors-starts[i])continue;
-        size_t bytes=0;uint8_t *kernel=load_file(starts[i],lengths[i],"Permafrost",&bytes);
-        if(kernel){entry=load_kernel(kernel,bytes);services->free_pages((uintptr_t)kernel,(bytes+4095)/4096);}
-    }
+    uint32_t *starts=boot_starts,*lengths=boot_lengths;
+    size_t bytes=0;uintptr_t entry=0;
+    uint8_t *kernel=load_file("Kernel/Permafrost.kernel",&bytes);
+    if(kernel){entry=load_kernel(kernel,bytes);services->free_pages((uintptr_t)kernel,(bytes+4095)/4096);}
     if(!entry){message("Permafrost kernel could not be loaded.\r\n");return (Status)-1;}
     context[0]=0x33454657;context[1]=PF_EFI_CONTEXT_VERSION;context[2]=PF_EFI_CONTEXT_BYTES;
     context[3]=(uintptr_t)table;context[4]=(uintptr_t)services;context[9]=disk->media->id;
@@ -600,21 +626,94 @@ Status EFI_ABI pf_efi_entry(void *image,System *table){
     *(uint64_t *)((uint8_t *)context+PF_EFI_BRIDGE_POINTER)=(uintptr_t)bridge;
     context[10]=(uint32_t)(disk->media->last+1);
     disk_devices();
-    context[0x8c]=1;context[0x8d]=(uintptr_t)io_buffer;context[0x8e]=65536;
+    /* Keep the writable boot transport available. A sealed WFE context only
+     * updates its RAM cache; native ownership needs a verified disk binding. */
+    context[0x8c]=0x1001;
+    context[0x8d]=(uintptr_t)io_buffer;context[0x8e]=65536;
     ((uint64_t *)(context+0x194))[0]=(uintptr_t)table;((uint64_t *)(context+0x194))[1]=(uintptr_t)services;
     ((uint64_t *)(context+0x194))[2]=(uintptr_t)table->output;((uint64_t *)(context+0x194))[3]=(uintptr_t)table->input;
     ((uint64_t *)(context+0x194))[4]=(uintptr_t)disk;((uint64_t *)(context+0x194))[5]=(uintptr_t)services->stall;
-    video_context();pointer_devices();usb_tablet_devices();
+    video_context();
+    if(selected_video){
+        uint32_t preferred[25];clear(preferred,sizeof(preferred));
+        preferred[8]=1280;preferred[9]=800;preferred[10]=32;preferred[11]=1;
+        (void)video_change_one(selected_video,preferred);
+    }
+    usb_tablet_devices();usb_mouse_devices();
 #if defined(__arm__) || defined(__aarch64__)
     usb_keyboard_devices();
 #endif
-    context[PF_EFI_INPUT_CAPABILITIES/4]|=(usb_tablet_available || usb_keyboard_available)?PF_EFI_INPUT_USB_OWNED:0;
+    /* Raw HID ownership may disconnect a firmware pointer driver. Publish
+     * protocol handles only after those subscriptions have been replaced. */
+    pointer_devices();
+    context[PF_EFI_INPUT_CAPABILITIES/4]|=(usb_tablet_available || usb_mouse_available || usb_keyboard_available)?PF_EFI_INPUT_USB_OWNED:0;
 #if defined(__aarch64__)
     void *kernel_stack=allocate(0x200000,0);
     if(!kernel_stack){message("Kernel stack reservation failed.\r\n");return (Status)-1;}
     kernel_stack_top=(uintptr_t)kernel_stack+0x200000;
 #endif
+#if defined(__x86_64__) && PF_EFI_RETIRE_SERVICES
+    /* Each of 32 native CPUs owns a 2 MiB physical-access slot. Reserve
+     * backing memory before heap discovery so remapping cannot alias heap RAM. */
+    void *physical_backing=allocate(0x4200000U,0);
+    if(!physical_backing){message("Physical window reservation failed.\r\n");return (Status)-1;}
+    uintptr_t physical_window=((uintptr_t)physical_backing+0x1fffffU)&~(uintptr_t)0x1fffffU;
+    *(volatile uint64_t *)((uint8_t *)context+0x2188U)=physical_window;
+    *(volatile uint64_t *)((uint8_t *)context+0x2190U)=0x4000000U;
+    void *mmio_window=allocate(0x4000000U,0);
+    if(!mmio_window){message("MMIO reservation failed.\r\n");return (Status)-1;}
+
+    *(volatile uint32_t *)(uintptr_t)((uintptr_t)context+0x228U)=(uintptr_t)mmio_window;
+    *(volatile uint32_t *)(uintptr_t)((uintptr_t)context+0x22cU)=0x4000000U;
+    void *page_pool=allocate(0x200000U,0);
+    if(!page_pool){message("Page pool reservation failed.\r\n");return (Status)-1;}
+    clear(page_pool,0x200000U);
+#endif
     if(!prefetch_disk_context() || !heap_context()){message("Permafrost heap reservation failed.\r\n");return (Status)-1;}
+#if defined(__x86_64__) && PF_EFI_RETIRE_SERVICES
+    uintptr_t root,cr4;uint32_t pat_low,pat_high,efer_low,efer_high;
+    __asm__ volatile("mov %%cr3,%0":"=r"(root));
+    __asm__ volatile("mov %%cr4,%0":"=r"(cr4));
+    __asm__ volatile("rdmsr":"=a"(pat_low),"=d"(pat_high):"c"(0x277));
+    __asm__ volatile("rdmsr":"=a"(efer_low),"=d"(efer_high):"c"(0xc0000080));
+    uint8_t *cursor=page_pool;
+    uint64_t *owned_root=paging_copy((uint64_t *)(root&~0xfffULL),(cr4&0x1000U)?5:4,&cursor,(uint8_t *)page_pool+0x100000U);
+    if(!owned_root){message("Paging clone failed.\r\n");return (Status)-1;}
+    if(!paging_identity_devices(owned_root,(cr4&0x1000U)?5:4,&cursor,(uint8_t *)page_pool+0x100000U)){return (Status)-1;}
+    uint64_t framebuffer_physical=context[0x13]|(uint64_t)context[0x192]<<32;
+    uint64_t framebuffer_bytes=(uint64_t)context[0x15]*context[0x17];
+    if(!paging_framebuffer(owned_root,(cr4&0x1000U)?5:4,&cursor,(uint8_t *)page_pool+0x100000U,framebuffer_physical,framebuffer_bytes))return (Status)-1;
+    *(volatile uint64_t *)((uint8_t *)context+0x2178U)=0xffff900000000000ULL+(framebuffer_physical&4095);
+    *(volatile uint64_t *)((uint8_t *)context+0x2180U)=framebuffer_bytes;
+    root=(uintptr_t)owned_root;
+
+    *(volatile uint64_t *)(uintptr_t)((uintptr_t)context+0x2170U)=root;
+    *(volatile uint32_t *)(uintptr_t)((uintptr_t)context+0x21a8U)=0x47U|((cr4&0x1000U)?0x20U:0)|((efer_low&0x800U)?0x10U:0);
+    *(volatile uint32_t *)(uintptr_t)((uintptr_t)context+0x21e0U)=(uintptr_t)page_pool+0x100000U;
+    *(volatile uint32_t *)(uintptr_t)((uintptr_t)context+0x21e4U)=0x100000U;
+    *(volatile uint64_t *)(uintptr_t)((uintptr_t)context+0x21e8U)=(uint64_t)pat_high<<32|pat_low;
+    *(volatile uint32_t *)(uintptr_t)((uintptr_t)context+0x21f0U)=0x18U;
+#endif
     *(volatile uint32_t *)(uintptr_t)(KERNEL_ADDRESS+16)=(uintptr_t)context;
-    message("Starting Permafrost.\r\n");enter(entry);return 0;
+    message("Starting Permafrost.\r\n");
+#if defined(__x86_64__) && PF_EFI_RETIRE_SERVICES
+    context[0x64c/4]=13; /* PolynyaFS: mount native storage before the system volume. */
+    context[0x8c]=4;
+    context[0x45]=0;context[0x46]=0;
+    context[PF_EFI_BRIDGE_EXTENSION/4]=0;
+    *(uint64_t *)((uint8_t *)context+PF_EFI_BRIDGE_POINTER)=0;
+    context[PF_EFI_INPUT_CAPABILITIES/4]=0;
+    if(blt_video){for(unsigned n=0x13;n<=0x1e;n++)context[n]=0;context[0x192]=0;}
+    Status exit_status=(Status)-1;
+    for(unsigned attempt=0;attempt<8;attempt++){
+        uintptr_t size=sizeof(map_buffer),key=0,stride=0;uint32_t version=0;
+        Status mapped=services->memory_map(&size,map_buffer,&key,&stride,&version);
+        if(failed(mapped))return mapped;
+        exit_status=((Status(EFI_ABI *)(void *,uintptr_t))services->exit_services)(image,key);
+        if(!failed(exit_status)){__asm__ volatile("mov %0,%%cr3"::"r"(root):"memory");enter(entry);return 0;}
+    }
+    message("Native handoff failed.\r\n");return exit_status;
+#else
+    enter(entry);return 0;
+#endif
 }

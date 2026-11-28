@@ -1,103 +1,112 @@
 /* Permafrost recovered source; Pooka's Free Software License. */
 #pragma once
 #include "support.h"
-/* Permafrost recovered source; Pooka's Free Software License. */
-#pragma once
 #include "support.h"
 extern unsigned char pf_module_state[];
-/* Permafrost recovered SIMD semantics; Pooka's Free Software License. */
-typedef struct { uint64_t words[3]; } pf_blob24;
-typedef uint64_t uint5;
-#define PF_PART16(value,offset) (*(uint128 *)((uint8_t *)&(value)+(offset)))
-static inline void WaitForEvent(void) { __asm__ volatile("wfe"); }
-__attribute__((noreturn)) static inline uintptr_t SoftwareBreakpoint(unsigned n,uintptr_t pc) { (void)n;(void)pc;__builtin_trap(); }
-static inline uint64_t NEON_sqadd(uint64_t a,uint64_t b,unsigned lane) {
- uint64_t result=0;
- for(unsigned i=0;i<2;++i) {
-  int64_t x=(int32_t)(a>>(32*i)),y=(int32_t)(b>>(32*i)),z=x+y;
-  if(z>2147483647)z=2147483647;if(z<(-2147483647-1))z=(-2147483647-1);
-  result|=(uint64_t)(uint32_t)z<<(i*32);
- } (void)lane;return result;
-}
-static inline uint64_t NEON_ucvtf(uint64_t a) { return pf_double_bits((double)a); }
-static inline uint64_t NEON_umaxv(uint64_t a,unsigned lane) {
- uint64_t mask=lane==8?~0ULL:((1ULL<<(lane*8))-1),result=0;
- for(unsigned i=0;i<8/lane;++i){uint64_t v=(a>>(i*lane*8))&mask;if(v>result)result=v;}return result;
-}
-static inline uint128 NEON_fmov(uint64_t bits,unsigned lane) { (void)lane;return ((uint128)bits<<64)|bits; }
-
-#ifndef INFINITY
-#define INFINITY (__builtin_huge_valf())
-#endif
-#define ZEXT812(value) ((uint128)(uint64_t)(value))
-#define Reset (*(uint8_t *)(uintptr_t)0)
-#define SUB168(a,b) ((uint64_t)((uint128)(a)>>((b)*8)))
-/* Permafrost library ARM64 intrinsics; Pooka's Free Software License. */
-static inline uint64_t pf_neon_bound(uint64_t a,uint64_t b,unsigned lane,int maximum) {
- uint64_t result=0;unsigned bits=lane*8;
- uint64_t mask=bits==64?~0ULL:((1ULL<<bits)-1);
- for(unsigned i=0;i<8/lane;++i){
-  int64_t x=(int64_t)((a>>(i*bits))<<(64-bits))>>(64-bits);
-  int64_t y=(int64_t)((b>>(i*bits))<<(64-bits))>>(64-bits);
-  result|=((uint64_t)((maximum?x>y:x<y)?x:y)&mask)<<(i*bits);
- }return result;
-}
-#define NEON_smax(a,b,lane) pf_neon_bound(a,b,lane,1)
-#define NEON_smin(a,b,lane) pf_neon_bound(a,b,lane,0)
-__attribute__((always_inline)) static inline uintptr_t pf_current_sp(void){uintptr_t value;__asm__ volatile("mov %0,sp":"=r"(value));return value;}
-static inline uintptr_t pf_ctr(void){uintptr_t value;__asm__ volatile("mrs %0,ctr_el0":"=r"(value));return value;}
-#define ctr_el0 pf_ctr()
-static inline void DC_CVAC(uintptr_t value){__asm__ volatile("dc cvac,%0"::"r"(value):"memory");}
-static inline void pf_dsb(void){__asm__ volatile("dsb sy"::: "memory");}
-static inline void pf_isb(void){__asm__ volatile("isb"::: "memory");}
-#undef NAN
-#define NAN(value) __builtin_isnan(pf_bits_double(value))
-#define DataSynchronizationBarrier(...) pf_dsb()
-#define InstructionSynchronizationBarrier(...) pf_isb()
-extern uint8_t pf_module_state[];
-/* Original analysis identifiers for manual recovery units. */
-static inline uint64_t pf_ui_min_u32x2(uint64_t a,uint64_t b,int width){uint32_t al=a,ah=a>>32,bl=b,bh=b>>32;return (uint64_t)(al<bl?al:bl)|((uint64_t)(ah<bh?ah:bh)<<32);}
 #include <permafrost/terror_ui.h>
+void terror_ui_window_begin_frame(TerrorUIWindow *window);
+unsigned int terror_ui_window_pointer_state_ex(TerrorUIWindow *window,void *state);
+unsigned int terror_ui_window_set_custom_menus(TerrorUIWindow *window,const void *menus);
+unsigned int terror_ui_window_present_rect(TerrorUIWindow *window,TerrorUIRect rect);
+unsigned int terror_ui_view_draw(TerrorUIWindow *window,const TerrorUIView *view,TerrorUIRect rect,const TerrorUIInput *input);
+bool terror_ui_scrollbar_capture(void *snapshot,TerrorUIWindow *window,TerrorUIRect rect);
+bool terror_ui_scrollbar_restore(void *snapshot,TerrorUIWindow *window);
+void terror_ui_scrollbar_release(void *snapshot);
+static inline void *pf_app_window_spec(void *output,const char *title,unsigned int width,unsigned int height){*(TerrorUIWindowSpec *)output=terror_ui_window_spec(title,width,height);return output;}
 void *memcpy(void *,const void *,unsigned long);
-void *memmove(void *,const void *,unsigned long);
 void *memset(void *,int,unsigned long);
 int snprintf(char *,unsigned long,const char *,...);
-static inline void *pf_app_window_spec(void *output,const char *title,unsigned int width,unsigned int height){*(TerrorUIWindowSpec *)output=terror_ui_window_spec(title,width,height);return output;}
-#define pf_varargs_10002f28_1 recovered_10002f28
-#define pf_varargs_10002f28_2 recovered_10002f28
-#define pf_varargs_10002f28_3 recovered_10002f28
-#define pf_varargs_10002f28_5 recovered_10002f28
-#define recovered_10002f28 snprintf
-#define UINT_8201089c (*(volatile uint32_t *)(uintptr_t)0x8201089c)
-#define UINT_82010904 (*(volatile uint32_t *)(uintptr_t)0x82010904)
+int memcmp(const void *,const void *,unsigned long);
+int strcmp(const char *,const char *);
+int strncmp(const char *,const char *,unsigned long);
+char *strchr(const char *,int);
+char *strstr(const char *,const char *);
+unsigned long strlen(const char *);
+static inline void pf_app_scrollbars_layout(unsigned long long a,unsigned long long b,void *vertical,void *horizontal,void *output){union {unsigned long long q[2];TerrorUIRect r;} u={{a,b}};terror_ui_scrollbars_layout(u.r,vertical,horizontal,output);}
+long long __divdi3(long long a,long long b);
+unsigned long long __udivdi3(unsigned long long a,unsigned long long b);
+unsigned long long __umoddi3(unsigned long long a,unsigned long long b);
+int __divsi3(int a,int b);
+unsigned int __udivsi3(unsigned int a,unsigned int b);
+long long __fixdfdi(double value);
+unsigned long long __fixunsdfdi(double value);
+double __floatdidf(long long value);
+double __floatundidf(unsigned long long value);
+typedef struct PFUiView { uintptr_t words[12]; } PFUiView;
+static inline void *pf_app_terror_ui_text(void *out,const char *text){*(TerrorUIView *)out=terror_ui_text(text);return out;}
+static inline void *pf_app_terror_ui_rectangle(void *out,unsigned int rgb){*(TerrorUIView *)out=terror_ui_rectangle(rgb);return out;}
+static inline void *pf_app_terror_ui_button(void *out,const char *title,void *action,void *context){*(TerrorUIView *)out=terror_ui_button(title,(TerrorUIActionFn)action,context);return out;}
+static inline void *pf_app_terror_ui_text_field(void *out,char *buffer,unsigned long capacity,unsigned char secret,void *action,void *context){*(TerrorUIView *)out=terror_ui_text_field(buffer,capacity,secret,(TerrorUIActionFn)action,context);return out;}
+static inline void *pf_app_terror_ui_view_foreground(void *out,void *view,unsigned int value){TerrorUIView v;__builtin_memcpy(&v,view,sizeof(v));v=terror_ui_view_foreground(v,value);__builtin_memcpy(out,&v,sizeof(v));return out;}
+static inline void *pf_app_terror_ui_view_background(void *out,void *view,unsigned int value){TerrorUIView v;__builtin_memcpy(&v,view,sizeof(v));v=terror_ui_view_background(v,value);__builtin_memcpy(out,&v,sizeof(v));return out;}
+static inline void *pf_app_terror_ui_view_alignment(void *out,void *view,unsigned int value){TerrorUIView v;__builtin_memcpy(&v,view,sizeof(v));v=terror_ui_view_alignment(v,value);__builtin_memcpy(out,&v,sizeof(v));return out;}
+static inline unsigned int pf_app_terror_ui_window_present_rect(void *window,unsigned long long xy,unsigned long long wh){union{uint64_t words[2];TerrorUIRect rect;} r={{xy,wh}};return terror_ui_window_present_rect(window,r.rect);}
+static inline unsigned int pf_app_terror_ui_view_draw(void *window,void *view,unsigned long long xy,unsigned long long wh,void *input){union{uint64_t words[2];TerrorUIRect rect;} r={{xy,wh}};return terror_ui_view_draw(window,(const TerrorUIView *)view,r.rect,input);}
+static inline unsigned char pf_app_terror_ui_scrollbar_capture(void *snapshot,void *window,unsigned long long xy,unsigned long long wh){union{uint64_t words[2];TerrorUIRect rect;} r={{xy,wh}};return terror_ui_scrollbar_capture(snapshot,window,r.rect);}
+#define UINT_82010828 (*(volatile unsigned *)(uintptr_t)0x82010828U)
+#define UINT_8201084c (*(volatile unsigned *)(uintptr_t)0x8201084cU)
+#define UINT_82010850 (*(volatile unsigned *)(uintptr_t)0x82010850U)
+#define UINT_820108b8 (*(volatile unsigned *)(uintptr_t)0x820108b8U)
+#define UINT_820108bc (*(volatile unsigned *)(uintptr_t)0x820108bcU)
+#define UINT_82010904 (*(volatile unsigned *)(uintptr_t)0x82010904U)
+#define UINT_82010908 (*(volatile unsigned *)(uintptr_t)0x82010908U)
+#define UINT_8201090c (*(volatile unsigned *)(uintptr_t)0x8201090cU)
+#define UINT_82010910 (*(volatile unsigned *)(uintptr_t)0x82010910U)
+#define UINT_82010968 (*(volatile unsigned *)(uintptr_t)0x82010968U)
+#define UINT_82010978 (*(volatile unsigned *)(uintptr_t)0x82010978U)
+void *memmove(void *,const void *,unsigned long);
+#define thunk_memcpy memcpy
+#define thunk_memmove memmove
+#define thunk_memset memset
+#define thunk_pf_app_scrollbars_layout pf_app_scrollbars_layout
+#define thunk_pf_app_window_spec pf_app_window_spec
+#define thunk_snprintf snprintf
+#define thunk_terror_ui_colour terror_ui_colour
+#define thunk_terror_ui_scrollbar_value_from_point terror_ui_scrollbar_value_from_point
+#define thunk_terror_ui_window_close terror_ui_window_close
+#define thunk_terror_ui_window_configure terror_ui_window_configure
+#define thunk_terror_ui_window_info_requests_close terror_ui_window_info_requests_close
+#define thunk_terror_ui_window_list terror_ui_window_list
+#define thunk_terror_ui_window_open terror_ui_window_open
+#define thunk_terror_ui_window_present terror_ui_window_present
+#define thunk_terror_ui_window_query terror_ui_window_query
+#define thunk_terror_ui_window_sync_buffer terror_ui_window_sync_buffer
+#define thunk_terror_ui_yield_frames terror_ui_yield_frames
 extern uint8_t pf_module_state[];
-int recovered_100005f0(void);
-uint recovered_10000a60(void *param_1);
-void recovered_10000aac(long param_1);
-uint recovered_100010e8(void *param_1);
-bool recovered_10001d8c(int param_1);
-void * recovered_10001dd8(void *param_1);
-uint recovered_10001e54(long param_1);
-ulong recovered_10001f18(long param_1);
-long recovered_10001fcc(long param_1);
-bool recovered_10002018(int param_1,int param_2,undefined8 param_3,undefined8 param_4);
-void recovered_10002044(long param_1);
-uint recovered_10002170(int *param_1,int param_2,uint param_3);
-void recovered_10002218(long param_1,long param_2,undefined8 param_3,uint param_4);
-void recovered_100022dc(long param_1,uint param_2,uint param_3,undefined4 param_4);
-void recovered_1000234c(long param_1,ulong param_2,ulong param_3,long param_4,int param_5);
-void recovered_100023fc(long param_1,ulong param_2,ulong param_3,ulong param_4);
-void recovered_1000248c(long param_1,uint param_2,int param_3,long param_4,uint param_5,uint param_6
-                       );
-void recovered_10002664(undefined8 param_1);
-int recovered_100026ac(ulong param_1,char *param_2,ulong param_3);
-void recovered_10002760(long param_1,int param_2,int param_3,ulong param_4);
-void recovered_100027e0(long param_1,ulong param_2,ulong param_3,long param_4,long param_5,
+undefined8 recovered_100005f0(void);
+void recovered_10000c04(long param_1);
+void recovered_10000c70(long param_1);
+void recovered_10001518(long param_1);
+bool recovered_10002344(int param_1);
+void recovered_10002390(void *param_1);
+void recovered_100023d4(long param_1);
+void recovered_10002444(long param_1);
+void recovered_1000251c(long param_1);
+long recovered_10002768(long param_1);
+undefined8 recovered_100027c0(ulong param_1);
+bool recovered_1000280c(int param_1,int param_2,undefined8 param_3,undefined8 param_4);
+void recovered_10002838(void *param_1,long param_2);
+uint128 recovered_10002890(long param_1);
+void recovered_100028b8(long param_1);
+undefined8
+recovered_10002ad0(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+                  undefined8 param_5,undefined8 param_6);
+undefined8 recovered_10002b5c(void *param_1,undefined8 param_2,uint *param_3);
+uint recovered_10002bbc(int *param_1,int param_2,uint param_3);
+void recovered_10002c5c(long param_1,long param_2,undefined8 param_3,uint param_4);
+uint recovered_10002d1c(uint role);
+void recovered_10002d40(long param_1,uint param_2,uint param_3,undefined4 param_4);
+void recovered_10002db0(void *state,ulonglong xy,ulonglong wh,char *label,int selected);
+void recovered_10002e5c(long param_1,ulong param_2,ulong param_3,uint param_4);
+void recovered_10002ef4(void *state,int x,int y,char *text,uint rgb,int maximumWidth);
+void recovered_100030c0(ulong param_1,char *param_2,ulong param_3);
+void recovered_10003174(long param_1,int param_2,int param_3,uint param_4);
+void recovered_100031e4(long param_1,ulong param_2,ulong param_3,long param_4,long param_5,
                        int param_6);
-void recovered_10002a20(long param_1,ulong param_2,ulong param_3,int param_4,int param_5,
-                       ulong param_6);
-void recovered_10002af0(long param_1,int param_2,int param_3,ulong param_4);
-void recovered_10002b74(long param_1,ulong param_2);
-int recovered_10002c70(ulong param_1,char *param_2);
+void recovered_100034d4(long param_1,uint param_2,uint param_3,uint param_4,uint param_5,
+                       uint param_6);
+void recovered_100035a4(long param_1,int param_2,int param_3,uint param_4);
+void recovered_10003624(long state,ulong xy);
+void recovered_10003714(ulong param_1,char *param_2);
 
 /* Original analysis identifiers for manual recovery units. */

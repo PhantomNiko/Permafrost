@@ -1,0 +1,25 @@
+Invite Foreign["c"] {
+	Header "/Library/Headers/Steward.h" As Shell;
+	Link "/Library/Native/Steward.dylib";
+};
+Invite Clowder Yarnwork;
+
+Trick Wake() -> Paw32 {
+	:3 The AmurGreeting variable must exist in WinterShell before running
+	Roam Litter[Claw8] buffer = [];
+	Chase (Roam Paw32 index = 0; index < 4096; index += 1) {
+		buffer ..= [0 As Claw8]; :3 Create a 4kb buffer
+	}
+	Sniff (Shell.Steward_shell_get_string("AmurGreeting", &buffer[0] As Feral[Kibble], 4096u) == 0u) {
+		Meow["line"]("Set the AmurGreeting string in WinterShell first");
+		Fetch 1;
+	}
+	Roam Litter[Claw8] bytes = [];
+	Roam Paw32 index = 0;
+	Prowl (index < #buffer && buffer[index] != 0 As Claw8) {
+		bytes ..= [buffer[index]]; :3 Clip the buffer
+		index += 1;
+	}
+	Meow["line"](Yarnwork.FromBytes(bytes)); :3 Print the buffer
+	Fetch 0;
+}

@@ -80,7 +80,7 @@ def main():
     parser.add_argument('reference',type=Path);parser.add_argument('library',type=Path)
     parser.add_argument('--source-dir',type=Path,default=Path('applications/cube'))
     args=parser.parse_args();root=Path('build/cube-render')/args.architecture;root.mkdir(parents=True,exist_ok=True)
-    obj=root/'render.o';compile_object(args.source_dir/'render.c',obj,args.architecture,['recovery/in-progress/sdk/include','sdk/include'],pic=True)
+    obj=root/'render.o';compile_object(args.source_dir/'render.c',obj,args.architecture,['sdk/include','sdk/include'],pic=True)
     source=root/'source';link_dynamic_executable([obj],source,args.architecture,{'/lib/TerrorUI.dylib':args.library},entry='drawCubeCpu')
     diagnostic_reference(source,root/'source-diagnostic');diagnostic_reference(args.reference,root/'reference-diagnostic')
     exercise(root/'reference-diagnostic',root/'source-diagnostic')
