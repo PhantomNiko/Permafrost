@@ -62,6 +62,14 @@ def exercise(path,module_file=None):
  else:descriptor=mod.base+0x39230;lib.exports['initialize']=mod.base+0x3b4d
  assert lib.call('initialize',0x3008000,descriptor,result_bits=32)==1
  lib.exports['execute']=symbols['_recovered_10002c21']if source_module else mod.base+0x2c21;lib.exports['get']=symbols['_recovered_10000b07']if source_module else mod.base+0xb07;results=[]
+ # Boot storage and startup invoke driver package loading through pcall.
+ def boot_available(c,a,z,u):leave(1)
+ def load_auto(c,a,z,u):
+  events.append(('driver-auto',arg(2)));cpu.mem_write(arg(0),struct.pack('<I',3));cpu.mem_write(arg(1),b'\0');leave(1)
+ def load_package(c,a,z,u):
+  events.append(('driver-package',text(arg(0)),arg(3)));cpu.mem_write(arg(1),struct.pack('<I',3));cpu.mem_write(arg(2),b'\0');leave(1)
+ for name,callback in [('_filesystem_transaction_begin',boot_available),('_driver_load_auto',load_auto),('_driver_load_package',load_package)]:
+  target=names[name];cpu.hook_add(UC_HOOK_CODE,callback,begin=target,end=target)
  # Owned launch, local and decay frame vectors must release every allocation.
  rm,_=inspect(module.read_bytes());rn={n:a-rm['base']for a,n in rm['symbols']}
  def entry(name):
@@ -102,13 +110,13 @@ def exercise(path,module_file=None):
    cpu.mem_write(0x3002000,name+b'\0');cpu.mem_write(0x3003000,bytes(64));got=lib.call('get',0x3002000,0x3003000,result_bits=32);value=bytes(cpu.mem_read(0x3003000,64));pointer=int.from_bytes(value[16:24],'little')if got else 0;record.append((got,value[:12],text(pointer)if pointer else b''))
   assert record[0][0]==1 and int.from_bytes(record[0][1][4:8],'little')==0xF6F6F6,(module_file,record)
   results.append((data,status,events.copy(),record))
- for command in [b'driverOk = true',b'driverOk',b'TundraAutoTime=true',b'TundraAutoTime',b'graphicsOk = false',b'graphicsOk',b'colours={WindowBackground=$F6F6F6}',b'colours.WindowBackground',b'foo = 42', b'foo', b'bar = "snow"', b'bar', b'1+1', b'1 + 1', b'9-4', b'3*7', b'18/3', b'19//3', b'19%3', b'2^5', b'-7', b'1+2*3', b'(1+2)*3', b'9 > 4', b'4 == 4', b'4 != 5', b'"snow" + "fall"', b'foo = foo + 3', b'foo', b'desktop = {title="Sleet", menu="Document|Clipboard|View"}', b'desktop.title', b'desktop.title = "Permafrost"', b'desktop.title', b'{1,2,3}', b'1/0', b'unknown_variable']:
+ for command in [b'driverOk,driverErr=pcall(drivers,"package","auto")',b'driverOk',b'driverErr',b'driverOk,driverErr=pcall(drivers,"package","storage")',b'driverOk',b'driverErr',b'driverOk = true',b'driverOk',b'TundraAutoTime=true',b'TundraAutoTime',b'graphicsOk = false',b'graphicsOk',b'colours={WindowBackground=$F6F6F6}',b'colours.WindowBackground',b'foo = 42', b'foo', b'bar = "snow"', b'bar', b'1+1', b'1 + 1', b'9-4', b'3*7', b'18/3', b'19//3', b'19%3', b'2^5', b'-7', b'1+2*3', b'(1+2)*3', b'9 > 4', b'4 == 4', b'4 != 5', b'"snow" + "fall"', b'foo = foo + 3', b'foo', b'desktop = {title="Sleet", menu="Document|Clipboard|View"}', b'desktop.title', b'desktop.title = "Permafrost"', b'desktop.title', b'{1,2,3}', b'1/0', b'unknown_variable']:
   cpu.mem_write(0x3000000,command+b'\0');events.clear()
   try:
    request=bytearray(72);struct.pack_into('<IIQ',request,0,1,72,0x3000000);cpu.mem_write(0x3004000,bytes(request));lib.exports['dispatch']=mod.exports['_winterboot_kmod_dispatch'];result=lib.call('dispatch',16,0x50001,0x3004000,result_bits=32)
   except Exception:print('events',events,'pc',hex(cpu.reg_read(lib.pc)),flush=True);raise
   record=[]
-  for name in [b'foo',b'bar',b'desktop.title',b'desktop.menu',b'driverOk',b'TundraAutoTime',b'graphicsOk',b'colours.WindowBackground']:
+  for name in [b'driverErr',b'foo',b'bar',b'desktop.title',b'desktop.menu',b'driverOk',b'TundraAutoTime',b'graphicsOk',b'colours.WindowBackground']:
    cpu.mem_write(0x3001000,name+b'\0');cpu.mem_write(0x3002000,b'\xa5'*64);value=lib.call('get',0x3001000,0x3002000,result_bits=32);data=bytes(cpu.mem_read(0x3002000,64));ptr=int.from_bytes(data[16:24],'little')if value else 0;record.append((name,value,data[:16],text(ptr)if ptr else b''))
   results.append((command,result,list(events),record))
  # Direct lexer checks cover every adjacent punctuation pair, whitespace,

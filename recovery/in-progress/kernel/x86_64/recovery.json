@@ -525,5 +525,24 @@
     "contract": "Read XCR0 only after the native CR4.OSXSAVE guard. A recovered synthetic incoming-register declaration must not execute XGETBV before admission checks.",
     "validator": "tests/kernel_x64_bsp_admission_110.py",
     "early_rejection_cases": 3
+  },
+  "reviewed_driver_public_entries": {
+    "contract": "Native host-table and fixed driver entry addresses accept SysV integer arguments. Entry adapters keep the eight synthetic XMM placeholders private to recovered implementations.",
+    "entries": [
+      "210dda0",
+      "210a4a0",
+      "210e590"
+    ],
+    "validator": "tests/kernel_driver_entries_x64_110.py",
+    "cases": 88
+  },
+  "reviewed_pci_callback_arguments": {
+    "contract": "PCI read/write callbacks forward all six bus, device, function, offset, width and output/value arguments to platform access.",
+    "entries": [
+      "21056c0",
+      "21056d0"
+    ],
+    "validator": "tests/kernel_pci_callbacks_x64_110.py",
+    "cases": 18
   }
 }

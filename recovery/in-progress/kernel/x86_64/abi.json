@@ -6748,7 +6748,7 @@
     "original": "_driver_kext_file_matches_host_binary"
   },
   "210a4a0": {
-    "symbol": "recovered_210a4a0",
+    "symbol": "pf_driver_load_kext_entry",
     "original": "_driver_load_kext"
   },
   "210a770": {
@@ -6884,11 +6884,11 @@
     "original": "_driver_format_kapi_version"
   },
   "210dda0": {
-    "symbol": "recovered_210dda0",
+    "symbol": "pf_driver_load_auto_entry",
     "original": "_driver_load_auto"
   },
   "210e590": {
-    "symbol": "recovered_210e590",
+    "symbol": "pf_driver_load_package_entry",
     "original": "_driver_load_package"
   },
   "210f490": {

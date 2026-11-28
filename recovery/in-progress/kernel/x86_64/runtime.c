@@ -248186,15 +248186,12 @@ uchar recovered_21056b0(undefined4 in_EDI,int in_ESI,ulong in_RDX)
 /* Reused after matching normalized native instructions and named data references. */
 /* Reviewed instruction-equivalent C. Pooka's Free Software License. */
 
-undefined1 recovered_21056c0(ulong in_RDX,uint in_R8D,undefined4 *in_R9)
+undefined1 recovered_21056c0(byte in_DIL,byte in_SIL,ulong in_RDX,ushort in_CX,uint in_R8D,undefined4 *in_R9)
 
 {
   unsigned char frame[64] __attribute__((aligned(16))) = {0};
 
   uint uVar1;
-  ushort in_CX;
-  byte in_SIL;
-  byte in_DIL;
 
   uVar1 = recovered_2008a80(in_DIL,in_SIL,in_RDX,in_CX,in_R8D,in_R9);
   return (char)uVar1;
@@ -248204,13 +248201,12 @@ undefined1 recovered_21056c0(ulong in_RDX,uint in_R8D,undefined4 *in_R9)
 /* Reused after matching normalized native instructions and named data references. */
 /* Reviewed instruction-equivalent C. Pooka's Free Software License. */
 
-uchar recovered_21056d0(int in_ESI,ulong in_RDX,uint in_ECX,uint in_R8D,undefined4 in_R9D)
+uchar recovered_21056d0(byte in_DIL,int in_ESI,ulong in_RDX,uint in_ECX,uint in_R8D,undefined4 in_R9D)
 
 {
   unsigned char frame[64] __attribute__((aligned(16))) = {0};
 
   uchar uVar1;
-  byte in_DIL;
 
   uVar1 = recovered_2008d60(in_DIL,in_ESI,in_RDX,in_ECX,in_R8D,in_R9D);
   return uVar1;
@@ -279801,3 +279797,15 @@ void recovered_2124d70(void)
 void *pf_image_allocate(uintptr_t size){return recovered_20017b0(size); }
 void pf_image_release(void *pointer){recovered_2001810(pointer); }
 void *pf_image_reallocate(void *pointer,uintptr_t size){return recovered_2001860(pointer,size); }
+
+/* Native host-table entries pass integer arguments in the SysV registers.
+ * Synthetic incoming XMM spills are private to the recovered implementations. */
+ulong pf_driver_load_auto_entry(int *count,char *error,ulong capacity) {
+ return recovered_210dda0(0,0,0,0,0,0,0,0,count,error,capacity);
+}
+ulong pf_driver_load_package_entry(char *name,int *count,char *error,ulong capacity) {
+ return recovered_210e590(0,0,0,0,0,0,0,0,name,count,error,capacity);
+}
+ulong pf_driver_load_kext_entry(char *path,undefined1 *kind,int *count,char *error,ulong capacity,undefined1 *loaded) {
+ return recovered_210a4a0(0,0,0,0,0,0,0,0,path,kind,count,error,capacity,loaded);
+}

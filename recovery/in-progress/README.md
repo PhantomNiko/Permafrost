@@ -820,3 +820,16 @@ than undefined registers. Four script files, repeated runFile calls, a two-argum
 function returning 42, nested conditional assignment, 36 keyword comparisons,
 69 scanner cases and 331 lexer cases match the native runtime. The VM theme-call
 error is gone; full desktop rendering and hardware input remain under test.
+
+ARM32 kernel-owned framebuffer presenters now receive the complete rectangle.
+The earlier argument-free call caused the driver to reject updates. Thirty-two
+native/C ownership, permission, suppression and rectangle workflows pass. The
+VM now displays framebuffer updates, but the source-kernel desktop still differs
+from the reference-kernel control, which renders the recovered desktop fully.
+
+X64 driver host-table entries now use integer-argument entry adapters instead
+of exposing private synthetic-XMM parameters; 88 forwarding cases pass. PCI
+read/write callbacks retain all six native arguments, matching 18 comparisons.
+Protected WinterShell auto/storage-package calls also match the native module
+with an intercepted host. Native storage ownership in the full VM remains under
+test and is not established by these isolated ABI checks.
