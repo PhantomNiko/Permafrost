@@ -616,7 +616,15 @@
     ],
     "i386_pfs_allocation_writer_cases": 1152,
     "i386_pfs_mutation_completion_cases": 384,
-    "i386_pfs_mount_create_lookup_io_operations": 34
+    "i386_pfs_mount_create_lookup_io_operations": 34,
+    "source_sdk_file_roundtrip_vm": {
+      "i386": "files-main=0 constructor=7",
+      "x86_64": "files-main=0 constructor=7",
+      "armv7": "files-main=0 constructor=7",
+      "arm64": "files-main=0 constructor=7"
+    },
+    "source_sdk_program_execution_cases": 24,
+    "source_sdk_current_portability": "C and C++ examples build for all four architectures outside the checkout without repository headers or embedded host paths."
   },
   "executable_payloads_in_vm_checks": "Original OS payloads retained only in ignored differential-test images.",
   "kernel_compilation": "All four candidate C kernels link; full VM parity remains incomplete.",

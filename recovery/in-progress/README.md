@@ -779,3 +779,11 @@ these fixes and the BIOS block descriptor, the BIOS VM SDK probe completes its
 full stdio roundtrip and writes `files-main=0 constructor=7` to the completion
 file. This closes the earlier BIOS SDK failure, not the remaining release-wide
 graphics and input compatibility gates.
+
+The repackaged candidate now completes the SDK file roundtrip in BIOS i386,
+UEFI x64, ARM32 and ARM64 VMs; each completion file reports
+`files-main=0 constructor=7`. All 24 CPU-emulated C/C++/stdio executions also
+pass with and without legacy process records. SDK portability checks pass.
+These checks cover the current firmware-retaining candidate. Separate native
+firmware-retirement experiments are still resolving display and input parity;
+the milestone remains untagged.
