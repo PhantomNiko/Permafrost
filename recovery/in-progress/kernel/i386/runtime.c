@@ -78346,22 +78346,10 @@ int recovered_204c9b0(undefined4 *param_1,uint param_2,uint param_3,undefined4 *
   if (uVar1 <= param_3 && (uint)(param_2 < (uint)param_1[2]) <= param_3 - uVar1) {
     return 1;
   }
-  uVar2 = param_4[2];
-  uVar3 = param_4[3];
-  iVar7 = uVar3 + (0xfffffff9 < uVar2);
-  if (iVar7 == 0 && (uint)(6 < uVar2 + 6) <= (uint)-iVar7) {
-                    /* WARNING: Could not recover jumptable at 0x0204ca35. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-    iVar7 = (*(code *)(&PTR_LAB_0210f0cc)[uVar2 + 6])();
-    return iVar7;
-  }
-  if (uVar3 + (0xffffefff < uVar2) < (uint)(uVar2 + 0x1000 < 0xffc)) {
-    return 10;
-  }
-  if (uVar3 == param_3 && uVar2 == param_2 ||
-      uVar1 <= uVar3 && (uint)(uVar2 < (uint)param_1[2]) <= uVar3 - uVar1) {
-    return 10;
-  }
+  /* Native write validation uses the same allocation sentinel contract as
+   * reads; the original jump targets are internal branches, not callbacks. */
+  iVar7=recovered_2047310(param_2,param_3,param_1[2],param_1[3],(int)param_4);
+  if(iVar7)return iVar7;
   lVar8 = recovered_2001070(param_2,param_3,0x1fff,0);
   puVar4 = (undefined4 *)param_1[10];
   if (puVar4 != (undefined4 *)0x0) {
@@ -88662,8 +88650,7 @@ uint recovered_205b410(int param_1,char *param_2,undefined4 param_3,int param_4,
       *(undefined2 *)(param_1 + 0xd3) = 1;
       in_EDX = recovered_204cc40((undefined4 *)(param_1 + 0x5c),local_274,local_270,local_2ac,
                                  &local_2c0,param_6);
-      recovered_205b780((int *)param_1,in_EDX);
-      uVar1 = extraout_EAX;
+      uVar1 = recovered_205b780((int *)param_1,in_EDX);
     }
   }
   return uVar1;
@@ -88787,52 +88774,34 @@ void recovered_205b700(undefined1 *in_ECX,undefined4 in_EDX,undefined4 param_3,u
  * Address: 0x205b780
  */
 
-void recovered_205b780(int *in_ECX,int in_EDX)
-
+int recovered_205b780(int *in_ECX,int in_EDX)
 {
-  unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
-
-  code *pcVar1;
-  char cVar2;
-  uint uVar3;
-  int iVar4;
-  uint uVar5;
-
-  if (*(char *)((int)in_ECX + 0xd3) == '\x01') {
-    if (in_EDX == 0) {
-      if (((char)in_ECX[0x33] == '\x01') && (*in_ECX != 0)) {
-        uVar3 = in_ECX[1];
-        if (uVar3 != 0) {
-          uVar5 = 0;
-          iVar4 = 0x77c;
-          do {
-            pcVar1 = *(code **)(*in_ECX + iVar4);
-            if (pcVar1 != (code *)0x0) {
-              cVar2 = (*pcVar1)(*(undefined4 *)(*in_ECX + -0xc + iVar4));
-              if (cVar2 == '\0') goto LAB_0205b82b;
-              uVar3 = in_ECX[1];
-            }
-            uVar5 = uVar5 + 1;
-            iVar4 = iVar4 + 0x790;
-          } while (uVar5 < uVar3);
-        }
-        *(undefined2 *)((int)in_ECX + 0xd3) = 0;
-        return;
-      }
+ uint8_t *state=(uint8_t *)in_ECX;
+ if(state[0xd3]!=1)return 1;
+ if(in_EDX){
+  unsigned partial=state[0xd4];
+  *(uint16_t *)(state+0xd3)=0;
+  if(partial!=1)return in_EDX;
+ }else{
+  in_EDX=1;
+  if(state[0xcc]==1 && in_ECX[0]){
+   for(unsigned i=0;i<(uint)in_ECX[1];i++){
+    uint8_t *member=(uint8_t *)(uintptr_t)(uint)in_ECX[0]+i*0x790U;
+    uint callback=*(uint *)(member+0x77c);
+    if(callback && !((uint8_t)((uint(*)(uint))(uintptr_t)callback)(*(uint *)(member+0x770)))){
+     in_EDX=3;goto quarantine;
     }
-    else {
-      *(undefined2 *)((int)in_ECX + 0xd3) = 0;
-      if ((char)in_ECX[0x35] != '\x01') {
-        return;
-      }
-    }
-LAB_0205b82b:
-    *(undefined2 *)((int)in_ECX + 0xcd) = 0x101;
-    *(undefined4 *)((int)in_ECX + 0xd2) = 0x1000001;
-    *(undefined1 *)(in_ECX + 0x2c) = 0;
-    recovered_2001790(in_ECX + 0x17,0,0x40);
+   }
+   *(uint16_t *)(state+0xd3)=0;
+   return 0;
   }
-  return;
+ }
+quarantine:
+ *(uint16_t *)(state+0xcd)=0x101;
+ *(uint32_t *)(state+0xd2)=0x1000001;
+ state[0xb0]=0;
+ recovered_2001790(state+0x5c,0,0x40);
+ return in_EDX;
 }
 
 
@@ -88923,8 +88892,7 @@ uint recovered_205b8e0(int param_1,char *param_2,undefined4 param_3,int param_4,
       *(undefined2 *)(param_1 + 0xd3) = 1;
       in_EDX = recovered_204dc60((undefined4 *)(param_1 + 0x5c),local_274,local_270,local_2ac,
                                  &local_2c0,param_6);
-      recovered_205b780((int *)param_1,in_EDX);
-      uVar1 = extraout_EAX;
+      uVar1 = recovered_205b780((int *)param_1,in_EDX);
     }
   }
   return uVar1;
@@ -90186,8 +90154,7 @@ uint recovered_205d270(int param_1,char *param_2,undefined4 param_3,char *param_
             recovered_204d750(local_77c,(int)local_778,local_26c,*param_8);
           }
         }
-        recovered_205b780((int *)param_1,in_EDX);
-        return extraout_EAX;
+        return recovered_205b780((int *)param_1,in_EDX);
       }
     }
   }
@@ -90615,8 +90582,7 @@ uint recovered_205dab0(int param_1,char *param_2,undefined4 param_3,int *param_4
         local_1a8 = 0;
         *(undefined2 *)(param_1 + 0xd3) = 1;
         in_EDX = recovered_2049800(local_18c,&local_1a4,&local_1b8);
-        recovered_205b780((int *)param_1,in_EDX);
-        uVar1 = extraout_EAX;
+        uVar1 = recovered_205b780((int *)param_1,in_EDX);
       }
     }
   }

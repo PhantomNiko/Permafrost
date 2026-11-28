@@ -606,14 +606,17 @@
     "arm64_virtio_capability_mapping_cases": 96,
     "arm64_virtio_capability_mapping_regression": "Input, network and RNG now pass BAR low/high, span and output arguments to the extended MMIO mapper. Native/C routines match 32 cases per driver. Repaired input queues and event buffers map in both native-kernel and C-kernel VM traces; interactive input and handoff remain unverified.",
     "i386_bios_block_inventory_cases": 32,
-    "i386_bios_sdk_vm": "Runtime entry and main execute. BIOS-backed block callbacks remove the read-only mount failure. The four-argument directory visitor repair removes a garbage preflight status. The write API reports success but readback fails; persistence and mutator error propagation remain under investigation.",
+    "i386_bios_sdk_vm": "BIOS-backed block descriptors, directory visitor ABI, allocation sentinel dispatch and mutation status propagation permit the SDK stdio roundtrip. The VM completion file contains files-main=0 constructor=7; broader graphics and input parity remain incomplete.",
     "pfs_preflight_visitor_cases_per_architecture": 48,
     "pfs_preflight_visitor_architectures": [
       "i386",
       "x86_64",
       "armv7",
       "arm64"
-    ]
+    ],
+    "i386_pfs_allocation_writer_cases": 1152,
+    "i386_pfs_mutation_completion_cases": 384,
+    "i386_pfs_mount_create_lookup_io_operations": 34
   },
   "executable_payloads_in_vm_checks": "Original OS payloads retained only in ignored differential-test images.",
   "kernel_compilation": "All four candidate C kernels link; full VM parity remains incomplete.",

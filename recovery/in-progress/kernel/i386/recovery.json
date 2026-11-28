@@ -475,6 +475,9 @@
         "(**(code **)(*(int *)font->backend + 0x20))()": "((int (*)(void *))*(uintptr_t *)(*(int *)font->backend + 0x20))(font->backend)",
         "(**(code **)(*(int *)font->backend + 0x18))(font->backend)": "((double (*)(void *))*(uintptr_t *)(*(int *)font->backend + 0x18))(font->backend)",
         "(**(code **)(*(int *)font->backend + 0x1c))(font->backend)": "((double (*)(void *))*(uintptr_t *)(*(int *)font->backend + 0x1c))(font->backend)"
+      },
+      "204c9b0": {
+        "uVar2 = param_4[2];\n  uVar3 = param_4[3];\n  iVar7 = uVar3 + (0xfffffff9 < uVar2);\n  if (iVar7 == 0 && (uint)(6 < uVar2 + 6) <= (uint)-iVar7) {\n                    /* WARNING: Could not recover jumptable at 0x0204ca35. Too many branches */\n                    /* WARNING: Treating indirect jump as call */\n    iVar7 = (*(code *)(&PTR_LAB_0210f0cc)[uVar2 + 6])();\n    return iVar7;\n  }\n  if (uVar3 + (0xffffefff < uVar2) < (uint)(uVar2 + 0x1000 < 0xffc)) {\n    return 10;\n  }\n  if (uVar3 == param_3 && uVar2 == param_2 ||\n      uVar1 <= uVar3 && (uint)(uVar2 < (uint)param_1[2]) <= uVar3 - uVar1) {\n    return 10;\n  }": "/* Native write validation uses the same allocation sentinel contract as\n   * reads; the original jump targets are internal branches, not callbacks. */\n  iVar7=recovered_2047310(param_2,param_3,param_1[2],param_1[3],(int)param_4);\n  if(iVar7)return iVar7;"
       }
     }
   },
@@ -510,5 +513,15 @@
     "contract": "cdecl callback accepts context, location, entry and stop pointer; returns a canonical 32-bit status equal to stop == NULL, preserving the native XOR EAX and SETE AL result.",
     "validator": "tests/kernel_pfs_preflight_callback_110.py",
     "cases": 48
+  },
+  "reviewed_pfs_mutation_completion": {
+    "address": "205b780",
+    "contract": "Preserve the native full status result, forward each member flush, capture the partial-write flag before clearing it, and quarantine failed mutations. Four mutators consume the returned status rather than a placeholder extraout_EAX.",
+    "validator": "tests/kernel_pfs_mutation_i386.py"
+  },
+  "reviewed_pfs_allocation_writer_sentinels": {
+    "address": "204c9b0",
+    "contract": "Resolve the seven internal sentinel jump targets through the shared allocation-entry validator, then continue the native scratch read/write path. Internal jump targets must not be called as standalone functions.",
+    "validator": "tests/kernel_pfs_writer_i386.py"
   }
 }

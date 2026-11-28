@@ -764,3 +764,18 @@ repair IA32 could return 0xdeadbe01 instead of 1 and test the context argument
 instead of the stop pointer. The BIOS write API now reports success, but readback
 still fails; persistence has not been established and mutator status propagation
 is being investigated.
+
+IA32 allocation writes now resolve the native sentinel jump table through the
+shared allocation-entry validator. The old recovery called internal branch
+addresses as functions and could re-enter file creation with invalid arguments.
+The writer passes 1,152 native comparisons covering markers, bounds, callbacks
+and scratch bytes. Mutation completion now returns the real status, flushes
+members and preserves partial-write quarantine behavior; 384 comparisons pass.
+Four mutators propagate this result instead of a zero placeholder.
+
+The mounted-volume test now creates and looks up a file and verifies its payload
+on the resulting disk, matching native disk bytes and 34 I/O operations. With
+these fixes and the BIOS block descriptor, the BIOS VM SDK probe completes its
+full stdio roundtrip and writes `files-main=0 constructor=7` to the completion
+file. This closes the earlier BIOS SDK failure, not the remaining release-wide
+graphics and input compatibility gates.

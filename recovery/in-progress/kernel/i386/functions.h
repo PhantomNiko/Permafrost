@@ -815,7 +815,7 @@ uint recovered_205b410(int param_1,char *param_2,undefined4 param_3,int param_4,
                       void *param_6);
 int recovered_205b580(int in_ECX,char *in_EDX,uint param_3,int *param_4,int *param_5);
 void recovered_205b700(undefined1 *in_ECX,undefined4 in_EDX,undefined4 param_3,undefined1 *param_4);
-void recovered_205b780(int *in_ECX,int in_EDX);
+int recovered_205b780(int *in_ECX,int in_EDX);
 uint recovered_205b870(int param_1,undefined4 param_2,undefined4 param_3,undefined2 param_4,
                       undefined4 param_5,undefined4 param_6,int *param_7,void *param_8);
 uint recovered_205b8e0(int param_1,char *param_2,undefined4 param_3,int param_4,int *param_5,
