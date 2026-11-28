@@ -74,18 +74,35 @@ def exercise(path):
   data=current[0];pointer=allocate(len(data)+1);cpu.mem_write(pointer,data+b'\0');cpu.mem_write(arg(1),struct.pack('<I',pointer));cpu.mem_write(arg(2),struct.pack('<I',len(data)));leave(1)
  address=names['_fs_read_file'];cpu.hook_add(UC_HOOK_CODE,read_file,begin=address,end=address)
  offset=rn['_wm_kernel_program_ws_run_file_impl'];lib.exports['load_file']=mod.base+offset if path==reference else symbols['_recovered_%x'%(0x10000000+offset)]
- for data in [b'colours = {\n WindowBackground=$F6F6F6,\n Text=$202020,\n}\nTundraAutoTime=true\n',b'desktop = {\n title="Sleet",\n menu="Document|Clipboard|View",\n}\n']:
+ for data in [b'colours = {\n WindowBackground=$F6F6F6,\n Text=$202020,\n}\nTundraAutoTime=true\n',b'desktop = {\n title="Sleet",\n menu="Document|Clipboard|View",\n}\n',b'function frost(snow,ice)\n return snow + ice\nend\nanswer=frost(20,22)\n',b'if false\n if true\n  branchValue=0\n end\nelse\n branchValue=42\nend\n']:
   current[0]=data;cpu.mem_write(0x3000000,b'theme.wsh\0');events.clear();status=lib.call('load_file',0x3000000,result_bits=8);assert status==1,(path,events)
   record=[]
-  for name in [b'colours.WindowBackground',b'colours.Text',b'TundraAutoTime',b'desktop.title',b'desktop.menu']:
+  for name in [b'colours.WindowBackground',b'colours.Text',b'TundraAutoTime',b'desktop.title',b'desktop.menu',b'answer',b'branchValue']:
    cpu.mem_write(0x3002000,name+b'\0');cpu.mem_write(0x3003000,bytes(64));got=lib.call('get',0x3002000,0x3003000,result_bits=32);value=bytes(cpu.mem_read(0x3003000,64));pointer=int.from_bytes(value[12:16],'little')if got else 0;record.append((got,value[:12],text(pointer)if pointer else b''))
   assert record[0][0]==1 and int.from_bytes(record[0][1][4:8],'little')==0xF6F6F6,(path,record)
+  if data.startswith(b'function'):assert record[-2][0]==1 and int.from_bytes(record[-2][1][4:8],'little')==42
+  if data.startswith(b'if'):assert record[-1][0]==1 and int.from_bytes(record[-1][1][4:8],'little')==42
   results.append((data,status,events.copy(),record))
- for command in [b'driverOk = true',b'driverOk',b'TundraAutoTime=true',b'TundraAutoTime',b'graphicsOk = false',b'graphicsOk',b'colours={WindowBackground=$F6F6F6}',b'colours.WindowBackground',b'foo = 42', b'foo', b'bar = "snow"', b'bar', b'1+1', b'1 + 1', b'9-4', b'3*7', b'18/3', b'19//3', b'19%3', b'2^5', b'-7', b'1+2*3', b'(1+2)*3', b'9 > 4', b'4 == 4', b'4 != 5', b'"snow" + "fall"', b'foo = foo + 3', b'foo', b'desktop = {title="Sleet", menu="Document|Clipboard|View"}', b'desktop.title', b'desktop.title = "Permafrost"', b'desktop.title', b'{1,2,3}', b'1/0', b'unknown_variable']:
+ for command in [b'runFile("theme.wsh")',b'runFile("theme.wsh")',b'a,b=1,2',b'a',b'b',b'driverOk = true',b'driverOk',b'TundraAutoTime=true',b'TundraAutoTime',b'graphicsOk = false',b'graphicsOk',b'colours={WindowBackground=$F6F6F6}',b'colours.WindowBackground',b'foo = 42', b'foo', b'bar = "snow"', b'bar', b'1+1', b'1 + 1', b'9-4', b'3*7', b'18/3', b'19//3', b'19%3', b'2^5', b'-7', b'1+2*3', b'(1+2)*3', b'9 > 4', b'4 == 4', b'4 != 5', b'"snow" + "fall"', b'foo = foo + 3', b'foo', b'desktop = {title="Sleet", menu="Document|Clipboard|View"}', b'desktop.title', b'desktop.title = "Permafrost"', b'desktop.title', b'{1,2,3}', b'1/0', b'unknown_variable']:
   events.clear();cpu.mem_write(0x3000000,command+b'\0');request=bytearray(40);struct.pack_into('<III',request,0,1,40,0x3000000);cpu.mem_write(0x3001000,bytes(request));result=lib.call('_winterboot_kmod_dispatch',16,0x50001,0x3001000,result_bits=32);record=[]
-  for name in [b'foo',b'bar',b'desktop.title',b'desktop.menu',b'driverOk',b'TundraAutoTime',b'graphicsOk',b'colours.WindowBackground']:
+  for name in [b'answer',b'a',b'b',b'foo',b'bar',b'desktop.title',b'desktop.menu',b'driverOk',b'TundraAutoTime',b'graphicsOk',b'colours.WindowBackground']:
    cpu.mem_write(0x3002000,name+b'\0');cpu.mem_write(0x3003000,b'\xa5'*64);got=lib.call('get',0x3002000,0x3003000,result_bits=32);data=bytes(cpu.mem_read(0x3003000,64));ptr=int.from_bytes(data[12:16],'little')if got else 0;record.append((name,got,data[:12],text(ptr)if ptr else b''))
   results.append((command,result,events.copy(),record));
+ lib.exports['keyword']=mod.base+0x935c if path==reference else symbols['_recovered_1000935c']
+ for line in [b'',b'end',b' end @@ comment',b'elseif true',b'else',b'until true',b'if true',b'function frost(a)',b'END']:
+  for keyword in [b'end',b'elseif',b'else',b'until']:
+   cpu.mem_write(0x3000000,line+b'\0');cpu.mem_write(0x3001000,keyword+b'\0');results.append((line,keyword,lib.call('keyword',0x3000000,0x3001000,result_bits=32)))
+ # Block scanners must read the tokenizer's vector, including nested boundaries.
+ block_cases=[[b''],[b'end'],[b'if true',b'end',b'end'],[b'function frost(a)',b'end',b'end'],[b'repeat',b'until true',b'else',b'end'],[b'if false',b'else',b'end',b'elseif true',b'end']]
+ for offset in [0x9f50,0xc294,0xc410]:
+  lib.exports['block']=mod.base+offset if path==reference else symbols['_recovered_%x'%(0x10000000+offset)]
+  for lines in block_cases:
+   items=allocate(len(lines)*4);owned_lines=[owned(line)for line in lines]
+   cpu.mem_write(items,struct.pack('<'+'I'*len(lines),*owned_lines))
+   for start in range(len(lines)+1):
+    cpu.mem_write(0x3004000,b'\xa5'*32);values=[items,len(lines),start,0x3004000]+([0x3004010]if offset==0xc294 else[])
+    status=lib.call('block',*values,result_bits=8);results.append((offset,lines,start,status,bytes(cpu.mem_read(0x3004000,32))))
+   for pointer in owned_lines+[items]:allocs.pop(pointer)
  lib.exports['tokenize']=mod.base+tokenize if path==reference else symbols['_recovered_%x'%(0x10000000+tokenize)]
  tokens=[];cases=[bytes([a,b])for a in b'+-*/%=!~<>&|()[]{}'for b in b'+-*/%=!~<>&|()[]{}']+[b'1+1',b'one >= two',b'one@@comment',b'"snow fall"',b'"unterminated',b'  a\t b\n c  ',b'']
  for case in cases:
@@ -94,4 +111,4 @@ def exercise(path):
   count,capacity,items=struct.unpack('<III',bytes(cpu.mem_read(0x3001000,12)));assert count<100
   words=[text(int.from_bytes(cpu.mem_read(items+i*4,4),'little'))for i in range(count)];tokens.append((case,ok,words))
  return results,tokens
-n=exercise(reference);s=exercise(source);assert n==s,[(x,y)for rows,other in zip(n,s)for x,y in zip(rows,other)if x!=y];print('ARM32 WinterShell: 36 dispatch workflows, two file workflows, constructor ownership and %d lexer cases match.'%len(n[1]))
+n=exercise(reference);s=exercise(source);assert n==s,[(x,y)for rows,other in zip(n,s)for x,y in zip(rows,other)if x!=y];print('ARM32 WinterShell: repeated file calls, dispatch workflows, four file workflows, constructor ownership and %d lexer cases match.'%len(n[1]))

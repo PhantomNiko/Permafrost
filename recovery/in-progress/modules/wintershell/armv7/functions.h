@@ -55,7 +55,7 @@ uint recovered_10006194(uint *in_ECX,uint *in_EDX,uint param_3);
 uint recovered_10006244(int in_ECX_00,int *******in_EDX_00,uint *param_3,uint *param_4,uint *param_5
                        );
 void recovered_1000920c(void *context,const char *source,const char *format,...);
-int recovered_1000935c(char *in_ECX);
+int recovered_1000935c(char *line,char *keyword);
 void recovered_100093ac(uint *in_ECX,uint *in_EDX);
 uchar recovered_10009410(char *text,void *out);
 void recovered_100097f0(uint *in_ECX);
@@ -134,7 +134,7 @@ void recovered_10013ee0(uint *in_ECX,int in_EDX);
 uchar recovered_10013f1c(uint *in_ECX,uchar ************in_EDX,uint *param_3,uchar *******param_4,
                         uint *param_5);
 uint recovered_1002088c(void);
-uint recovered_10020960(int in_EDX);
+uint recovered_10020960(int name,int value);
 void recovered_10020998(void);
 uint recovered_100209c8(int in_EDX);
 void recovered_10020a8c(void);

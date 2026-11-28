@@ -812,3 +812,11 @@ submissions across low/high DMA addresses and index wraps, and two complete
 framebuffer/resource/presentation workflows pass. The VM now loads the source
 GPU driver successfully; startup proceeds to a WinterShell theme-call failure,
 so desktop and input parity remain open.
+
+ARM32 WinterShell local binding preserves both name and value arguments and
+reads its frame pointer from module state. Keyword-line checks retain all eleven
+call-site keywords. Three nested block scanners use tokenizer output rather
+than undefined registers. Four script files, repeated runFile calls, a two-argument
+function returning 42, nested conditional assignment, 36 keyword comparisons,
+69 scanner cases and 331 lexer cases match the native runtime. The VM theme-call
+error is gone; full desktop rendering and hardware input remain under test.

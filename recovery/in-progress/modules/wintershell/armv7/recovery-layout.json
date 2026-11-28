@@ -7365,5 +7365,20 @@
     "lexer_cases": 331,
     "ownership": "strict free, null result bounds, launch vectors, local and decay frames",
     "remaining": "Full VM integration and broader language workflows remain release gates."
+  },
+  "reviewed_script_call_and_block_arguments": {
+    "contract": "Local assignment preserves name and value arguments and uses the module local-frame stack. All keyword-line callers pass their original keyword, and nested block scanners read token count and first token from tokenizer output instead of undefined registers.",
+    "functions": [
+      "10020960",
+      "1000935c",
+      "10009f50",
+      "1000c294",
+      "1000c410"
+    ],
+    "validator": "tests/wintershell_module_armv7_110.py",
+    "keyword_cases": 36,
+    "block_scanner_cases": 69,
+    "files": 4,
+    "lexer_cases": 331
   }
 }
