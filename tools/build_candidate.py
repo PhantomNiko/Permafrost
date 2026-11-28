@@ -2,7 +2,7 @@
 """Build the in-progress 1.1 C/C++ candidate, without promoting or tagging it.
 
 Pooka's Free Software License. Reference bytes are accepted only for explicitly
-hashed non-program resources. PicoFrost is omitted until its source build exists.
+hashed non-program resources. Auxiliary MCU products link the PicoFrost sources.
 """
 import argparse
 import concurrent.futures
@@ -62,6 +62,10 @@ def products(output):
     for language in ('c', 'cpp'):
         result['Home/SDK-'+language.upper()] = {
             a: output/'sdk-examples'/a/language for a in ARCHS}
+    result['Kernel/PicoFrost.kernel'] = {
+        'armv7': Path('../PicoFrost/build/source-1.1/armv7/PicoFrost')}
+    result['Drivers/Pico~SX126X.kext'] = {
+        'armv7': Path('../PicoFrost/build/source-1.1/armv7/SX126X')}
     return result
 
 
@@ -113,6 +117,7 @@ def compile_candidate(output, jobs, siblings=True, applications_only=False):
             command += ['--library', install_name+'='+str(output/'libraries'/library.parent.name/arch/lib['module'])]
         queue.append(('application-'+name+'-'+arch, command))
     if siblings:
+        queue.append(('picofrost', [sys.executable, '../PicoFrost/tools/build.py']))
         for name in ('Zastruga Engine', 'Sleet', 'Amur'):
             for arch in ARCHS:
                 queue.append((name.lower().replace(' ', '-')+'-'+arch,
@@ -202,7 +207,7 @@ def package_candidate(output, reference):
                   sdk=sdk.name, programs=provenance,
                   omitted=manifest['omitted'], vm_parity='pending')
     (output/'candidate.json').write_text(json.dumps(status, indent=2)+'\n')
-    print('Built in-progress C/C++ image and SDK; VM parity and PicoFrost remain pending.', flush=True)
+    print('Built in-progress C/C++ image and SDK; final release validation remains pending.', flush=True)
 
 
 def main():

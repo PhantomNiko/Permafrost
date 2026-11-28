@@ -683,7 +683,29 @@
       "native_workflows": 483,
       "vm_native_usb_io_with_preemption": true,
       "vm_desktop_source_window_opens": true
-    }
+    },
+    "source_desktop_click_keyboard_persistence": [
+      "i386",
+      "x86_64",
+      "armv7",
+      "arm64"
+    ],
+    "source_sdk_io_graphics_persistence": [
+      "i386",
+      "x86_64",
+      "armv7",
+      "arm64"
+    ],
+    "source_sdk_c_cpp_workflows": 24,
+    "x64_four_cpu_native_control_input": true,
+    "picofrost_c_firmware_entries": 1261,
+    "picofrost_c_driver_entries": 69,
+    "picofrost_byte_transactions": 2688,
+    "picofrost_driver_entry": 97,
+    "picofrost_driver_values": 421,
+    "picofrost_gpio_setups": 12,
+    "picofrost_spi_workflows": 1042,
+    "picofrost_radio_configurations": 12
   },
   "executable_payloads_in_vm_checks": "Original OS payloads retained only in ignored differential-test images.",
   "kernel_compilation": "All four candidate C kernels link; full VM parity remains incomplete.",

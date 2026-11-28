@@ -1440,3 +1440,18 @@ stack alignment and IRETQ boundary; 192 native/C register-clobber and guarded
 hardware-frame workflows pass. Full MCU source recovery in the linked PicoFrost
 repository and remaining release-wide VM comparisons still gate promotion and
 tagging. The ordinary build target remains 1.0.
+
+Fresh SDK I/O runs on BIOS i386, ARM32 and ARM64 now save a 1280x800x32
+framebuffer result, pointer button input and the typed a/b/Shift-C/Return
+sequence. ARM relative reports accumulate exactly (80, 40); BIOS publishes
+absolute coordinates. The refreshed x64 image also matches an original-kernel
+control with four virtual CPUs, including modifier transitions and persisted
+results. The packaged kernel slices match all four current C compiler products;
+BIOS/PLYT metadata, all EFI loaders and storage bootstrap copies pass inspection.
+
+PicoFrost recovery remains in its sibling repository. Its startup RAM decoder
+passes 97 native comparisons, its RAM BOOTSEL sampler passes 384 peripheral and
+interrupt-state cases, and its RAM flash programmer passes 72 ROM transaction,
+verification and guard cases. Six integer helper entries pass 3,798 independent
+native/C/Python comparisons. Full firmware compilation remains in progress;
+these component checks do not certify the complete MCU image.

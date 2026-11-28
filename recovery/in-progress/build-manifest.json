@@ -1265,10 +1265,6 @@
   ],
   "omitted": [
     {
-      "path": "Drivers/Pico~SX126X.kext",
-      "reason": "PicoFrost MCU source recovery pending"
-    },
-    {
       "path": "Drivers/cpu~loongarch64~qemu-virt.kext",
       "reason": "outside four-architecture scope"
     },
@@ -1299,10 +1295,6 @@
     {
       "path": "Drivers/storage~ci20~msc0.kext",
       "reason": "outside four-architecture scope"
-    },
-    {
-      "path": "Kernel/PicoFrost.kernel",
-      "reason": "PicoFrost MCU source recovery pending"
     }
   ],
   "application_libraries": {
