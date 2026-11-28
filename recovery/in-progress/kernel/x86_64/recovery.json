@@ -735,6 +735,9 @@
     "cases": 90
   },
   "reviewed_native_contracts": {
-    "20f5780": "HLT resumes into interrupt-mask restoration and idle timestamp initialization; recovered as C with an architectural wait boundary."
+    "20f5780": "HLT resumes into interrupt-mask restoration and idle timestamp initialization; recovered as C with an architectural wait boundary.",
+    "200af40": "Interrupt entry saves all 15 integer registers, aligns the dispatcher stack, and restores the hardware frame with IRETQ.",
+    "200af90": "Interrupt entry saves all 15 integer registers, aligns the dispatcher stack, and restores the hardware frame with IRETQ.",
+    "200afe0": "Interrupt entry saves all 15 integer registers, aligns the dispatcher stack, and restores the hardware frame with IRETQ."
   }
 }

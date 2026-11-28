@@ -11597,18 +11597,17 @@ __attribute__((naked)) void recovered_200ae30(void){
  * Address: 0x200af40
  */
 
-uint128 recovered_200af40(ulong param_1,undefined8 param_2,ulong param_3)
-
+/* Architectural interrupt return; Pooka's Free Software License. */
+__attribute__((naked)) void recovered_200af40(void)
 {
-  unsigned char pf_stack_frame[72] __attribute__((aligned(16))) = {0};
-
-  undefined8 in_RAX;
-  uint128 auVar1;
-
-  recovered_200a5b0(param_1,param_2,param_3);
-  PF_PART8(auVar1, 8) = param_3;
-  PF_PART8(auVar1, 0) = in_RAX;
-  return auVar1;
+ __asm__ volatile(
+ ".intel_syntax noprefix\n"
+ "cld\npush rax\npush rcx\npush rdx\npush rbx\npush rbp\npush rsi\npush rdi\n"
+ "push r8\npush r9\npush r10\npush r11\npush r12\npush r13\npush r14\npush r15\n"
+ "mov r12,rsp\nand rsp,-16\ncall recovered_200a5b0\nmov rsp,r12\n"
+ "pop r15\npop r14\npop r13\npop r12\npop r11\npop r10\npop r9\npop r8\n"
+ "pop rdi\npop rsi\npop rbp\npop rbx\npop rdx\npop rcx\npop rax\niretq\nud2\n"
+ ".att_syntax prefix\n");
 }
 
 
@@ -11616,18 +11615,17 @@ uint128 recovered_200af40(ulong param_1,undefined8 param_2,ulong param_3)
  * Address: 0x200af90
  */
 
-uint128 recovered_200af90(undefined8 param_1,undefined8 param_2,ulong param_3)
-
+/* Architectural interrupt return; Pooka's Free Software License. */
+__attribute__((naked)) void recovered_200af90(void)
 {
-  unsigned char pf_stack_frame[72] __attribute__((aligned(16))) = {0};
-
-  undefined8 in_RAX;
-  uint128 auVar1;
-
-  recovered_200a9c0(param_1,param_2,param_3);
-  PF_PART8(auVar1, 8) = param_3;
-  PF_PART8(auVar1, 0) = in_RAX;
-  return auVar1;
+ __asm__ volatile(
+ ".intel_syntax noprefix\n"
+ "cld\npush rax\npush rcx\npush rdx\npush rbx\npush rbp\npush rsi\npush rdi\n"
+ "push r8\npush r9\npush r10\npush r11\npush r12\npush r13\npush r14\npush r15\n"
+ "mov r12,rsp\nand rsp,-16\ncall recovered_200a9c0\nmov rsp,r12\n"
+ "pop r15\npop r14\npop r13\npop r12\npop r11\npop r10\npop r9\npop r8\n"
+ "pop rdi\npop rsi\npop rbp\npop rbx\npop rdx\npop rcx\npop rax\niretq\nud2\n"
+ ".att_syntax prefix\n");
 }
 
 
@@ -11635,18 +11633,17 @@ uint128 recovered_200af90(undefined8 param_1,undefined8 param_2,ulong param_3)
  * Address: 0x200afe0
  */
 
-uint128 recovered_200afe0(undefined8 param_1,undefined8 param_2,ulong param_3)
-
+/* Architectural interrupt return; Pooka's Free Software License. */
+__attribute__((naked)) void recovered_200afe0(void)
 {
-  unsigned char pf_stack_frame[72] __attribute__((aligned(16))) = {0};
-
-  undefined8 in_RAX;
-  uint128 auVar1;
-
-  recovered_200aa20(param_1,param_2,param_3);
-  PF_PART8(auVar1, 8) = param_3;
-  PF_PART8(auVar1, 0) = in_RAX;
-  return auVar1;
+ __asm__ volatile(
+ ".intel_syntax noprefix\n"
+ "cld\npush rax\npush rcx\npush rdx\npush rbx\npush rbp\npush rsi\npush rdi\n"
+ "push r8\npush r9\npush r10\npush r11\npush r12\npush r13\npush r14\npush r15\n"
+ "mov r12,rsp\nand rsp,-16\ncall recovered_200aa20\nmov rsp,r12\n"
+ "pop r15\npop r14\npop r13\npop r12\npop r11\npop r10\npop r9\npop r8\n"
+ "pop rdi\npop rsi\npop rbp\npop rbx\npop rdx\npop rcx\npop rax\niretq\nud2\n"
+ ".att_syntax prefix\n");
 }
 
 

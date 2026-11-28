@@ -1423,3 +1423,20 @@ The refreshed SDK file probe persists files-main=0 and constructor=7 in the
 BIOS, ARM32 and ARM64 VMs. The source x64 native-handoff probe has not produced
 its result within the initial run, so its runtime/storage integration remains
 open despite earlier firmware-retaining x64 SDK success.
+
+The refreshed 1.1 source candidate now passes desktop button callbacks,
+keyboard close actions and persisted markers on BIOS i386, native USB x64,
+ARM32 and ARM64. The latest SDK passes 24 C/C++ startup, constructor,
+allocation, output and file-service workflows across its four architectures.
+The x64 native USB probe matches the original kernel control's six key events,
+ten motion events, button input and accumulated (80, 40) relative motion.
+These diagnostics use source-built firmware, kernels, applications and libraries.
+
+The x64 APIC timer is active. Its idle path now resumes after HLT, restores the
+interrupt mask and reinitializes idle accounting instead of permanently parking
+the task. That correction passes 483 native accounting/wake comparisons.
+Three additional x64 interrupt entries now preserve the native 15-register save,
+stack alignment and IRETQ boundary; 192 native/C register-clobber and guarded
+hardware-frame workflows pass. Full MCU source recovery in the linked PicoFrost
+repository and remaining release-wide VM comparisons still gate promotion and
+tagging. The ordinary build target remains 1.0.

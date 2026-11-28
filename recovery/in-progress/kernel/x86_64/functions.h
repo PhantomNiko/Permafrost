@@ -173,9 +173,9 @@ ulong recovered_200ad90(ulong param_1,ulong param_2,ulong param_3,long *param_4,
                        ulong param_6);
 undefined8 recovered_200ae10(void);
 __attribute__((naked)) void recovered_200ae30(void);
-uint128 recovered_200af40(ulong param_1,undefined8 param_2,ulong param_3);
-uint128 recovered_200af90(undefined8 param_1,undefined8 param_2,ulong param_3);
-uint128 recovered_200afe0(undefined8 param_1,undefined8 param_2,ulong param_3);
+void recovered_200af40(void);
+void recovered_200af90(void);
+void recovered_200afe0(void);
 void recovered_200b030(long param_1);
 uint recovered_200b410(void);
 ulong recovered_200b450(void);
