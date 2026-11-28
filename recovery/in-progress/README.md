@@ -988,3 +988,19 @@ The repaired x64 desktop passes its button click, keyboard close and persisted
 markers when using the EFI transport. Native-retirement tests are now also
 being run with an explicit USB keyboard and relative mouse, separately from
 the earlier PS/2 keyboard plus USB tablet configuration.
+
+The x86 APIC paths now use volatile dword register accesses, preventing the
+compiler from narrowing ID/version/LVT/TPR reads or removing hardware readback.
+Both kernels pass 120 native/C BSP activation cases spanning xAPIC MMIO and
+x2APIC MSRs, CPU presence, LVT counts, IDT bounds, installed gates and guards.
+The rebuilt x64 VM activates its BSP interrupts and arms its local-APIC timer;
+the earlier `0/1 ready` preemption warning is gone. Its source EFI handoff
+also reserves an aligned 64 MiB physical-access window before heap discovery,
+as required by the recovered native PCI/physical mapping interface.
+
+A source SDK framebuffer/input/file probe, booted after EFI retirement with
+an explicit USB keyboard and relative mouse, matches the original kernel:
+10 mouse events, a left-button press, and the same six keyboard events
+(including shift transitions). Both runs persist their results at 1280x800.
+The earlier USB-tablet/PS2-keyboard tests did not exercise this native USB
+configuration. Full desktop interaction checks with it remain in progress.

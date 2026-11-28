@@ -561,6 +561,84 @@
       "202a2b0": {
         "out(0xcf8,": "pf_x86_out32(0xcf8,",
         "out((ushort)in_EDX | 0xcfc,": "pf_x86_out16((ushort)in_EDX | 0xcfc,"
+      },
+      "20086d0": {
+        "(uint *": "(volatile uint *",
+        "\n  uint *": "\n  volatile uint *",
+        "(int *": "(volatile int *",
+        "\n  int *": "\n  volatile int *"
+      },
+      "20087e0": {
+        "(uint *": "(volatile uint *",
+        "\n  uint *": "\n  volatile uint *",
+        "(int *": "(volatile int *",
+        "\n  int *": "\n  volatile int *"
+      },
+      "2008880": {
+        "(undefined4 *": "(volatile undefined4 *",
+        "\n  undefined4 *": "\n  volatile undefined4 *"
+      },
+      "2008a40": {
+        "(uint *": "(volatile uint *",
+        "\n  uint *": "\n  volatile uint *",
+        "(int *": "(volatile int *",
+        "\n  int *": "\n  volatile int *"
+      },
+      "2008aa0": {
+        "(int *": "(volatile int *",
+        "\n  int *": "\n  volatile int *"
+      },
+      "2008ca0": {
+        "(uint *": "(volatile uint *",
+        "\n  uint *": "\n  volatile uint *",
+        "(int *": "(volatile int *",
+        "\n  int *": "\n  volatile int *"
+      },
+      "200aa10": {
+        "(uint *": "(volatile uint *",
+        "\n  uint *": "\n  volatile uint *",
+        "(int *": "(volatile int *",
+        "\n  int *": "\n  volatile int *",
+        "(undefined4 *": "(volatile undefined4 *",
+        "\n  undefined4 *": "\n  volatile undefined4 *"
+      },
+      "20266c0": {
+        "(uint *": "(volatile uint *",
+        "\n  uint *": "\n  volatile uint *",
+        "(int *": "(volatile int *",
+        "\n  int *": "\n  volatile int *"
+      },
+      "2026d80": {
+        "(uint *": "(volatile uint *",
+        "\n  uint *": "\n  volatile uint *",
+        "(int *": "(volatile int *",
+        "\n  int *": "\n  volatile int *"
+      },
+      "2027d20": {
+        "(uint *": "(volatile uint *",
+        "\n  uint *": "\n  volatile uint *",
+        "(int *": "(volatile int *",
+        "\n  int *": "\n  volatile int *",
+        "(undefined4 *": "(volatile undefined4 *",
+        "\n  undefined4 *": "\n  volatile undefined4 *"
+      },
+      "20280f0": {
+        "(uint *": "(volatile uint *",
+        "\n  uint *": "\n  volatile uint *",
+        "(int *": "(volatile int *",
+        "\n  int *": "\n  volatile int *"
+      },
+      "2028310": {
+        "(uint *": "(volatile uint *",
+        "\n  uint *": "\n  volatile uint *",
+        "(int *": "(volatile int *",
+        "\n  int *": "\n  volatile int *"
+      },
+      "20291d0": {
+        "(uint *": "(volatile uint *",
+        "\n  uint *": "\n  volatile uint *",
+        "(int *": "(volatile int *",
+        "\n  int *": "\n  volatile int *"
       }
     }
   },

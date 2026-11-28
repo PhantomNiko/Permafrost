@@ -653,6 +653,13 @@ Status EFI_ABI pf_efi_entry(void *image,System *table){
     kernel_stack_top=(uintptr_t)kernel_stack+0x200000;
 #endif
 #if defined(__x86_64__) && PF_EFI_RETIRE_SERVICES
+    /* Each of 32 native CPUs owns a 2 MiB physical-access slot. Reserve
+     * backing memory before heap discovery so remapping cannot alias heap RAM. */
+    void *physical_backing=allocate(0x4200000U,0);
+    if(!physical_backing){message("Physical window reservation failed.\r\n");return (Status)-1;}
+    uintptr_t physical_window=((uintptr_t)physical_backing+0x1fffffU)&~(uintptr_t)0x1fffffU;
+    *(volatile uint64_t *)((uint8_t *)context+0x2188U)=physical_window;
+    *(volatile uint64_t *)((uint8_t *)context+0x2190U)=0x4000000U;
     void *mmio_window=allocate(0x4000000U,0);
     if(!mmio_window){message("MMIO reservation failed.\r\n");return (Status)-1;}
 
@@ -681,7 +688,7 @@ Status EFI_ABI pf_efi_entry(void *image,System *table){
     root=(uintptr_t)owned_root;
 
     *(volatile uint64_t *)(uintptr_t)((uintptr_t)context+0x2170U)=root;
-    *(volatile uint32_t *)(uintptr_t)((uintptr_t)context+0x21a8U)=0x43U|((cr4&0x1000U)?0x20U:0)|((efer_low&0x800U)?0x10U:0);
+    *(volatile uint32_t *)(uintptr_t)((uintptr_t)context+0x21a8U)=0x47U|((cr4&0x1000U)?0x20U:0)|((efer_low&0x800U)?0x10U:0);
     *(volatile uint32_t *)(uintptr_t)((uintptr_t)context+0x21e0U)=(uintptr_t)page_pool+0x100000U;
     *(volatile uint32_t *)(uintptr_t)((uintptr_t)context+0x21e4U)=0x100000U;
     *(volatile uint64_t *)(uintptr_t)((uintptr_t)context+0x21e8U)=(uint64_t)pat_high<<32|pat_low;

@@ -624,7 +624,45 @@
       "arm64": "files-main=0 constructor=7"
     },
     "source_sdk_program_execution_cases": 24,
-    "source_sdk_current_portability": "C and C++ examples build for all four architectures outside the checkout without repository headers or embedded host paths."
+    "source_sdk_current_portability": "C and C++ examples build for all four architectures outside the checkout without repository headers or embedded host paths.",
+    "x86_interrupt_activation_110": {
+      "native_workflows_per_cpu": 120,
+      "architectures": [
+        "i386",
+        "x86_64"
+      ],
+      "transports": [
+        "xAPIC MMIO",
+        "x2APIC MSR"
+      ],
+      "x64_vm_bsp_interrupts_active": true,
+      "x64_vm_local_apic_timer_armed": true
+    },
+    "desktop_pointer_dispatch_110": {
+      "native_frames_per_cpu": 14,
+      "architectures": [
+        "i386",
+        "x86_64",
+        "armv7"
+      ],
+      "vm_click_and_close": [
+        "armv7",
+        "x86_64 (EFI input)"
+      ],
+      "bios_ps2_vm_click": true
+    },
+    "x64_native_usb_io_110": {
+      "mouse_events": 10,
+      "left_button": true,
+      "keyboard_events": 6,
+      "reference_events_match": true,
+      "persisted": true,
+      "framebuffer": [
+        1280,
+        800,
+        32
+      ]
+    }
   },
   "executable_payloads_in_vm_checks": "Original OS payloads retained only in ignored differential-test images.",
   "kernel_compilation": "All four candidate C kernels link; full VM parity remains incomplete.",
