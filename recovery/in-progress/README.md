@@ -787,3 +787,19 @@ pass with and without legacy process records. SDK portability checks pass.
 These checks cover the current firmware-retaining candidate. Separate native
 firmware-retirement experiments are still resolving display and input parity;
 the milestone remains untagged.
+
+ARM32 exception vectors now emit the native eight LDR-PC entries with compiled
+handlers. Guarded undefined/data-abort returns preserve banked state, and IRQ
+entry preserves integer, VFP and TLS state around the C dispatcher. Native/C
+routing, VBAR installation, guarded fault and IRQ comparisons pass; rebuilding
+ARM64 also preserves its sixteen vector routes.
+
+The x64 BSP capture now reads XCR0 inside the native OSXSAVE guard. An eager
+synthetic register read had raised an invalid-opcode fault before admission
+checks. Three rejected-state comparisons now match without executing XGETBV.
+
+ARM32 modern virtio storage startup now rebases common-register and negotiated
+feature globals and propagates MMIO write results, including both halves of
+queue addresses. Fifty complete native/C startup and failure rollback workflows
+match PCI reads, MMIO writes, DMA requests and returned status. The old global
+reference aliased PCI space and wrapped a write to address 0x13 in the VM.

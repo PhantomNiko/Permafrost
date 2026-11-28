@@ -61,7 +61,7 @@ int recovered_10006bb0(int param_1);
 bool recovered_10006bd8(int *param_1,byte *param_2,uint param_3,uint param_4,uint param_5,
                        int *param_6);
 bool recovered_10006c3c(int *param_1,int param_2);
-void recovered_10006cfc(int *param_1,int param_2,int param_3,undefined4 param_4);
+uint recovered_10006cfc(int *param_1,int param_2,int param_3,undefined4 param_4);
 undefined4 recovered_10006d14(int *param_1,undefined4 param_2,undefined4 param_3,int param_4);
 void recovered_10006d80(int param_1,uint param_2,undefined1 param_3);
 void recovered_10006dbc(int param_1,uint param_2,uint param_3,int param_4);

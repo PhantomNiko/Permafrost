@@ -246,7 +246,10 @@
         "iVar7 + 0x10004f54": "((uintptr_t)pf_module_state+0x21ccU)",
         "iVar6 + 0x100051bc": "((uintptr_t)pf_module_state+0x236cU)",
         "iVar6 + 0x100052bc": "((uintptr_t)pf_module_state+0x246cU)",
-        "iVar7 + 0x100050c4": "((uintptr_t)pf_module_state+0x2170U)"
+        "iVar7 + 0x100050c4": "((uintptr_t)pf_module_state+0x2170U)",
+        "iVar7 + 0x10004574": "(uintptr_t)pf_module_state + 0x2170U",
+        "iVar7 + 0x100045b0": "(uintptr_t)pf_module_state + 0x21acU",
+        "*(uint *)((int)&(*(uint32_t *)(uint64_t[]){0x539c00005484ULL}) + iVar7)": "local_484[0]"
       },
       "100078e0": {},
       "10006d14": {
@@ -386,5 +389,11 @@
       }
     },
     "source_replacement_groups": {}
+  },
+  "reviewed_modern_storage_globals": {
+    "contract": "Rebase common-register and negotiated-feature globals instead of dereferencing computed native PC-relative addresses in PCI space. Preserve modern 32-bit MMIO write return values; final read-only extraction uses the native stack status slot.",
+    "observed_fault": "Native common-register global address 0x1000a004 aliased PCI MMIO, producing 0xffffffff and a wrapped write to address 0x13.",
+    "validator": "tests/storage_init_arm32_110.py",
+    "cases": 50
   }
 }
