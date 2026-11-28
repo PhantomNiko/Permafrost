@@ -13,7 +13,7 @@ from lua_command_fixture_110 import run_command
 from native import inspect
 
 
-def execute(reference, source, output, which, adapter):
+def execute(reference, source, output, which, adapter, configuration=None):
     frames = []
     observed = []
     path = source if which else reference
@@ -47,6 +47,10 @@ def execute(reference, source, output, which, adapter):
                     target = lib.base + start - meta['base'] + offset
                     cpu.hook_add(UC_HOOK_CODE, stamp, begin=target, end=target)
         def zero(c, a, n, u):c.reg_write(lib.result, 0)
+        def command_line(c,a,n,u):
+            command,result,size=args(3)
+            events.append(('command',text(command),int(bool(result)),size))
+            c.reg_write(lib.result,0)
         def console(c, a, n, u):c.reg_write(lib.result, 1)
         def escape(c, a, n, u):c.reg_write(lib.result, 27)
         def clock(c, a, n, u):
@@ -69,9 +73,26 @@ def execute(reference, source, output, which, adapter):
             assert count <= 1518
             frames.append(bytes(c.mem_read(pointer, count)))
             c.reg_write(lib.result, 1)
-        services = [(0x20, console), (0x2c, escape), (0x30, zero), (0x98, zero),
+        def variable(c,a,n,u):
+            key,out=args(2);key=text(key).decode()
+            events.append(('configuration',key))
+            assert 0x1000<=out<0x5000000,('invalid variable output',key,hex(out))
+            value=configuration.get(key)
+            record=bytearray(40 if lib.wide else 24)
+            if isinstance(value,bool):struct.pack_into('<II',record,0,5,int(value))
+            elif isinstance(value,int):struct.pack_into('<Ii',record,0,1,value)
+            elif isinstance(value,float):struct.pack_into('<IIf',record,0,2,0,value)
+            elif isinstance(value,str):
+                pointer=0x3500000+list(configuration).index(key)*4096
+                cpu.mem_write(pointer,value.encode()+b'\0');struct.pack_into('<I',record,0,3)
+                struct.pack_into('<Q'if lib.wide else'<I',record,16 if lib.wide else 12,pointer)
+            c.mem_write(out,bytes(record));c.reg_write(lib.result,int(value is not None))
+        services = [(0x20, console), (0x2c, escape), (0x30, zero), (0x98, command_line),
                     (0x9c, zero), (0x124, network), (0x128, receive), (0x12c, send),
                     (0x168, clock), (0x174, zero)]
+        if configuration is not None:
+            services += [(0x1fc,zero),(0x204,variable)]
+            for table in lib.api_tables:cpu.mem_write(table+8,struct.pack('<I',0x210))
         for index, (slot, callback) in enumerate(services):
             target = 0x24000 + 0x100 * index
             cpu.mem_write(target, b'\xc3' if lib.cpu_type in [7, 0x1000007] else struct.pack('<I', 0xe12fff1e if lib.cpu_type == 12 else 0xd65f03c0))

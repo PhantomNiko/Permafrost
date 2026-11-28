@@ -7800,7 +7800,7 @@ int recovered_10006700(uint argc,char **argv)
           uVar29 = (uint)(PF_PART4(local_348, 4) != 0);
         }
         else if ((uint)local_348 == 2) {
-          uVar29 = (uint)(float)uStack_340;
+          uVar29 = (uint)pf_bits_float((uint)uStack_340);
         }
         else {
           uVar29 = 0x16;
@@ -7898,7 +7898,7 @@ LAB_100071f2:
       (uVar10 = 4, 0xb < _DAT_00280808)) && (uVar10 = 4, 0x207 < _DAT_00280808)) {
     uVar10 = 4;
     if ((code *)(ulong)_DAT_00280a04 != (code *)0x0) {
-      iVar6 = (*(code *)(ulong)_DAT_00280a04)(str_1001e384);
+      iVar6 = (*(code *)(ulong)_DAT_00280a04)(str_1001e384,&local_148);
       uVar10 = 4;
       if (iVar6 != 0) {
         if ((uint)local_148 == 5) {
@@ -7928,7 +7928,7 @@ LAB_100071f2:
   if ((((_DAT_00280800 == 0x50414d57) && (_DAT_00280804 != 0)) &&
       ((0xb < _DAT_00280808 &&
        ((0x207 < _DAT_00280808 && ((code *)(ulong)_DAT_00280a04 != (code *)0x0)))))) &&
-     (iVar6 = (*(code *)(ulong)_DAT_00280a04)(str_1001e391), iVar6 != 0)) {
+     (iVar6 = (*(code *)(ulong)_DAT_00280a04)(str_1001e391,&local_148), iVar6 != 0)) {
     if (((uint)local_148 & 0xfffffffb) != 1) {
       uVar10 = (ulong)CONCAT31((int3)(((uint)local_148 & 0xfffffffb) >> 8),(uint)local_148 == 3);
       if (local_138 != (byte *)0x0 && (uint)local_148 == 3) {

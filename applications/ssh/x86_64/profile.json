@@ -10,5 +10,8 @@
     "memory.c"
   ],
   "reference_path": "Binary/ssh",
-  "recovery_note": "Recovered C source checkpoint; complete service and booted VM compatibility remain release gates."
+  "recovery_note": "Recovered C source checkpoint; complete service and booted VM compatibility remain release gates.",
+  "reviewed_native_contracts": {
+    "configuration": "Configuration queries for max_sessions and verbose retain their output buffers. Float port values use their IEEE bits rather than an integer-to-float conversion. Seven complete native/source typed configuration workflows cover defaults, numeric bounds, flags, strings and a pinned Ed25519 seed. Live authenticated session compatibility remains open."
+  }
 }

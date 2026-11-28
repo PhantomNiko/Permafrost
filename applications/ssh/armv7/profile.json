@@ -10,5 +10,8 @@
     "memory.c"
   ],
   "reference_path": "Binary/ssh",
-  "recovery_note": "Recovered C source checkpoint; complete service and booted VM compatibility remain release gates."
+  "recovery_note": "Recovered C source checkpoint; complete service and booted VM compatibility remain release gates.",
+  "reviewed_native_contracts": {
+    "configuration": "Float port values use the complete IEEE value stored by the WinterShell configuration service. Seven complete native/source typed configuration workflows cover defaults, numeric bounds, flags, strings and a pinned Ed25519 seed. Live authenticated session compatibility remains open."
+  }
 }

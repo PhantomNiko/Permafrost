@@ -7296,7 +7296,7 @@ undefined4 recovered_100073b0(void)
         }
       }
       else if ((uint)local_400 == 2) {
-        iVar26 = (int)(float)PF_PART4(local_3f8, 0);
+        iVar26 = (int)pf_bits_float(PF_PART4(local_3f8, 0));
       }
       else if ((uint)local_400 == 1) {
         iVar26 = PF_PART4(local_400, 4);

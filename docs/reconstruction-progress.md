@@ -1499,3 +1499,18 @@ oracle had previously allowed a zero-byte allocation to mask this omission;
 archive tests now compare allocation requests as well as results, file bytes,
 filesystem calls and errors. Thirty-four native/source archive workflows pass
 per CPU across generic and PolynyaFS filesystem types.
+
+
+Fresh final-image TerrorUI VMs persist both button-action and keyboard-close
+markers on all four CPUs. The normal 3D demo renders on every CPU, but sustained
+BIOS i386 frame progress remains under investigation. Final SDK portability,
+24 C/C++ execution workflows and hybrid boot-layout inspection pass.
+
+An original SSH command completes an authenticated OpenSSH arithmetic request
+on the recovered x64 kernel. The recovered command does not yet complete this
+session on any CPU. Seven native/source configuration workflows per CPU now
+cover defaults, numeric bounds, typed flags/strings and pinned Ed25519 keys.
+These exposed missing x64 max_sessions/verbose result arguments and incorrect
+float port conversions on x64 and ARM32. Those corrections pass; diagnostic
+VMs are tracing the later command-execution boundary. Release 1.1 remains
+untagged while session interoperability and i386 frame progress are unresolved.
