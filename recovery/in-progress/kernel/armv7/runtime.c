@@ -43378,6 +43378,9 @@ uint recovered_4042b264(int param_1,uint param_2,int param_3,uint param_4)
     local_26[0] = pbVar7[2];
     local_26[1] = pbVar7[3];
     local_26[2] = pbVar7[4];
+    local_26[3] = bVar3;
+    local_26[4] = bVar5;
+    local_26[5] = bVar4;
     iVar9 = 0;
     do {
       uVar11 = (uint)local_26[-iVar9];

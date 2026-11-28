@@ -1410,3 +1410,16 @@ match native QADD instructions. This prevents negative relative motion from
 becoming INT32_MAX. A total of 1,512 native/C report cases and 305 direct native
 QADD comparisons cover signed deltas, buttons, packet lengths, buffer guards
 and positive/negative overflow. Rebuilt VM menu and keyboard checks are pending.
+
+ARM32 relative pointer motion and desktop menu activation now work in the full
+source VM with the same relative USB sequence as the native-kernel control.
+The short Escape-key comparison still fails. The keyboard report decoder also
+now initializes all six key slots before scanning: its last three native
+register values had been absent from the C temporary array. A total of 2,160
+native/C press/hold/release/repress workflows pass across providers, key slots,
+modifiers and report IDs. End-to-end keyboard behavior is still being traced.
+
+The refreshed SDK file probe persists files-main=0 and constructor=7 in the
+BIOS, ARM32 and ARM64 VMs. The source x64 native-handoff probe has not produced
+its result within the initial run, so its runtime/storage integration remains
+open despite earlier firmware-retaining x64 SDK success.
