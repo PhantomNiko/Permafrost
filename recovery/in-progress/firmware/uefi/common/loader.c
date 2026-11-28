@@ -6,7 +6,10 @@
 #include "service_context.h"
 #include "pfs.h"
 #include "pfz.h"
-#if defined(__x86_64__)
+#ifndef PF_EFI_RETIRE_SERVICES
+#define PF_EFI_RETIRE_SERVICES 0
+#endif
+#if defined(__x86_64__) && PF_EFI_RETIRE_SERVICES
 #include "paging.h"
 #endif
 static System *system_table;
@@ -468,7 +471,7 @@ static int prefetch_disk_context(void){
     /* Missing extents fall through to indexed EFI I/O. Keep large disks from
        exhausting the cache table or consuming the kernel's working memory. */
     uint32_t cached_sectors=payload_sectors;
-#if defined(__x86_64__)
+#if defined(__x86_64__) && PF_EFI_RETIRE_SERVICES
     /* Retired EFI cannot service uncached boot extents. */
     if(cached_sectors>1000000U)return 0;
 #else
@@ -586,8 +589,8 @@ Status EFI_ABI pf_efi_entry(void *image,System *table){
     *(uint64_t *)((uint8_t *)context+PF_EFI_BRIDGE_POINTER)=(uintptr_t)bridge;
     context[10]=(uint32_t)(disk->media->last+1);
     disk_devices();
-    /* Expose firmware transport while EFI is active. The x64 native handoff
-     * below seals this bridge after caching the boot volume. */
+    /* Keep the writable boot transport available. A sealed WFE context only
+     * updates its RAM cache; native ownership needs a verified disk binding. */
     context[0x8c]=0x1001;
     context[0x8d]=(uintptr_t)io_buffer;context[0x8e]=65536;
     ((uint64_t *)(context+0x194))[0]=(uintptr_t)table;((uint64_t *)(context+0x194))[1]=(uintptr_t)services;
@@ -609,7 +612,7 @@ Status EFI_ABI pf_efi_entry(void *image,System *table){
     if(!kernel_stack){message("Kernel stack reservation failed.\r\n");return (Status)-1;}
     kernel_stack_top=(uintptr_t)kernel_stack+0x200000;
 #endif
-#if defined(__x86_64__)
+#if defined(__x86_64__) && PF_EFI_RETIRE_SERVICES
     void *mmio_window=allocate(0x4000000U,0);
     if(!mmio_window){message("MMIO reservation failed.\r\n");return (Status)-1;}
 
@@ -620,7 +623,7 @@ Status EFI_ABI pf_efi_entry(void *image,System *table){
     clear(page_pool,0x200000U);
 #endif
     if(!prefetch_disk_context() || !heap_context()){message("Permafrost heap reservation failed.\r\n");return (Status)-1;}
-#if defined(__x86_64__)
+#if defined(__x86_64__) && PF_EFI_RETIRE_SERVICES
     uintptr_t root,cr4;uint32_t pat_low,pat_high,efer_low,efer_high;
     __asm__ volatile("mov %%cr3,%0":"=r"(root));
     __asm__ volatile("mov %%cr4,%0":"=r"(cr4));
@@ -646,7 +649,7 @@ Status EFI_ABI pf_efi_entry(void *image,System *table){
 #endif
     *(volatile uint32_t *)(uintptr_t)(KERNEL_ADDRESS+16)=(uintptr_t)context;
     message("Starting Permafrost.\r\n");
-#if defined(__x86_64__)
+#if defined(__x86_64__) && PF_EFI_RETIRE_SERVICES
     context[0x8c]=4;
     context[0x45]=0;context[0x46]=0;
     context[PF_EFI_BRIDGE_EXTENSION/4]=0;

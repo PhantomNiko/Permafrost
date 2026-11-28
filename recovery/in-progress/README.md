@@ -874,7 +874,8 @@ and positive/negative overflow. Rebuilt VM menu and keyboard checks are pending.
 
 ARM32 relative pointer motion and desktop menu activation now work in the full
 source VM with the same relative USB sequence as the native-kernel control.
-The short Escape-key comparison still fails. The keyboard report decoder also
+The Escape-key screenshots leave the same menu open under both kernels; that
+comparison does not establish a keyboard regression. The report decoder also
 now initializes all six key slots before scanning: its last three native
 register values had been absent from the C temporary array. A total of 2,160
 native/C press/hold/release/repress workflows pass across providers, key slots,
@@ -884,3 +885,19 @@ The refreshed SDK file probe persists files-main=0 and constructor=7 in the
 BIOS, ARM32 and ARM64 VMs. The source x64 native-handoff probe has not produced
 its result within the initial run, so its runtime/storage integration remains
 open despite earlier firmware-retaining x64 SDK success.
+
+
+The default x64 source firmware again retains its writable EFI boot transport.
+The sealed WFE context provides a RAM cache, not a verified native writable
+binding: its file updates do not reach the disk, including with the reference
+kernel. The source retained-service firmware completes the SDK file probe and
+persists `files-main=0 constructor=7`. Its EFI binary matches the earlier tested
+retained-service build. The paging/retirement recovery remains behind the
+`PF_EFI_RETIRE_SERVICES` compile-time switch, disabled by default until writable
+native boot binding passes. This supersedes the earlier default-retirement
+statement; it does not establish complete VM equivalence.
+
+A separate control using the original complete boot envelope and the source
+kernel reaches native ATA mounting but faults while formatting a CPU startup
+diagnostic. The reference kernel completes the SDK probe in that envelope.
+This additional control failure remains under investigation.
