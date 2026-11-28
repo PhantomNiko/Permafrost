@@ -952,3 +952,15 @@ now match native IN/OUT widths and operation counts. Forty-eight timer cases
 per CPU match masked port values, MMIO fallback, unavailable/null outputs and
 lock cleanup. The x64 service-port regression checks still pass all 80 cases.
 These source fixes are being integrated into the desktop VM comparisons.
+
+The x64 firmware now publishes the PolynyaFS load type when retiring EFI
+services. The candidate disk carries the recovered PLYT marker and includes
+its five source-built storage kexts in the EFI partition, allowing the kernel
+to mount that partition before taking native ownership of the system volume.
+The source SDK file probe persists `files-main=0 constructor=7` through this
+handoff. The full source desktop also boots through it; CPU preemption is
+still unresolved. The candidate BIOS packet and drive byte now live at
+416 and 432, and its failure loop at 80, outside the PLYT record. The BIOS
+desktop still boots. `candidate_boot_layout_110.py` verifies this layout and
+checks the EFI driver copies against the system volume. The default release
+build remains 1.0 while the 1.1 parity gates are open.

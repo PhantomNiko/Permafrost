@@ -8,13 +8,18 @@ from elf32 import Object, link
 
 
 def build_bios(output, source=None):
-    legacy=Path('firmware/legacy.c');shared=[]
+    legacy=Path('firmware/legacy.c');boot_source=Path('firmware/boot-sector.c');shared=[]
     if source is not None:
         source=Path(source);profile=json.loads((source/'build.json').read_text())
         name=Path(profile['legacy_source'])
         if name.is_absolute() or '..' in name.parts or name.suffix not in ('.c','.cpp'):
             raise ValueError('invalid BIOS source name')
         legacy=source/name
+        if 'boot_source' in profile:
+            name=Path(profile['boot_source'])
+            if name.is_absolute() or '..' in name.parts or name.suffix not in ('.c','.cpp'):
+                raise ValueError('invalid BIOS boot source name')
+            boot_source=source/name
         for name in profile.get('shared_sources',[]):
             path=Path(name)
             if path.is_absolute() or '..' in path.parts or path.suffix not in ('.c','.cpp'):
@@ -33,7 +38,7 @@ def build_bios(output, source=None):
         base=0xa000, shim=False, externals=bridge_symbols)
     entry, _, _ = link([compile('firmware/legacy-entry.c')], base=0x8000,
                        shim=False, externals=core_symbols)
-    boot, _, _ = link([compile('firmware/boot-sector.c')], base=0x7c00, shim=False)
+    boot, _, _ = link([compile(boot_source)], base=0x7c00, shim=False)
     # Reserve the last 4 KiB below 64 KiB for the real-mode BIOS stack.
     if len(entry)>0x1000 or len(bridge)>0x1000 or len(core)>0x5000 or len(boot)!=512:
         raise ValueError('firmware exceeds its reserved boot or stack extent')

@@ -4,5 +4,6 @@
   "legacy_source": "legacy.c",
   "shared_sources": [
     "firmware/pfs.c"
-  ]
+  ],
+  "boot_source": "boot-sector.c"
 }

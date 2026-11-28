@@ -7,7 +7,7 @@
 #include "pfs.h"
 #include "pfz.h"
 #ifndef PF_EFI_RETIRE_SERVICES
-#define PF_EFI_RETIRE_SERVICES 0
+#define PF_EFI_RETIRE_SERVICES 1
 #endif
 #if defined(__x86_64__) && PF_EFI_RETIRE_SERVICES
 #include "paging.h"
@@ -690,6 +690,7 @@ Status EFI_ABI pf_efi_entry(void *image,System *table){
     *(volatile uint32_t *)(uintptr_t)(KERNEL_ADDRESS+16)=(uintptr_t)context;
     message("Starting Permafrost.\r\n");
 #if defined(__x86_64__) && PF_EFI_RETIRE_SERVICES
+    context[0x64c/4]=13; /* PolynyaFS: mount native storage before the system volume. */
     context[0x8c]=4;
     context[0x45]=0;context[0x46]=0;
     context[PF_EFI_BRIDGE_EXTENSION/4]=0;

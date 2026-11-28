@@ -13,7 +13,7 @@ import struct
 import subprocess
 import sys
 
-from fat import make_efi_volume
+from fat import make_fat32_tree
 from firmware import build_bios
 from macho import universal
 from pfs import Image, Node, build
@@ -173,12 +173,22 @@ def package_candidate(output, reference):
         p:(n.kind,n.flags,n.data) for p,n in nodes.items()}
     boot = (output/'firmware/bios/boot.bin').read_bytes()
     loader = (output/'firmware/bios/loader.bin').read_bytes()
-    esp = make_efi_volume({'EFI/BOOT/'+EFI_NAMES[a]:(output/'firmware'/a/EFI_NAMES[a]).read_bytes() for a in ARCHS})
+    efi_files = {'EFI/BOOT/'+EFI_NAMES[a]:(output/'firmware'/a/EFI_NAMES[a]).read_bytes() for a in ARCHS}
+    # PolynyaFS boot requires native storage drivers before the system volume
+    # can be mounted. The EFI volume supplies the same source-built products.
+    for path, node in nodes.items():
+        if path.startswith('Drivers/storage~') and path.endswith('.kext'):
+            efi_files[path] = node.data
+    esp = make_fat32_tree(efi_files, 69632)
     first, volume_start = 1, 257
     partition_sectors = volume_start-first+len(volume)//512
     esp_start = ((volume_start+len(volume)//512+2047)//2048)*2048
     disk = bytearray(esp_start*512+len(esp))
     disk[:512] = boot
+    # Native storage boot discovers the EFI partition through this PLYT marker.
+    # The candidate BIOS bootstrap reserves this area; its DAP lives at 416.
+    struct.pack_into('<4sHH', disk, 40, b'PLYT', 1, 9)
+    disk[48:72] = b'Permafrost 1.1'.ljust(24, b'\0')
     disk[512:512+len(loader)] = loader
     for i, (kind, start, count) in enumerate(((0x7f, first, partition_sectors), (0xef, esp_start, len(esp)//512))):
         struct.pack_into('<B3sB3sII', disk, 446+i*16, 0x80 if i==0 else 0, b'\xfe\xff\xff',
