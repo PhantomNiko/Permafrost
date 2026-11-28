@@ -2,6 +2,19 @@
 #pragma once
 #include "support.h"
 
+static inline uint16_t pf_x86_in16(uint16_t port) {
+ uint16_t value;__asm__ volatile("inw %1,%0":"=a"(value):"Nd"(port));return value;
+}
+static inline uint32_t pf_x86_in32(uint16_t port) {
+ uint32_t value;__asm__ volatile("inl %1,%0":"=a"(value):"Nd"(port));return value;
+}
+static inline void pf_x86_out16(uint16_t port,uint16_t value) {
+ __asm__ volatile("outw %0,%1"::"a"(value),"Nd"(port));
+}
+static inline void pf_x86_out32(uint16_t port,uint32_t value) {
+ __asm__ volatile("outl %0,%1"::"a"(value),"Nd"(port));
+}
+
 static inline unsigned POPCOUNT(uint64_t value) {
     unsigned count=0;
     while(value){value&=value-1;count++;}

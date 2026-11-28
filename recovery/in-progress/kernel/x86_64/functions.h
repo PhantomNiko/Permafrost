@@ -1896,7 +1896,7 @@ ulong * recovered_2105470(int param_1);
 void recovered_2105490(long in_RDI);
 undefined8 recovered_21054a0(uint *param_1);
 undefined8 recovered_2105590(undefined8 *param_1);
-uchar recovered_21056a0(int in_ESI,undefined4 *in_RDX);
+uchar recovered_21056a0(undefined2 in_DI,int in_ESI,undefined4 *in_RDX);
 uchar recovered_21056b0(undefined4 in_EDI,int in_ESI,ulong in_RDX);
 undefined1 recovered_21056c0(byte in_DIL,byte in_SIL,ulong in_RDX,ushort in_CX,uint in_R8D,undefined4 *in_R9);
 uchar recovered_21056d0(byte in_DIL,int in_ESI,ulong in_RDX,uint in_ECX,uint in_R8D,undefined4 in_R9D);

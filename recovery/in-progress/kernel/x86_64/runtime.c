@@ -8021,10 +8021,10 @@ uchar recovered_2007e90(undefined2 param_1,int param_2,undefined4 *param_3)
   }
   *param_3 = 0;
   if (param_2 == 4) {
-    uVar3 = in(param_1);
+    uVar3 = pf_x86_in32(param_1);
   }
   else if (param_2 == 2) {
-    uVar2 = in(param_1);
+    uVar2 = pf_x86_in16(param_1);
     uVar3 = (uint)uVar2;
   }
   else {
@@ -8048,10 +8048,10 @@ uchar recovered_2007ed0(undefined4 param_1,int param_2,ulong param_3)
   unsigned char frame[64] __attribute__((aligned(16))) = {0};
 
   if (param_2 == 4) {
-    out((undefined2)param_1,(int)param_3);
+    pf_x86_out32((undefined2)param_1,(uint)param_3);
   }
   else if (param_2 == 2) {
-    out((undefined2)param_1,(short)param_3);
+    pf_x86_out16((undefined2)param_1,(ushort)param_3);
   }
   else {
     if (param_2 != 1) {
@@ -9030,15 +9030,15 @@ LAB_02008bc8:
     } while (iVar2 != 0);
     iVar2 = __atomic_exchange_n(&(DAT_02300af0),1,__ATOMIC_SEQ_CST);
   }
-  uVar5 = in(0xcf8);
-  out(0xcf8,uVar10);
+  uVar5 = pf_x86_in32(0xcf8);
+  pf_x86_out32(0xcf8,uVar10);
   uVar11 = (ushort)local_3c | 0xcfc;
   *local_38 = 0;
   if (param_5 == 4) {
-    uVar6 = in(uVar11);
+    uVar6 = pf_x86_in32(uVar11);
   }
   else if (param_5 == 2) {
-    uVar11 = in(uVar11);
+    uVar11 = pf_x86_in16(uVar11);
     uVar6 = (uint)uVar11;
   }
   else {
@@ -9052,7 +9052,7 @@ LAB_02008bc8:
   *local_38 = uVar6;
   uVar7 = CONCAT71((uint7)(uint3)(uVar10 >> 8),1);
 LAB_02008d2e:
-  out(0xcf8,uVar5);
+  pf_x86_out32(0xcf8,uVar5);
   DAT_02300af0 = 0;
   return uVar7;
 }
@@ -9184,17 +9184,17 @@ LAB_02008e58:
     } while (iVar3 != 0);
     iVar3 = __atomic_exchange_n(&(DAT_02300af0),1,__ATOMIC_SEQ_CST);
   }
-  uVar6 = in(0xcf8);
-  out(0xcf8,uVar10);
+  uVar6 = pf_x86_in32(0xcf8);
+  pf_x86_out32(0xcf8,uVar10);
   PF_PART2(local_34, 0) = (ushort)local_34 | 0xcfc;
   if (param_5 == 4) {
-    out((ushort)local_34,local_44);
+    pf_x86_out32((ushort)local_34,local_44);
 LAB_02008fa6:
     uVar8 = CONCAT71((uint7)(uint3)(uVar10 >> 8),1);
   }
   else {
     if (param_5 == 2) {
-      out((ushort)local_34,(short)local_44);
+      pf_x86_out16((ushort)local_34,(ushort)local_44);
       goto LAB_02008fa6;
     }
     if (param_5 == 1) {
@@ -9203,7 +9203,7 @@ LAB_02008fa6:
     }
     uVar8 = 0;
   }
-  out(0xcf8,uVar6);
+  pf_x86_out32(0xcf8,uVar6);
   DAT_02300af0 = 0;
 LAB_02008f48:
   return uVar8 & 0xffffffff;
@@ -248155,13 +248155,12 @@ undefined8 recovered_2105590(undefined8 *param_1)
 /* Reused after matching normalized native instructions and named data references. */
 /* Reviewed instruction-equivalent C. Pooka's Free Software License. */
 
-uchar recovered_21056a0(int in_ESI,undefined4 *in_RDX)
+uchar recovered_21056a0(undefined2 in_DI,int in_ESI,undefined4 *in_RDX)
 
 {
   unsigned char frame[64] __attribute__((aligned(16))) = {0};
 
   uchar uVar1;
-  undefined2 in_DI;
 
   uVar1 = recovered_2007e90(in_DI,in_ESI,in_RDX);
   return uVar1;

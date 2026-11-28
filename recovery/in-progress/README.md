@@ -833,3 +833,11 @@ read/write callbacks retain all six native arguments, matching 18 comparisons.
 Protected WinterShell auto/storage-package calls also match the native module
 with an intercepted host. Native storage ownership in the full VM remains under
 test and is not established by these isolated ABI checks.
+
+X64 platform port I/O now retains native byte, word and dword access widths.
+The generic byte-only helpers had truncated PCI configuration addresses and
+ATA IDENTIFY data. Legacy PCI address save/select/restore uses dwords, while
+data reads and writes use the requested width. The kext port-read entry also
+retains its port argument. Eighty native/C instruction-level transactions match,
+including invalid widths, output canaries and complete PCI select/restore traffic.
+The updated VM image is under test.

@@ -544,5 +544,17 @@
     ],
     "validator": "tests/kernel_pci_callbacks_x64_110.py",
     "cases": 18
+  },
+  "reviewed_port_access_widths": {
+    "contract": "Use native IN/OUT byte, word and dword widths. Legacy PCI address selection/save/restore uses dwords; data access uses the requested width. The kext port-read callback forwards port, width and output.",
+    "functions": [
+      "2007e90",
+      "2007ed0",
+      "2008a80",
+      "2008d60",
+      "21056a0"
+    ],
+    "validator": "tests/kernel_port_io_x64_110.py",
+    "cases": 80
   }
 }
