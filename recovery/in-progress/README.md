@@ -974,3 +974,17 @@ The ARM32 full source desktop also passes its button click, keyboard close
 and persisted completion markers. The source x64 native-storage boot still
 needs native USB input recovery; that failure is independent of the desktop
 ABI fixes. Original binaries remain diagnostic inputs only.
+
+The interrupt-source quiesce path now preserves PCI configuration port widths
+on both x86 CPUs. The private read helper selects byte, word or dword input;
+its selector write is a dword, and the private command write is a word.
+PCI capability traversal and selector save/restore also retain dword accesses,
+while PIC masks and header bytes remain byte accesses. For each CPU, 490
+native/C workflows cover config ports, ECAM, alignment and size rejection,
+output guards, and MSI/MSI-X capability quiescing. The instruction-width audit
+now covers mixed widths as well as the earlier fixed-width functions.
+
+The repaired x64 desktop passes its button click, keyboard close and persisted
+markers when using the EFI transport. Native-retirement tests are now also
+being run with an explicit USB keyboard and relative mouse, separately from
+the earlier PS/2 keyboard plus USB tablet configuration.

@@ -519,6 +519,23 @@
       },
       "2048ac0": {
         "out(": "pf_x86_out16("
+      },
+      "202cc30": {
+        "in(0xcf8)": "pf_x86_in32(0xcf8)",
+        "out(0xcf8,": "pf_x86_out32(0xcf8,"
+      },
+      "202e000": {
+        "out(0xcf8,": "pf_x86_out32(0xcf8,",
+        "in(0xcfc)": "pf_x86_in32(0xcfc)"
+      },
+      "202e2e0": {
+        "out(0xcf8,": "pf_x86_out32(0xcf8,",
+        "uVar5 = in(uVar8);": "uVar5 = pf_x86_in32(uVar8);",
+        "uVar4 = in(uVar8);": "uVar4 = pf_x86_in16(uVar8);"
+      },
+      "202e410": {
+        "out(0xcf8,": "pf_x86_out32(0xcf8,",
+        "out((short)uVar5,uVar4);": "pf_x86_out16((short)uVar5,uVar4);"
       }
     }
   },

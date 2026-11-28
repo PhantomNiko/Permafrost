@@ -49518,7 +49518,7 @@ LAB_0202d00f:
             } while (iVar17 != 0);
             iVar17 = __atomic_exchange_n(&(DAT_02300af0),1,__ATOMIC_SEQ_CST);
           }
-          uVar7 = in(0xcf8);
+          uVar7 = pf_x86_in32(0xcf8);
           iVar17 = 0;
           uVar16 = 0;
           recovered_2002570(&local_b8,0,0x10);
@@ -49564,7 +49564,7 @@ LAB_0202d148:
           } while (iVar17 != 0x100);
           bVar4 = true;
 LAB_0202d14a:
-          out(0xcf8,uVar7);
+          pf_x86_out32(0xcf8,uVar7);
           DAT_02300af0 = 0;
           uVar10 = 4;
           if (!bVar4) goto LAB_0202ccb2;
@@ -50570,10 +50570,10 @@ uint128 recovered_202e000(char *param_1,undefined8 param_2,ulong param_3)
 
   if (param_1 != (char *)0x0) {
     if (*param_1 == '\x01') {
-      out(0xcf8,(uint)(byte)param_1[3] << 8 |
+      pf_x86_out32(0xcf8,(uint)(byte)param_1[3] << 8 |
                 (uint)(byte)param_1[2] << 0xb | (uint)(byte)param_1[1] << 0x10 | 0x80000000);
       param_3 = CONCAT62((int6)(param_3 >> 0x10),0xcfc);
-      uVar5 = in(0xcfc);
+      uVar5 = pf_x86_in32(0xcfc);
       sVar4 = (short)uVar5;
     }
     else {
@@ -50583,10 +50583,10 @@ uint128 recovered_202e000(char *param_1,undefined8 param_2,ulong param_3)
     uVar12 = CONCAT71((int7)((ulong)unaff_R15 >> 8),1);
     if (sVar4 == -1) goto LAB_0202e2c8;
     if (*param_1 == '\x01') {
-      out(0xcf8,(uint)(byte)param_1[3] << 8 |
+      pf_x86_out32(0xcf8,(uint)(byte)param_1[3] << 8 |
                 (uint)(byte)param_1[2] << 0xb | (uint)(byte)param_1[1] << 0x10 | 0x80000004);
       param_3 = CONCAT62((int6)(param_3 >> 0x10),0xcfc);
-      uVar6 = in(0xcfc);
+      uVar6 = pf_x86_in32(0xcfc);
     }
     else {
       if (*(long *)(param_1 + 8) == 0) goto LAB_0202e2c5;
@@ -50594,7 +50594,7 @@ uint128 recovered_202e000(char *param_1,undefined8 param_2,ulong param_3)
     }
     if ((uVar6 & 0x100000) == 0) goto LAB_0202e2c8;
     if (*param_1 == '\x01') {
-      out(0xcf8,(uint)(byte)param_1[3] << 8 |
+      pf_x86_out32(0xcf8,(uint)(byte)param_1[3] << 8 |
                 (uint)(byte)param_1[2] << 0xb | (uint)(byte)param_1[1] << 0x10 | 0x8000000c);
       param_3 = CONCAT62((int6)(param_3 >> 0x10),0xcfe);
       bVar3 = in(0xcfe);
@@ -50622,9 +50622,9 @@ uint128 recovered_202e000(char *param_1,undefined8 param_2,ulong param_3)
             if (((0xbc < (uVar6 - 0x40 & 0xffff)) || ((uVar6 & 3) != 0)) ||
                ((uVar10 >> (uVar8 >> 2) & 1) != 0)) goto LAB_0202e2c5;
             if (*pcVar9 == '\x01') {
-              out(0xcf8,(uint)(byte)pcVar9[2] << 0xb | (uint)(byte)pcVar9[3] << 8 |
+              pf_x86_out32(0xcf8,(uint)(byte)pcVar9[2] << 0xb | (uint)(byte)pcVar9[3] << 8 |
                         (uint)param_3 | uVar6 | 0x80000000);
-              uVar7 = in(0xcfc);
+              uVar7 = pf_x86_in32(0xcfc);
             }
             else {
               if (*(long *)(pcVar9 + 8) == 0) goto LAB_0202e2c5;
@@ -50715,17 +50715,17 @@ LAB_0202e3f4:
        ((param_2 & 3) == 0 || uVar5 != 4)) {
       if (*param_1 == '\x01') {
         PF_PART8(auVar11, 8) = CONCAT62((uint6)(byte)param_1[1],0xcf8);
-        out(0xcf8,(uint)param_2 & 0xfc | (uint)(byte)param_1[1] << 0x10 |
+        pf_x86_out32(0xcf8,(uint)param_2 & 0xfc | (uint)(byte)param_1[1] << 0x10 |
                   (uint)(byte)param_1[3] << 8 | (uint)(byte)param_1[2] << 0xb | 0x80000000);
         uVar9 = (uint)param_2 | 0xcfc;
         *param_4 = 0;
         uVar8 = (undefined2)uVar9;
         if (uVar5 == 4) {
-          uVar5 = in(uVar8);
+          uVar5 = pf_x86_in32(uVar8);
           uVar6 = (ulong)uVar5;
         }
         else if (uVar5 == 2) {
-          uVar4 = in(uVar8);
+          uVar4 = pf_x86_in16(uVar8);
           uVar6 = (ulong)uVar4;
         }
         else {
@@ -50788,10 +50788,10 @@ uint128 recovered_202e410(char *param_1,ulong param_2,ulong param_3)
      (uVar3 = param_2 & 0xffff, (param_2 & 1) == 0 && (uint)uVar3 < 0xff)) {
     uVar4 = (undefined2)(param_3 & 0xffffffff);
     if (*param_1 == '\x01') {
-      out(0xcf8,(uint)param_2 & 0xfc | (uint)(byte)param_1[1] << 0x10 |
+      pf_x86_out32(0xcf8,(uint)param_2 & 0xfc | (uint)(byte)param_1[1] << 0x10 |
                 (uint)(byte)param_1[3] << 8 | (uint)(byte)param_1[2] << 0xb | 0x80000000);
       uVar5 = (uint)param_2 | 0xcfc;
-      out((short)uVar5,uVar4);
+      pf_x86_out16((short)uVar5,uVar4);
       PF_PART7(auVar6, 1) = (undefined7)((param_3 & 0xffffffff) >> 8);
       ((uint8_t *)(void *)&auVar6)[0] = 1;
       PF_PART4(auVar6, 8) = uVar5;

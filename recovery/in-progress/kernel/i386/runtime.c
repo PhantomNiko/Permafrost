@@ -45428,7 +45428,7 @@ LAB_02028b9d:
             } while (iVar8 != 0);
             iVar8 = __atomic_exchange_n(&(DAT_021f9050),1,__ATOMIC_SEQ_CST);
           }
-          uVar10 = in(0xcf8);
+          uVar10 = pf_x86_in32(0xcf8);
           recovered_2001790(&local_78,0,8);
           local_78 = (int *)0x1;
           piVar16 = (int *)0x0;
@@ -45473,7 +45473,7 @@ LAB_02028cac:
           } while (piVar16 != (int *)0x100);
           bVar3 = true;
 LAB_02028cae:
-          out(0xcf8,uVar10);
+          pf_x86_out32(0xcf8,uVar10);
           DAT_021f9050 = 0;
           uVar12 = 4;
           if (bVar3) {
@@ -46606,9 +46606,9 @@ undefined1 recovered_2029e50(char *in_ECX)
 
   if (in_ECX != (char *)0x0) {
     if (*in_ECX == '\x01') {
-      out(0xcf8,(uint)(byte)in_ECX[3] << 8 |
+      pf_x86_out32(0xcf8,(uint)(byte)in_ECX[3] << 8 |
                 (uint)(byte)in_ECX[2] << 0xb | (uint)(byte)in_ECX[1] << 0x10 | 0x80000000);
-      uVar4 = in(0xcfc);
+      uVar4 = pf_x86_in32(0xcfc);
       sVar3 = (short)uVar4;
     }
     else {
@@ -46621,9 +46621,9 @@ undefined1 recovered_2029e50(char *in_ECX)
       return 1;
     }
     if (*in_ECX == '\x01') {
-      out(0xcf8,(uint)(byte)in_ECX[3] << 8 |
+      pf_x86_out32(0xcf8,(uint)(byte)in_ECX[3] << 8 |
                 (uint)(byte)in_ECX[2] << 0xb | (uint)(byte)in_ECX[1] << 0x10 | 0x80000004);
-      uVar5 = in(0xcfc);
+      uVar5 = pf_x86_in32(0xcfc);
     }
     else {
       if (*(int *)(in_ECX + 4) == 0) {
@@ -46635,7 +46635,7 @@ undefined1 recovered_2029e50(char *in_ECX)
       return 1;
     }
     if (*in_ECX == '\x01') {
-      out(0xcf8,(uint)(byte)in_ECX[3] << 8 |
+      pf_x86_out32(0xcf8,(uint)(byte)in_ECX[3] << 8 |
                 (uint)(byte)in_ECX[2] << 0xb | (uint)(byte)in_ECX[1] << 0x10 | 0x8000000c);
       bVar2 = in(0xcfe);
     }
@@ -46673,9 +46673,9 @@ undefined1 recovered_2029e50(char *in_ECX)
           return 0;
         }
         if (*in_ECX == '\x01') {
-          out(0xcf8,(uint)(byte)in_ECX[2] << 0xb | (uint)(byte)in_ECX[3] << 8 |
+          pf_x86_out32(0xcf8,(uint)(byte)in_ECX[2] << 0xb | (uint)(byte)in_ECX[3] << 8 |
                     (uint)(byte)in_ECX[1] << 0x10 | uVar5 & 0xffff | 0x80000000);
-          uVar8 = in(0xcfc);
+          uVar8 = pf_x86_in32(0xcfc);
         }
         else {
           if (*(int *)(in_ECX + 4) == 0) {
@@ -46764,16 +46764,16 @@ undefined4 recovered_202a180(char *in_ECX,uint in_EDX,uint param_3,uint *param_4
     if (((uVar3 + param_3 < 0x101) && ((in_EDX & 1) == 0 || param_3 != 2)) &&
        ((in_EDX & 3) == 0 || param_3 != 4)) {
       if (*in_ECX == '\x01') {
-        out(0xcf8,in_EDX & 0xfc | (uint)(byte)in_ECX[1] << 0x10 |
+        pf_x86_out32(0xcf8,in_EDX & 0xfc | (uint)(byte)in_ECX[1] << 0x10 |
                   (uint)(byte)in_ECX[3] << 8 | (uint)(byte)in_ECX[2] << 0xb | 0x80000000);
         uVar2 = (ushort)in_EDX | 0xcfc;
         *param_4 = 0;
         if (param_3 == 4) {
-          uVar3 = in(uVar2);
+          uVar3 = pf_x86_in32(uVar2);
           *param_4 = uVar3;
         }
         else if (param_3 == 2) {
-          uVar2 = in(uVar2);
+          uVar2 = pf_x86_in16(uVar2);
           uVar3 = (uint)uVar2;
           *param_4 = uVar3;
         }
@@ -46832,9 +46832,9 @@ recovered_202a2b0(char *in_ECX,uint in_EDX,undefined2 param_3,undefined2 in_stac
   uVar1 = in_EDX & 0xffff;
   if ((in_EDX & 1) == 0 && uVar1 < 0xff) {
     if (*in_ECX == '\x01') {
-      out(0xcf8,in_EDX & 0xfc | (uint)(byte)in_ECX[1] << 0x10 |
+      pf_x86_out32(0xcf8,in_EDX & 0xfc | (uint)(byte)in_ECX[1] << 0x10 |
                 (uint)(byte)in_ECX[3] << 8 | (uint)(byte)in_ECX[2] << 0xb | 0x80000000);
-      out((ushort)in_EDX | 0xcfc,(*(undefined2 *)(void *)&pf_aggregate_param_3));
+      pf_x86_out16((ushort)in_EDX | 0xcfc,(*(undefined2 *)(void *)&pf_aggregate_param_3));
       uVar1 = pf_aggregate_param_3;
     }
     else {
