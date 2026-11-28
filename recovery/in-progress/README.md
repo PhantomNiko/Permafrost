@@ -964,3 +964,13 @@ still unresolved. The candidate BIOS packet and drive byte now live at
 desktop still boots. `candidate_boot_layout_110.py` verifies this layout and
 checks the EFI driver copies against the system volume. The default release
 build remains 1.0 while the 1.1 parity gates are open.
+
+Desktop pointer-event recovery now preserves the event-buffer argument in
+IA32 and x64 and the button register across ARM32 event-buffer clearing.
+The native x86 calls pass two arguments; ARM32 stores its saved r8 after
+memset. Fourteen complete input frames per affected CPU now match native
+coordinates, relative motion, button masks and flags in CPU emulation.
+The ARM32 full source desktop also passes its button click, keyboard close
+and persisted completion markers. The source x64 native-storage boot still
+needs native USB input recovery; that failure is independent of the desktop
+ABI fixes. Original binaries remain diagnostic inputs only.

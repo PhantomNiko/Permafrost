@@ -4278,7 +4278,8 @@
         "(*(uint8_t *)(uint8_t[]){0x55ULL})._4_4_": "((0x55ULL >> 32) & 0xffffffffULL)",
         "(*(uint8_t *)(uint8_t[]){0x6fULL})._4_4_": "((0x6fULL >> 32) & 0xffffffffULL)",
         "(*(uint8_t *)(uint8_t[]){0x59ULL})._4_4_": "((0x59ULL >> 32) & 0xffffffffULL)",
-        "(*(uint8_t *)(uint8_t[]){0x48ULL})._4_4_": "((0x48ULL >> 32) & 0xffffffffULL)"
+        "(*(uint8_t *)(uint8_t[]){0x48ULL})._4_4_": "((0x48ULL >> 32) & 0xffffffffULL)",
+        "    puVar12 = DAT_10050090;\n    thunk_memset(&local_3228,0,0x20);": "    puVar12 = DAT_10050090;\n    uint pf_pointer_buttons=(uint)local_3210;\n    thunk_memset(&local_3228,0,0x20);\n    local_3210=(uint *)pf_pointer_buttons;"
       },
       "1001231c": {
         "FUN_1004ffb4": "memcmp",

@@ -3857,7 +3857,8 @@
         "recovered_10046b3c": "__umoddi3",
         "DAT_10046b3c": "__umoddi3",
         "0x10050018": "((uintptr_t)pf_module_state + 0x9583U)",
-        "0x10056c48": "((uintptr_t)pf_module_state + 0x101b3U)"
+        "0x10056c48": "((uintptr_t)pf_module_state + 0x101b3U)",
+        "(*_DAT_00280a2c)(local_c270);": "(*_DAT_00280a2c)(local_c270,&local_c220);"
       },
       "1000f940": {
         "FUN_10046aa8": "memcmp",

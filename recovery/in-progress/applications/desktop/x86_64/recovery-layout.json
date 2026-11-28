@@ -3349,7 +3349,8 @@
         "DAT_10045788": "terror_ui_window_set_content_size",
         "DAT_10056b34_4": "(*(uint32_t *)(pf_module_state+0x1150cU))",
         "*(&PTR_DAT_100482e0)[lVar16]": "*(unsigned char *)(&PTR_DAT_100482e0)[lVar16]",
-        "*(&PTR_DAT_100482e0)[lVar14]": "*(unsigned char *)(&PTR_DAT_100482e0)[lVar14]"
+        "*(&PTR_DAT_100482e0)[lVar14]": "*(unsigned char *)(&PTR_DAT_100482e0)[lVar14]",
+        "(*(code *)(ulong)_DAT_00280a2c)(local_68);": "(*(code *)(ulong)_DAT_00280a2c)(local_68,local_3288);"
       },
       "1000eae0": {
         "FUN_1004562c": "memcmp",

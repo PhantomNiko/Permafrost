@@ -10444,7 +10444,7 @@ LAB_1000e61a:
       if ((((iVar6 == 0x50414d57) && (iVar6 = Ram00280804, iVar6 != 0)) &&
           (uVar40 = Ram00280808, 0xb < uVar40)) &&
          ((uVar40 = Ram00280808, 0x22f < uVar40 && (_DAT_00280a2c != (code *)0x0)))) {
-        (*_DAT_00280a2c)(local_c270);
+        (*_DAT_00280a2c)(local_c270,&local_c220);
       }
     }
   }

@@ -12662,7 +12662,10 @@ LAB_1000ed58:
     }
 LAB_1000eee8:
     puVar12 = DAT_10050090;
+    /* Native keeps r8 live across memset, then stores the buttons at +24. */
+    uint pf_pointer_buttons=(uint)local_3210;
     thunk_memset(&local_3228,0,0x20);
+    local_3210=(uint *)pf_pointer_buttons;
     local_320c = (uint *)(uVar15 | uVar10 & 0x10000);
     if (puVar45 == puVar12) {
       local_320c = (uint *)((uint)local_320c | 4);

@@ -11239,7 +11239,7 @@ LAB_1000d8f7:
           (uVar9 = Ram0000000000280808, 0xb < uVar9)) &&
          ((uVar9 = Ram0000000000280808, 0x22f < uVar9 &&
           ((code *)(ulong)_DAT_00280a2c != (code *)0x0)))) {
-        (*(code *)(ulong)_DAT_00280a2c)(local_68);
+        (*(code *)(ulong)_DAT_00280a2c)(local_68,local_3288);
       }
     }
   }
