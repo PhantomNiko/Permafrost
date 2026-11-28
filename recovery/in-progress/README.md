@@ -928,3 +928,17 @@ completion files. Pointer protocol handles are collected after raw HID
 subscriptions replace firmware drivers, avoiding stale handles. BIOS USB mouse
 input remains unresolved; its PS/2 path is being checked separately.
 The source SDK integration probe is retained in `tests/vm_io_probe_110.c`.
+
+
+The source ARM firmware can configure QEMU RAMFB through the recovered fw_cfg
+DMA wire contract when GOP lacks the requested mode. Discovery first uses the
+firmware device tree; an exact QEMU virt SMBIOS identity covers ACPI firmware.
+Bounded directory reads, feature/signature checks and reserved framebuffer
+allocation preserve the writable EFI transport. Host fixtures cover both FDT
+property orders, malformed tables, SMBIOS identity/checksum guards, DMA layout,
+missing-device/failure paths, dimensions and current-mode queries. All four EFI
+architectures compile. The ARM64 VM now presents the reference 1280x800 mode,
+renders the framebuffer pattern, accepts relative mouse/left-button/keyboard
+input and persists the completion file. This supersedes its earlier 800x600
+firmware fallback. The BIOS PS/2 VM also passes pointer, key and persistence
+checks; BIOS USB mouse recovery remains open.

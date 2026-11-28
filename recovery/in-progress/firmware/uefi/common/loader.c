@@ -104,6 +104,7 @@ static int select_disk(void){
     services->free_pool(handles);return found;
 }
 #include "disk_context.h"
+#include "ramfb.h"
 struct Segment {uint64_t address,size,offset,used;};
 static uint8_t *load_file(const char *name,size_t *size){
     struct pf_pfs_entry entry;
@@ -352,6 +353,39 @@ static int video_select(Video *video){
     context[0x1c]=bit_shift(red);context[0x1d]=bit_shift(green);context[0x1e]=bit_shift(blue);
     return 1;
 }
+static uint32_t ramfb_mode(uint32_t *request){
+#if defined(__arm__) || defined(__aarch64__) || defined(PF_RAMFB_TEST)
+    if(!request)return 0;
+    if(!request[8] || !request[9]){if(!ramfb_active)return 0;goto report;}
+    if(request[8]>8192 || request[9]>8192 ||
+       (request[10] && request[10]!=32 && (request[11]&1)))return 0;
+    uint64_t needed=(uint64_t)request[8]*request[9]*4;
+    if(needed>0x4000000U)return 0;
+    uint32_t *pixels=ramfb_pixels;
+    if(needed>ramfb_capacity){pixels=allocate((size_t)needed,0);if(!pixels)return 0;clear(pixels,(size_t)needed);}
+    if(!ramfb_configure((uintptr_t)pixels,request[8],request[9],request[8]*4)){
+        if(pixels!=ramfb_pixels)services->free_pages((uintptr_t)pixels,((size_t)needed+4095)/4096);
+        return 0;
+    }
+    if(pixels!=ramfb_pixels){
+        if(ramfb_pixels)services->free_pages((uintptr_t)ramfb_pixels,(ramfb_capacity+4095)/4096);
+        ramfb_pixels=pixels;ramfb_capacity=(size_t)needed;
+    }
+    ramfb_active=1;blt_video=0;
+    context[PF_EFI_INPUT_CAPABILITIES/4]&=~(PF_EFI_PRESENT_SUPPORTED|PF_EFI_PRESENT_ACTIVE);
+    context[0x13]=(uint32_t)(uintptr_t)pixels;context[0x192]=0;
+    context[0x14]=(uint32_t)needed;context[0x15]=request[8]*4;
+    context[0x16]=request[8];context[0x17]=request[9];context[0x18]=32;
+    context[0x19]=0xff0000;context[0x1a]=0xff00;context[0x1b]=0xff;
+    context[0x1c]=16;context[0x1d]=8;context[0x1e]=0;
+report:
+    request[12]=context[0x13];request[13]=0;
+    for(unsigned n=0;n<11;n++)request[14+n]=context[0x14+n];
+    return 1;
+#else
+    (void)request;return 0;
+#endif
+}
 static void video_context(void);
 static uint32_t video_change_one(Video *video,uint32_t *request){
     if(!video || !video->mode || !video->mode->info)return 0;
@@ -370,7 +404,7 @@ static uint32_t video_change_one(Video *video,uint32_t *request){
             }
             if(info)services->free_pool(info);
         }
-        if(!found)return 0;
+        if(!found)return ramfb_mode(request);
         if(selected!=video->mode->current && failed(video->set(video,selected)))return 0;
     }
     if(!video_select(video))return 0;selected_video=video;
@@ -379,6 +413,7 @@ static uint32_t video_change_one(Video *video,uint32_t *request){
     return 1;
 }
 static uint32_t video_change(uint32_t *request){
+    if(ramfb_active)return ramfb_mode(request);
     if(selected_video)return video_change_one(selected_video,request);
     uintptr_t count=0;void **handles=0;uint32_t result=0;
     if(failed(services->handles(2,&video_guid,0,&count,&handles)))return 0;
