@@ -10,6 +10,7 @@ from native import inspect
 from unicorn import UC_HOOK_CODE
 from unicorn.x86_const import *
 SPECS=[(0xf8,0x210dda0,'pf_driver_load_auto_entry',3),(0x100,0x210a4a0,'pf_driver_load_kext_entry',6),(0x108,0x210e590,'pf_driver_load_package_entry',4)]
+SPECS += [(0x358,0x2111c20,'pf_storage_convert_partition_entry',6),(0x368,0x2112af0,'pf_storage_create_partition_entry',6),(0x388,0x21147a0,'pf_storage_delete_partition_entry',6)]
 def exercise(reference,source,mapping):
  names=json.loads(mapping.read_text());rm,rb=inspect(reference.read_bytes());sm,sb=inspect(source.read_bytes());lib=Kernel(source.read_bytes(),{'_ws_errorf':0x4fe0000});c=lib.cpu;events=[]
  for slot,original,entry,count in SPECS:
@@ -20,6 +21,6 @@ def exercise(reference,source,mapping):
   implementation=names['recovered_%x'%original];c.hook_add(UC_HOOK_CODE,callback,count,begin=implementation,end=implementation);lib.exports[entry]=target
   for enabled in itertools.product([False,True],repeat=count):
    args=tuple((0x3000000+i*0x110)if value else 0 for i,value in enumerate(enabled));events.clear();status=lib.call(entry,*args,result_bits=64);assert status==0x12345678 and len(events)==1 and events[0][8:]==args,(entry,args,status,events)
- print('x64 driver entries: 88 native host-table and C forwarding workflows preserve argument registers and return status.')
+ print('x64 driver entries: 280 native host-table and C forwarding workflows preserve argument registers and return status.')
 if __name__=='__main__':
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('reference',type=Path);p.add_argument('source',type=Path);p.add_argument('--map',type=Path,required=True);a=p.parse_args();exercise(a.reference,a.source,a.map)

@@ -1355,3 +1355,14 @@ I386 decimal parsing loads float constants by their IEEE representation and
 retains the native unsigned whitespace comparison; 35 x87/end-pointer cases
 and the same full font matrix pass. ARM32 also passes the full matrix.
 File-service integration and complete application VM behavior remain gates.
+
+The 1.1 x64 partition conversion, creation and deletion host entries now retain
+all six native integer-register arguments. Their recovered implementations have
+eight synthetic XMM placeholders, which are isolated behind C entry adapters.
+The host-table and forwarding validator now passes 280 driver and partition
+cases. Partition mutations in a complete VM remain a release gate.
+
+An extended ARM32 source VM reaches the desktop wallpaper, menu, dock and icons.
+This establishes complete scene presentation after the framebuffer callback
+repair, but startup takes substantially longer than the reference; keyboard,
+application and persistence comparisons are still required.

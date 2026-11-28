@@ -556,5 +556,15 @@
     ],
     "validator": "tests/kernel_port_io_x64_110.py",
     "cases": 80
+  },
+  "reviewed_partition_host_entries": {
+    "contract": "Native partition conversion, creation and deletion host entries accept six SysV integer arguments. Entry adapters keep recovered synthetic XMM placeholders private.",
+    "entries": [
+      "2111c20",
+      "2112af0",
+      "21147a0"
+    ],
+    "validator": "tests/kernel_driver_entries_x64_110.py",
+    "combined_cases": 280
   }
 }

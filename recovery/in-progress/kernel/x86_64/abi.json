@@ -6968,7 +6968,7 @@
     "original": "_storage_clone_partition_to_offset_by_id"
   },
   "2111c20": {
-    "symbol": "recovered_2111c20",
+    "symbol": "pf_storage_convert_partition_entry",
     "original": "_storage_convert_partition_table_by_id"
   },
   "2112a20": {
@@ -6976,7 +6976,7 @@
     "original": "_storage_crc32"
   },
   "2112af0": {
-    "symbol": "recovered_2112af0",
+    "symbol": "pf_storage_create_partition_entry",
     "original": "_storage_create_partition_by_id"
   },
   "2113250": {
@@ -6992,7 +6992,7 @@
     "original": "_storage_defragment_device_by_id"
   },
   "21147a0": {
-    "symbol": "recovered_21147a0",
+    "symbol": "pf_storage_delete_partition_entry",
     "original": "_storage_delete_partition_by_id"
   },
   "21156e0": {

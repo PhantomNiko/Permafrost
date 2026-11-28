@@ -279808,3 +279808,14 @@ ulong pf_driver_load_package_entry(char *name,int *count,char *error,ulong capac
 ulong pf_driver_load_kext_entry(char *path,undefined1 *kind,int *count,char *error,ulong capacity,undefined1 *loaded) {
  return recovered_210a4a0(0,0,0,0,0,0,0,0,path,kind,count,error,capacity,loaded);
 }
+
+/* Partition host services share the native six-register integer ABI. */
+ulong pf_storage_convert_partition_entry(int drive,int format,char *error,ulong capacity,long options,undefined8 reserved) {
+ return recovered_2111c20(0,0,0,0,0,0,0,0,drive,format,error,capacity,options,reserved);
+}
+ulong pf_storage_create_partition_entry(int drive,uint start,uint length,char *type,char *name,char *error) {
+ return recovered_2112af0(0,0,0,0,0,0,0,0,drive,start,length,type,name,error);
+}
+ulong pf_storage_delete_partition_entry(int drive,byte *partition,byte *error,undefined8 capacity,byte *options,char *reserved) {
+ return recovered_21147a0(0,0,0,0,0,0,0,0,drive,partition,error,capacity,options,reserved);
+}
