@@ -2431,13 +2431,47 @@ LAB_40401598:
 #undef EXT_0000000c
 #undef EXT_00000010
 
-void *recovered_40401e3c(void *dest,const void *src,size_t count){unsigned char *d=dest;const unsigned char *s=src;for(size_t i=0;i<count;i++)d[i]=s[i];return dest;}
+void *recovered_40401e3c(void *dest,const void *src,size_t count){
+ unsigned char *d=dest;const unsigned char *s=src;
+ if((((uintptr_t)d^(uintptr_t)s)&3)==0){
+  while(count && ((uintptr_t)d&3)){*d++=*s++;--count;}
+  while(count>=16){
+   ((uint32_t *)d)[0]=((const uint32_t *)s)[0];
+   ((uint32_t *)d)[1]=((const uint32_t *)s)[1];
+   ((uint32_t *)d)[2]=((const uint32_t *)s)[2];
+   ((uint32_t *)d)[3]=((const uint32_t *)s)[3];
+   d+=16;s+=16;count-=16;
+  }
+  while(count>=4){*(uint32_t *)d=*(const uint32_t *)s;d+=4;s+=4;count-=4;}
+ }
+ while(count--)*d++=*s++;
+ return dest;
+}
 
 
-void *recovered_404020c0(void *dest,const void *src,size_t count){unsigned char *d=dest;const unsigned char *s=src;if((uintptr_t)d<(uintptr_t)s){for(size_t i=0;i<count;i++)d[i]=s[i];}else{while(count){count--;d[count]=s[count];}}return dest;}
+void *recovered_404020c0(void *dest,const void *src,size_t count){
+ unsigned char *d=dest;const unsigned char *s=src;
+ if(d==s)return dest;
+ if((uintptr_t)d<(uintptr_t)s)return recovered_40401e3c(dest,src,count);
+ d+=count;s+=count;
+ if((((uintptr_t)d^(uintptr_t)s)&3)==0){
+  while(count && ((uintptr_t)d&3)){*--d=*--s;--count;}
+  while(count>=4){d-=4;s-=4;*(uint32_t *)d=*(const uint32_t *)s;count-=4;}
+ }
+ while(count--)*--d=*--s;
+ return dest;
+}
 
 
-void *recovered_404025cc(void *dest,int value,size_t count){unsigned char *d=dest;for(size_t i=0;i<count;i++)d[i]=(unsigned char)value;return dest;}
+void *recovered_404025cc(void *dest,int value,size_t count){
+ unsigned char *d=dest;unsigned char byte=(unsigned char)value;
+ while(count && ((uintptr_t)d&3)){*d++=byte;--count;}
+ uint32_t word=0x01010101U*byte;
+ while(count>=16){uint32_t *out=(uint32_t *)d;out[0]=word;out[1]=word;out[2]=word;out[3]=word;d+=16;count-=16;}
+ while(count>=4){*(uint32_t *)d=word;d+=4;count-=4;}
+ while(count--)*d++=byte;
+ return dest;
+}
 
 
 /* Recovered working notes; Pooka's Free Software License.

@@ -33586,7 +33586,8 @@ LAB_0201ebad:
           pcVar10 = pcVar4;
         }
         if (pcVar10 != (code *)0x0) {
-          lVar11 = (*pcVar10)();
+          typedef long (__attribute__((ms_abi)) *PfFirmwareStall)(uintptr_t);
+          lVar11 = ((PfFirmwareStall)pcVar10)((uintptr_t)duration);
           return -1 < lVar11;
         }
       }

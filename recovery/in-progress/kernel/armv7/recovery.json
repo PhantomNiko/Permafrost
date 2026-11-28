@@ -466,5 +466,15 @@
     "contract": "Pass x, y, width and height to kernel-owned and scoped framebuffer presenters. The unowned callback previously received no arguments and rejected display updates.",
     "validator": "tests/kernel_framebuffer_callback_arm32_110.py",
     "cases": 32
+  },
+  "reviewed_word_memory": {
+    "contract": "Aligned word copies and fills preserve byte tails, full-buffer bounds, return pointers and backward overlap semantics. Scheduler address-space copying remains C source.",
+    "entries": [
+      "40401e3c",
+      "404020c0",
+      "404025cc"
+    ],
+    "validator": "tests/kernel_memory_arm32_110.py",
+    "cases": 1748
   }
 }

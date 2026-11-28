@@ -1366,3 +1366,16 @@ An extended ARM32 source VM reaches the desktop wallpaper, menu, dock and icons.
 This establishes complete scene presentation after the framebuffer callback
 repair, but startup takes substantially longer than the reference; keyboard,
 application and persistence comparisons are still required.
+
+ARM32 kernel memory primitives now copy aligned words and retain byte tails;
+backward moves preserve overlapping buffers. All 1,748 native/C alignment,
+overlap, fill and whole-buffer canary comparisons pass. This addresses the
+byte-at-a-time address-space copies observed during the extended desktop run;
+startup timing must still be measured in a rebuilt VM.
+
+The x64 EFI wait fallback now passes the requested microsecond duration with
+the Microsoft calling convention. The prior argumentless call could enter EFI
+with an unrelated RCX value and stall during network driver initialization.
+Seventy-two native/C duration, pointer-selection, hardware-fast-path, stack
+alignment and EFI-status comparisons pass. Full firmware retirement and USB
+handoff remain under verification.

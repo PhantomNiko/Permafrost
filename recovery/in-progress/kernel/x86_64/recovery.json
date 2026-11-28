@@ -566,5 +566,13 @@
     ],
     "validator": "tests/kernel_driver_entries_x64_110.py",
     "combined_cases": 280
+  },
+  "reviewed_firmware_stall": {
+    "contract": "EFI Stall accepts the requested microseconds in RCX through an explicit Microsoft-ABI function pointer. Preserve signed EFI status and hardware-wait fast paths.",
+    "entries": [
+      "201e990"
+    ],
+    "validator": "tests/kernel_firmware_stall_x64_110.py",
+    "cases": 72
   }
 }
