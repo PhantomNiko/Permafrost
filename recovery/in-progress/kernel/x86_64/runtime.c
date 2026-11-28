@@ -49126,7 +49126,7 @@ ulong recovered_202c870(void)
   undefined7 uVar13;
   uint uVar14;
   undefined8 *in_CR4 = (undefined8 *)pf_read_cr4();
-  ulong in_XCR0 = (ulong)pf_read_xcr0();
+  ulong in_XCR0 = 0;
   uint128 auVar15;
 
   if ((DAT_0028067c & 1) == 0) {
@@ -49269,7 +49269,7 @@ ulong recovered_202c870(void)
   }
   else {
     uVar8 = xinuse(0);
-    in_XCR0 = in_XCR0 & uVar8;
+    in_XCR0 = uVar8;
   }
   DAT_02525068 = in_XCR0;
   DAT_0227eaa8 = 0;

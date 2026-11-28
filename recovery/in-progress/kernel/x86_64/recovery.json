@@ -519,5 +519,11 @@
     "contract": "Directory visitor receives context, location, entry and stop pointer, returning a canonical 32-bit status equal to stop == NULL.",
     "validator": "tests/kernel_pfs_preflight_callback_110.py",
     "cases": 48
+  },
+  "reviewed_bsp_xcr0_admission": {
+    "address": "202c870",
+    "contract": "Read XCR0 only after the native CR4.OSXSAVE guard. A recovered synthetic incoming-register declaration must not execute XGETBV before admission checks.",
+    "validator": "tests/kernel_x64_bsp_admission_110.py",
+    "early_rejection_cases": 3
   }
 }
