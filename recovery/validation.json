@@ -707,7 +707,18 @@
     "picofrost_spi_workflows": 1042,
     "picofrost_radio_configurations": 12,
     "wintershell_native_launch_workflows_per_cpu": 25,
-    "normal_build_driver_admission_slices": 73
+    "normal_build_driver_admission_slices": 73,
+    "runtime_file_commands_per_cpu": 9,
+    "lua_full_builtin_print_scripts_per_cpu": 6,
+    "lua_arm32_unsigned_conversions": 906,
+    "winterscript_bytecode_roundtrips_per_cpu": 19,
+    "pfz_native_allocation_file_workflows_per_cpu": 34,
+    "source_vm_language_archive_completion": [
+      "i386",
+      "x86_64",
+      "armv7",
+      "arm64"
+    ]
   },
   "executable_payloads_in_vm_checks": "Original OS payloads retained only in ignored differential-test images.",
   "kernel_compilation": "All four candidate C kernels link; full VM parity remains incomplete.",

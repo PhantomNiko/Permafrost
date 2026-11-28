@@ -1912,7 +1912,7 @@ int recovered_10002cbc(int param_1)
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined4 recovered_10002cc8(void)
+undefined4 recovered_10002cc8(uint size)
 
 {
   unsigned char pf_stack_frame[64] __attribute__((aligned(16))) = {0};
@@ -1923,7 +1923,7 @@ undefined4 recovered_10002cc8(void)
      (_DAT_4001084c != (code *)0x0)) {
                     /* WARNING: Could not recover jumptable at 0x10002d18. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    uVar1 = (*_DAT_4001084c)();
+    uVar1 = (*_DAT_4001084c)(size);
     return uVar1;
   }
   return 0;
@@ -8965,7 +8965,7 @@ char * recovered_10009bc0(int param_1,int param_2,uint param_3,int param_4,uint 
       }
       if ((((!bVar16 || bVar15) && (pcVar11 = str_1000bd48, _DAT_40010800 == 0x50414d57)) &&
           (_DAT_40010804 != 0)) && ((0x4f < _DAT_40010808 && (_DAT_4001084c != (code *)0x0)))) {
-        pointer = (byte *)(*_DAT_4001084c)();
+        pointer = (byte *)(*_DAT_4001084c)(uVar12 * 0x18);
         if (pointer != (byte *)0x0) {
           recovered_10003550(pointer,0,uVar12 * 0x18);
           iVar1 = 2;

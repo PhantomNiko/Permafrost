@@ -41,7 +41,7 @@ undefined8 recovered_10002ae0(uint param_1,uint param_2,uint param_3,uint param_
 undefined8 recovered_10002bf8(uint param_1,uint param_2,uint param_3,uint param_4);
 void recovered_10002cb4(void);
 int recovered_10002cbc(int param_1);
-undefined4 recovered_10002cc8(void);
+undefined4 recovered_10002cc8(uint size);
 void recovered_10002d1c(void);
 undefined4 recovered_10002d6c(void);
 void recovered_10002dc0(undefined8 *param_1,undefined8 *param_2,undefined8 *param_3);

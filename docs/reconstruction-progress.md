@@ -1489,3 +1489,13 @@ file stat/read paths now pass complete filesystem arguments and copy the
 returned bytes into the native vector. Booted archive validation waits for the
 asynchronous output and verifies the extracted script bytes before recording
 completion. Final VM validation remains open.
+
+
+The full source VM command sequence now completes on all four CPUs, running
+Lua, Rwby, standalone WinterScript, archive creation/extraction and the C/C++
+SDK examples. Extracted files match the original 56-byte script. ARM32 PFZ1
+needed its native count-times-24 allocation argument restored. The allocator
+oracle had previously allowed a zero-byte allocation to mask this omission;
+archive tests now compare allocation requests as well as results, file bytes,
+filesystem calls and errors. Thirty-four native/source archive workflows pass
+per CPU across generic and PolynyaFS filesystem types.

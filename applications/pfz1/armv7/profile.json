@@ -10,5 +10,9 @@
     "memory.c"
   ],
   "reference_path": "Binary/PFZ1",
-  "recovery_note": "Recovered C source checkpoint; complete service and booted VM compatibility remain release gates."
+  "recovery_note": "Recovered C source checkpoint; complete service and booted VM compatibility remain release gates.",
+  "reviewed_native_contracts": {
+    "0x9bc0": "Archive entry allocation passes count * 24 to the kernel allocator. Both generic and PolynyaFS file workflows compare exact native allocation sizes; source VM extraction verifies restored file bytes.",
+    "0x2cc8": "Allocator forwarding wrapper retains its size argument."
+  }
 }
