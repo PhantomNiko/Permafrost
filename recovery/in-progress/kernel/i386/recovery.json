@@ -639,6 +639,21 @@
         "\n  uint *": "\n  volatile uint *",
         "(int *": "(volatile int *",
         "\n  int *": "\n  volatile int *"
+      },
+      "20cc1f0": {
+        "recovered_20cc1f0(int in_ECX)": "recovered_20cc1f0(int in_ECX,uint lba,void *buffer,uint count)",
+        "(*pcVar1)(*(undefined4 *)(in_ECX + 0x44))": "(*pcVar1)(*(undefined4 *)(in_ECX + 0x44),lba,buffer,count)"
+      },
+      "20cc270": {
+        "recovered_20cc270(int in_ECX)": "recovered_20cc270(int in_ECX,uint lba,void *buffer,uint count)",
+        "(*pcVar1)(*(undefined4 *)(in_ECX + 0x44))": "(*pcVar1)(*(undefined4 *)(in_ECX + 0x44),lba,buffer,count)"
+      },
+      "20cc050": {
+        "recovered_20cc270(in_ECX_00)": "recovered_20cc270(in_ECX_00,in_EDX,local_214,1)",
+        "recovered_20cc1f0(in_ECX_00)": "recovered_20cc1f0(in_ECX_00,in_EDX,local_214,1)"
+      },
+      "20e40c0": {
+        "recovered_20cc270(in_ECX)": "recovered_20cc270(in_ECX,in_EDX,local_214,1)"
       }
     }
   },

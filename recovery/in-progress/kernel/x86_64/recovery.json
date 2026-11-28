@@ -616,6 +616,12 @@
         "\n  uint *": "\n  volatile uint *",
         "(int *": "(volatile int *",
         "\n  int *": "\n  volatile int *"
+      },
+      "20dd540": {
+        "(*UNRECOVERED_JUMPTABLE)(*(undefined4 *)(param_1 + 0x44))": "(*UNRECOVERED_JUMPTABLE)(*(undefined4 *)(param_1 + 0x44),param_2,param_3,param_4)"
+      },
+      "20dd5d0": {
+        "(*UNRECOVERED_JUMPTABLE)(*(undefined4 *)(param_1 + 0x44))": "(*UNRECOVERED_JUMPTABLE)(*(undefined4 *)(param_1 + 0x44),param_2,param_3,param_4)"
       }
     }
   },

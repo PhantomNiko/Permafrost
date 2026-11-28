@@ -187355,12 +187355,12 @@ undefined4 recovered_20cc050(int in_ECX_00,uint in_EDX,void *param_3,ulong param
     } while (uVar2 != 0);
     if (param_4 == 0) goto LAB_020cc115;
   }
-  iVar3 = recovered_20cc270(in_ECX_00);
+  iVar3 = recovered_20cc270(in_ECX_00,in_EDX,local_214,1);
   if (iVar3 == 0) {
     return 0;
   }
   recovered_2001500(local_214,local_228,param_4);
-  in_ECX = (int *)recovered_20cc1f0(in_ECX_00);
+  in_ECX = (int *)recovered_20cc1f0(in_ECX_00,in_EDX,local_214,1);
   if (in_ECX == (int *)0x0) {
     return 0;
   }
@@ -187380,7 +187380,7 @@ LAB_020cc115:
  * Address: 0x20cc1f0
  */
 
-undefined4 recovered_20cc1f0(int in_ECX)
+undefined4 recovered_20cc1f0(int in_ECX,uint lba,void *buffer,uint count)
 
 {
   unsigned char pf_stack_frame[80] __attribute__((aligned(16))) = {0};
@@ -187393,12 +187393,12 @@ undefined4 recovered_20cc1f0(int in_ECX)
   uVar3 = 0;
   if (pcVar1 != (code *)0x0) {
     if (*(int *)(in_ECX + 0x58) == 0) {
-      uVar3 = (*pcVar1)(*(undefined4 *)(in_ECX + 0x44));
+      uVar3 = (*pcVar1)(*(undefined4 *)(in_ECX + 0x44),lba,buffer,count);
       return uVar3;
     }
     uVar2 = recovered_209c330((int *)(in_ECX + 0x58),3,(uint)pcVar1,local_20);
     if ((char)uVar2 != '\0') {
-      uVar3 = (*pcVar1)(*(undefined4 *)(in_ECX + 0x44));
+      uVar3 = (*pcVar1)(*(undefined4 *)(in_ECX + 0x44),lba,buffer,count);
       recovered_209c560(local_20);
     }
   }
@@ -187412,7 +187412,7 @@ undefined4 recovered_20cc1f0(int in_ECX)
  * Address: 0x20cc270
  */
 
-undefined4 recovered_20cc270(int in_ECX)
+undefined4 recovered_20cc270(int in_ECX,uint lba,void *buffer,uint count)
 
 {
   unsigned char pf_stack_frame[80] __attribute__((aligned(16))) = {0};
@@ -187425,12 +187425,12 @@ undefined4 recovered_20cc270(int in_ECX)
   uVar3 = 0;
   if (pcVar1 != (code *)0x0) {
     if (*(int *)(in_ECX + 0x58) == 0) {
-      uVar3 = (*pcVar1)(*(undefined4 *)(in_ECX + 0x44));
+      uVar3 = (*pcVar1)(*(undefined4 *)(in_ECX + 0x44),lba,buffer,count);
       return uVar3;
     }
     uVar2 = recovered_209c330((int *)(in_ECX + 0x58),2,(uint)pcVar1,local_20);
     if ((char)uVar2 != '\0') {
-      uVar3 = (*pcVar1)(*(undefined4 *)(in_ECX + 0x44));
+      uVar3 = (*pcVar1)(*(undefined4 *)(in_ECX + 0x44),lba,buffer,count);
       recovered_209c560(local_20);
     }
   }
@@ -209607,7 +209607,7 @@ LAB_020e4235:
           return uVar6;
         }
       }
-      iVar4 = recovered_20cc270(in_ECX);
+      iVar4 = recovered_20cc270(in_ECX,in_EDX,local_214,1);
       if (iVar4 != 0) {
         recovered_2001500(local_22c,local_214,param_4);
         return uVar6;

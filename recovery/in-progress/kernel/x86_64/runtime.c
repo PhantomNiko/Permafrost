@@ -209157,7 +209157,7 @@ ulong recovered_20dd540(long param_1,undefined4 param_2,undefined8 param_3,undef
     if (*(long *)(param_1 + 0x68) == 0) {
                     /* WARNING: Could not recover jumptable at 0x020dd5c8. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-      uVar3 = (*UNRECOVERED_JUMPTABLE)(*(undefined4 *)(param_1 + 0x44));
+      uVar3 = (*UNRECOVERED_JUMPTABLE)(*(undefined4 *)(param_1 + 0x44),param_2,param_3,param_4);
       return uVar3;
     }
     local_34 = param_4;
@@ -209196,7 +209196,7 @@ ulong recovered_20dd5d0(long param_1,undefined4 param_2,undefined8 param_3,undef
     if (*(long *)(param_1 + 0x68) == 0) {
                     /* WARNING: Could not recover jumptable at 0x020dd658. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-      uVar3 = (*UNRECOVERED_JUMPTABLE)(*(undefined4 *)(param_1 + 0x44));
+      uVar3 = (*UNRECOVERED_JUMPTABLE)(*(undefined4 *)(param_1 + 0x44),param_2,param_3,param_4);
       return uVar3;
     }
     local_34 = param_4;

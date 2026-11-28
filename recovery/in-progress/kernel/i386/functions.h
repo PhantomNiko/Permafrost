@@ -1599,8 +1599,8 @@ void recovered_20cada0(int in_ECX,uint in_EDX,int param_3,int param_4,uint param
 void recovered_20cb870(void *in_ECX,void *in_EDX);
 void recovered_20cb9c0(byte *in_ECX,void *in_EDX,void *param_3);
 undefined4 recovered_20cc050(int in_ECX_00,uint in_EDX,void *param_3,ulong param_4,char param_5);
-undefined4 recovered_20cc1f0(int in_ECX);
-undefined4 recovered_20cc270(int in_ECX);
+undefined4 recovered_20cc1f0(int in_ECX,uint lba,void *buffer,uint count);
+undefined4 recovered_20cc270(int in_ECX,uint lba,void *buffer,uint count);
 int recovered_20cc2f0(int *in_ECX,int in_EDX);
 void recovered_20cc3f0(void *in_ECX);
 undefined4 recovered_20cc510(undefined4 *param_1,int param_2,char *param_3,undefined1 *param_4);

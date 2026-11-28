@@ -1004,3 +1004,12 @@ an explicit USB keyboard and relative mouse, matches the original kernel:
 (including shift transitions). Both runs persist their results at 1280x800.
 The earlier USB-tablet/PS2-keyboard tests did not exercise this native USB
 configuration. Full desktop interaction checks with it remain in progress.
+
+Storage read/write callback recovery now explicitly forwards the provider
+index, sector, buffer and sector count in the ownerless x64 and ARM32 paths.
+IA32 also restores these helper parameters and the partial-sector callers.
+Each of the four CPUs passes 192 native/C workflows covering missing callbacks,
+owner leases and rejection, complete argument tuples, and guarded partial-
+sector reads and read-modify-writes. The fixtures check actual transferred
+bytes as well as native/source parity. ARM64 already preserved these arguments
+and passes the same checks without a source change.

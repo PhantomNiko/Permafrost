@@ -443,6 +443,12 @@
       },
       "40489698": {
         "(double)CONCAT44(in_stack_ffffff3c,(int)((ulonglong)uVar8 >> 0x20))": "(double)(uint)param_6"
+      },
+      "404db644": {
+        "(*UNRECOVERED_JUMPTABLE)(*(undefined4 *)(param_1 + 0x44))": "(*UNRECOVERED_JUMPTABLE)(*(undefined4 *)(param_1 + 0x44),param_2,param_3,param_4)"
+      },
+      "404db6e8": {
+        "(*UNRECOVERED_JUMPTABLE)(*(undefined4 *)(param_1 + 0x44))": "(*UNRECOVERED_JUMPTABLE)(*(undefined4 *)(param_1 + 0x44),param_2,param_3,param_4)"
       }
     }
   },

@@ -201459,7 +201459,7 @@ undefined4 recovered_404db644(int param_1,undefined4 param_2,undefined4 param_3,
     if (*(int *)(param_1 + 0x58) == 0) {
                     /* WARNING: Could not recover jumptable at 0x404db6e4. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-      uVar2 = (*UNRECOVERED_JUMPTABLE)(*(undefined4 *)(param_1 + 0x44));
+      uVar2 = (*UNRECOVERED_JUMPTABLE)(*(undefined4 *)(param_1 + 0x44),param_2,param_3,param_4);
       return uVar2;
     }
     iVar1 = recovered_404a84f8((int *)(param_1 + 0x58),3,(uint)UNRECOVERED_JUMPTABLE,auStack_2c);
@@ -201493,7 +201493,7 @@ undefined4 recovered_404db6e8(int param_1,undefined4 param_2,undefined4 param_3,
     if (*(int *)(param_1 + 0x58) == 0) {
                     /* WARNING: Could not recover jumptable at 0x404db788. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-      uVar2 = (*UNRECOVERED_JUMPTABLE)(*(undefined4 *)(param_1 + 0x44));
+      uVar2 = (*UNRECOVERED_JUMPTABLE)(*(undefined4 *)(param_1 + 0x44),param_2,param_3,param_4);
       return uVar2;
     }
     iVar1 = recovered_404a84f8((int *)(param_1 + 0x58),2,(uint)UNRECOVERED_JUMPTABLE,auStack_2c);

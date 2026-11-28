@@ -662,6 +662,17 @@
         800,
         32
       ]
+    },
+    "storage_callback_and_partial_sector_110": {
+      "architectures": [
+        "i386",
+        "x86_64",
+        "armv7",
+        "arm64"
+      ],
+      "native_workflows_per_cpu": 192,
+      "owner_leases": true,
+      "data_and_buffer_guards": true
     }
   },
   "executable_payloads_in_vm_checks": "Original OS payloads retained only in ignored differential-test images.",
